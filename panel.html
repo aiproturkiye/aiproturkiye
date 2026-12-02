@@ -9,7 +9,7 @@
   </aside>
   <main class="main" id="main"></main>
 </div>
-<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js"></script><script src="js/tasarim.js"></script><script src="js/ses.js"></script>
 <script>
 (async()=>{
 const ses=await getSession(); if(!ses){ location.href='giris.html'; return; }
@@ -23,12 +23,14 @@ $('#yuk').hidden=true; $('#app').hidden=false;
 $('#kim').textContent=P.firma_adi||P.eposta; $('#cik').onclick=cikis; if(P.rol==='admin') $('#yonLink').hidden=false;
 
 const VIEWS = aktif
- ? [['bugun','Bugün'],['takvim','Takvim 2027'],['icerik','Tasarımlarım'],['gelir','Gelir gider'],['strateji','Strateji kütüphanesi'],['talepler','Ekstra talepler'],['paket','Paketim']]
+ ? [['bugun','Bugün'],['tasarim','Tasarım stüdyosu',1],['ses','Ses stüdyosu',1],['web','Web sitesi',1],['takvim','Takvim 2027'],['icerik','Hazır içeriklerim'],['gelir','Gelir gider'],['strateji','Strateji kütüphanesi'],['talepler','Ekstra talepler'],['paket','Paketim']]
  : [['paket','Paket ve başvuru']];
-const nav=$('#nav'); nav.innerHTML=VIEWS.map(v=>'<button data-v="'+v[0]+'">'+v[1]+'</button>').join('');
+const nav=$('#nav'); nav.innerHTML=VIEWS.map((v,i)=>(v[2]&&!VIEWS[i-1][2]?'<div class="hotlbl">Sık kullanılanlar</div>':'')+'<button data-v="'+v[0]+'"'+(v[2]?' class="hot"':'')+'>'+v[1]+'</button>'+(v[2]&&!(VIEWS[i+1]&&VIEWS[i+1][2])?'<div class="hotend"></div>':'')).join('');
 const main=$('#main');
 const R={};
-function go(v){ if(!VIEWS.find(x=>x[0]===v)) v=VIEWS[0][0]; $$('button',nav).forEach(b=>b.removeAttribute('aria-current')); $('[data-v="'+v+'"]',nav).setAttribute('aria-current','page'); history.replaceState(null,'','#'+v); main.innerHTML=''; R[v](); window.scrollTo(0,0); }
+const linkle=t=>esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+async function talepGonder(baslik,aciklama){ const {data,error}=await sb.from('talepler').insert({baslik:baslik,aciklama:aciklama||null,plan:'Tek sefer'}).select().single(); if(error) return hata(error); if(aciklama) await sb.from('talep_mesajlari').insert({talep_id:data.id,rol:'uye',mesaj:aciklama}); return null; }
+function go(v){ if(!VIEWS.find(x=>x[0]===v)) v=VIEWS[0][0]; $$('button',nav).forEach(b=>b.removeAttribute('aria-current')); $('[data-v="'+v+'"]',nav).setAttribute('aria-current','page'); history.replaceState(null,'','#'+v); main.innerHTML=''; main.onclick=null; R[v](); window.scrollTo(0,0); }
 nav.onclick=e=>{ const b=e.target.closest('button'); if(b) go(b.dataset.v); };
 const head=(t,p)=>'<div class="head"><h1>'+t+'</h1>'+(p?'<p class="muted">'+p+'</p>':'')+'</div>';
 
@@ -83,12 +85,12 @@ R.takvim=async()=>{
 
 /* ---------- İçerikler ---------- */
 R.icerik=async()=>{
-  main.innerHTML=head('Tasarımlarım','AI Pro ekibinin senin için hazırladığı tasarım, video ve metinler.')+'<div id="ic"><p class="muted">Yükleniyor...</p></div>';
+  main.innerHTML=head('Hazır içeriklerim','AI Pro ekibinin senin için hazırladığı tasarımlar ve metinler.')+'<div id="ic"><p class="muted">Yükleniyor...</p></div>';
   const {data,error}=await sb.from('icerikler').select('*').eq('user_id',P.id).order('olusturma',{ascending:false});
   if(error) return $('#ic').innerHTML='<div class="msg err">'+esc(hata(error))+'</div>';
   if(!data.length) return $('#ic').innerHTML='<div class="empty">Henüz sana özel içerik yüklenmedi. Hazır oldukça burada görünür.</div>';
   const items=await Promise.all(data.map(async r=>{ let url=null; if(r.dosya_yolu){ const {data:s}=await sb.storage.from('icerikler').createSignedUrl(r.dosya_yolu,3600); url=s&&s.signedUrl; } return {r,url}; }));
-  $('#ic').innerHTML='<div class="cont">'+items.map(({r,url})=>'<div class="card" style="padding:12px">'+(url&&/\.(png|jpe?g|webp|gif)(\?|$)/i.test(r.dosya_yolu)?'<img src="'+esc(url)+'" alt="'+esc(r.baslik)+'" loading="lazy">':'')+(url&&/\.(mp4|mov|webm)$/i.test(r.dosya_yolu)?'<video src="'+esc(url)+'" controls style="width:100%;border-radius:12px"></video>':'')+'<h3 style="margin:8px 0 2px">'+esc(r.baslik)+'</h3><p class="muted small">'+fmtDate(r.tarih||r.olusturma)+'</p>'+(r.metin?'<p style="white-space:pre-wrap;margin-top:6px">'+esc(r.metin)+'</p>':'')+(url?'<a class="btn sm" style="margin-top:8px" href="'+esc(url)+'" target="_blank" rel="noopener">İndir / aç</a>':'')+'</div>').join('')+'</div>';
+  $('#ic').innerHTML='<div class="cont">'+items.map(({r,url})=>'<div class="card" style="padding:12px">'+(url&&/\.(png|jpe?g|webp|gif)(\?|$)/i.test(r.dosya_yolu)?'<img src="'+esc(url)+'" alt="'+esc(r.baslik)+'" loading="lazy">':'')+(url&&/\.(mp4|mov|webm)$/i.test(r.dosya_yolu)?'<video src="'+esc(url)+'" controls style="width:100%;border-radius:12px"></video>':'')+'<h3 style="margin:8px 0 2px">'+esc(r.baslik)+'</h3><p class="muted small">'+fmtDate(r.tarih||r.olusturma)+'</p>'+(r.metin?'<p style="white-space:pre-wrap;margin-top:6px;word-break:break-word">'+linkle(r.metin)+'</p>':'')+(url?'<a class="btn sm" style="margin-top:8px" href="'+esc(url)+'" target="_blank" rel="noopener">İndir / aç</a>':'')+'</div>').join('')+'</div>';
 };
 
 /* ---------- Gelir gider ---------- */
@@ -129,6 +131,22 @@ R.talepler=async()=>{
     const lm=async()=>{ const {data}=await sb.from('talep_mesajlari').select('*').eq('talep_id',id).order('olusturma'); $('#ms').innerHTML=(data||[]).map(m=>'<div class="bub'+(m.rol==='uye'?' me':'')+'">'+esc(m.mesaj)+'</div>').join('')||'<p class="muted">Henüz mesaj yok.</p>'; const t=$('#ms'); t.scrollTop=t.scrollHeight; };
     lm(); box.scrollIntoView({behavior:'smooth'});
     $('#mf').onsubmit=async ev=>{ ev.preventDefault(); const {error}=await sb.from('talep_mesajlari').insert({talep_id:id,rol:'uye',mesaj:$('#mt').value.trim()}); if(error) return toast(hata(error)); $('#mt').value=''; lm(); }; };
+};
+
+/* ---------- Tasarım stüdyosu ---------- */
+R.tasarim=async()=>{ await takvim(); TasarimStudyo.render(main,{P:P,days:TV,talepGonder:talepGonder}); };
+/* ---------- Ses stüdyosu ---------- */
+R.ses=async()=>{ SesStudyo.render(main,{P:P}); };
+/* ---------- Web sitesi şablonları ---------- */
+R.web=async()=>{
+  const L=window.SABLONLAR||[]; const sek=['Hepsi',...new Set(L.map(x=>x.s))]; let f='Hepsi';
+  main.innerHTML=head('Web sitesi','Hazır şablonlardan birini seç, kurulumunu AI Pro yapsın. Şablon istemezsen sana özel tasarlarız.')+'<div class="row" id="ws" style="margin-bottom:14px"></div><div class="cont" id="wg" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div><div class="card row between" style="margin-top:16px"><div><h2>Şablon dışında bir şey mi istiyorsun?</h2><p class="muted">Sana özel tasarım isteğini yaz, AI Pro ekibi teklifle dönsün.</p></div><button class="btn pri" id="wCus">AI Pro\'ya gönder</button></div><div id="wMsg" style="margin-top:12px"></div>';
+  const ciz=()=>{ $('#ws').innerHTML=sek.map(x=>'<button class="btn sm'+(x===f?' dark':'')+'" data-s="'+esc(x)+'">'+esc(x)+'</button>').join('');
+    $('#wg').innerHTML=L.filter(x=>f==='Hepsi'||x.s===f).map(x=>'<div class="card" style="padding:12px"><img src="sablon/th/'+esc(x.k)+'.jpg" alt="'+esc(x.s)+' şablonu '+x.n+'" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"><h3 style="margin:8px 0 6px">'+esc(x.s)+' '+x.n+'</h3><div class="row">'+(x.canli?'<a class="btn sm" href="sablon/demo/'+esc(x.k)+'.html" target="_blank" rel="noopener">Önizle</a>':'')+'<button class="btn sm pri" data-k="'+esc(x.k)+'" data-t="'+esc(x.s+' '+x.n)+'">AI Pro\'ya gönder</button></div></div>').join(''); };
+  ciz();
+  main.onclick=async e=>{ const b=e.target.closest('[data-s]'); if(b){ f=b.dataset.s; ciz(); return; }
+    const g=e.target.closest('[data-k]'); if(g){ g.disabled=true; const r=await talepGonder('Web sitesi şablonu: '+g.dataset.t,'Şablon kodu: '+g.dataset.k); $('#wMsg').innerHTML='<div class="msg '+(r?'err':'ok')+'">'+esc(r||'Talebin iletildi. "Ekstra talepler"den takip edebilirsin.')+'</div>'; g.disabled=false; return; }
+    if(e.target.id==='wCus'){ const r=await talepGonder('Web sitesi: özel tasarım','Sana özel web sitesi istiyorum. Detayı yazışmadan iletirim.'); $('#wMsg').innerHTML='<div class="msg '+(r?'err':'ok')+'">'+esc(r||'Talebin iletildi. Ekstra taleplerde yazışabilirsin.')+'</div>'; } };
 };
 
 go((location.hash||'').slice(1)||VIEWS[0][0]);

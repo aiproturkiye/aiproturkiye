@@ -12,6 +12,7 @@
   window.pwToggle = root=>{ $$('.pw',root).forEach(w=>{ const i=$('input',w), b=$('button',w); b.onclick=()=>{ const g=i.type==='password'; i.type=g?'text':'password'; b.textContent=g?'Gizle':'Göster'; }; }); };
   window.getSession = async()=>{ const {data}=await sb.auth.getSession(); return data.session; };
   window.getProfile = async(uid)=>{ const {data,error}=await sb.from('profiles').select('*').eq('id',uid).single(); if(error) throw error; return data; };
+  window.hedef = async()=>{ try{ const s=await getSession(); if(!s) return 'giris.html'; const p=await getProfile(s.user.id); return p.rol==='admin'?'yonetim.html':'panel.html'; }catch(e){ return 'panel.html'; } };
   window.cikis = async()=>{ await sb.auth.signOut(); location.href='giris.html'; };
   window.ayarlar = async()=>{ const {data}=await sb.from('ayarlar').select('anahtar,deger'); const o={}; (data||[]).forEach(r=>o[r.anahtar]=r.deger); return o; };
 })();

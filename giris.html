@@ -29,14 +29,14 @@
 (async()=>{
   const msg=(t,k='err')=>{ $('#msg').innerHTML=t?'<div class="msg '+k+'">'+esc(t)+'</div>':''; };
   pwToggle(document);
-  const s=await getSession(); if(s){ location.href='panel.html'; return; }
+  const s=await getSession(); if(s){ location.href=await hedef(); return; }
   const base=location.origin+location.pathname.replace('giris.html','');
   const sw=k=>{ $('#fGiris').hidden=k!=='g'; $('#fKayit').hidden=k!=='k'; $('#tGiris').className='btn sm'+(k==='g'?' dark':''); $('#tKayit').className='btn sm'+(k==='k'?' dark':''); msg(''); };
   $('#tGiris').onclick=()=>sw('g'); $('#tKayit').onclick=()=>sw('k');
   if(location.hash==='#uye') sw('k');
   $('#fGiris').onsubmit=async e=>{ e.preventDefault(); const b=e.submitter; b.disabled=true;
     const {error}=await sb.auth.signInWithPassword({email:$('#gE').value.trim(),password:$('#gP').value});
-    b.disabled=false; if(error) return msg(hata(error)); location.href='panel.html'; };
+    b.disabled=false; if(error) return msg(hata(error)); location.href=await hedef(); };
   $('#unuttum').onclick=async()=>{ const m=$('#gE').value.trim(); if(!m) return msg('Önce e-posta adresini yaz.');
     const {error}=await sb.auth.resetPasswordForEmail(m,{redirectTo:base+'sifre.html'});
     msg(error?hata(error):'Şifre yenileme bağlantısı e-postana gönderildi.',error?'err':'ok'); };
@@ -44,6 +44,6 @@
     const pw=$('#kP').value; if(pw.length<8){ b.disabled=false; return msg('Şifre en az 8 karakter olmalı.'); }
     const {data,error}=await sb.auth.signUp({email:$('#kE').value.trim(),password:pw,options:{data:{firma_adi:$('#kF').value.trim(),yetkili:$('#kY').value.trim(),sektor:$('#kS').value.trim(),telefon:$('#kT').value.trim()},emailRedirectTo:base+'panel.html'}});
     b.disabled=false; if(error) return msg(hata(error));
-    if(data.session){ location.href='panel.html'; } else { msg('Kaydın alındı. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.','ok'); } };
+    if(data.session){ location.href=await hedef(); } else { msg('Kaydın alındı. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.','ok'); } };
 })();
 </script></body></html>

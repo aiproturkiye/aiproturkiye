@@ -1,0 +1,96 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaşam Hastanesi | Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;line-height:1.55;color:var(--ink);background:var(--page)}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}a{color:inherit;text-decoration:none}
+.demo{background:#FFC21A;color:#1a1300;font-size:13px;text-align:center;padding:8px 14px}.demo a{text-decoration:underline;font-weight:600;margin-left:6px}
+header{position:sticky;top:0;z-index:5;background:var(--hd);color:var(--hdt);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}.lg{font-family:Poppins,sans-serif;font-size:20px;font-weight:600;margin-right:auto}
+nav{display:flex;gap:24px;font-size:15px;opacity:.85}.cta{background:var(--ac);color:var(--tx);font-weight:600;padding:10px 20px;border-radius:var(--r);font-size:15px}
+h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.12;letter-spacing:-.02em}
+.hero{padding:76px 0 40px}.hg{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+h1{font-size:56px;font-weight:600}.ht p{font-size:19px;opacity:.82;margin:18px 0 28px;max-width:560px}
+.bt{display:flex;gap:12px;flex-wrap:wrap}.b1{background:var(--ac);color:var(--tx);font-weight:600;padding:14px 26px;border-radius:var(--r)}.b2{border:1.5px solid currentColor;padding:13px 26px;border-radius:var(--r);font-weight:600;opacity:.85}
+.blob{aspect-ratio:1;border-radius:var(--br);background:var(--blob);display:grid;place-items:center;max-width:360px;margin-left:auto;width:100%}
+.blob svg{width:46%;height:46%;stroke:var(--ac);fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px}.st div{border-top:2px solid var(--ac);padding-top:14px}.st b{font-family:Poppins,sans-serif;font-size:34px;display:block}.st span{opacity:.75;font-size:14.5px}
+section{padding:76px 0}section.alt{background:var(--alt)}h2{font-size:38px;font-weight:600;margin-bottom:10px}.sb{opacity:.75;margin-bottom:34px;font-size:17px}
+.sv{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}.sv>div{background:var(--card);border:1px solid var(--ln);border-radius:var(--r2);padding:24px}
+.ic{width:46px;height:46px;border-radius:12px;background:var(--ac);display:grid;place-items:center;margin-bottom:16px}.ic svg{width:24px;height:24px;stroke:var(--tx);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sv h3{font-size:19px;margin-bottom:8px}.sv p{font-size:15px;opacity:.78}.sv em{display:inline-block;margin-top:14px;font-style:normal;font-size:13px;font-weight:600;color:var(--acd)}
+.pt{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:34px}.pt h3{font-size:21px;margin-bottom:8px}.pt p{opacity:.78}.pt div{border-left:3px solid var(--ac);padding-left:18px}
+.rg{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}.rg p{opacity:.78;margin-top:8px}
+form{background:var(--card);border:1px solid var(--ln);border-radius:var(--r2);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{font-size:13.5px;font-weight:600;display:flex;flex-direction:column;gap:6px}form .f{grid-column:1/-1}
+input,select,textarea{font:inherit;padding:11px 12px;border:1px solid #cfd6e3;border-radius:10px;background:#fff;color:#18202f}
+button{grid-column:1/-1;font:inherit;font-weight:700;background:var(--ac);color:var(--tx);border:0;border-radius:var(--r);padding:14px;cursor:pointer}
+.ok{grid-column:1/-1;background:#E4F7EA;color:#14703A;border-radius:10px;padding:12px 14px;font-weight:600;display:none}
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.ct b{display:block;font-family:Poppins,sans-serif;margin-bottom:4px}.ct span{opacity:.8}
+footer{padding:28px 0;font-size:13.5px;opacity:.7;text-align:center;border-top:1px solid var(--ln)}
+@media(max-width:860px){.hg,.rg{grid-template-columns:1fr}.sv{grid-template-columns:1fr 1fr}.pt,.ct,.st{grid-template-columns:1fr}h1{font-size:38px}nav{display:none}.blob{margin:0;max-width:200px}form{grid-template-columns:1fr}}
+body.v1{--page:var(--bg);--ink:#fff;--hd:rgba(0,0,0,.28);--hdt:#fff;--ln:rgba(255,255,255,.14);--alt:rgba(0,0,0,.2);--card:rgba(255,255,255,.07);--blob:rgba(255,255,255,.07);--r:12px;--r2:16px;--br:50%;--acd:var(--ac)}
+body.v1 input,body.v1 select{background:#fff}body.v1 form label{color:#fff}
+body.v2{--page:#fff;--ink:#18202f;--hd:#fff;--hdt:#18202f;--ln:#E4E9F1;--alt:color-mix(in srgb,var(--ac) 12%,#fff);--card:#fff;--blob:color-mix(in srgb,var(--ac) 18%,#fff);--r:999px;--r2:20px;--br:36px;--acd:#18202f}
+body.v2 .hero{text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 14%,#fff),#fff)}body.v2 .hg{grid-template-columns:1fr}body.v2 .ht p{margin-left:auto;margin-right:auto}body.v2 .bt{justify-content:center}body.v2 .hv{display:none}body.v2 .st div{text-align:left}
+body.v2 .b2{color:#18202f}body.v2 .sv>div{box-shadow:0 10px 30px rgba(24,32,47,.06)}
+body.v3{--page:#F6F3EE;--ink:#1f1b16;--hd:var(--bg);--hdt:#fff;--ln:#E3DDD3;--alt:#EFE9DF;--card:#fff;--blob:var(--bg);--r:10px;--r2:8px;--br:28px;--acd:#1f1b16}
+body.v3 .hero{padding-top:56px}body.v3 .sv{grid-template-columns:1fr;gap:12px}body.v3 .sv>div{display:grid;grid-template-columns:46px 1fr auto;gap:0 20px;align-items:center;padding:18px 22px}body.v3 .sv .ic{margin:0;grid-row:1/3}body.v3 .sv h3{margin:0}body.v3 .sv p{grid-column:2}body.v3 .sv em{grid-column:3;grid-row:1/3;margin:0}
+body.v3 .b2{color:#1f1b16}body.v3 .st div{background:#fff;padding:16px;border-radius:10px;border-top:3px solid var(--ac)}
+@media(max-width:860px){body.v3 .sv>div{grid-template-columns:46px 1fr}body.v3 .sv em{grid-column:2;grid-row:auto}}</style><style>
+.sv .im{display:block;width:calc(100% + 48px);max-width:none;height:150px;margin:-24px -24px 18px;object-fit:cover;border-radius:var(--r2) var(--r2) 0 0}
+.sv .im.g{display:grid;place-items:center;background:linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--bg) 55%,var(--ac)))}
+.sv .im.g svg{width:54px;height:54px;stroke:var(--ac);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.blob{position:relative;overflow:hidden}.blob img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+body.v2 .hero.ph{position:relative;color:#fff;background:var(--bg) center/cover no-repeat;padding:110px 0 60px}
+body.v2 .hero.ph:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 74%,transparent),color-mix(in srgb,var(--bg) 40%,transparent))}
+body.v2 .hero.ph>.w{position:relative}
+body.v2 .hero.ph .b2{color:#fff}
+body.v2 .hero.ph .st div{background:rgba(255,255,255,.12);padding:16px;border-radius:12px}
+body.v3 .sv>div{grid-template-columns:72px 1fr auto}
+body.v3 .sv .im{width:72px;height:72px;margin:0;border-radius:12px;grid-row:1/3}
+body.v3 .sv .im.g svg{width:30px;height:30px}
+@media(max-width:860px){body.v3 .sv>div{grid-template-columns:72px 1fr}body.v2 .hero.ph{padding:80px 0 40px}}
+
+.tbw{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--ln);border-radius:var(--r2);overflow:hidden}
+.tb th,.tb td{padding:14px 16px;text-align:left;font-size:15px;border-bottom:1px solid var(--ln)}
+.tb th{background:var(--ac);color:var(--tx);font-weight:600}.tb tr:last-child td{border-bottom:0}
+.tc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tc>div,.sl>div,.ad>div,.pr>div,.qa details,.hb>div,.kd>div,.ks>div{background:var(--card);border:1px solid var(--ln);border-radius:var(--r2)}
+.tc>div{padding:22px}
+.tc .av{width:54px;height:54px;border-radius:50%;background:var(--ac);color:var(--tx);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;margin-bottom:12px}
+.tc h3{margin:0 0 4px;font-size:17px}.tc p{margin:0;font-size:14px;opacity:.8}
+.sl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sl>div{border:2px solid var(--ac);padding:18px}
+.sl b{display:block;font-size:17px;margin-bottom:6px}.sl span{font-size:14px;opacity:.8}
+.kd{display:grid;gap:14px}
+.kd>div{display:grid;grid-template-columns:170px 1fr auto;gap:18px;align-items:center;padding:20px 24px}
+.kd b{font-size:18px}.kd p{margin:0;font-size:15px;opacity:.85}
+.kd em{font-style:normal;font-weight:600;background:var(--ac);color:var(--tx);padding:6px 12px;border-radius:99px;font-size:13px;white-space:nowrap}
+.ks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ks>div{overflow:hidden}
+.ks img{width:100%;height:190px;object-fit:cover;display:block}
+.ks h3{margin:14px 18px 4px;font-size:17px}.ks p{margin:0 18px 18px;font-size:14px;opacity:.8}
+.ad{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ad>div{padding:20px;border-top:4px solid var(--ac)}
+.ad h3{margin:0 0 6px;font-size:16px}.ad p{margin:0;font-size:14px;opacity:.8}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pr>div{padding:26px}.pr h3{margin:0 0 6px;font-size:18px}
+.pr .pc{font-size:30px;font-weight:700;margin:6px 0 14px;color:var(--acd)}
+.pr ul{list-style:none;padding:0;margin:0}.pr li{padding:7px 0;border-top:1px solid var(--ln);font-size:15px}
+.qa details{padding:16px 20px;margin-bottom:10px}
+.qa summary{font-weight:600;cursor:pointer}.qa p{margin:10px 0 0;font-size:15px;opacity:.85}
+.hb{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hb>div{padding:22px}.hb h3{margin:0 0 6px}.hb p{margin:0;font-size:15px;opacity:.85}
+@media(max-width:860px){.tc,.sl,.ad{grid-template-columns:1fr 1fr}.ks,.hb,.pr{grid-template-columns:1fr}.kd>div{grid-template-columns:1fr;gap:8px}.kd em{justify-self:start}}
+@media(max-width:520px){.tc,.sl,.ad{grid-template-columns:1fr}}
+</style></head><body class="v2" style="--bg:#0F4C5C;--ac:#5EEAD4;--tx:#032b2a">
+<div class="demo">Bu sayfa AI Pro Türkiye tarafından hazırlanan bir demodur. Firma adı ve bilgiler örnektir. Telefonda, tablette ve bilgisayarda mobil uyumlu.<a href="../../panel.html#web" target="_top">← Şablonlara dön</a></div>
+<header><div class="w nav"><b class="lg">Yaşam Hastanesi</b><nav><a href="#acil">Acil</a><a href="#poliklinik">Poliklinikler</a><a href="#yatan">Yatan hasta</a><a href="#ziyaret">Ziyaret bilgisi</a><a href="#randevu">Randevu</a></nav><a class="cta" href="#randevu">Hasta kayıt</a></div></header>
+<section class="hero ph" style="background-image:url(../img/saglik-b.jpg)"><div class="w hg"><div class="ht"><h1>7/24 acil ve her branşta uzman kadro</h1><p>Acil servis, ameliyathane, yoğun bakım ve poliklinikler tek çatı altında. Randevunuzu telefonsuz, buradan alın.</p><div class="bt"><a class="b1" href="#randevu">Muayene randevusu al</a><a class="b2" href="#acil">Acil servis bilgisi</a></div></div><div class="hv"><div class="blob"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></div></div></div><div class="w st"><div><b>7/24</b><span>Acil servis</span></div><div><b>120</b><span>Yatak kapasitesi</span></div><div><b>24</b><span>Branş</span></div></div></section>
+<section id="acil"><div class="w"><h2>Acil servis</h2><p class="sb">Acil durumda randevu gerekmez, doğrudan gelin.</p><div class="sl"><div><b>Giriş</b><span>Hastane ana kapısı yanında ayrı acil girişi</span></div><div><b>Ambulans</b><span>112 ile gelen hasta doğrudan yönlendirilir</span></div><div><b>Triyaj</b><span>Gelen her hasta ilk 5 dakikada değerlendirilir</span></div><div><b>Çocuk acil</b><span>Ayrı çocuk acil bekleme alanı</span></div></div></div></section>
+<section id="poliklinik" class="alt"><div class="w"><h2>Poliklinik çalışma günleri</h2><p class="sb">Muayene saatleri 09:00 – 17:00 arasındadır.</p><div class="tbw"><table class="tb"><tr><th>Branş</th><th>Gün</th><th>Katı</th><th>Randevu</th></tr><tr><td>Kadın doğum</td><td>Pazartesi – Cuma</td><td>2. kat</td><td>Gerekli</td></tr><tr><td>Çocuk sağlığı</td><td>Her gün</td><td>1. kat</td><td>Gerekli değil</td></tr><tr><td>Ortopedi</td><td>Pazartesi, Çarşamba, Cuma</td><td>3. kat</td><td>Gerekli</td></tr><tr><td>Genel cerrahi</td><td>Salı, Perşembe</td><td>3. kat</td><td>Gerekli</td></tr><tr><td>Nöroloji</td><td>Salı, Cuma</td><td>2. kat</td><td>Gerekli</td></tr></table></div></div></section>
+<section id="yatan"><div class="w"><h2>Yatan hasta süreci</h2><p class="sb">Yatış ve taburculuk adımları.</p><div class="ad"><div><h3>1. Yatış</h3><p>Kimlik ve sevk belgesiyle yatış yapılır.</p></div><div><h3>2. Oda seçimi</h3><p>Tek veya iki yataklı oda seçilebilir.</p></div><div><h3>3. Günlük takip</h3><p>Doktor vizitesi her gün sabah yapılır.</p></div><div><h3>4. Taburculuk</h3><p>Epikriz ve ilaç listesi verilir.</p></div></div></div></section>
+<section id="ziyaret" class="alt"><div class="w"><h2>Ziyaretçi bilgileri</h2><div class="qa"><details><summary>Ziyaret saatleri nedir?</summary><p>Hafta içi 16:00 – 19:00, hafta sonu 14:00 – 19:00. Yoğun bakımda saatler ayrıdır.</p></details><details><summary>Hasta refakatçisi kalabilir mi?</summary><p>Evet. Yatan hastaya bir refakatçi izin verilir.</p></details><details><summary>Otopark var mı?</summary><p>Kapalı otoparkımız ilk iki saat ücretsizdir.</p></details></div></div></section>
+<section id="sistem"><div class="w"><h2>Hastane randevu ve kayıt sistemi</h2><p class="sb">Bu sitenin arkasında çalışan yönetim sistemi.</p><div class="hb"><div><h3>Branş bazlı randevu</h3><p>Poliklinik doluluğu anlık görülür, hasta kendi saatini seçer.</p></div><div><h3>Hasta kaydı</h3><p>Kimlik, sigorta ve önceki muayene bilgileri tek kartta.</p></div><div><h3>Kasa ve faturalama</h3><p>Hizmet, SGK ve özel sigorta tahsilatları ayrı raporlanır.</p></div></div></div></section>
+<section id="randevu" class="alt"><div class="w rg"><div><h2>Poliklinik randevusu</h2><p>Branş ve gününüzü seçin, randevu merkezimiz sizi arasın.</p></div><form id="f"><label>Hasta adı soyadı<input required placeholder="Adınız"></label><label>Telefon<input required placeholder="05xx xxx xx xx"></label><label>T.C. kimlik son 4 hanesi<input required placeholder="1234"></label><label>Branş<select><option>Kadın doğum</option><option>Çocuk sağlığı</option><option>Ortopedi</option><option>Genel cerrahi</option><option>Nöroloji</option><option>Dahiliye</option></select></label><label>Tercih ettiğiniz gün<input type="date" required></label><label class="f">Muayene türü<select><option>İlk muayene</option><option>Kontrol muayenesi</option><option>Ameliyat sonrası</option></select></label><button type="submit">Randevu al</button><div class="ok" id="ok">Talebiniz alındı. Bu bir demodur, gerçek sitede bilgiler size anında ulaşır.</div></form></div></section>
+<section id="iletisim"><div class="w ct"><div><b>Acil servis</b><span>7/24 açık</span></div><div><b>Randevu merkezi</b><span>0 (000) 000 00 00</span></div><div><b>Adres</b><span>Örnek Mahallesi, Hastane Caddesi No:2</span></div></div></section>
+<footer><div class="w">© 2026 Yaşam Hastanesi · Demo sayfa · AI Pro Türkiye tarafından kodlanmıştır</div></footer>
+<script>document.getElementById("f").onsubmit=function(e){e.preventDefault();document.getElementById("ok").style.display="block";};</script></body></html>
