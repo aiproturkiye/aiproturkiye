@@ -1,0 +1,49 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap"><link rel="stylesheet" href="css/app.css"><title>Giriş · AI Pro Türkiye</title></head>
+<body>
+<div class="wrap" style="max-width:460px;padding-block:40px">
+  <a href="index.html"><img src="img/logo.png" alt="AI Pro Türkiye" style="width:190px;margin-bottom:22px"></a>
+  <div class="card">
+    <div class="row" style="margin-bottom:16px"><button class="btn sm dark" id="tGiris">Giriş yap</button><button class="btn sm" id="tKayit">Üye ol</button></div>
+    <div id="msg"></div>
+    <form id="fGiris" class="stack" autocomplete="on">
+      <div><label for="gE">E-posta</label><input id="gE" type="email" required autocomplete="email"></div>
+      <div><label for="gP">Şifre</label><div class="pw"><input id="gP" type="password" required autocomplete="current-password"><button type="button">Göster</button></div></div>
+      <button class="btn pri" type="submit">Giriş yap</button>
+      <button class="btn sm" type="button" id="unuttum">Şifremi unuttum</button>
+    </form>
+    <form id="fKayit" class="stack" hidden autocomplete="on">
+      <div><label for="kF">Firma adı</label><input id="kF" required maxlength="160"></div>
+      <div><label for="kY">Yetkili adı soyadı</label><input id="kY" required maxlength="120" autocomplete="name"></div>
+      <div><label for="kS">Sektör</label><input id="kS" placeholder="Örn. güzellik merkezi, sürücü kursu" maxlength="80"></div>
+      <div><label for="kT">Telefon</label><input id="kT" type="tel" maxlength="40" autocomplete="tel"></div>
+      <div><label for="kE">E-posta</label><input id="kE" type="email" required autocomplete="email"></div>
+      <div><label for="kP">Şifre (en az 8 karakter)</label><div class="pw"><input id="kP" type="password" required minlength="8" autocomplete="new-password"><button type="button">Göster</button></div></div>
+      <label style="font-weight:500;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="kK" required style="width:auto;margin-top:3px"><span>Kişisel verilerimin aydınlatma metnine göre işlenmesini kabul ediyorum.</span></label>
+      <button class="btn pri" type="submit">Üye ol</button>
+      <p class="muted small">Üye olduktan sonra panelden paketini seçersin. Ödeme onaylanınca hesabın açılır.</p>
+    </form>
+  </div>
+</div>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script>
+<script>
+(async()=>{
+  const msg=(t,k='err')=>{ $('#msg').innerHTML=t?'<div class="msg '+k+'">'+esc(t)+'</div>':''; };
+  pwToggle(document);
+  const s=await getSession(); if(s){ location.href='panel.html'; return; }
+  const base=location.origin+location.pathname.replace('giris.html','');
+  const sw=k=>{ $('#fGiris').hidden=k!=='g'; $('#fKayit').hidden=k!=='k'; $('#tGiris').className='btn sm'+(k==='g'?' dark':''); $('#tKayit').className='btn sm'+(k==='k'?' dark':''); msg(''); };
+  $('#tGiris').onclick=()=>sw('g'); $('#tKayit').onclick=()=>sw('k');
+  if(location.hash==='#uye') sw('k');
+  $('#fGiris').onsubmit=async e=>{ e.preventDefault(); const b=e.submitter; b.disabled=true;
+    const {error}=await sb.auth.signInWithPassword({email:$('#gE').value.trim(),password:$('#gP').value});
+    b.disabled=false; if(error) return msg(hata(error)); location.href='panel.html'; };
+  $('#unuttum').onclick=async()=>{ const m=$('#gE').value.trim(); if(!m) return msg('Önce e-posta adresini yaz.');
+    const {error}=await sb.auth.resetPasswordForEmail(m,{redirectTo:base+'sifre.html'});
+    msg(error?hata(error):'Şifre yenileme bağlantısı e-postana gönderildi.',error?'err':'ok'); };
+  $('#fKayit').onsubmit=async e=>{ e.preventDefault(); const b=e.submitter; b.disabled=true;
+    const pw=$('#kP').value; if(pw.length<8){ b.disabled=false; return msg('Şifre en az 8 karakter olmalı.'); }
+    const {data,error}=await sb.auth.signUp({email:$('#kE').value.trim(),password:pw,options:{data:{firma_adi:$('#kF').value.trim(),yetkili:$('#kY').value.trim(),sektor:$('#kS').value.trim(),telefon:$('#kT').value.trim()},emailRedirectTo:base+'panel.html'}});
+    b.disabled=false; if(error) return msg(hata(error));
+    if(data.session){ location.href='panel.html'; } else { msg('Kaydın alındı. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.','ok'); } };
+})();
+</script></body></html>

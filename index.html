@@ -1,0 +1,45 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap"><link rel="stylesheet" href="css/app.css"><meta name="description" content="İşletmeler için yapay zeka destekli sosyal medya sistemi: stratejik aktivite takvimi, hatırlatmalar, tasarım ve ses stüdyosu, strateji kütüphanesi."><title>AI Pro Türkiye</title></head>
+<body>
+<header class="wrap row between" style="padding-block:16px">
+  <img src="img/logo.png" alt="AI Pro Türkiye" style="width:170px">
+  <nav class="row"><a class="btn sm" href="giris.html">Giriş yap</a><a class="btn sm pri" href="giris.html#uye">Üye ol</a></nav>
+</header>
+<section class="wrap" style="padding-block:36px 28px">
+  <div class="card" style="background:var(--navy);color:#fff;padding:clamp(24px,5vw,56px);border-radius:26px">
+    <span class="pill" style="background:var(--yellow);color:var(--navy)">Sosyal medya işletim sistemi</span>
+    <h1 style="font-size:clamp(28px,5vw,46px);margin:14px 0 12px;max-width:18ch">Ne zaman, ne paylaşacağını sistem söylesin.</h1>
+    <p style="max-width:56ch;color:#D6DCF2;font-size:16px">2027 stratejik aktivite planı, paylaşım hatırlatmaları, hazır tasarımlar ve strateji kütüphanesi tek panelde. İşletmenin sosyal medyası düzene girsin.</p>
+    <div class="row" style="margin-top:22px"><a class="btn pri" href="giris.html#uye">Hemen başla</a><a class="btn" href="#paketler">Paketleri gör</a></div>
+  </div>
+</section>
+<section class="wrap" style="padding-block:10px 20px"><div class="grid g3">
+  <div class="card"><h3>Stratejik aktivite takvimi</h3><p class="muted">Resmî tatiller, dini günler, özel gün ve haftalar. Hangi gün ne paylaşacağını bilirsin.</p></div>
+  <div class="card"><h3>Hazır tasarım ve içerik</h3><p class="muted">AI Pro ekibi firman için hazırladığı tasarım, video ve metinleri panelinde sana teslim eder.</p></div>
+  <div class="card"><h3>Gelir gider ve talepler</h3><p class="muted">Kazancını takip et. Paket dışı işleri tek tuşla AI Pro ekibine gönder.</p></div>
+</div></section>
+<section class="wrap" id="paketler" style="padding-block:30px 10px">
+  <h1 style="margin-bottom:6px">Paketler</h1><p class="muted" style="margin-bottom:16px">Ödeme havale/EFT ile yapılır. Süre uzadıkça avantaj artar.</p>
+  <div class="grid g3" id="pk"><div class="card muted">Yükleniyor...</div></div>
+</section>
+<section class="wrap" style="padding-block:30px 10px">
+  <h1 style="margin-bottom:12px">Referanslarımız</h1>
+  <div class="row" id="ref" style="gap:8px"></div>
+</section>
+<footer class="wrap" style="padding-block:40px 60px">
+  <div class="card row between" style="background:var(--navy);color:#fff">
+    <div><img src="img/logo-koyu.png" alt="AI Pro Türkiye" style="width:150px;margin-bottom:8px"><p style="color:#C7D0EE">İşletmeler için yapay zeka destekli sosyal medya sistemi.</p><p class="small" style="color:#9AA7D1">© 2026 AI Pro Türkiye. Tüm hakları saklıdır.</p></div>
+    <div class="stack"><a class="btn sm" id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sm" id="ig" href="#" target="_blank" rel="noopener">Instagram</a><a class="btn sm" href="belgeler.html">Sözleşmeler ve politikalar</a></div>
+  </div>
+</footer>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script>
+<script>
+(async()=>{
+  const REF=['Motogo Türkiye','Ses Efekti','Evliliğe Evet','Villora Event','Özler Sürücü Kursu','Bartaş Sürücü Kursu','Setrin Üretim Eskut'];
+  $('#ref').innerHTML=REF.map(r=>'<span class="pill" style="font-size:13px;padding:8px 16px">'+esc(r)+'</span>').join('');
+  const {data}=await sb.from('paketler').select('*').order('siralama');
+  $('#pk').innerHTML=(data&&data.length)?data.map(p=>'<div class="card pk'+(p.vurgulu?' hl':'')+'"><h3>'+esc(p.ad)+(p.etiket?' <span class="pill warn">'+esc(p.etiket)+'</span>':'')+'</h3>'+(p.eski_fiyat_metin?'<div class="old">'+esc(p.eski_fiyat_metin)+'</div>':'')+'<div class="price">'+esc(p.fiyat_metin)+'</div><p class="muted small">'+esc(p.alt_metin)+'</p><ul style="margin:4px 0 8px;padding-left:18px">'+(p.ozellikler||[]).map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul><a class="btn pri" href="giris.html#uye">Başla</a></div>').join(''):'<div class="card muted">Paket bilgisi şu an yüklenemedi.</div>';
+  const a=await ayarlar();
+  if(a.whatsapp){ $('#wa').href='https://wa.me/90'+a.whatsapp.replace(/\D/g,'').replace(/^0/,''); $('#wa').textContent='WhatsApp: '+a.whatsapp; }
+  if(a.instagram){ $('#ig').href='https://www.instagram.com/'+encodeURIComponent(a.instagram)+'/'; $('#ig').textContent='Instagram: @'+a.instagram; }
+})();
+</script></body></html>

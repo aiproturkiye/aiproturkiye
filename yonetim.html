@@ -1,0 +1,95 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap"><link rel="stylesheet" href="css/app.css"><meta name="robots" content="noindex"><title>Yönetim · AI Pro Türkiye</title></head>
+<body>
+<div id="yuk" class="wrap" style="padding-block:60px"><p class="muted">Yükleniyor...</p></div>
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <img src="img/logo.png" alt="AI Pro Türkiye">
+    <nav class="nav" id="nav" aria-label="Yönetim menüsü"></nav>
+    <div class="bot"><a class="btn sm" href="panel.html">Üye paneli</a> <button class="btn sm" id="cik">Çıkış</button></div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script>
+<script>
+(async()=>{
+const ses=await getSession(); if(!ses){ location.href='giris.html'; return; }
+let P; try{ P=await getProfile(ses.user.id); }catch(e){ location.href='giris.html'; return; }
+if(P.rol!=='admin'){ document.body.innerHTML='<div class="wrap" style="padding:40px"><div class="msg err">Bu sayfa sadece yöneticiler içindir.</div><a class="btn" href="panel.html">Panele dön</a></div>'; return; }
+$('#yuk').hidden=true; $('#app').hidden=false; $('#cik').onclick=cikis;
+const main=$('#main'), nav=$('#nav'), R={};
+let PK=[]; const loadPK=async()=>{ const {data}=await sb.from('paketler').select('*').order('siralama'); PK=data||[]; }; await loadPK();
+const VIEWS=[['ozet','Özet'],['basvuru','Başvurular'],['uyeler','Üyeler'],['talepler','Talepler'],['paketler','Paketler'],['strateji','Strateji'],['ayar','Ayarlar']];
+nav.innerHTML=VIEWS.map(v=>'<button data-v="'+v[0]+'">'+v[1]+(v[0]==='basvuru'?' <span class="n" id="nb" hidden></span>':'')+'</button>').join('');
+const head=(t,p)=>'<div class="head"><h1>'+t+'</h1>'+(p?'<p class="muted">'+p+'</p>':'')+'</div>';
+function go(v){ if(!VIEWS.find(x=>x[0]===v)) v='ozet'; $$('button',nav).forEach(b=>b.removeAttribute('aria-current')); $('[data-v="'+v+'"]',nav).setAttribute('aria-current','page'); history.replaceState(null,'','#'+v); main.innerHTML=''; main.onclick=null; R[v](); window.scrollTo(0,0); }
+nav.onclick=e=>{ const b=e.target.closest('button'); if(b) go(b.dataset.v); };
+const pkAd=id=>{ const p=PK.find(x=>x.id===id); return p?p.ad:'-'; };
+const DURUM={beklemede:'warn',aktif:'good',pasif:'bad'};
+async function sayac(){ const {data}=await sb.rpc('yonetim_ozet'); if(data&&data.bekleyen_basvuru>0){ $('#nb').hidden=false; $('#nb').textContent=data.bekleyen_basvuru; } else $('#nb').hidden=true; return data; }
+
+R.ozet=async()=>{ const o=await sayac()||{};
+  main.innerHTML=head('Özet','AI Pro Türkiye yönetim paneli')+'<div class="grid g3"><div class="card"><h3>Toplam üye</h3><div class="big">'+(o.uye_toplam||0)+'</div></div><div class="card"><h3>Aktif üye</h3><div class="big">'+(o.uye_aktif||0)+'</div></div><div class="card"><h3>Bekleyen başvuru</h3><div class="big">'+(o.bekleyen_basvuru||0)+'</div></div></div><div class="card" style="margin-top:16px"><h3>Açık talep</h3><div class="big">'+(o.acik_talep||0)+'</div></div>'; };
+
+R.basvuru=async()=>{
+  main.innerHTML=head('Başvurular','Havale/EFT ödemesini kontrol et, sonra onayla. Onayda üyenin hesabı açılır ve süre başlar.')+'<div class="card"><div class="list" id="bl"><p class="muted">Yükleniyor...</p></div></div>';
+  const {data:b}=await sb.from('basvurular').select('*').order('olusturma',{ascending:false}).limit(100);
+  const {data:u}=await sb.from('profiles').select('id,firma_adi,yetkili,eposta,telefon'); const um={}; (u||[]).forEach(x=>um[x.id]=x);
+  $('#bl').innerHTML=(b&&b.length)?b.map(r=>{ const x=um[r.user_id]||{}; return '<div><span><b>'+esc(x.firma_adi||x.eposta||'')+'</b> · '+esc(pkAd(r.paket_id))+'<br><span class="muted small">'+esc(x.yetkili||'')+' · '+esc(x.telefon||'')+' · '+esc(x.eposta||'')+' · '+fmtDate(r.olusturma)+'</span></span>'+(r.durum==='bekliyor'?'<span class="row"><button class="btn sm pri" data-k="onay" data-id="'+r.id+'">Ödeme geldi, onayla</button><button class="btn sm bad" data-k="red" data-id="'+r.id+'">Reddet</button></span>':'<span class="pill '+(r.durum==='onaylandi'?'good':'bad')+'">'+(r.durum==='onaylandi'?'Onaylandı':'Reddedildi')+'</span>')+'</div>'; }).join(''):'<div class="empty">Başvuru yok.</div>';
+  main.onclick=async e=>{ const k=e.target.closest('[data-k]'); if(!k) return; if(!confirm(k.dataset.k==='onay'?'Onaylansın mı?':'Reddedilsin mi?')) return; k.disabled=true; const {error}=await sb.rpc('basvuru_karar',{p_id:k.dataset.id,p_karar:k.dataset.k}); if(error){ toast(hata(error)); k.disabled=false; return; } toast('Tamam'); sayac(); R.basvuru(); };
+};
+
+R.uyeler=async()=>{
+  main.innerHTML=head('Üyeler')+'<div class="card"><div class="tw"><table><thead><tr><th>Firma</th><th>Durum</th><th>Paket</th><th>Bitiş</th><th></th></tr></thead><tbody id="ub"><tr><td colspan="5" class="muted">Yükleniyor...</td></tr></tbody></table></div></div><div id="ud"></div>';
+  const {data}=await sb.from('profiles').select('*').eq('rol','uye').order('olusturma',{ascending:false});
+  $('#ub').innerHTML=(data&&data.length)?data.map(u=>'<tr><td><b>'+esc(u.firma_adi||'-')+'</b><br><span class="muted small">'+esc(u.yetkili||'')+' · '+esc(u.eposta||'')+' · '+esc(u.telefon||'')+'</span></td><td><span class="pill '+DURUM[u.durum]+'">'+esc(u.durum)+'</span></td><td>'+esc(pkAd(u.paket_id))+'</td><td>'+fmtDate(u.paket_bitis)+'</td><td><button class="btn sm" data-u="'+u.id+'">Yönet</button></td></tr>').join(''):'<tr><td colspan="5" class="muted">Henüz üye yok.</td></tr>';
+  const um={}; (data||[]).forEach(u=>um[u.id]=u);
+  main.onclick=async e=>{ const b=e.target.closest('[data-u]'); if(!b) return; const u=um[b.dataset.u]; const box=$('#ud');
+    box.innerHTML='<div class="card" style="margin-top:16px" id="ubox"><h2 style="margin-bottom:10px">'+esc(u.firma_adi||u.eposta)+'</h2><div class="grid g3"><div><label for="ud1">Durum</label><select id="ud1"><option value="beklemede">beklemede</option><option value="aktif">aktif</option><option value="pasif">pasif</option></select></div><div><label for="ud2">Paket</label><select id="ud2"><option value="">(yok)</option>'+PK.map(p=>'<option value="'+p.id+'">'+esc(p.ad)+'</option>').join('')+'</select></div><div><label for="ud3">Bitiş tarihi</label><input id="ud3" type="date"></div></div><div class="row" style="margin:12px 0 20px"><button class="btn pri" id="usave">Kaydet</button></div>'+
+    '<h3 style="margin-bottom:8px">Bu firmaya içerik yükle</h3><form id="cf" class="grid g3"><div><label for="c1">Başlık</label><input id="c1" required maxlength="140"></div><div><label for="c2">Tarih (paylaşım günü)</label><input id="c2" type="date"></div><div><label for="c3">Tür</label><select id="c3"><option value="tasarim">Tasarım</option><option value="video">Video</option><option value="metin">Metin</option><option value="diger">Diğer</option></select></div><div style="grid-column:1/-1"><label for="c4">Dosya (görsel, video, pdf)</label><input id="c4" type="file" accept="image/*,video/*,application/pdf"></div><div style="grid-column:1/-1"><label for="c5">Metin / açıklama (isteğe bağlı)</label><textarea id="c5" maxlength="4000"></textarea></div><div><button class="btn dark" type="submit">Yükle</button></div></form><div id="cl" style="margin-top:16px"></div></div>';
+    $('#ud1').value=u.durum; $('#ud2').value=u.paket_id||''; $('#ud3').value=u.paket_bitis||'';
+    $('#usave').onclick=async()=>{ const {error}=await sb.rpc('uye_guncelle',{p_id:u.id,p_durum:$('#ud1').value,p_paket_id:$('#ud2').value||null,p_bitis:$('#ud3').value||null}); if(error) return toast(hata(error)); toast('Kaydedildi'); R.uyeler(); };
+    const lc=async()=>{ const {data:c}=await sb.from('icerikler').select('*').eq('user_id',u.id).order('olusturma',{ascending:false}); $('#cl').innerHTML=(c&&c.length)?'<div class="list">'+c.map(r=>'<div><span><b>'+esc(r.baslik)+'</b> <span class="pill">'+esc(r.tur)+'</span><br><span class="muted small">'+esc(r.dosya_yolu||'')+'</span></span><button class="btn sm bad" data-ci="'+r.id+'" data-cp="'+esc(r.dosya_yolu||'')+'">Sil</button></div>').join('')+'</div>':'<p class="muted small">Bu firmaya henüz içerik yüklenmedi.</p>'; };
+    lc();
+    $('#cl').onclick=async ev=>{ const d=ev.target.closest('[data-ci]'); if(!d) return; ev.stopPropagation(); if(!confirm('Silinsin mi?')) return; if(d.dataset.cp) await sb.storage.from('icerikler').remove([d.dataset.cp]); const {error}=await sb.from('icerikler').delete().eq('id',d.dataset.ci); if(error) return toast(hata(error)); lc(); };
+    $('#cf').onsubmit=async ev=>{ ev.preventDefault(); const btn=ev.submitter; btn.disabled=true; let yol=null; const f=$('#c4').files[0];
+      if(f){ if(f.size>50*1024*1024){ toast('Dosya 50 MB üstünde'); btn.disabled=false; return; } const ad=f.name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9._-]/g,'_'); yol=u.id+'/'+Date.now()+'-'+ad; const {error}=await sb.storage.from('icerikler').upload(yol,f,{contentType:f.type||'application/octet-stream'}); if(error){ toast(hata(error)); btn.disabled=false; return; } }
+      const {error}=await sb.from('icerikler').insert({user_id:u.id,baslik:$('#c1').value.trim(),tarih:$('#c2').value||null,tur:$('#c3').value,dosya_yolu:yol,metin:$('#c5').value.trim()||null}); btn.disabled=false; if(error) return toast(hata(error)); $('#cf').reset(); toast('Yüklendi'); lc(); };
+    box.scrollIntoView({behavior:'smooth'}); };
+};
+
+R.talepler=async()=>{
+  main.innerHTML=head('Talepler')+'<div class="grid g2"><div class="card"><div class="list" id="tl"><p class="muted">Yükleniyor...</p></div></div><div class="card" id="th"><p class="muted">Bir talep seç.</p></div></div>';
+  const {data:t}=await sb.from('talepler').select('*').order('olusturma',{ascending:false}); const {data:u}=await sb.from('profiles').select('id,firma_adi,eposta'); const um={}; (u||[]).forEach(x=>um[x.id]=x);
+  const ST={alindi:'Alındı',hazirlaniyor:'Hazırlanıyor',teslim:'Teslim edildi',iptal:'İptal'};
+  $('#tl').innerHTML=(t&&t.length)?t.map(r=>'<div><span><b>'+esc(r.baslik)+'</b><br><span class="muted small">'+esc((um[r.user_id]||{}).firma_adi||'')+' · '+fmtDate(r.olusturma)+' · '+esc(r.plan)+'</span></span><span class="row"><span class="pill">'+ST[r.durum]+'</span><button class="btn sm" data-t="'+r.id+'">Aç</button></span></div>').join(''):'<div class="empty">Talep yok.</div>';
+  main.onclick=async e=>{ const b=e.target.closest('[data-t]'); if(!b) return; const r=t.find(x=>x.id===b.dataset.t);
+    $('#th').innerHTML='<h2>'+esc(r.baslik)+'</h2><p class="muted small" style="margin-bottom:8px">'+esc((um[r.user_id]||{}).firma_adi||'')+'</p><div class="field row"><select id="sd" style="width:auto">'+Object.entries(ST).map(([k,v])=>'<option value="'+k+'"'+(k===r.durum?' selected':'')+'>'+v+'</option>').join('')+'</select><input id="sf" placeholder="Fiyat (örn. 4.500 ₺)" value="'+esc(r.fiyat_metin||'')+'" style="width:160px" maxlength="40"><button class="btn sm dark" id="ss">Kaydet</button></div><div class="th" id="ms"></div><form id="mf" class="row" style="flex-wrap:nowrap"><input id="mt" required maxlength="4000" placeholder="Üyeye yanıt yaz"><button class="btn pri" type="submit">Gönder</button></form>';
+    const lm=async()=>{ const {data}=await sb.from('talep_mesajlari').select('*').eq('talep_id',r.id).order('olusturma'); $('#ms').innerHTML=(data||[]).map(m=>'<div class="bub'+(m.rol==='admin'?' me':'')+'">'+esc(m.mesaj)+'</div>').join('')||'<p class="muted">Mesaj yok.</p>'; const x=$('#ms'); x.scrollTop=x.scrollHeight; }; lm();
+    $('#ss').onclick=async()=>{ const {error}=await sb.from('talepler').update({durum:$('#sd').value,fiyat_metin:$('#sf').value.trim()||null}).eq('id',r.id); if(error) return toast(hata(error)); toast('Güncellendi'); };
+    $('#mf').onsubmit=async ev=>{ ev.preventDefault(); const {error}=await sb.from('talep_mesajlari').insert({talep_id:r.id,rol:'admin',mesaj:$('#mt').value.trim()}); if(error) return toast(hata(error)); $('#mt').value=''; lm(); }; };
+};
+
+R.paketler=async()=>{
+  await loadPK();
+  main.innerHTML=head('Paketler','Fiyat metni serbesttir (örn. 7.500 ₺). Değişiklik hem vitrinde hem üye panelinde görünür.')+'<div class="stack">'+PK.map(p=>'<div class="card" data-p="'+p.id+'"><div class="grid g3"><div><label>Ad</label><input data-f="ad" value="'+esc(p.ad)+'"></div><div><label>Fiyat</label><input data-f="fiyat_metin" value="'+esc(p.fiyat_metin)+'"></div><div><label>Eski fiyat (üstü çizili)</label><input data-f="eski_fiyat_metin" value="'+esc(p.eski_fiyat_metin||'')+'"></div><div><label>Alt metin</label><input data-f="alt_metin" value="'+esc(p.alt_metin)+'"></div><div><label>Etiket</label><input data-f="etiket" value="'+esc(p.etiket||'')+'"></div><div><label>Süre (ay)</label><input data-f="sure_ay" type="number" min="1" value="'+p.sure_ay+'"></div></div><div class="field" style="margin-top:12px"><label>Özellikler (her satıra bir tane)</label><textarea data-f="ozellikler">'+esc((p.ozellikler||[]).join('\n'))+'</textarea></div><div class="row"><label style="font-weight:500;margin:0"><input type="checkbox" data-f="vurgulu" style="width:auto" '+(p.vurgulu?'checked':'')+'> Vurgulu</label><label style="font-weight:500;margin:0"><input type="checkbox" data-f="aktif" style="width:auto" '+(p.aktif?'checked':'')+'> Yayında</label><button class="btn pri" data-save>Kaydet</button></div></div>').join('')+'</div>';
+  main.onclick=async e=>{ const b=e.target.closest('[data-save]'); if(!b) return; const c=b.closest('[data-p]'); const g=k=>$('[data-f='+k+']',c);
+    const upd={ad:g('ad').value.trim(),fiyat_metin:g('fiyat_metin').value.trim(),eski_fiyat_metin:g('eski_fiyat_metin').value.trim()||null,alt_metin:g('alt_metin').value.trim(),etiket:g('etiket').value.trim()||null,sure_ay:+g('sure_ay').value,ozellikler:g('ozellikler').value.split('\n').map(s=>s.trim()).filter(Boolean),vurgulu:g('vurgulu').checked,aktif:g('aktif').checked};
+    const {error}=await sb.from('paketler').update(upd).eq('id',c.dataset.p); if(error) return toast(hata(error)); toast('Kaydedildi'); };
+};
+
+R.strateji=async()=>{
+  main.innerHTML=head('Strateji kütüphanesi','Üyelere özel rehberleri buradan eklersin.')+'<div class="card" style="margin-bottom:16px"><form id="sf" class="stack"><div class="grid g2"><div><label for="s1">Başlık</label><input id="s1" required maxlength="160"></div><div><label for="s2">Sektör</label><input id="s2" value="Herkes" maxlength="60"></div></div><div><label for="s3">Kısa özet</label><input id="s3" maxlength="300"></div><div><label for="s4">İçerik</label><textarea id="s4" style="min-height:160px" maxlength="20000"></textarea></div><div><button class="btn pri" type="submit">Ekle</button></div></form></div><div class="card"><div class="list" id="sl"></div></div>';
+  const lst=async()=>{ const {data}=await sb.from('strateji').select('*').order('siralama'); $('#sl').innerHTML=(data&&data.length)?data.map(s=>'<div><span><b>'+esc(s.baslik)+'</b> <span class="pill">'+esc(s.sektor)+'</span></span><button class="btn sm bad" data-d="'+s.id+'">Sil</button></div>').join(''):'<div class="empty">Henüz rehber yok.</div>'; }; lst();
+  $('#sf').onsubmit=async e=>{ e.preventDefault(); const {error}=await sb.from('strateji').insert({baslik:$('#s1').value.trim(),sektor:$('#s2').value.trim()||'Herkes',ozet:$('#s3').value.trim()||null,icerik:$('#s4').value}); if(error) return toast(hata(error)); $('#sf').reset(); $('#s2').value='Herkes'; toast('Eklendi'); lst(); };
+  main.onclick=async e=>{ const b=e.target.closest('[data-d]'); if(!b||!confirm('Silinsin mi?')) return; const {error}=await sb.from('strateji').delete().eq('id',b.dataset.d); if(error) return toast(hata(error)); lst(); };
+};
+
+R.ayar=async()=>{
+  const {data}=await sb.from('ayarlar').select('*').order('anahtar'); const L={whatsapp:'WhatsApp numarası',instagram:'Instagram kullanıcı adı',hesap_unvan:'Havale alıcı unvanı',iban:'IBAN',havale_notu:'Havale notu'};
+  main.innerHTML=head('Ayarlar','Bu bilgiler vitrinde ve ödeme ekranında görünür.')+'<div class="card"><form id="af" class="stack">'+(data||[]).map(a=>'<div><label>'+esc(L[a.anahtar]||a.anahtar)+'</label><input data-k="'+esc(a.anahtar)+'" value="'+esc(a.deger||'')+'" maxlength="300"></div>').join('')+'<div><button class="btn pri" type="submit">Kaydet</button></div></form></div>';
+  $('#af').onsubmit=async e=>{ e.preventDefault(); for(const i of $$('[data-k]')){ const {error}=await sb.from('ayarlar').update({deger:i.value.trim()}).eq('anahtar',i.dataset.k); if(error) return toast(hata(error)); } toast('Kaydedildi'); };
+};
+
+sayac(); go((location.hash||'').slice(1)||'ozet');
+})();
+</script></body></html>
