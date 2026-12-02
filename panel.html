@@ -9,7 +9,7 @@
   </aside>
   <main class="main" id="main"></main>
 </div>
-<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js"></script><script src="js/tasarim.js"></script><script src="js/ses.js"></script>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js"></script><script src="js/tasarim.js"></script>
 <script>
 (async()=>{
 const ses=await getSession(); if(!ses){ location.href='giris.html'; return; }
@@ -30,6 +30,10 @@ const main=$('#main');
 const R={};
 const linkle=t=>esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
 async function talepGonder(baslik,aciklama){ const {data,error}=await sb.from('talepler').insert({baslik:baslik,aciklama:aciklama||null,plan:'Tek sefer'}).select().single(); if(error) return hata(error); if(aciklama) await sb.from('talep_mesajlari').insert({talep_id:data.id,rol:'uye',mesaj:aciklama}); return null; }
+function talepAc(o){ const d=document.createElement('div'); d.className='mdl'; d.innerHTML='<div class="mdlK" role="dialog" aria-modal="true"><h2>'+esc(o.baslik)+'</h2>'+(o.ozet?'<div class="mdlOz">'+esc(o.ozet).replace(/\n/g,'<br>')+'</div>':'')+'<label for="mdN">'+esc(o.ipucu||'Notun')+'</label><textarea id="mdN" rows="4" maxlength="1500" placeholder="Notunu buraya yaz"></textarea>'+(o.hak?'<label class="mdlHak"><input type="checkbox" id="mdH"> Paket hakkımı kullanmak istiyorum</label>':'')+'<div id="mdM"></div><div class="row" style="margin-top:12px"><button class="btn pri" id="mdG">Gönder</button><button class="btn" id="mdI">Vazgeç</button></div></div>'; document.body.appendChild(d);
+  const kapat=()=>d.remove(); d.onclick=e=>{ if(e.target===d) kapat(); }; d.querySelector('#mdI').onclick=kapat; const n=d.querySelector('#mdN'); n.focus();
+  d.querySelector('#mdG').onclick=async e=>{ const b=e.target; const not=n.value.trim(); const hak=d.querySelector('#mdH')&&d.querySelector('#mdH').checked; if(!not&&!hak&&!o.ozet){ n.focus(); return; } b.disabled=true;
+    const r=await talepGonder(o.baslik,(o.ozet?o.ozet+'\n\n':'')+(hak?'Paket hakkımı kullanmak istiyorum.\n':'')+(not?'Notum: '+not:'')); if(r){ d.querySelector('#mdM').innerHTML='<div class="msg err">'+esc(r)+'</div>'; b.disabled=false; return; } kapat(); toast('Talep açıldı. Yazışma burada devam eder.'); go('talepler'); }; }
 function go(v){ if(!VIEWS.find(x=>x[0]===v)) v=VIEWS[0][0]; $$('button',nav).forEach(b=>b.removeAttribute('aria-current')); $('[data-v="'+v+'"]',nav).setAttribute('aria-current','page'); history.replaceState(null,'','#'+v); main.innerHTML=''; main.onclick=null; R[v](); window.scrollTo(0,0); }
 nav.onclick=e=>{ const b=e.target.closest('button'); if(b) go(b.dataset.v); };
 const head=(t,p)=>'<div class="head"><h1>'+t+'</h1>'+(p?'<p class="muted">'+p+'</p>':'')+'</div>';
@@ -134,9 +138,9 @@ R.talepler=async()=>{
 };
 
 /* ---------- Tasarım stüdyosu ---------- */
-R.tasarim=async()=>{ await takvim(); TasarimStudyo.render(main,{P:P,days:TV,talepGonder:talepGonder}); };
+R.tasarim=async()=>{ await takvim(); TasarimStudyo.render(main,{P:P,days:TV,talepAc:talepAc,logoUrl:async()=>{ const {data}=await sb.storage.from('icerikler').createSignedUrl(P.id+'/logo.png',3600); return data&&data.signedUrl; }}); };
 /* ---------- Ses stüdyosu ---------- */
-R.ses=async()=>{ SesStudyo.render(main,{P:P}); };
+R.ses=async()=>{ const u='https://sesefekti.com/studyo'; main.innerHTML='<div class="studyoUst"><span>Ses Efekti stüdyosu</span><a href="'+u+'" target="_blank" rel="noopener">Yeni sekmede aç</a></div><iframe class="studyoCerceve" src="'+u+'" title="Ses stüdyosu" allow="microphone; autoplay; clipboard-write"></iframe>'; };
 /* ---------- Web sitesi şablonları ---------- */
 R.web=async()=>{
   const L=window.SABLONLAR||[]; const sek=['Hepsi',...new Set(L.map(x=>x.s))]; let f='Hepsi';
@@ -145,8 +149,8 @@ R.web=async()=>{
     $('#wg').innerHTML=L.filter(x=>f==='Hepsi'||x.s===f).map(x=>'<div class="card" style="padding:12px"><img src="sablon/th/'+esc(x.k)+'.jpg" alt="'+esc(x.s)+' şablonu '+x.n+'" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"><h3 style="margin:8px 0 6px">'+esc(x.s)+' '+x.n+'</h3><div class="row">'+(x.canli?'<a class="btn sm" href="sablon/demo/'+esc(x.k)+'.html" target="_blank" rel="noopener">Önizle</a>':'')+'<button class="btn sm pri" data-k="'+esc(x.k)+'" data-t="'+esc(x.s+' '+x.n)+'">AI Pro\'ya gönder</button></div></div>').join(''); };
   ciz();
   main.onclick=async e=>{ const b=e.target.closest('[data-s]'); if(b){ f=b.dataset.s; ciz(); return; }
-    const g=e.target.closest('[data-k]'); if(g){ g.disabled=true; const r=await talepGonder('Web sitesi şablonu: '+g.dataset.t,'Şablon kodu: '+g.dataset.k); $('#wMsg').innerHTML='<div class="msg '+(r?'err':'ok')+'">'+esc(r||'Talebin iletildi. "Ekstra talepler"den takip edebilirsin.')+'</div>'; g.disabled=false; return; }
-    if(e.target.id==='wCus'){ const r=await talepGonder('Web sitesi: özel tasarım','Sana özel web sitesi istiyorum. Detayı yazışmadan iletirim.'); $('#wMsg').innerHTML='<div class="msg '+(r?'err':'ok')+'">'+esc(r||'Talebin iletildi. Ekstra taleplerde yazışabilirsin.')+'</div>'; } };
+    const g=e.target.closest('[data-k]'); if(g){ talepAc({baslik:'Web sitesi şablonu: '+g.dataset.t,ozet:'Şablon kodu: '+g.dataset.k,ipucu:'Ekibe notun (bütçen, firman, istediğin değişiklikler)',hak:true}); return; }
+    if(e.target.id==='wCus'){ talepAc({baslik:'Web sitesi: özel tasarım',ipucu:'Nasıl bir site istiyorsun? Firman, sektörün, örnek gördüğün siteler',hak:true}); } };
 };
 
 go((location.hash||'').slice(1)||VIEWS[0][0]);
