@@ -5,7 +5,7 @@
     {t:'Grafik tasarım',cols:[
       {h:'Hazır şablonlar',a:[['Kartvizit','sab','Kartvizit'],['Broşür','sab','Broşür'],['El ilanı','sab','El ilanı'],['Davetiye','sab','Davetiye']]},
       {h:'Baskı',a:[['Afiş A4','bos','afis'],['Afiş A3','bos','a3'],['Poster','bos','poster'],['Sertifika','bos','sertifika'],['Kartpostal','bos','kartpostal']]},
-      {h:'Sosyal medya',a:[['Gönderi 4:5','bos','post'],['Kare 1:1','bos','kare'],['Hikaye 9:16','bos','hikaye'],['Facebook','bos','fb'],['X (Twitter)','bos','x'],['LinkedIn','bos','linkedin'],['Pinterest','bos','pinterest'],['YouTube kapağı','bos','kapak']]},
+      {h:'Sosyal medya',a:[['Instagram gönderisi','bos','post'],['Instagram kare','bos','kare'],['Instagram hikayesi (Story)','bos','hikaye'],['Facebook gönderisi','bos','fb'],['X (Twitter)','bos','x'],['LinkedIn','bos','linkedin'],['Pinterest','bos','pinterest'],['YouTube kapağı','bos','kapak']]},
       {h:'Diğer',a:[['Logo alanı','bos','logo'],['Menü / fiyat listesi','bos','menu'],['Antetli kağıt','bos','antetli'],['Sunum','bos','sunum'],['Özgeçmiş','bos','cv']]}],
       promo:{img:'sablon/tt/davetiyed-10.jpg',b:'Yeni: Yılbaşı 2027 davetiyesi',s:'Hazır şablon, tek tıkla düzenle',a:['sab','Davetiye']}},
     {t:'Ses prodüksiyon',cols:[
