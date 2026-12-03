@@ -18,7 +18,7 @@
     sertifika:{ad:'Sertifika A4 yatay',w:1754,h:1240,not:'Baskı için',kat:1},
     kartpostal:{ad:'Kartpostal',w:1480,h:1050,not:'A6 yatay',kat:1},
     poster:{ad:'Poster 50 × 70 cm',w:1500,h:2100,not:'Baskı için',kat:1},
-    kartvizit:{ad:'Kartvizit',w:1050,h:600,not:'9 × 5 cm',kat:2,kart:true},
+    kartvizit:{ad:'Kartvizit',w:1063,h:638,not:'9 × 5,4 cm · ön ve arka yüz',kat:2,kart:true},
     logo:{ad:'Logo alanı',w:1000,h:1000,not:'Kare',kat:2},
     menu:{ad:'Menü / fiyat listesi',w:1240,h:1754,not:'A4 dikey',kat:2},
     etiket:{ad:'Etiket / rozet',w:800,h:800,not:'Kare',kat:2},
@@ -55,7 +55,6 @@
     {ad:'Şeftali',bg:'#FFE5D4',bg2:'#FFD2B8',fg:'#5A2A14',ac:'#F2724B',acfg:'#FFFFFF'}
   ];
   const LAYOUTS=['Merkez','Sol blok','Çerçeve','Alt panel','Daire','Şerit','Üst bant','Köşe kart','Gölgeli','Rozet','Çapraz','İki renk','Kart','Çizgi','Neon','Çift şerit','Zarif','Büyük yazı','El yazısı','Dergi','Minimal','Poster','Hap etiket','İki sütun','Kutulu','Alıntı','Üst başlık','Çapraz şerit'];
-  const CARD=['Klasik','Ortalı','Koyu lüks','Yan şerit','Çift renk','Köşe','Modern','Zarif serif','Arka yüz: logo','Arka yüz: desen'];
   const ANT=['Üst başlıklı','Yan şeritli','Alt iletişimli'], CV=['Üst bantlı','Yan sütunlu'], FAT=['Klasik','Modern'];
   const lays=f=>f.kart?CARD:f.belge==='antetli'?ANT:f.belge==='cv'?CV:f.belge==='fatura'?FAT:LAYOUTS;
   const FONTLAR=[['','Montserrat'],['Poppins','Poppins'],['Playfair Display','Playfair Display'],['Bebas Neue','Bebas Neue'],['Oswald','Oswald'],['Abril Fatface','Abril Fatface'],['Archivo Black','Archivo Black'],['Lora','Lora'],['Cormorant Garamond','Cormorant Garamond'],['Pacifico','Pacifico'],['Dancing Script','Dancing Script']];
@@ -109,7 +108,7 @@
   function Ci(cx,cy,d,color,o){ return mk(Object.assign({t:'shape',kind:'circle',x:cx,y:cy,w:d,h:d,color,alpha:1},o||{})); }
   function Po(cx,cy,w,h,pts,color,o){ return mk(Object.assign({t:'shape',kind:'poly',pts,x:cx,y:cy,w,h,color,alpha:1},o||{})); }
   function build(li,Th,F,fl){
-    if(F.kart) return cardBuild(li,Th,F,fl); if(F.belge) return belgeBuild(li,Th,F,fl);
+    if(F.kart) return cardBuild(li,Th,F,fl,KSIDE); if(F.belge) return belgeBuild(li,Th,F,fl);
     const W=F.w,H=F.h,it=[]; const hd=fl.baslik||'Başlığını yaz', sb=fl.alt||'', fm=fl.firma||'', tl=fl.iletisim||'';
     const foot=(x,y,col,al,w)=>{ if(fm) it.push(T('firma',fm,x,y,34,col,{align:al,w:w||800,weight:800})); if(tl) it.push(T('tel',tl,x,y+(fm?46:0),30,col,{align:al,w:w||800,weight:600})); };
     const logo=(x,y,w)=>it.push(mk({t:'logo',x,y,w}));
@@ -217,24 +216,90 @@
     return it;
   }
 
-  /* ---- kartvizit: küçük puntolu şablonlar ---- */
-  function cardBuild(li,Th,F,fl){
-    const W=F.w,H=F.h,it=[]; const nm=fl.baslik||'Ad Soyad', un=fl.alt||'', fm=fl.firma||'', ic=fl.iletisim||'';
+  /* ---- kartvizit: ön + arka yüzlü, küçük puntolu şablonlar ---- */
+  let KSIDE='on';
+  const CARD=['Çift şerit','Çapraz bölme','Monogram','Bordo hukuk','Zümrüt sade','Kum minimal','Çatı emlak','QR\'lı sade','Kalın yazı','El yazısı güzellik','Dalgalı daire','Sağlık artısı','Altın halka','Köşegen modern','Pastel kart','Neon teknoloji'];
+  const CARDTH=[1,13,2,14,4,11,1,12,6,17,15,10,2,7,5,8];
+  const GLIF={
+    tel:['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'],
+    mail:['M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z','M22 6l-10 7L2 6'],
+    web:['M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z','M2 12h20','M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'],
+    pin:['M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z','M12 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6z'],
+    ig:['M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z','M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z','M17.5 6.5h.01']
+  };
+  function iconOf(s){ if(/^@[\w.]+$/.test(s)||/instagram/i.test(s)) return 'ig'; if(/\S+@\S+\.\S+/.test(s)) return 'mail'; if(/^(https?:\/\/|www\.)|\.(com|net|org|tr|io|co)\b/i.test(s)) return 'web'; if(/^[+\d\s()\-]{7,}$/.test(s)) return 'tel'; return 'pin'; }
+  function kLines(fl){ const ln=(fl.iletisim||'').split(/\n+/).map(s=>s.trim()).filter(Boolean).slice(0,5); return ln.length?ln:['0555 000 00 00','ad@firma.com','www.firma.com']; }
+  function webOf(fl){ const l=kLines(fl).find(s=>!/@/.test(s)&&/\.[a-z]{2,}/i.test(s)); return l?(/^https?:/i.test(l)?l:'https://'+l):'https://www.firma.com'; }
+  const QRC={};
+  function qrOf(text){ if(QRC[text]) return QRC[text]; let q=null; try{ if(typeof qrcode==='function'){ q=qrcode(0,'M'); q.addData(text||'https://'); q.make(); } }catch(_){ q=null; } if(Object.keys(QRC).length>40) for(const k in QRC) delete QRC[k]; return (QRC[text]=q); }
+  function cardBuild(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[],arka=side==='arka';
+    const nm=fl.baslik||'Ad Soyad', un=fl.alt||'Unvan', fm=fl.firma||'Firma Adı', sl=fl.slogan||'Sloganınız burada';
+    const L=kLines(fl), ilk=nm.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tx=(role,text,e,y,w,sz,col,al,o)=>it.push(T(role,text,ex(e,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+    const name=(e,y,w,sz,col,al,o)=>tx('baslik',nm,e,y,w,sz,col,al,o);
+    const unv=(e,y,w,sz,col,al,o)=>tx('alt',un,e,y,w,sz,col,al,Object.assign({weight:500},o||{}));
+    const frm=(e,y,w,sz,col,al,o)=>tx('firma',fm,e,y,w,sz,col,al,Object.assign({weight:800},o||{}));
+    const slg=(e,y,w,sz,col,al,o)=>tx('slogan',sl,e,y,w,sz,col,al,Object.assign({weight:500},o||{}));
     const logo=(x,y,w)=>it.push(mk({t:'logo',x,y,w}));
-    const name=(x,y,w,col,al,sz,o)=>it.push(T('baslik',nm,x,y,sz,col,Object.assign({align:al,w},o||{})));
-    const unv=(x,y,w,col,al,sz,o)=>{ if(un) it.push(T('alt',un,x,y,sz,col,Object.assign({align:al,w,weight:500},o||{}))); };
-    const inf=(x,y,w,col,al,sz,o)=>{ if(ic) it.push(T('tel',ic,x,y,sz,col,Object.assign({align:al,w,weight:500},o||{}))); };
-    const frm=(x,y,w,col,al,sz,o)=>{ if(fm) it.push(T('firma',fm,x,y,sz,col,Object.assign({align:al,w,weight:800},o||{}))); };
-    if(li===0){ it.push(Rc(0,0,26,H,Th.ac)); logo(W*.84,H*.2,150); name(W*.4,H*.3,W*.6,Th.fg,'left',56); unv(W*.4,H*.43,W*.6,Th.ac,'left',28); it.push(Rc(W*.1,H*.52,90,5,Th.ac)); inf(W*.4,H*.7,W*.6,Th.fg,'left',29); frm(W*.75,H*.92,W*.4,Th.fg,'right',22,{up:true,ls:3}); }
-    else if(li===1){ logo(W/2,H*.2,170); name(W/2,H*.44,W*.8,Th.fg,'center',52,{font:'Poppins',weight:700}); unv(W/2,H*.54,W*.8,Th.ac,'center',26,{font:'Poppins',weight:500,up:true,ls:4}); it.push(Rc(W/2-40,H*.62,80,3,Th.ac)); inf(W/2,H*.78,W*.8,Th.fg,'center',27,{font:'Poppins'}); frm(W/2,H*.94,W*.8,Th.fg,'center',20,{font:'Poppins',up:true,ls:5}); }
-    else if(li===2){ it.push(mk({t:'shape',kind:'frame',x:W/2,y:H/2,w:W-60,h:H-60,color:Th.ac,lw:3})); frm(W/2,H*.2,W*.6,Th.ac,'center',24,{up:true,ls:8,font:'Cormorant Garamond',weight:700}); name(W/2,H*.42,W*.8,Th.fg,'center',68,{font:'Playfair Display',weight:700}); unv(W/2,H*.55,W*.8,Th.ac,'center',24,{font:'Cormorant Garamond',weight:700,up:true,ls:6}); inf(W/2,H*.77,W*.8,Th.fg,'center',26,{font:'Cormorant Garamond',weight:700}); logo(W*.9,H*.2,110); }
-    else if(li===3){ it.push(Rc(W*.7,0,W*.3,H,Th.ac)); logo(W*.85,H*.5,170); name(W*.36,H*.3,W*.55,Th.fg,'left',52); unv(W*.36,H*.42,W*.55,Th.ac,'left',27); inf(W*.36,H*.7,W*.55,Th.fg,'left',27); frm(W*.36,H*.9,W*.55,Th.fg,'left',22,{up:true,ls:3}); }
-    else if(li===4){ it.push(Rc(0,0,W,H*.36,Th.ac)); frm(W*.4,H*.18,W*.6,Th.acfg,'left',36,{up:true,ls:3}); logo(W*.86,H*.18,140); name(W*.4,H*.53,W*.6,Th.fg,'left',50); unv(W*.4,H*.63,W*.6,Th.fg,'left',27); inf(W*.4,H*.83,W*.6,Th.fg,'left',26); }
-    else if(li===5){ it.push(Po(W-W*.17,H*.28,W*.34,H*.56,[[0,0],[1,0],[1,1]],Th.ac)); logo(W*.14,H*.16,140); name(W*.42,H*.5,W*.6,Th.fg,'left',54); unv(W*.42,H*.61,W*.6,Th.ac,'left',27); inf(W*.42,H*.8,W*.6,Th.fg,'left',27); frm(W*.7,H*.94,W*.5,Th.fg,'right',20,{up:true,ls:4}); }
-    else if(li===6){ name(W*.5,H*.28,W*.84,Th.fg,'left',84,{font:'Oswald',weight:700,up:true}); unv(W*.5,H*.42,W*.84,Th.ac,'left',28,{font:'Oswald',weight:500,up:true,ls:5}); it.push(Rc(W*.08,H*.52,W*.84,3,Th.fg,{alpha:.35})); inf(W*.33,H*.75,W*.5,Th.fg,'left',27,{font:'Oswald',weight:500}); logo(W*.84,H*.76,140); frm(W*.5,H*.93,W*.84,Th.fg,'left',20,{up:true,ls:6,weight:500}); }
-    else if(li===7){ frm(W/2,H*.12,W*.8,Th.fg,'center',22,{font:'Cormorant Garamond',weight:700,up:true,ls:8}); name(W/2,H*.35,W*.8,Th.fg,'center',64,{font:'Cormorant Garamond',weight:700}); unv(W/2,H*.47,W*.8,Th.ac,'center',24,{font:'Cormorant Garamond',weight:700,up:true,ls:7}); [-34,0,34].forEach(d=>it.push(Ci(W/2+d,H*.57,9,Th.ac))); inf(W/2,H*.76,W*.8,Th.fg,'center',26,{font:'Cormorant Garamond',weight:700}); logo(W*.9,H*.14,100); }
-    else if(li===8){ it.push(Rc(0,0,W,H,Th.bg2)); it.push(Ci(W/2,H/2,H*.8,Th.ac,{alpha:.18})); logo(W/2,H*.44,300); frm(W/2,H*.8,W*.8,Th.fg,'center',32,{up:true,ls:8}); }
-    else { it.push(Rc(0,0,W,H,Th.ac)); for(let i=0;i<7;i++) for(let j=0;j<4;j++) it.push(Ci(W*(.08+.14*i),H*(.1+.27*j),64,Th.bg,{alpha:.12})); logo(W/2,H*.45,280); frm(W/2,H*.82,W*.8,Th.acfg,'center',32,{up:true,ls:8}); }
+    const bar=(x,y,w,h,pts,col,o)=>it.push(Po(x+w/2,y+h/2,w,h,pts,col,o));
+    const ikon=(cx,cy,d,col,fg,ic,k,plain)=>it.push(mk({t:'shape',kind:'ikon',role:'ki',k,x:cx,y:cy,w:d,h:d,color:col,fg,ic,plain:!!plain,alpha:1}));
+    const ring=(cx,cy,d,col,lw,al)=>it.push(mk({t:'shape',kind:'ring',x:cx,y:cy,w:d,h:d,color:col,lw,alpha:al==null?1:al}));
+    const sat=(left,cy,step,sz,col,bcol,bfg,o)=>{ o=o||{}; const d=o.plain?sz*1.15:sz*1.6, y0=cy-(L.length-1)*step/2; L.forEach((s,k)=>{ const y=y0+k*step; ikon(left+d/2,y,d,bcol,bfg,iconOf(s),k,o.plain); tx('kl',s,left+d+16,y,o.w||W*.46,sz,col,'left',Object.assign({k,weight:500},o.f||{})); }); };
+    const qr=(x,y,d,col,bg)=>it.push(mk({t:'qr',text:webOf(fl),auto:true,x,y,w:d,h:d,color:col,bg}));
+    const full=col=>it.push(Rc(0,0,W,H,col));
+    const bf=Th.bg2;
+    if(li===0){ /* Çift şerit */
+      if(!arka){ logo(W*.17,H*.2,170); slg(50,H*.38,360,20,Th.ac,'left',{weight:700}); name(W-60,H*.15,W*.5,46,Th.fg,'right'); unv(W-60,H*.26,W*.5,26,Th.ac,'right'); it.push(Rc(W-60-190,H*.33,190,4,Th.ac)); sat(W*.3,H*.55,52,25,Th.fg,Th.ac,Th.acfg);
+        bar(0,H-72,W*.58,72,[[0,0],[1,0],[.93,1],[0,1]],Th.fg); bar(W*.553,H-72,W*.447,72,[[.0895,0],[1,0],[1,1],[0,1]],Th.ac); frm(50,H-36,W*.45,22,Th.bg,'left',{up:true,ls:4}); }
+      else{ it.push(Po(W-60,H/2,120,230,[[.5,0],[1,0],[1,1],[.5,1],[0,.5]],Th.ac)); logo(W*.45,H*.42,300); slg(W*.45,H*.74,W*.6,26,Th.fg,'center'); } }
+    else if(li===1){ /* Çapraz bölme */
+      if(!arka){ bar(0,0,W*.42,H,[[0,0],[1,0],[.68,1],[0,1]],Th.ac); logo(W*.15,H*.28,150); frm(W*.05,H*.6,W*.28,24,Th.acfg,'left',{up:true,ls:4}); slg(W*.05,H*.7,W*.26,18,Th.acfg,'left'); name(W*.47,H*.22,W*.5,50,Th.fg,'left'); unv(W*.47,H*.34,W*.5,26,Th.ac,'left'); sat(W*.47,H*.64,50,24,Th.fg,Th.ac,Th.acfg); }
+      else{ bar(W*.78,0,W*.22,H,[[.5,0],[1,0],[.5,1],[0,1]],Th.ac); logo(W*.4,H*.42,290); slg(W*.4,H*.74,W*.6,26,Th.fg,'center'); } }
+    else if(li===2){ /* Monogram */
+      if(!arka){ ring(W/2,H*.4,210,Th.ac,4); tx('ilk',ilk,W/2,H*.4,210,88,Th.ac,'center',{font:'Playfair Display',weight:700}); frm(W/2,H*.76,W*.7,26,Th.fg,'center',{up:true,ls:10,font:'Cormorant Garamond',weight:700}); slg(W/2,H*.86,W*.7,20,Th.ac,'center',{ls:3}); }
+      else{ it.push(mk({t:'shape',kind:'frame',x:W/2,y:H/2,w:W-50,h:H-50,color:Th.ac,lw:2})); name(W/2,H*.24,W*.8,52,Th.fg,'center',{font:'Playfair Display',weight:700}); unv(W/2,H*.35,W*.8,24,Th.ac,'center',{up:true,ls:6,font:'Cormorant Garamond',weight:700}); it.push(Rc(W/2-40,H*.43,80,3,Th.ac)); sat(W/2-185,H*.68,48,24,Th.fg,Th.ac,Th.acfg,{plain:true,w:W*.4}); } }
+    else if(li===3){ /* Bordo hukuk */
+      if(!arka){ it.push(mk({t:'shape',kind:'frame',x:W/2,y:H/2,w:W-50,h:H-50,color:Th.ac,lw:3})); it.push(mk({t:'shape',kind:'frame',x:W/2,y:H/2,w:W-80,h:H-80,color:Th.ac,lw:1,alpha:.6})); name(90,H*.28,W*.6,62,Th.fg,'left',{font:'Cormorant Garamond',weight:700}); unv(90,H*.41,W*.6,24,Th.ac,'left',{up:true,ls:6,font:'Cormorant Garamond',weight:700}); it.push(Rc(90,H*.5,120,3,Th.ac)); sat(90,H*.74,44,23,Th.fg,Th.ac,Th.acfg,{plain:true}); logo(W-130,H*.24,120); }
+      else{ full(bf); it.push(mk({t:'shape',kind:'frame',x:W/2,y:H/2,w:W-50,h:H-50,color:Th.ac,lw:3})); logo(W/2,H*.4,250); frm(W/2,H*.72,W*.7,28,Th.fg,'center',{up:true,ls:8,font:'Cormorant Garamond',weight:700}); slg(W/2,H*.82,W*.7,20,Th.ac,'center',{ls:3}); } }
+    else if(li===4){ /* Zümrüt sade */
+      if(!arka){ it.push(Rc(W*.52,H*.16,3,H*.68,Th.ac)); logo(W*.27,H*.3,200); frm(W*.27,H*.55,W*.42,24,Th.fg,'center',{up:true,ls:4}); slg(W*.27,H*.65,W*.42,19,Th.ac,'center'); name(W*.58,H*.25,W*.38,40,Th.fg,'left'); unv(W*.58,H*.36,W*.38,23,Th.ac,'left'); sat(W*.58,H*.66,50,22,Th.fg,Th.ac,Th.acfg,{w:W*.33}); }
+      else{ full(bf); ring(W/2,H/2,420,Th.ac,3,.5); ring(W/2,H/2,520,Th.ac,2,.3); logo(W/2,H*.42,230); frm(W/2,H*.72,W*.7,26,Th.fg,'center',{up:true,ls:8}); } }
+    else if(li===5){ /* Kum minimal */
+      if(!arka){ name(80,H*.28,W*.6,54,Th.fg,'left',{font:'Cormorant Garamond',weight:700}); unv(80,H*.4,W*.6,21,Th.ac,'left',{up:true,ls:6,weight:700}); it.push(Rc(80,H*.49,W-160,2,Th.fg,{alpha:.3})); sat(80,H*.73,38,21,Th.fg,Th.ac,Th.acfg,{plain:true}); logo(W-120,H*.22,110); }
+      else{ full(bf); it.push(mk({t:'shape',kind:'frame',x:W/2,y:H/2,w:W-60,h:H-60,color:Th.ac,lw:2,alpha:.7})); logo(W/2,H*.42,200); frm(W/2,H*.7,W*.7,24,Th.fg,'center',{up:true,ls:8}); slg(W/2,H*.8,W*.7,19,Th.ac,'center'); } }
+    else if(li===6){ /* Çatı emlak */
+      if(!arka){ it.push(Rc(0,0,W*.34,H,Th.fg)); logo(W*.17,H*.15,120); bar(W*.17-70,H*.32,140,72,[[.5,0],[1,1],[0,1]],Th.ac); it.push(Rc(W*.17-46,H*.32+72,92,62,Th.ac)); it.push(Rc(W*.17-13,H*.32+98,26,36,Th.fg)); frm(W*.17,H*.66,W*.3,22,Th.bg,'center',{up:true,ls:3}); slg(W*.17,H*.75,W*.3,17,Th.ac,'center'); name(W*.4,H*.24,W*.56,50,Th.fg,'left'); unv(W*.4,H*.36,W*.56,25,Th.ac,'left'); sat(W*.4,H*.65,52,24,Th.fg,Th.ac,Th.acfg); }
+      else{ logo(W/2,H*.4,300); slg(W/2,H*.7,W*.7,26,Th.fg,'center'); it.push(Rc(0,H-34,W,34,Th.fg)); it.push(Rc(0,H-34,W*.3,34,Th.ac)); } }
+    else if(li===7){ /* QR'lı sade */
+      if(!arka){ name(70,H*.22,W*.55,52,Th.fg,'left',{font:'Poppins',weight:700}); unv(70,H*.34,W*.55,25,Th.fg,'left',{font:'Poppins',weight:500}); sat(70,H*.66,50,24,Th.fg,Th.fg,Th.bg); qr(W-170,H*.42,210,Th.fg,Th.bg); tx('qrc','Rehbere ekle',W-170,H*.72,230,19,Th.fg,'center',{weight:600,up:true,ls:3}); }
+      else{ logo(W/2,H*.4,290); slg(W/2,H*.7,W*.7,26,Th.fg,'center',{font:'Poppins'}); it.push(Rc(0,H-26,W,26,Th.fg)); } }
+    else if(li===8){ /* Kalın yazı */
+      if(!arka){ name(70,H*.28,W-140,120,Th.fg,'left',{font:'Bebas Neue',weight:400,up:true}); unv(70,H*.48,W-140,30,Th.ac,'left',{font:'Oswald',weight:500,up:true,ls:6}); it.push(Rc(70,H*.57,140,8,Th.ac)); const y0=H*.73; L.forEach((s,k)=>{ const col=k%2,row=Math.floor(k/2), lx=70+col*W*.46, y=y0+row*54; ikon(lx+22,y,44,Th.ac,Th.acfg,iconOf(s),k,false); tx('kl',s,lx+60,y,W*.38,24,Th.fg,'left',{k,weight:500}); }); }
+      else{ full(Th.ac); it.push(Ci(W/2,H*.38,250,Th.fg)); logo(W/2,H*.38,170); frm(W/2,H*.78,W*.8,66,Th.fg,'center',{font:'Bebas Neue',weight:400,up:true,ls:6}); slg(W/2,H*.9,W*.8,20,Th.fg,'center',{ls:3}); } }
+    else if(li===9){ /* El yazısı güzellik */
+      if(!arka){ it.push(Ci(60,50,230,Th.ac,{alpha:.18})); it.push(Ci(W-40,H-30,270,Th.ac,{alpha:.18})); name(W/2,H*.27,W*.8,88,Th.fg,'center',{font:'Dancing Script',weight:700}); unv(W/2,H*.43,W*.8,23,Th.ac,'center',{up:true,ls:6,font:'Poppins',weight:600}); [-30,0,30].forEach(d=>it.push(Ci(W/2+d,H*.52,8,Th.ac))); sat(W/2-185,H*.74,46,22,Th.fg,Th.ac,Th.acfg,{w:W*.4}); logo(W*.9,H*.15,100); }
+      else{ for(let a=0;a<8;a++){ const an=a*Math.PI/4; it.push(Ci(W/2+Math.cos(an)*130,H/2+Math.sin(an)*130,160,Th.ac,{alpha:.14})); } logo(W/2,H*.44,220); slg(W/2,H*.78,W*.8,44,Th.ac,'center',{font:'Dancing Script',weight:700}); } }
+    else if(li===10){ /* Dalgalı daire */
+      if(!arka){ it.push(Ci(W-60,H+30,460,Th.bg2)); it.push(Ci(W-60,H+30,320,Th.ac,{alpha:.28})); it.push(Ci(W-60,H+30,180,Th.ac,{alpha:.5})); name(70,H*.26,W*.6,52,Th.fg,'left'); unv(70,H*.38,W*.6,25,Th.ac,'left'); sat(70,H*.66,50,24,Th.fg,Th.ac,Th.acfg); logo(W*.86,H*.2,130); }
+      else{ it.push(Ci(0,0,420,Th.bg2)); it.push(Ci(W,H,520,Th.bg2)); it.push(Ci(W,H,340,Th.ac,{alpha:.3})); logo(W/2,H*.42,260); slg(W/2,H*.74,W*.7,26,Th.fg,'center'); } }
+    else if(li===11){ /* Sağlık artısı */
+      const plus=x=>{ it.push(Rc(x-14,H*.5-52,28,104,Th.acfg)); it.push(Rc(x-52,H*.5-14,104,28,Th.acfg)); };
+      if(!arka){ it.push(Rc(0,0,150,H,Th.ac)); plus(75); name(200,H*.24,W*.55,52,Th.fg,'left'); unv(200,H*.36,W*.55,25,Th.ac,'left'); it.push(Rc(200,H*.45,100,4,Th.ac)); sat(200,H*.68,50,24,Th.fg,Th.ac,Th.acfg); logo(W*.9,H*.2,110); frm(W-50,H*.92,W*.4,20,Th.ac,'right',{up:true,ls:4}); }
+      else{ it.push(Rc(W-150,0,150,H,Th.ac)); plus(W-75); logo(W*.4,H*.42,280); slg(W*.4,H*.74,W*.6,26,Th.fg,'center'); } }
+    else if(li===12){ /* Altın halka */
+      if(!arka){ [260,340,420,500].forEach((d,k)=>ring(W*.86,H*.5,d,Th.ac,3,.5-k*.08)); name(80,H*.3,W*.55,56,Th.fg,'left',{font:'Playfair Display',weight:700}); unv(80,H*.42,W*.55,23,Th.ac,'left',{font:'Cormorant Garamond',weight:700,up:true,ls:6}); sat(80,H*.7,46,23,Th.fg,Th.ac,Th.acfg,{plain:true}); }
+      else{ [300,380,460,540].forEach((d,k)=>ring(W/2,H/2,d,Th.ac,3,.5-k*.1)); logo(W/2,H*.44,230); frm(W/2,H*.8,W*.6,24,Th.fg,'center',{up:true,ls:8,font:'Cormorant Garamond',weight:700}); } }
+    else if(li===13){ /* Köşegen modern */
+      if(!arka){ bar(W*.7,0,W*.3,H*.55,[[0,0],[1,0],[1,1]],Th.ac); bar(0,H*.7,W*.24,H*.3,[[0,0],[0,1],[1,1]],Th.bg2); name(70,H*.26,W*.55,52,Th.fg,'left',{font:'Poppins',weight:700}); unv(70,H*.38,W*.55,25,Th.ac,'left'); sat(70,H*.62,50,24,Th.fg,Th.ac,Th.acfg); logo(W*.88,H*.16,110); }
+      else{ full(bf); bar(W*.55,0,W*.45,H*.6,[[0,0],[1,0],[1,1]],Th.ac); logo(W*.4,H*.46,280); slg(W*.4,H*.78,W*.6,26,Th.fg,'center'); } }
+    else if(li===14){ /* Pastel kart */
+      if(!arka){ it.push(Rc(36,36,W-72,H-72,'#FFFFFF',{radius:44,alpha:.65})); name(90,H*.28,W*.55,50,Th.fg,'left',{font:'Poppins',weight:600}); unv(90,H*.4,W*.55,24,Th.ac,'left'); it.push(Rc(90,H*.49,90,4,Th.ac)); sat(90,H*.71,48,23,Th.fg,Th.ac,Th.acfg); logo(W*.8,H*.4,200); }
+      else{ it.push(Rc(36,36,W-72,H-72,Th.ac,{radius:44})); it.push(Ci(W/2,H*.4,250,'#FFFFFF')); logo(W/2,H*.4,170); frm(W/2,H*.76,W*.7,26,Th.acfg,'center',{up:true,ls:6}); slg(W/2,H*.85,W*.7,19,Th.acfg,'center'); } }
+    else { /* Neon teknoloji */
+      if(!arka){ it.push(Rc(0,0,14,H,Th.ac)); name(60,H*.26,W*.55,60,Th.fg,'left',{font:'Oswald',weight:700,up:true}); unv(60,H*.4,W*.55,25,Th.ac,'left'); sat(60,H*.68,50,24,Th.fg,Th.ac,Th.acfg); qr(W-170,H*.44,200,Th.bg,Th.fg); logo(W-170,H*.14,100); }
+      else{ full(bf); for(let i=0;i<9;i++) for(let j=0;j<5;j++) it.push(Ci(W*(.06+.11*i),H*(.1+.2*j),10,Th.ac,{alpha:.25})); logo(W/2,H*.42,250); frm(W/2,H*.74,W*.7,26,Th.ac,'center',{up:true,ls:8}); slg(W/2,H*.84,W*.7,20,Th.fg,'center'); } }
     return it;
   }
 
@@ -266,7 +331,7 @@
 
   window.TasarimStudyo={ render(root,ctx){
     const P=ctx.P||{}, days=(ctx.days||[]).filter(d=>/Özel|Dini|Resmî/.test(d.tur));
-    const S={started:false,fmt:'post',th:0,li:0,flip:false,fld:{baslik:'',alt:'',firma:P.firma_adi||'',iletisim:P.telefon||''},
+    const S={started:false,fmt:'post',th:0,li:0,flip:false,fld:{baslik:'',alt:'',firma:P.firma_adi||'',iletisim:P.telefon||'',slogan:''},side:'on',other:null,
       items:[],sel:null,bg:{foto:null,dim:.35,renk:null},logo:null,tab:'sablon',fotoMod:'bg',hist:[],ups:[],lib:null,ara:'',ad:'',pid:null,projeler:null,marka:[]};
     try{ S.marka=JSON.parse(localStorage.getItem('aipro_marka')||'[]')||[]; }catch(_){ S.marka=[]; }
     const F=()=>FORMATS[S.fmt], Th=()=>THEMES[S.th], ThE=()=>Object.assign({},THEMES[S.th],S.bg.foto?{fg:'#FFFFFF'}:{});
@@ -286,10 +351,10 @@
       const items=S.items.map(i=>{ const o=Object.assign({},i); if(i.t==='image'){ o.img=null; o.src=imgData(i.img,1200); } return o; });
       const bg=Object.assign({},S.bg,{foto:null,fsrc:S.bg.foto?imgData(S.bg.foto,1400):null});
       if(!S.pid) S.pid='p'+Date.now(); if(!S.ad) S.ad=(S.fld.baslik||'Adsız tasarım').slice(0,40);
-      const rec={id:S.pid,ad:S.ad,fmt:S.fmt,th:S.th,li:S.li,flip:S.flip,fld:S.fld,items,bg,thumb:tc.toDataURL('image/jpeg',.8),t:Date.now()};
+      const rec={id:S.pid,ad:S.ad,fmt:S.fmt,th:S.th,li:S.li,flip:S.flip,fld:S.fld,side:S.side,other:S.other?S.other.filter(i=>i.t!=='image'):null,items,bg,thumb:tc.toDataURL('image/jpeg',.8),t:Date.now()};
       try{ await DB.put(rec); S.projeler=null; const ad=$('#tdAd'); if(ad&&!ad.value) ad.value=S.ad; return true; }catch(_){ alert('Kaydedilemedi: tarayıcı depolamaya izin vermiyor.'); return false; } }
     async function projeAc(rec){
-      S.fmt=rec.fmt; S.th=rec.th; S.li=rec.li; S.flip=rec.flip; S.fld=rec.fld; S.pid=rec.id; S.ad=rec.ad; S.bg=Object.assign({foto:null,dim:.35,renk:null},rec.bg); S.bg.foto=rec.bg.fsrc?await loadImg(rec.bg.fsrc):null; delete S.bg.fsrc;
+      S.fmt=rec.fmt; S.th=rec.th; S.li=rec.li; S.flip=rec.flip; S.fld=Object.assign({slogan:''},rec.fld); S.side=rec.side||'on'; KSIDE=S.side; S.other=rec.other||null; S.pid=rec.id; S.ad=rec.ad; S.bg=Object.assign({foto:null,dim:.35,renk:null},rec.bg); S.bg.foto=rec.bg.fsrc?await loadImg(rec.bg.fsrc):null; delete S.bg.fsrc;
       S.items=[]; for(const i of rec.items){ const o=Object.assign({},i); if(o.t==='image'){ o.img=await loadImg(o.src); delete o.src; if(!o.img) continue; } S.items.push(o); UID=Math.max(UID,(o.id||0)+1); }
       editor(true); }
 
@@ -298,15 +363,15 @@
       S.started=false; root.innerHTML='<div class="tdBas"><h1>Tasarım stüdyosu</h1><p class="muted">Ne tasarlayalım? Boyutu seç, şablonlar hazır gelir.</p><input id="tdAra" type="search" placeholder="Ara: gönderi, hikaye, kartvizit, afiş..." autocomplete="off"><div id="tdHizli"></div><div id="tdSon"></div><div id="tdK"></div></div>';
       const SAMPLE={baslik:'Başlığını yaz',alt:'Alt yazı',firma:P.firma_adi||'Firma adı',iletisim:''};
       const KARTT={kartvizit:1,antetli:1,cv:1,fatura:1};
-      const onTema=(k,n)=>KARTT[k]?(n%2?1:20):[0,2,7,16,5,17,3,15,1,14][n%10];
+      const onTema=(k,n)=>k==='kartvizit'?CARDTH[0]:KARTT[k]?1:[0,2,7,16,5,17,3,15,1,14][n%10];
       const boy=k=>{ const f=FORMATS[k], r=f.w/f.h; let h=150, w=Math.round(h*r); if(w>250){ w=250; h=Math.round(w/r); } return [w,h]; };
       const kart=(k,n)=>{ const f=FORMATS[k], [w,h]=boy(k); return '<button class="tdKart" data-f="'+k+'"><span class="tdOnizle"><canvas data-pv="'+k+'" data-n="'+n+'" width="'+w*2+'" height="'+h*2+'" style="width:'+w+'px;height:'+h+'px"></canvas></span><b>'+esc(f.ad)+'</b><small>'+f.w+' × '+f.h+' px · '+esc(f.not)+'</small></button>'; };
-      const pvCiz=()=>{ root.querySelectorAll('canvas[data-pv]').forEach(tc=>{ const k=tc.dataset.pv, n=+tc.dataset.n, f=FORMATS[k]; const sv={items:S.items,th:S.th,bg:S.bg,sel:S.sel,snap:S.snap,fmt:S.fmt}; try{ S.fmt=k; S.th=onTema(k,n); S.bg={foto:null,dim:.35,renk:null}; S.sel=null; S.snap=null; const fl=f.kart?{baslik:'Ad Soyad',alt:'Unvan',firma:SAMPLE.firma,iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com'}:f.belge==='cv'?{baslik:'Ad Soyad',alt:'Unvan',firma:'',iletisim:'0555 000 00 00 · ad@firma.com'}:SAMPLE; S.items=build(0,THEMES[S.th],f,fl); tc.getContext('2d').clearRect(0,0,tc.width,tc.height); draw(tc.getContext('2d'),f.w,f.h,tc.width/f.w,false); }catch(_){} finally{ S.items=sv.items; S.th=sv.th; S.bg=sv.bg; S.sel=sv.sel; S.snap=sv.snap; S.fmt=sv.fmt; } }); };
+      const pvCiz=()=>{ root.querySelectorAll('canvas[data-pv]').forEach(tc=>{ const k=tc.dataset.pv, n=+tc.dataset.n, f=FORMATS[k]; const sv={items:S.items,th:S.th,bg:S.bg,sel:S.sel,snap:S.snap,fmt:S.fmt}; try{ S.fmt=k; S.th=onTema(k,n); S.bg={foto:null,dim:.35,renk:null}; S.sel=null; S.snap=null; const fl=f.kart?{baslik:'Ad Soyad',alt:'Unvan',firma:SAMPLE.firma,iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com',slogan:'Sloganınız burada'}:f.belge==='cv'?{baslik:'Ad Soyad',alt:'Unvan',firma:'',iletisim:'0555 000 00 00 · ad@firma.com'}:SAMPLE; KSIDE='on'; S.items=build(0,THEMES[S.th],f,fl); tc.getContext('2d').clearRect(0,0,tc.width,tc.height); draw(tc.getContext('2d'),f.w,f.h,tc.width/f.w,false); }catch(_){} finally{ S.items=sv.items; S.th=sv.th; S.bg=sv.bg; S.sel=sv.sel; S.snap=sv.snap; S.fmt=sv.fmt; } }); };
       const ciz2=q=>{ q=(q||'').toLowerCase(); let h='',n=0; KATS.forEach((kn,ki)=>{ const ks=Object.keys(FORMATS).filter(k=>FORMATS[k].kat===ki&&(!q||(FORMATS[k].ad+' '+FORMATS[k].not+' '+kn).toLowerCase().includes(q))); if(ks.length) h+='<h2 class="tdKat">'+kn+'</h2><div class="tdSiraW"><button class="tdOk l" data-sk="-1" aria-label="Sola kaydır">‹</button><div class="tdSira">'+ks.map(k=>kart(k,n++)).join('')+'</div><button class="tdOk r" data-sk="1" aria-label="Sağa kaydır">›</button></div>'; }); $('#tdK').innerHTML=h||'<p class="muted">Bulunamadı.</p>'; pvCiz(); };
       $('#tdHizli').innerHTML='<div class="tdHiz">'+[['kartvizit','Kartvizit'],['post','Gönderi'],['hikaye','Hikaye'],['logo','Logo'],['sunum','Sunum'],['afis','Afiş'],['davet','Davetiye'],['flyer','El ilanı'],['cv','Özgeçmiş'],['kapak','YouTube kapağı']].map(a=>'<button data-f="'+a[0]+'"><i>'+esc(a[1].charAt(0))+'</i><span>'+esc(a[1])+'</span></button>').join('')+'</div>';
       ciz2(''); $('#tdAra').oninput=e=>ciz2(e.target.value);
       yenile=pvCiz; FONTYUK.then(()=>{ if(root.isConnected&&!S.started) pvCiz(); });
-      root.querySelector('.tdBas').onclick=e=>{ const sk=e.target.closest('[data-sk]'); if(sk){ const r=sk.parentNode.querySelector('.tdSira'); r.scrollBy({left:+sk.dataset.sk*r.clientWidth*.8,behavior:'smooth'}); return; } const b=e.target.closest('[data-f]'); if(b){ S.fmt=b.dataset.f; S.pid=null; S.ad=''; S.bg={foto:null,dim:.35,renk:null}; S.items=[]; S.li=0; S.flip=false; S.th=KARTT[S.fmt]?1:0; S.fld.baslik=''; S.fld.alt=''; if(FORMATS[S.fmt].kart){ S.fld.baslik=S.fld.baslik||''; } editor(); } };
+      root.querySelector('.tdBas').onclick=e=>{ const sk=e.target.closest('[data-sk]'); if(sk){ const r=sk.parentNode.querySelector('.tdSira'); r.scrollBy({left:+sk.dataset.sk*r.clientWidth*.8,behavior:'smooth'}); return; } const b=e.target.closest('[data-f]'); if(b){ S.fmt=b.dataset.f; S.pid=null; S.ad=''; S.bg={foto:null,dim:.35,renk:null}; S.items=[]; S.li=0; S.flip=false; S.th=KARTT[S.fmt]?1:0; if(FORMATS[S.fmt].kart) S.th=CARDTH[0]; S.side='on'; KSIDE='on'; S.other=null; S.fld.slogan=''; S.fld.baslik=''; S.fld.alt=''; if(FORMATS[S.fmt].kart){ S.fld.baslik=S.fld.baslik||''; } editor(); } };
       DB.all().then(L=>{ const el=$('#tdSon'); if(!el||!L.length) return; el.innerHTML='<h2 class="tdKat">Son tasarımlarım</h2><div class="tdSiraW"><div class="tdSira">'+L.slice(0,10).map(r=>'<button class="tdKart" data-p="'+esc(r.id)+'"><span class="tdOnizle"><img src="'+r.thumb+'" alt=""></span><b>'+esc(r.ad)+'</b><small>'+esc((FORMATS[r.fmt]||{}).ad||'')+'</small></button>').join('')+'</div></div>'; el.onclick=e=>{ const b=e.target.closest('[data-p]'); if(b){ const r=L.find(x=>x.id===b.dataset.p); if(r) projeAc(r); } }; });
     }
 
@@ -332,7 +397,10 @@
           if(i.kind==='circle'){ c2.beginPath(); c2.arc(i.x,i.y,i.w/2,0,7); c2.fill(); }
           else if(i.kind==='frame'){ c2.lineWidth=i.lw||10; c2.strokeRect(i.x-i.w/2,i.y-i.h/2,i.w,i.h); }
           else if(i.kind==='poly'){ c2.beginPath(); i.pts.forEach((p,k)=>{ const px=i.x-i.w/2+(i.fx?1-p[0]:p[0])*i.w, py=i.y-i.h/2+p[1]*i.h; k?c2.lineTo(px,py):c2.moveTo(px,py); }); c2.closePath(); c2.fill(); }
+          else if(i.kind==='ring'){ c2.lineWidth=i.lw||6; c2.beginPath(); c2.arc(i.x,i.y,i.w/2,0,7); c2.stroke(); }
+          else if(i.kind==='ikon'){ const d=i.w; if(!i.plain){ c2.beginPath(); c2.arc(i.x,i.y,d/2,0,7); c2.fill(); } const g=(i.plain?1:.5)*d/24; c2.shadowColor='transparent'; c2.translate(i.x-12*g,i.y-12*g); c2.scale(g,g); c2.lineWidth=2.3; c2.lineCap='round'; c2.lineJoin='round'; c2.strokeStyle=i.plain?i.color:(i.fg||'#FFFFFF'); (GLIF[i.ic]||GLIF.pin).forEach(pp=>c2.stroke(new Path2D(pp))); }
           else{ rrect(c2,i.x-i.w/2,i.y-i.h/2,i.w,i.h,i.radius||0); c2.fill(); } }
+        else if(i.t==='qr'){ gol(c2,i); const b=bbox(i), q=qrOf(i.text); c2.fillStyle=i.bg||'#FFFFFF'; rrect(c2,b.x,b.y,b.w,b.h,b.w*.06); c2.fill(); c2.shadowColor='transparent'; if(q){ const n=q.getModuleCount(), pad=b.w*.07, sz=(b.w-2*pad)/n; c2.fillStyle=i.color; for(let r=0;r<n;r++) for(let cc=0;cc<n;cc++) if(q.isDark(r,cc)) c2.fillRect(b.x+pad+cc*sz,b.y+pad+r*sz,sz+.6,sz+.6); } }
         else if(i.t==='text'){ const b=bbox(i); gol(c2,i); c2.fillStyle=i.color; c2.textBaseline='top'; setF(c2,i.weight,i.size,i.ls,i.font); c2.textAlign=i.align==='left'?'left':i.align==='right'?'right':'center';
           const tx=i.align==='left'?b.x:i.align==='right'?b.x+b.w:i.x; b.L.forEach((l,k)=>c2.fillText(l,tx,b.y+k*i.size*1.15+i.size*0.075)); }
         else if(i.t==='logo'||i.t==='image'){ const im=i.t==='logo'?S.logo:i.img; const b=bbox(i);
@@ -345,15 +413,20 @@
         const i=S.items.find(x=>x.id===S.sel); if(i){ const b=bbox(i); c2.strokeStyle='#2F5BD3'; c2.lineWidth=4; c2.setLineDash([16,10]); c2.strokeRect(b.x,b.y,b.w,b.h); c2.setLineDash([]); c2.fillStyle='#2F5BD3'; c2.beginPath(); c2.arc(b.x+b.w,b.y+b.h,22,0,7); c2.fill(); c2.strokeStyle='#fff'; c2.lineWidth=4; c2.stroke(); } }
       c2.restore();
     }
-    function boyutla(){ if(!cv) return; const f=F(); if(cv.width!==f.w||cv.height!==f.h){ cv.width=f.w; cv.height=f.h; } const sah=$('#tdSahne'); const mob=innerWidth<=860; const ozH=($('#tdOz')||{}).offsetHeight||0; const maxH=mob?Math.max(240,innerHeight*.46-ozH):Math.max(300,innerHeight-150-ozH); const kw=Math.max(200,(sah?sah.clientWidth:600)-28); const wMax=Math.min(kw,maxH*f.w/f.h); cv.style.width=wMax+'px'; cv.style.height=(wMax*f.h/f.w)+'px'; ciz(); }
+    function boyutla(){ if(!cv) return; const f=F(); if(cv.width!==f.w||cv.height!==f.h){ cv.width=f.w; cv.height=f.h; } const sah=$('#tdSahne'); const mob=innerWidth<=860; const ozH=(($('#tdOz')||{}).offsetHeight||0)+(($('#tdSide')||{}).offsetHeight||0); const maxH=mob?Math.max(240,innerHeight*.46-ozH):Math.max(300,innerHeight-150-ozH); const kw=Math.max(200,(sah?sah.clientWidth:600)-28); const wMax=Math.min(kw,maxH*f.w/f.h); cv.style.width=wMax+'px'; cv.style.height=(wMax*f.h/f.w)+'px'; ciz(); }
     function ciz(){ if(!c) return; draw(c,F().w,F().h,1,true); if(S.tab==='sablon') thumbCiz(); }
-    function thumbCiz(){ root.querySelectorAll('canvas[data-th]').forEach(tc=>{ const li=+tc.dataset.th, f=F(); const sv={items:S.items,sel:S.sel,snap:S.snap}; S.items=build(li,ThE(),f,S.fld); if(S.flip&&mir(li)) mirror(S.items,f.w); S.sel=null; S.snap=null; const sc=tc.width/f.w; tc.height=Math.round(f.h*sc); const tx=tc.getContext('2d'); draw(tx,f.w,f.h,sc,false); S.items=sv.items; S.sel=sv.sel; S.snap=sv.snap; }); }
-    function snapshot(){ S.hist.push({items:S.items.map(i=>Object.assign({},i)),th:S.th,li:S.li,fmt:S.fmt,flip:S.flip,fld:Object.assign({},S.fld),bg:Object.assign({},S.bg)}); if(S.hist.length>50) S.hist.shift(); }
-    function geri(){ const h=S.hist.pop(); if(!h) return; const fk=S.fmt!==h.fmt; S.items=h.items; S.th=h.th; S.li=h.li; S.fmt=h.fmt; S.flip=h.flip; S.fld=h.fld; S.bg=h.bg; S.sel=null; if(fk) $('#tdBoyut').textContent=F().ad; boyutla(); panel(); oz(); ciz(); }
-    function uygula(li,flip){ snapshot(); const keep=S.items.filter(i=>(i.t==='image')||(i.t==='text'&&!i.role)); S.li=li; if(flip!=null) S.flip=flip; const y=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(y,F().w); S.items=y.concat(keep); S.sel=null; if(S.tab==='sablon') panel(); oz(); ciz(); }
-    function yenidenKur(){ const keep=S.items.filter(x=>x.t==='image'||(x.t==='text'&&!x.role)); const y=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(y,F().w); S.items=y.concat(keep); }
-    function alanGuncelle(){ const gerek=r=>!S.items.some(x=>x.role===r); if((S.fld.alt&&gerek('alt'))||(S.fld.firma&&gerek('firma'))||(S.fld.iletisim&&gerek('tel'))){ yenidenKur(); return; } S.items.forEach(i=>{ if(i.role==='baslik') i.text=S.fld.baslik||'Başlığını yaz'; if(i.role==='alt') i.text=S.fld.alt; if(i.role==='firma') i.text=S.fld.firma; if(i.role==='tel') i.text=S.fld.iletisim; }); }
-    function renkGecis(eski,yeni){ const m={}; ['bg','bg2','fg','ac','acfg'].forEach(k=>{ if(S.bg.foto&&k==='fg') return; m[eski[k].toUpperCase()]=yeni[k]; }); S.items.forEach(i=>{ if(i.color){ const k=i.color.toUpperCase(); if(m[k]) i.color=m[k]; } if(i.sc){ const k=i.sc.toUpperCase(); if(m[k]) i.sc=m[k]; } }); }
+    function thumbCiz(){ root.querySelectorAll('canvas[data-th]').forEach(tc=>{ const li=+tc.dataset.th, f=F(); const sv={items:S.items,sel:S.sel,snap:S.snap,th:S.th,bg:S.bg,side:KSIDE}; if(f.kart){ S.th=CARDTH[li]||0; S.bg={foto:null,dim:.35,renk:null}; KSIDE='on'; } S.items=build(li,ThE(),f,S.fld); if(S.flip&&mir(li)) mirror(S.items,f.w); S.sel=null; S.snap=null; const sc=tc.width/f.w; tc.height=Math.round(f.h*sc); const tx=tc.getContext('2d'); draw(tx,f.w,f.h,sc,false); S.items=sv.items; S.sel=sv.sel; S.snap=sv.snap; S.th=sv.th; S.bg=sv.bg; KSIDE=sv.side; }); }
+    function snapshot(){ S.hist.push({items:S.items.map(i=>Object.assign({},i)),th:S.th,li:S.li,fmt:S.fmt,flip:S.flip,fld:Object.assign({},S.fld),bg:Object.assign({},S.bg),side:S.side,other:S.other?S.other.map(i=>Object.assign({},i)):null}); if(S.hist.length>50) S.hist.shift(); }
+    function geri(){ const h=S.hist.pop(); if(!h) return; const fk=S.fmt!==h.fmt; S.items=h.items; S.th=h.th; S.li=h.li; S.fmt=h.fmt; S.flip=h.flip; S.fld=h.fld; S.bg=h.bg; S.side=h.side||'on'; S.other=h.other||null; KSIDE=S.side; sideUi(); S.sel=null; if(fk) $('#tdBoyut').textContent=F().ad; boyutla(); panel(); oz(); ciz(); }
+    function uygula(li,flip){ snapshot(); const keep=S.items.filter(i=>(i.t==='image')||(i.t==='text'&&!i.role)); S.li=li; if(flip!=null) S.flip=flip; S.other=null; S.side='on'; KSIDE='on'; if(F().kart){ S.th=CARDTH[li]||0; S.bg.renk=null; } sideUi(); const y=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(y,F().w); S.items=y.concat(keep); S.sel=null; if(S.tab==='sablon') panel(); oz(); ciz(); }
+    function sideUi(){ const e=$('#tdSide'); if(!e) return; if(!F().kart){ e.hidden=true; e.innerHTML=''; return; } e.hidden=false; e.innerHTML='<button data-sd="on" class="'+(S.side==='on'?'on':'')+'">Ön yüz</button><button data-sd="arka" class="'+(S.side==='arka'?'on':'')+'">Arka yüz</button>'; }
+    function yuz(sd){ if(S.side===sd) return; const cur0=S.items; let o=S.other; if(!o){ KSIDE=sd; o=build(S.li,ThE(),F(),S.fld); } S.items=o; S.other=cur0; S.side=sd; KSIDE=sd; S.sel=null; sideUi(); oz(); ciz(); }
+    function yenidenKur(){ S.other=null; const keep=S.items.filter(x=>x.t==='image'||(x.t==='text'&&!x.role)); const y=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(y,F().w); S.items=y.concat(keep); }
+    function kartGuncelle(){ const L=kLines(S.fld); const bad=l=>{ const n=l.filter(x=>x.role==='kl').length; return n&&n!==L.length; }; if(bad(S.items)||(S.other&&bad(S.other))){ const o=S.other; yenidenKur(); return; }
+      const ilk=(S.fld.baslik||'Ad Soyad').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+      [S.items].concat(S.other?[S.other]:[]).forEach(l=>l.forEach(i=>{ if(i.t==='qr'){ if(i.auto) i.text=webOf(S.fld); } else if(i.role==='baslik') i.text=S.fld.baslik||'Ad Soyad'; else if(i.role==='alt') i.text=S.fld.alt||'Unvan'; else if(i.role==='firma') i.text=S.fld.firma||'Firma Adı'; else if(i.role==='slogan') i.text=S.fld.slogan||'Sloganınız burada'; else if(i.role==='ilk') i.text=ilk; else if(i.role==='kl'&&L[i.k]!=null) i.text=L[i.k]; else if(i.role==='ki'&&L[i.k]!=null) i.ic=iconOf(L[i.k]); })); }
+    function alanGuncelle(){ if(F().kart){ kartGuncelle(); return; } const gerek=r=>!S.items.some(x=>x.role===r); if((S.fld.alt&&gerek('alt'))||(S.fld.firma&&gerek('firma'))||(S.fld.iletisim&&gerek('tel'))){ yenidenKur(); return; } S.items.forEach(i=>{ if(i.role==='baslik') i.text=S.fld.baslik||'Başlığını yaz'; if(i.role==='alt') i.text=S.fld.alt; if(i.role==='firma') i.text=S.fld.firma; if(i.role==='tel') i.text=S.fld.iletisim; }); }
+    function renkGecis(eski,yeni){ const m={}; ['bg','bg2','fg','ac','acfg'].forEach(k=>{ if(S.bg.foto&&k==='fg') return; m[eski[k].toUpperCase()]=yeni[k]; }); S.items.forEach(i=>{ if(i.color){ const k=i.color.toUpperCase(); if(m[k]) i.color=m[k]; } ['sc','fg','bg'].forEach(q=>{ if(typeof i[q]==='string'&&i[q][0]==='#'){ const k=i[q].toUpperCase(); if(m[k]) i[q]=m[k]; } }); }); }
     function yaziRengi(){ const fg=S.bg.foto?'#FFFFFF':Th().fg, eski=S.bg.foto?Th().fg:'#FFFFFF'; if(eski.toUpperCase()===fg.toUpperCase()) return; S.items.forEach(i=>{ if(i.t==='text'&&i.role&&(i.color||'').toUpperCase()===eski.toUpperCase()) i.color=fg; }); }
 
     /* ---- sürükleme ---- */
@@ -387,10 +460,10 @@
       root.querySelectorAll('#tdRail button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.tab));
       const p=$('#tdPanel'), f=S.fld;
       if(S.tab==='sablon'){ p.innerHTML='<h3>Şablonlar</h3><div class="tdIzgara">'+lays(F()).map((n,k)=>'<button class="tdTh'+(k===S.li?' on':'')+'" data-li="'+k+'"><canvas data-th="'+k+'" width="140"></canvas><span>'+n+'</span></button>').join('')+'</div><p class="muted small">Şablona tıklayınca yazın ve logon otomatik yerleşir. Sonra istediğini sürükle.</p>'; thumbCiz(); }
-      else if(S.tab==='ogeler'){ p.innerHTML='<h3>Öğeler</h3><div class="tdOge">'+[['rect','Dikdörtgen'],['yuvar','Yuvarlatılmış'],['circle','Daire'],['cizgi','Çizgi'],['ucgen','Üçgen'],['yildiz','Yıldız'],['eskenar','Eşkenar dörtgen'],['frame','Çerçeve']].map(a=>'<button data-sh="'+a[0]+'"><i class="s-'+a[0]+'"></i><span>'+a[1]+'</span></button>').join('')+'</div>'; }
+      else if(S.tab==='ogeler'){ p.innerHTML='<h3>Öğeler</h3><div class="tdOge">'+[['rect','Dikdörtgen'],['yuvar','Yuvarlatılmış'],['circle','Daire'],['cizgi','Çizgi'],['ucgen','Üçgen'],['yildiz','Yıldız'],['eskenar','Eşkenar dörtgen'],['frame','Çerçeve'],['qr','QR kod']].map(a=>'<button data-sh="'+a[0]+'"><i class="s-'+a[0]+'"></i><span>'+a[1]+'</span></button>').join('')+'</div>'; }
       else if(S.tab==='yazi'){ p.innerHTML='<h3>Yazı</h3><label for="tsKonu">Konu</label><select id="tsKonu"><option value="">Serbest metin yazacağım</option>'+days.map((d,k)=>'<option value="'+k+'">'+esc(d.ad)+'</option>').join('')+'</select>'+
         '<label for="tsB">'+(F().kart||F().belge==='cv'?'Ad soyad':'Başlık')+'</label><textarea id="tsB" rows="2" maxlength="140" placeholder="'+(F().kart||F().belge==='cv'?'Örn. Ayşe Yılmaz':'Örn. Yeni sezon başladı')+'">'+esc(f.baslik)+'</textarea><label for="tsA">'+(F().kart||F().belge==='cv'?'Unvan':'Alt yazı')+'</label><input id="tsA" maxlength="160" placeholder="'+(F().kart||F().belge==='cv'?'Örn. Satış müdürü':'Örn. Randevu için bize yazın')+'" value="'+esc(f.alt)+'">'+
-        '<div class="tdIki"><div><label for="tsF">Firma adı</label><input id="tsF" value="'+esc(f.firma)+'"></div><div><label for="tsT">İletişim</label>'+(F().kart||F().belge?'<textarea id="tsT" rows="3" placeholder="Telefon\nE-posta\nWeb adresi">'+esc(f.iletisim)+'</textarea>':'<input id="tsT" value="'+esc(f.iletisim)+'">')+'</div></div>'+
+        (F().kart?'<label for="tsS">Slogan</label><input id="tsS" maxlength="60" placeholder="Örn. Güvenle yolda" value="'+esc(f.slogan||'')+'">':'')+'<div class="tdIki"><div><label for="tsF">Firma adı</label><input id="tsF" value="'+esc(f.firma)+'"></div><div><label for="tsT">İletişim</label>'+(F().kart||F().belge?'<textarea id="tsT" rows="5" placeholder="Her satıra bir bilgi:\n0555 000 00 00\nad@firma.com\nwww.firma.com\nİstanbul, Türkiye">'+esc(f.iletisim)+'</textarea>':'<input id="tsT" value="'+esc(f.iletisim)+'">')+'</div></div>'+
         '<h3 style="margin-top:16px">Yazı stilleri</h3><div class="tdStil">'+[['b','Başlık ekle'],['a','Alt başlık ekle'],['g','Gölgeli başlık'],['n','Neon yazı'],['e','Etiket (büyük harf)'],['r','Kampanya etiketi'],['m','Metin paragrafı']].map(a=>'<button data-st="'+a[0]+'" class="st-'+a[0]+'">'+a[1]+'</button>').join('')+'</div>'; }
       else if(S.tab==='marka'){ p.innerHTML='<h3>Marka</h3><label>Logo</label><p class="small">'+(S.logo?'Logon yerleşti. Tuvalde sürükleyip yerini ve boyutunu değiştirebilirsin.':'Henüz logon yok. Yükleyince bu cihazda hatırlanır.')+'</p><label class="btn" style="display:inline-block;cursor:pointer">Logo yükle<input type="file" id="tsLogo" accept="image/*" hidden></label><div class="row" style="margin-top:10px"><button class="btn" id="tsLogoEkle">Tuvale logo ekle</button>'+(S.logo?'<button class="btn" id="tsLogoSil">Logoyu kaldır</button>':'')+'</div>'+
         '<label style="margin-top:18px">Marka renklerim</label><p class="muted small">Renge tıkla: seçili yazı ya da şekle uygulanır. Seçili öğe yoksa arka plan olur.</p><div class="tdRenkler">'+S.marka.map((r,k)=>'<button data-mr="'+k+'" title="'+r+'" style="background:'+r+'"></button>').join('')+'</div><div class="row" style="margin-top:10px"><input type="color" id="mrC" value="#2F5BD3" style="width:60px;height:38px;padding:2px"><button class="btn sm" id="mrEkle">Renk ekle</button>'+(S.marka.length?'<button class="btn sm" id="mrTemizle">Temizle</button>':'')+'</div>'; }
@@ -411,6 +484,7 @@
       let h='';
       if(i.t==='text'){ h+='<input id="oT" class="ozGen" value="'+esc(i.text)+'" aria-label="Yazı"><span class="ozG"><button data-s="-8" aria-label="Küçült">A−</button><input id="oS" type="number" min="16" max="400" value="'+i.size+'" aria-label="Boyut"><button data-s="8" aria-label="Büyüt">A+</button></span><input type="color" id="oC" value="'+i.color+'" aria-label="Renk"><select id="oF" aria-label="Yazı tipi" class="ozSel">'+FONTLAR.map(f=>'<option value="'+f[0]+'"'+((i.font||'')===f[0]?' selected':'')+'>'+f[1]+'</option>').join('')+'</select><span class="ozG"><button data-k="b" class="'+(i.weight>=800?'on':'')+'"><b>B</b></button><button data-al="left" class="'+(i.align==='left'?'on':'')+'">Sol</button><button data-al="center" class="'+(i.align==='center'?'on':'')+'">Orta</button><button data-al="right" class="'+(i.align==='right'?'on':'')+'">Sağ</button></span>'; }
       else if(i.t==='shape'){ h+='<input type="color" id="oC" value="'+i.color+'" aria-label="Renk"><label class="ozL">Saydamlık <input type="range" id="oA" min="10" max="100" value="'+Math.round((i.alpha==null?1:i.alpha)*100)+'"></label>'; }
+      else if(i.t==='qr'){ h+='<input id="oT" class="ozGen" value="'+esc(i.text)+'" aria-label="QR bağlantısı" placeholder="https://..."><input type="color" id="oC" value="'+i.color+'" aria-label="QR rengi"><label class="ozL">Boyut <input type="range" id="oB" min="80" max="600" value="'+Math.round(i.w)+'"></label>'; }
       else{ h+='<label class="ozL">Boyut <input type="range" id="oB" min="60" max="1400" value="'+Math.round(i.w)+'"></label>'+(i.t==='image'?'<label class="ozL">Köşe <input type="range" id="oR" min="0" max="100" value="'+Math.round((i.rad||0)*100)+'"></label>':''); }
       h+='<span class="ozG"><span class="ozE">Gölge</span>'+sg('yok','Yok')+sg('alt','Alt')+sg('ust','Üst')+sg('cevre','Çevre')+'</span>'+(i.shadow&&i.shadow!=='yok'?'<label class="ozL">Güç <input type="range" id="oG" min="0" max="100" value="'+i.gp+'"></label><input type="color" id="oGc" value="'+(i.sc||'#000000')+'" aria-label="Gölge rengi">':'');
       h+='<span class="ozG"><button data-a="on">Öne al</button><button data-a="arka">Arkaya</button><button data-a="ort">Ortala</button><button data-a="kop">Kopyala</button><button data-a="sil" class="bad">Sil</button></span>';
@@ -421,10 +495,10 @@
     function editor(keep){
       S.started=true; S.th=S.th||0;
       root.innerHTML='<div class="td"><div class="tdTop"><button class="btn sm" id="tdYeni">← Boyutlar</button><select id="tdFmt" aria-label="Boyut">'+Object.keys(FORMATS).map(k=>'<option value="'+k+'"'+(k===S.fmt?' selected':'')+'>'+FORMATS[k].ad+'</option>').join('')+'</select><input id="tdAd" placeholder="Tasarım adı" maxlength="60" value="'+esc(S.ad)+'" aria-label="Tasarım adı"><b id="tdBoyut" hidden>'+F().ad+'</b><span class="sp"></span><button class="btn sm" id="tsGeri">Geri al</button><button class="btn sm" id="tsFark">Farklı tasarım ver</button><button class="btn sm" id="tdKaydet">Kaydet</button><button class="btn sm pri" id="tsInd">PNG indir</button><button class="btn sm dark" id="tsGon">AI Pro\'ya gönder</button></div>'+
-      '<div class="tdBody"><nav class="tdRail" id="tdRail">'+RAIL.map(r=>'<button data-k="'+r[0]+'" aria-label="'+r[1]+'">'+ic(r[0])+'<span>'+r[1]+'</span></button>').join('')+'</nav><section class="tdPanel" id="tdPanel"></section><section class="tdSahne" id="tdSahne"><div class="tdOz" id="tdOz"></div><div class="tdTuval"><canvas id="tdC"></canvas></div></section></div></div>';
+      '<div class="tdBody"><nav class="tdRail" id="tdRail">'+RAIL.map(r=>'<button data-k="'+r[0]+'" aria-label="'+r[1]+'">'+ic(r[0])+'<span>'+r[1]+'</span></button>').join('')+'</nav><section class="tdPanel" id="tdPanel"></section><section class="tdSahne" id="tdSahne"><div class="tdOz" id="tdOz"></div><div class="tdSeg" id="tdSide" hidden></div><div class="tdTuval"><canvas id="tdC"></canvas></div></section></div></div>';
       cv=$('#tdC'); c=cv.getContext('2d'); baglaTuval();
       if(!keep){ S.items=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(S.items,F().w); } S.sel=null; S.hist=[]; S.tab='sablon';
-      boyutla(); panel(); oz(); ciz();
+      boyutla(); panel(); sideUi(); oz(); ciz();
       yenile=()=>{ oz(); ciz(); }; FONTYUK.then(()=>{ if(root.isConnected&&S.started) yenile(); });
     }
 
@@ -440,6 +514,7 @@
       if(b.id==='mrTemizle'){ S.marka=[]; try{ localStorage.removeItem('aipro_marka'); }catch(_){} panel(); return; }
       if(b.id==='tdYeni'){ baslangic(); cv=null; c=null; return; }
       if(b.closest('#tdRail')){ S.tab=b.dataset.k; if(S.tab==='proje'&&S.projeler===null){ panel(); S.projeler=await DB.all(); } panel(); boyutla(); if(S.tab==='foto'&&S.lib===null){ S.lib=[]; try{ S.lib=(ctx.kutuphane?await ctx.kutuphane():[])||[]; }catch(_){ S.lib=[]; } if(S.tab==='foto') panel(); } return; }
+      if(b.dataset.sd){ yuz(b.dataset.sd); return; }
       if(b.dataset.li!=null){ uygula(+b.dataset.li); return; }
       if(b.dataset.th2!=null){ snapshot(); const eski=Th(); S.th=+b.dataset.th2; S.bg.renk=null; renkGecis(eski,Th()); panel(); ciz(); return; }
       if(b.dataset.fm){ S.fotoMod=b.dataset.fm; panel(); return; }
@@ -447,7 +522,7 @@
       if(b.dataset.fk!=null){ const x=fotoKaynak()[+b.dataset.fk]; if(x){ const im=await loadImg(x.url); if(!im) return alert('Fotoğraf açılamadı'); fotoUygula(im,S.fotoMod); } return; }
       if(b.dataset.uk!=null){ fotoUygula(S.ups[+b.dataset.uk].im,S.fotoMod); return; }
       if(b.dataset.sh){ const k=b.dataset.sh, W=F().w,H=F().h, a=Th().ac; let n;
-        if(k==='rect') n=Rc(W*.3,H*.4,W*.4,H*.2,a); else if(k==='yuvar') n=Rc(W*.3,H*.4,W*.4,H*.16,a,{radius:60}); else if(k==='circle') n=Ci(W/2,H/2,W*.4,a); else if(k==='cizgi') n=Rc(W*.2,H*.5,W*.6,10,a); else if(k==='frame') n=mk({t:'shape',kind:'frame',x:W/2,y:H/2,w:W*.7,h:H*.6,color:a,lw:10});
+        if(k==='qr') n=mk({t:'qr',text:webOf(S.fld),auto:true,x:W/2,y:H/2,w:Math.round(Math.min(W,H)*.34),h:Math.round(Math.min(W,H)*.34),color:'#111111',bg:'#FFFFFF'}); else if(k==='rect') n=Rc(W*.3,H*.4,W*.4,H*.2,a); else if(k==='yuvar') n=Rc(W*.3,H*.4,W*.4,H*.16,a,{radius:60}); else if(k==='circle') n=Ci(W/2,H/2,W*.4,a); else if(k==='cizgi') n=Rc(W*.2,H*.5,W*.6,10,a); else if(k==='frame') n=mk({t:'shape',kind:'frame',x:W/2,y:H/2,w:W*.7,h:H*.6,color:a,lw:10});
         else n=Po(W/2,H/2,W*.3,W*.3,k==='ucgen'?POLY.ucgen:k==='yildiz'?POLY.yildiz:POLY.eskenar,a);
         ekle(n); return; }
       if(b.dataset.st){ const k=b.dataset.st, W=F().w,H=F().h, t=Th(), fg=ThE().fg; let n;
@@ -463,7 +538,12 @@
       if(b.id==='tsAyna'){ uygula(S.li,!S.flip); return; }
       if(b.id==='tsFark'){ const NL=lays(F()).length; let li=Math.floor(Math.random()*NL); if(li===S.li) li=(li+1)%NL; let th=Math.floor(Math.random()*THEMES.length); if(th===S.th) th=(th+1)%THEMES.length; snapshot(); S.th=th; S.bg.renk=null; S.hist.pop(); uygula(li,Math.random()<.5); return; }
       if(b.id==='tsGeri'){ geri(); return; }
-      if(b.id==='tsInd'){ const o=document.createElement('canvas'); o.width=F().w; o.height=F().h; const sel=S.sel; S.sel=null; draw(o.getContext('2d'),F().w,F().h,1,false); S.sel=sel; o.toBlob(bl=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='ai-pro-tasarim.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); },'image/png'); return; }
+      if(b.id==='tsInd'){ const f=F(), sel=S.sel; S.sel=null;
+        const foto=items=>new Promise(res=>{ const o=document.createElement('canvas'); o.width=f.w; o.height=f.h; const keep=S.items; S.items=items; draw(o.getContext('2d'),f.w,f.h,1,false); S.items=keep; o.toBlob(res,'image/png'); });
+        const indir=(bl,ad)=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
+        if(f.kart){ if(!S.other){ KSIDE=S.side==='on'?'arka':'on'; S.other=build(S.li,ThE(),f,S.fld); KSIDE=S.side; } const on=S.side==='on'?S.items:S.other, ar=S.side==='on'?S.other:S.items; indir(await foto(on),'kartvizit-on-yuz.png'); await new Promise(r=>setTimeout(r,600)); indir(await foto(ar),'kartvizit-arka-yuz.png'); }
+        else indir(await foto(S.items),'ai-pro-tasarim.png');
+        S.sel=sel; ciz(); return; }
       if(b.id==='tsGon'){ ctx.talepAc&&ctx.talepAc({baslik:'Tasarım talebi',ipucu:'Ne tasarlansın? Ekibe not bırak.',ozet:'Konu/başlık: '+(S.fld.baslik||'-')+'\nAlt yazı: '+(S.fld.alt||'-')+'\nBoyut: '+F().ad+'\nRenk: '+Th().ad}); return; }
       const i=cur(), a=b.dataset.a;
       if(a&&i){ snapshot(); if(a==='sil'){ S.items=S.items.filter(x=>x.id!==i.id); S.sel=null; } else if(a==='on'){ S.items=S.items.filter(x=>x.id!==i.id).concat(i); } else if(a==='arka'){ S.items=[i].concat(S.items.filter(x=>x.id!==i.id)); } else if(a==='ort'){ i.x=F().w/2; } else if(a==='kop'){ const n=Object.assign({},i,{id:UID++,x:i.x+40,y:i.y+40}); if(n.role) n.role=null; S.items.push(n); S.sel=n.id; } oz(); ciz(); return; }
@@ -481,11 +561,11 @@
       if(t.id==='tdAd'){ S.ad=t.value; return; }
       if(t.id==='fAra'){ S.ara=t.value; clearTimeout(S._ft); S._ft=setTimeout(()=>{ const g=$('#fG'); if(g){ const L=fotoKaynak(); g.innerHTML=L.length?L.map((x,k)=>'<button data-fk="'+k+'" title="'+esc(x.etiket||x.ad)+'"><img src="'+esc(x.thumb)+'" alt="" loading="lazy"></button>').join(''):'<p class="muted small" style="grid-column:1/-1">Sonuç yok.</p>'; } },150); return; }
       if(t.id==='tsKonu'){ const d=days[+t.value]; if(d){ S.fld.baslik=headline(d); S.ara=d.ad.replace(/ Günü| Bayramı| Haftası/g,'').trim(); $('#tsB').value=S.fld.baslik; alanGuncelle(); ciz(); } return; }
-      if(['tsB','tsA','tsF','tsT'].includes(t.id)){ S.fld[{tsB:'baslik',tsA:'alt',tsF:'firma',tsT:'iletisim'}[t.id]]=t.value; alanGuncelle(); ciz(); return; }
+      if(['tsB','tsA','tsF','tsT','tsS'].includes(t.id)){ S.fld[{tsB:'baslik',tsA:'alt',tsF:'firma',tsT:'iletisim',tsS:'slogan'}[t.id]]=t.value; alanGuncelle(); ciz(); return; }
       if(t.id==='tsDim'){ S.bg.dim=t.value/100; ciz(); return; }
       if(t.id==='bR'){ S.bg.renk=t.value; ciz(); return; }
       if(!i) return;
-      if(t.id==='oT'){ i.text=t.value; if(i.role==='baslik') S.fld.baslik=t.value; ciz(); }
+      if(t.id==='oT'){ i.text=t.value; i.auto=false; if(i.role==='baslik') S.fld.baslik=t.value; else if(i.role==='alt') S.fld.alt=t.value; else if(i.role==='firma') S.fld.firma=t.value; else if(i.role==='slogan') S.fld.slogan=t.value; ciz(); }
       else if(t.id==='oS'){ const v=+t.value; if(v>=16&&v<=400){ i.size=v; ciz(); } }
       else if(t.id==='oC'){ i.color=t.value; ciz(); } else if(t.id==='oF'){ i.font=t.value||null; ciz(); }
       else if(t.id==='oA'){ i.alpha=t.value/100; ciz(); }
