@@ -399,3 +399,5 @@ body.koyu .tdTh.on{border-color:#FF5A36}
 .mgHide{display:block}
 body.koyu .anaK>.mgW{margin:-10px 0 14px;border-bottom:1px solid #26272D}
 @media(max-width:860px){.mgW,.mgHide{display:none!important}.anaAra select{}}
+.anaSira{scrollbar-color:#3A3C45 transparent}
+.anaSira::-webkit-scrollbar{height:8px}.anaSira::-webkit-scrollbar-thumb{background:#3A3C45;border-radius:8px}.anaSira::-webkit-scrollbar-track{background:transparent}
