@@ -26,7 +26,7 @@
       +D.map((m,i)=>m.cols?'<div class="mgP" data-p="'+i+'" hidden><div class="mgC">'+m.cols.map(c=>'<div class="mgK"><h4>'+esc(c.h)+'</h4>'+c.a.map(a=>'<button data-t="'+a[1]+'" data-a="'+esc(a[2])+'">'+esc(a[0])+'</button>').join('')+'</div>').join('')+(m.promo?'<button class="mgR" data-t="'+m.promo.a[0]+'" data-a="'+esc(m.promo.a[1])+'"><img src="'+m.promo.img+'" alt="" loading="lazy"><b>'+esc(m.promo.b)+'</b><small>'+esc(m.promo.s)+'</small></button>':'')+'</div></div>':'').join('');
     const kapat=()=>{ acik=-1; el.querySelectorAll('.mgP').forEach(p=>p.hidden=true); el.querySelectorAll('.mgI').forEach(b=>b.classList.remove('on')); };
     const ac=i=>{ kapat(); const p=el.querySelector('[data-p="'+i+'"]'); if(!p) return; acik=i; p.hidden=false; el.querySelector('[data-m="'+i+'"]').classList.add('on'); };
-    el.querySelectorAll('.mgI').forEach(b=>{ const i=+b.dataset.m; b.onmouseenter=()=>{ if(window.matchMedia('(hover:hover)').matches) ac(i); }; b.onclick=()=>{ const m=D[i]; if(m.go){ kapat(); onAct(m.go[0],m.go[1]); } else if(acik===i) kapat(); else ac(i); }; });
+    el.querySelectorAll('.mgI').forEach(b=>{ const i=+b.dataset.m; b.onmousemove=e=>{ if((e.movementX||e.movementY)&&acik!==i&&window.matchMedia('(hover:hover)').matches) ac(i); }; b.onclick=()=>{ const m=D[i]; if(m.go){ kapat(); onAct(m.go[0],m.go[1]); } else if(acik===i) kapat(); else ac(i); }; });
     el.onmouseleave=kapat;
     el.onclick=e=>{ const b=e.target.closest('[data-t]'); if(b){ kapat(); onAct(b.dataset.t,b.dataset.a); } };
     document.addEventListener('keydown',e=>{ if(e.key==='Escape') kapat(); });
