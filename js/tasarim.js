@@ -18,7 +18,8 @@
     sertifika:{ad:'Sertifika A4 yatay',w:1754,h:1240,not:'Baskı için',kat:1},
     kartpostal:{ad:'Kartpostal',w:1480,h:1050,not:'A6 yatay',kat:1},
     poster:{ad:'Poster 50 × 70 cm',w:1500,h:2100,not:'Baskı için',kat:1},
-    kartvizit:{ad:'Kartvizit',w:1063,h:638,not:'9 × 5,4 cm · ön ve arka yüz',kat:2,kart:true},
+    kartvizit:{ad:'Kartvizit',w:1063,h:638,not:'9 × 5,4 cm · ön ve arka yüz',kat:2,kart:true,cift:true},
+    brosur:{ad:'Broşür (3 katlı)',w:1980,h:1400,not:'A4 yatay · dış ve iç yüz',kat:1,brosur:true,cift:true},
     logo:{ad:'Logo alanı',w:1000,h:1000,not:'Kare',kat:2},
     menu:{ad:'Menü / fiyat listesi',w:1240,h:1754,not:'A4 dikey',kat:2},
     etiket:{ad:'Etiket / rozet',w:800,h:800,not:'Kare',kat:2},
@@ -52,11 +53,16 @@
     {ad:'Bordo ve pudra',bg:'#5A1426',bg2:'#470F1E',fg:'#F9E7E4',ac:'#E8A9A0',acfg:'#470F1E'},
     {ad:'Turkuaz',bg:'#0F8B8D',bg2:'#0B6E70',fg:'#FFFFFF',ac:'#FFE08A',acfg:'#0B3C3D'},
     {ad:'Neon',bg:'#0A0A14',bg2:'#161628',fg:'#FFFFFF',ac:'#39FF88',acfg:'#0A0A14'},
-    {ad:'Şeftali',bg:'#FFE5D4',bg2:'#FFD2B8',fg:'#5A2A14',ac:'#F2724B',acfg:'#FFFFFF'}
+    {ad:'Şeftali',bg:'#FFE5D4',bg2:'#FFD2B8',fg:'#5A2A14',ac:'#F2724B',acfg:'#FFFFFF'},
+    {ad:'Beyaz ve sarı',bg:'#FFFFFF',bg2:'#F3F3F3',fg:'#2E2E2E',ac:'#F5C400',acfg:'#2E2E2E'},
+    {ad:'Beyaz ve kırmızı',bg:'#FFFFFF',bg2:'#F3F3F3',fg:'#2E2E2E',ac:'#D8182E',acfg:'#FFFFFF'},
+    {ad:'Beyaz ve turkuaz',bg:'#FFFFFF',bg2:'#F3F3F3',fg:'#2E2E2E',ac:'#2BB3B8',acfg:'#FFFFFF'},
+    {ad:'Beyaz ve yeşil',bg:'#FFFFFF',bg2:'#F3F3F3',fg:'#2E2E2E',ac:'#2E9E5B',acfg:'#FFFFFF'},
+    {ad:'Beyaz ve turuncu',bg:'#FFFFFF',bg2:'#F3F3F3',fg:'#2E2E2E',ac:'#F08A1C',acfg:'#FFFFFF'}
   ];
   const LAYOUTS=['Merkez','Sol blok','Çerçeve','Alt panel','Daire','Şerit','Üst bant','Köşe kart','Gölgeli','Rozet','Çapraz','İki renk','Kart','Çizgi','Neon','Çift şerit','Zarif','Büyük yazı','El yazısı','Dergi','Minimal','Poster','Hap etiket','İki sütun','Kutulu','Alıntı','Üst başlık','Çapraz şerit'];
   const ANT=['Üst başlıklı','Yan şeritli','Alt iletişimli'], CV=['Üst bantlı','Yan sütunlu'], FAT=['Klasik','Modern'];
-  const lays=f=>f.kart?CARD:f.belge==='antetli'?ANT:f.belge==='cv'?CV:f.belge==='fatura'?FAT:LAYOUTS;
+  const lays=f=>f.brosur?BRO:f.kart?CARD:f.belge==='antetli'?ANT:f.belge==='cv'?CV:f.belge==='fatura'?FAT:LAYOUTS;
   const FONTLAR=[['','Montserrat'],['Poppins','Poppins'],['Playfair Display','Playfair Display'],['Bebas Neue','Bebas Neue'],['Oswald','Oswald'],['Abril Fatface','Abril Fatface'],['Archivo Black','Archivo Black'],['Lora','Lora'],['Cormorant Garamond','Cormorant Garamond'],['Pacifico','Pacifico'],['Dancing Script','Dancing Script']];
   const FONTYUK=Promise.all(['500 40px Montserrat','700 40px Montserrat','800 40px Montserrat','500 40px Poppins','700 40px Poppins','800 40px Poppins','700 40px "Playfair Display"','900 40px "Playfair Display"','400 40px "Bebas Neue"','400 40px Pacifico','500 40px Oswald','700 40px Oswald','400 40px "Abril Fatface"','400 40px "Archivo Black"','500 40px Lora','700 40px Lora','600 40px "Cormorant Garamond"','700 40px "Cormorant Garamond"','700 40px "Dancing Script"'].map(f=>document.fonts?document.fonts.load(f).catch(()=>0):0));
   const MIRROR=[1,4,7,9,10];
@@ -108,7 +114,7 @@
   function Ci(cx,cy,d,color,o){ return mk(Object.assign({t:'shape',kind:'circle',x:cx,y:cy,w:d,h:d,color,alpha:1},o||{})); }
   function Po(cx,cy,w,h,pts,color,o){ return mk(Object.assign({t:'shape',kind:'poly',pts,x:cx,y:cy,w,h,color,alpha:1},o||{})); }
   function build(li,Th,F,fl){
-    if(F.kart) return cardBuild(li,Th,F,fl,KSIDE); if(F.belge) return belgeBuild(li,Th,F,fl);
+    if(F.brosur) return brosurBuild(li,Th,F,fl,KSIDE); if(F.kart) return cardBuild(li,Th,F,fl,KSIDE); if(F.belge) return belgeBuild(li,Th,F,fl);
     const W=F.w,H=F.h,it=[]; const hd=fl.baslik||'Başlığını yaz', sb=fl.alt||'', fm=fl.firma||'', tl=fl.iletisim||'';
     const foot=(x,y,col,al,w)=>{ if(fm) it.push(T('firma',fm,x,y,34,col,{align:al,w:w||800,weight:800})); if(tl) it.push(T('tel',tl,x,y+(fm?46:0),30,col,{align:al,w:w||800,weight:600})); };
     const logo=(x,y,w)=>it.push(mk({t:'logo',x,y,w}));
@@ -218,8 +224,8 @@
 
   /* ---- kartvizit: ön + arka yüzlü, küçük puntolu şablonlar ---- */
   let KSIDE='on';
-  const CARD=['Çift şerit','Çapraz bölme','Monogram','Bordo hukuk','Zümrüt sade','Kum minimal','Çatı emlak','QR\'lı sade','Kalın yazı','El yazısı güzellik','Dalgalı daire','Sağlık artısı','Altın halka','Köşegen modern','Pastel kart','Neon teknoloji'];
-  const CARDTH=[1,13,2,14,4,11,1,12,6,17,15,10,2,7,5,8];
+  const CARD=['Şerit sarı','Şerit kırmızı','Şerit turkuaz','Şerit lacivert','Şerit yeşil','Şerit turuncu','Çapraz bölme','Monogram','Bordo hukuk','Zümrüt sade','Kum minimal','Çatı emlak','QR\'lı sade','Kalın yazı','El yazısı güzellik','Dalgalı daire','Sağlık artısı','Altın halka','Köşegen modern','Pastel kart','Neon teknoloji'];
+  const CARDTH=[18,19,20,1,21,22,13,2,14,4,11,1,12,6,17,15,10,2,7,5,8];
   const GLIF={
     tel:['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'],
     mail:['M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z','M22 6l-10 7L2 6'],
@@ -233,6 +239,7 @@
   const QRC={};
   function qrOf(text){ if(QRC[text]) return QRC[text]; let q=null; try{ if(typeof qrcode==='function'){ q=qrcode(0,'M'); q.addData(text||'https://'); q.make(); } }catch(_){ q=null; } if(Object.keys(QRC).length>40) for(const k in QRC) delete QRC[k]; return (QRC[text]=q); }
   function cardBuild(li,Th,F,fl,side){
+    if(li<6) li=0; else li-=5;
     const W=F.w,H=F.h,it=[],arka=side==='arka';
     const nm=fl.baslik||'Ad Soyad', un=fl.alt||'Unvan', fm=fl.firma||'Firma Adı', sl=fl.slogan||'Sloganınız burada';
     const L=kLines(fl), ilk=nm.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
@@ -250,10 +257,13 @@
     const qr=(x,y,d,col,bg)=>it.push(mk({t:'qr',text:webOf(fl),auto:true,x,y,w:d,h:d,color:col,bg}));
     const full=col=>it.push(Rc(0,0,W,H,col));
     const bf=Th.bg2;
-    if(li===0){ /* Çift şerit */
-      if(!arka){ logo(W*.17,H*.2,170); slg(50,H*.38,360,20,Th.ac,'left',{weight:700}); name(W-60,H*.15,W*.5,46,Th.fg,'right'); unv(W-60,H*.26,W*.5,26,Th.ac,'right'); it.push(Rc(W-60-190,H*.33,190,4,Th.ac)); sat(W*.3,H*.55,52,25,Th.fg,Th.ac,Th.acfg);
-        bar(0,H-72,W*.58,72,[[0,0],[1,0],[.93,1],[0,1]],Th.fg); bar(W*.553,H-72,W*.447,72,[[.0895,0],[1,0],[1,1],[0,1]],Th.ac); frm(50,H-36,W*.45,22,Th.bg,'left',{up:true,ls:4}); }
-      else{ it.push(Po(W-60,H/2,120,230,[[.5,0],[1,0],[1,1],[.5,1],[0,.5]],Th.ac)); logo(W*.45,H*.42,300); slg(W*.45,H*.74,W*.6,26,Th.fg,'center'); } }
+    if(li===0){ /* Şerit: logo+slogan solda, ad sağda, ortada ikonlu satırlar, altta çift eğik şerit */
+      if(!arka){ logo(W*.17,H*.17,190); tx('slogan',sl,W*.17,H*.34,W*.3,19,Th.fg,'center',{weight:500});
+        it.push(Rc(W*.40,H*.125,W*.13,3,Th.ac)); name(W-60,H*.13,W*.4,44,Th.fg,'right',{weight:800}); unv(W-60,H*.24,W*.4,24,Th.fg,'right');
+        tx('firma',fm,W*.5,H*.43,W*.8,20,Th.fg,'center',{weight:700});
+        const y0=H*.54, st=46; L.forEach((s0,k)=>{ const y=y0+k*st; tx('kl',s0,W*.5,y,W*.72,22,Th.fg,'center',{k,weight:500}); ikon(W*.9,y,34,Th.ac,Th.acfg,iconOf(s0),k,false); });
+        bar(0,H-56,W*.5,56,[[0,0],[1,0],[.93,1],[0,1]],Th.fg); bar(W*.465,H-56,W*.535,56,[[.075,0],[1,0],[1,1],[0,1]],Th.ac); }
+      else{ it.push(Po(W-55,H/2,110,230,[[.5,0],[1,0],[1,1],[.5,1],[0,.5]],Th.ac)); logo(W*.47,H*.42,330); tx('slogan',sl,W*.47,H*.7,W*.7,26,Th.fg,'center',{weight:500}); } }
     else if(li===1){ /* Çapraz bölme */
       if(!arka){ bar(0,0,W*.42,H,[[0,0],[1,0],[.68,1],[0,1]],Th.ac); logo(W*.15,H*.28,150); frm(W*.05,H*.6,W*.28,24,Th.acfg,'left',{up:true,ls:4}); slg(W*.05,H*.7,W*.26,18,Th.acfg,'left'); name(W*.47,H*.22,W*.5,50,Th.fg,'left'); unv(W*.47,H*.34,W*.5,26,Th.ac,'left'); sat(W*.47,H*.64,50,24,Th.fg,Th.ac,Th.acfg); }
       else{ bar(W*.78,0,W*.22,H,[[.5,0],[1,0],[.5,1],[0,1]],Th.ac); logo(W*.4,H*.42,290); slg(W*.4,H*.74,W*.6,26,Th.fg,'center'); } }
@@ -303,6 +313,68 @@
     return it;
   }
 
+  /* ---- broşür: 3 katlı, dış + iç yüz, fotoğraf yerli ---- */
+  const BRO=['Kurumsal dalga','Spa ve güzellik','Koyu ajans','Mavi kurumsal','Turuncu dinamik','Seyahat daireli','Pastel spa','Minimal siyah beyaz','Eğitim lacivert-sarı'];
+  const BROTH=[4,11,2,1,6,13,5,12,0];
+  const BROS=[
+    {hf:'Poppins',slot:'round',dec:'wave',on:[['lt','serv'],['dk','back'],['lt','cover']],in:[['dk','about'],['lt','gal'],['lt','contact']]},
+    {hf:'Playfair Display',slot:'round',dec:'none',on:[['mid','serv'],['mid','back'],['lt','cover']],in:[['mid','about'],['lt','price'],['mid','contact']]},
+    {hf:'Oswald',up:true,slot:'rect',dec:'diag',on:[['dk','serv'],['ac','back'],['dk','cover']],in:[['dk','about'],['lt','gal'],['dk','contact']]},
+    {hf:'Poppins',slot:'rect',dec:'wave',on:[['lt','serv'],['ac','back'],['ac','cover']],in:[['lt','about'],['lt','serv'],['dk','contact']]},
+    {hf:'Bebas Neue',up:true,slot:'round',dec:'diag',badge:true,big:1,on:[['lt','serv'],['dk','back'],['lt','cover']],in:[['ac','about'],['lt','gal'],['dk','contact']]},
+    {hf:'Poppins',slot:'circle',dec:'ring',on:[['lt','serv'],['ac','back'],['lt','cover']],in:[['mid','gal'],['lt','about'],['dk','contact']]},
+    {hf:'Playfair Display',slot:'circle',dec:'ring',badge:true,on:[['lt','serv'],['lt','back'],['lt','cover']],in:[['mid','about'],['lt','gal'],['mid','price']]},
+    {hf:'Playfair Display',slot:'rect',dec:'none',on:[['lt','serv'],['dk','back'],['lt','cover']],in:[['lt','about'],['mid','gal'],['lt','contact']]},
+    {hf:'Poppins',slot:'round',dec:'diag',up:false,on:[['dk','serv'],['ac','back'],['dk','cover']],in:[['lt','about'],['dk','price'],['lt','contact']]}
+  ];
+  function slotTasi(eski,yeni){ const im=eski.filter(x=>x.t==='slot'&&x.img).map(x=>x.img); let k=0; yeni.forEach(x=>{ if(x.t==='slot'&&k<im.length) x.img=im[k++]; }); }
+  function slotYol(c2,i){ const x=i.x-i.w/2,y=i.y-i.h/2,w=i.w,h=i.h; c2.beginPath(); if(i.kind==='circle'){ c2.ellipse(i.x,i.y,w/2,h/2,0,0,7); } else if(i.kind==='arch'){ c2.moveTo(x,y+h); c2.lineTo(x,y+w/2); c2.arc(x+w/2,y+w/2,w/2,Math.PI,0); c2.lineTo(x+w,y+h); c2.closePath(); } else rrect(c2,x,y,w,h,i.radius||0); }
+  function brosurBuild(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[],Sx=BROS[li]||BROS[0];
+    const nm=fl.baslik||'Broşür Başlığı', un=fl.alt||'Kısa açıklama cümlesi buraya', fm=fl.firma||'Firma Adı', sl=fl.slogan||'Sloganınız burada';
+    const L=kLines(fl), U=h=>h.toUpperCase();
+    const pool=[Th.bg,Th.bg2,Th.fg,Th.ac];
+    const dk=pool.reduce((a,b)=>lum(b)<lum(a)?b:a), lt=pool.reduce((a,b)=>lum(b)>lum(a)?b:a);
+    let ac=Th.ac; if(U(ac)===U(dk)) ac=(U(Th.bg)!==U(lt)?Th.bg:dk);
+    const mid=(U(Th.bg)!==U(lt)&&U(Th.bg)!==U(dk))?Th.bg:Th.bg2;
+    const tok=t=>({lt,dk,ac,mid})[t];
+    const tcol=c=>lum(c)<.55?lt:dk, acT=c=>Math.abs(lum(ac)-lum(c))<.28?tcol(c):ac;
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tx=(role,text,e,y,w,sz,col,al,o)=>it.push(T(role,text,ex(e,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+    const st=(text,e,y,w,sz,col,al,o)=>tx('sb',text,e,y,w,sz,col,al,Object.assign({weight:500},o||{}));
+    const logo=(x,y,w)=>it.push(mk({t:'logo',x,y,w}));
+    const bar=(x,y,w,h,pts,col,o)=>it.push(Po(x+w/2,y+h/2,w,h,pts,col,o));
+    const ikon=(cx,cy,d,col,fg,ic,k)=>it.push(mk({t:'shape',kind:'ikon',role:'ki',k,x:cx,y:cy,w:d,h:d,color:col,fg,ic,plain:false,alpha:1}));
+    const sat=(left,cy,step,sz,col,bcol,bfg,o)=>{ o=o||{}; const d=sz*1.6, y0=cy-(L.length-1)*step/2; L.forEach((s,k)=>{ const y=y0+k*step; ikon(left+d/2,y,d,bcol,bfg,iconOf(s),k); tx('kl',s,left+d+16,y,o.w||440,sz,col,'left',{k,weight:500}); }); };
+    const qr=(x,y,d,col,bg)=>it.push(mk({t:'qr',text:webOf(fl),auto:true,x,y,w:d,h:d,color:col,bg}));
+    const slot=(x,y,w,h,kind)=>it.push(mk({t:'slot',kind,x:x+w/2,y:y+h/2,w,h,color:ac,radius:kind==='round'?Math.min(w,h)*.1:0,img:null}));
+    const hf={font:Sx.hf}, up=!!Sx.up;
+    const hd=(text,x0,c)=>{ tx('sb',text,x0+60,130,540,Sx.big?72:56,tcol(c),'left',Object.assign({weight:800,up},hf)); it.push(Rc(x0+60,195,90,6,acT(c))); };
+    const sk=Sx.slot==='circle'?'round':Sx.slot;
+    const PAR='Yıllardır müşterilerimize güvenilir ve kaliteli hizmet sunuyoruz. Deneyimli ekibimizle ihtiyacınıza en uygun çözümü birlikte buluyoruz. Bu alana işletmenizi anlatan kısa bir metin yazabilirsiniz.';
+    const BL={
+      cover:(x0,c)=>{ const tc=tcol(c), cx=x0+330;
+        if(Sx.dec==='diag') bar(x0,0,300,300,[[0,0],[1,0],[0,1]],ac);
+        if(Sx.slot==='circle'){ if(Sx.dec==='ring') it.push(Ci(cx+70,400,500,ac)); slot(cx-230,170,460,460,'circle'); }
+        else if(Sx.slot==='arch') slot(x0+80,60,500,720,'arch'); else slot(x0+50,60,560,720,Sx.slot);
+        if(Sx.dec==='wave'&&Sx.slot!=='circle') it.push(Ci(cx,1010,640,c));
+        if(Sx.badge){ it.push(Ci(x0+535,690,190,ac)); st('%50',x0+535,672,170,64,tcol(ac),'center',{weight:800}); st('Fırsat',x0+535,732,170,24,tcol(ac),'center',{up:true,ls:3}); }
+        tx('baslik',nm,x0+60,900,540,Sx.big?104:76,tc,'left',Object.assign({weight:800,up},hf)); tx('alt',un,x0+60,1050,540,29,tc,'left',{weight:500});
+        it.push(Rc(x0+60,1130,110,7,acT(c))); tx('firma',fm,x0+60,1290,340,24,tc,'left',{up:true,ls:4,weight:800}); logo(x0+560,1290,120); },
+      back:(x0,c)=>{ const tc=tcol(c), cx=x0+330; logo(cx,360,280); tx('slogan',sl,cx,590,540,46,tc,'center',Object.assign({weight:700},hf)); it.push(Rc(cx-45,670,90,6,acT(c))); st('Bizi ziyaret edin, hizmetlerimizi birlikte keşfedelim.',cx,790,480,28,tc,'center'); qr(cx,1020,240,dk,lt); tx('firma',fm,cx,1250,540,26,tc,'center',{up:true,ls:5,weight:800}); },
+      serv:(x0,c)=>{ const tc=tcol(c); hd('Hizmetlerimiz',x0,c); const bc=acT(c), bt=bc===ac?tcol(ac):c;
+        for(let k=0;k<4;k++){ const y=360+k*250; it.push(Ci(x0+95,y,76,bc)); st(String(k+1),x0+95,y,76,36,bt,'center',{weight:800}); st('Hizmet başlığı '+(k+1),x0+155,y-22,450,34,tc,'left',{weight:700}); st('Hizmetinizi bir iki cümleyle burada anlatın.',x0+155,y+42,450,25,tc,'left'); } },
+      about:(x0,c)=>{ const tc=tcol(c); hd('Hakkımızda',x0,c); st(PAR,x0+60,420,540,28,tc,'left'); slot(x0+60,640,540,420,sk); st('“Kısa bir alıntı ya da slogan yazın.”',x0+60,1200,540,34,acT(c),'left',Object.assign({weight:700},hf)); },
+      price:(x0,c)=>{ const tc=tcol(c); hd('Fiyat listesi',x0,c);
+        for(let k=0;k<6;k++){ const y=330+k*140; st('Paket '+(k+1),x0+60,y,330,30,tc,'left',{weight:600}); st('₺ 000',x0+600,y,200,30,acT(c),'right',{weight:800}); it.push(Rc(x0+60,y+38,540,2,tc,{alpha:.25})); } },
+      contact:(x0,c)=>{ const tc=tcol(c), cx=x0+330, bc=acT(c); hd('İletişim',x0,c); qr(cx,440,260,dk,lt); st('Telefonunla tara',cx,610,400,22,tc,'center',{up:true,ls:3}); sat(x0+70,860,84,27,tc,bc,bc===ac?tcol(ac):c); tx('firma',fm,cx,1200,540,30,tc,'center',{up:true,ls:5,weight:800}); tx('slogan',sl,cx,1275,540,26,tc,'center',{weight:500}); },
+      gal:(x0,c)=>{ const tc=tcol(c); slot(x0+50,60,560,520,sk); slot(x0+50,610,270,340,sk); slot(x0+340,610,270,340,sk); st('Galeri başlığı',x0+60,1080,540,44,tc,'left',Object.assign({weight:800,up},hf)); st('Fotoğraflarınızı bu kutulara ekleyebilirsiniz.',x0+60,1190,540,27,tc,'left'); }
+    };
+    (side==='arka'?Sx.in:Sx.on).forEach((p,k)=>{ const x0=k*660, c=tok(p[0]); it.push(Rc(x0,0,660,H,c)); BL[p[1]](x0,c); });
+    it.push(Rc(659,0,2,H,'#000000',{alpha:.12})); it.push(Rc(1319,0,2,H,'#000000',{alpha:.12}));
+    return it;
+  }
+
   /* ---- belgeler: antetli kağıt, özgeçmiş, fatura ---- */
   function belgeBuild(li,Th,F,fl){
     const W=F.w,H=F.h,it=[]; const hd=fl.baslik||(F.belge==='fatura'?'FATURA':'Başlığını yaz'), sb=fl.alt||'', fm=fl.firma||'', tl=fl.iletisim||''; const u=W/1080;
@@ -336,8 +408,8 @@
     try{ S.marka=JSON.parse(localStorage.getItem('aipro_marka')||'[]')||[]; }catch(_){ S.marka=[]; }
     const F=()=>FORMATS[S.fmt], Th=()=>THEMES[S.th], ThE=()=>Object.assign({},THEMES[S.th],S.bg.foto?{fg:'#FFFFFF'}:{});
     const $=s=>root.querySelector(s);
-    const mir=li=>!F().kart&&!F().belge&&MIRROR.includes(li);
-    let cv=null,c=null,drag=null,yenile=()=>{};
+    const mir=li=>!F().cift&&!F().belge&&MIRROR.includes(li);
+    let cv=null,c=null,drag=null,yenile=()=>{}; S.demo=false;
 
     /* ---- Projelerim: cihazda (IndexedDB) saklanır ---- */
     const DBAD='aipro_td_'+(P.id||'x');
@@ -348,14 +420,14 @@
     function imgData(im,max){ const r=Math.min(1,max/Math.max(im.width,im.height)), o=document.createElement('canvas'); o.width=Math.max(1,Math.round(im.width*r)); o.height=Math.max(1,Math.round(im.height*r)); o.getContext('2d').drawImage(im,0,0,o.width,o.height); return /^data:image\/png|\.png(\?|$)/i.test(im.src||'')?o.toDataURL('image/png'):o.toDataURL('image/jpeg',.86); }
     async function kaydet(){
       const sel=S.sel; S.sel=null; const f=F(), tc=document.createElement('canvas'); tc.width=340; tc.height=Math.round(340*f.h/f.w); draw(tc.getContext('2d'),f.w,f.h,340/f.w,false); S.sel=sel;
-      const items=S.items.map(i=>{ const o=Object.assign({},i); if(i.t==='image'){ o.img=null; o.src=imgData(i.img,1200); } return o; });
+      const items=S.items.map(i=>{ const o=Object.assign({},i); if(i.t==='image'){ o.img=null; o.src=imgData(i.img,1200); } else if(i.t==='slot'){ o.img=null; if(i.img) o.src=imgData(i.img,1200); } return o; });
       const bg=Object.assign({},S.bg,{foto:null,fsrc:S.bg.foto?imgData(S.bg.foto,1400):null});
       if(!S.pid) S.pid='p'+Date.now(); if(!S.ad) S.ad=(S.fld.baslik||'Adsız tasarım').slice(0,40);
-      const rec={id:S.pid,ad:S.ad,fmt:S.fmt,th:S.th,li:S.li,flip:S.flip,fld:S.fld,side:S.side,other:S.other?S.other.filter(i=>i.t!=='image'):null,items,bg,thumb:tc.toDataURL('image/jpeg',.8),t:Date.now()};
+      const rec={id:S.pid,ad:S.ad,fmt:S.fmt,th:S.th,li:S.li,flip:S.flip,fld:S.fld,side:S.side,other:S.other?S.other.filter(i=>i.t!=='image').map(i=>i.t==='slot'?Object.assign({},i,{img:null}):i):null,items,bg,thumb:tc.toDataURL('image/jpeg',.8),t:Date.now()};
       try{ await DB.put(rec); S.projeler=null; const ad=$('#tdAd'); if(ad&&!ad.value) ad.value=S.ad; return true; }catch(_){ alert('Kaydedilemedi: tarayıcı depolamaya izin vermiyor.'); return false; } }
     async function projeAc(rec){
       S.fmt=rec.fmt; S.th=rec.th; S.li=rec.li; S.flip=rec.flip; S.fld=Object.assign({slogan:''},rec.fld); S.side=rec.side||'on'; KSIDE=S.side; S.other=rec.other||null; S.pid=rec.id; S.ad=rec.ad; S.bg=Object.assign({foto:null,dim:.35,renk:null},rec.bg); S.bg.foto=rec.bg.fsrc?await loadImg(rec.bg.fsrc):null; delete S.bg.fsrc;
-      S.items=[]; for(const i of rec.items){ const o=Object.assign({},i); if(o.t==='image'){ o.img=await loadImg(o.src); delete o.src; if(!o.img) continue; } S.items.push(o); UID=Math.max(UID,(o.id||0)+1); }
+      S.items=[]; for(const i of rec.items){ const o=Object.assign({},i); if(o.t==='image'){ o.img=await loadImg(o.src); delete o.src; if(!o.img) continue; } else if(o.t==='slot'){ o.img=o.src?await loadImg(o.src):null; delete o.src; } S.items.push(o); UID=Math.max(UID,(o.id||0)+1); }
       editor(true); }
 
     /* ---- başlangıç ekranı ---- */
@@ -363,15 +435,15 @@
       S.started=false; root.innerHTML='<div class="tdBas"><h1>Tasarım stüdyosu</h1><p class="muted">Ne tasarlayalım? Boyutu seç, şablonlar hazır gelir.</p><input id="tdAra" type="search" placeholder="Ara: gönderi, hikaye, kartvizit, afiş..." autocomplete="off"><div id="tdHizli"></div><div id="tdSon"></div><div id="tdK"></div></div>';
       const SAMPLE={baslik:'Başlığını yaz',alt:'Alt yazı',firma:P.firma_adi||'Firma adı',iletisim:''};
       const KARTT={kartvizit:1,antetli:1,cv:1,fatura:1};
-      const onTema=(k,n)=>k==='kartvizit'?CARDTH[0]:KARTT[k]?1:[0,2,7,16,5,17,3,15,1,14][n%10];
+      const onTema=(k,n)=>k==='kartvizit'?CARDTH[0]:k==='brosur'?BROTH[0]:KARTT[k]?1:[0,2,7,16,5,17,3,15,1,14][n%10];
       const boy=k=>{ const f=FORMATS[k], r=f.w/f.h; let h=150, w=Math.round(h*r); if(w>250){ w=250; h=Math.round(w/r); } return [w,h]; };
       const kart=(k,n)=>{ const f=FORMATS[k], [w,h]=boy(k); return '<button class="tdKart" data-f="'+k+'"><span class="tdOnizle"><canvas data-pv="'+k+'" data-n="'+n+'" width="'+w*2+'" height="'+h*2+'" style="width:'+w+'px;height:'+h+'px"></canvas></span><b>'+esc(f.ad)+'</b><small>'+f.w+' × '+f.h+' px · '+esc(f.not)+'</small></button>'; };
-      const pvCiz=()=>{ root.querySelectorAll('canvas[data-pv]').forEach(tc=>{ const k=tc.dataset.pv, n=+tc.dataset.n, f=FORMATS[k]; const sv={items:S.items,th:S.th,bg:S.bg,sel:S.sel,snap:S.snap,fmt:S.fmt}; try{ S.fmt=k; S.th=onTema(k,n); S.bg={foto:null,dim:.35,renk:null}; S.sel=null; S.snap=null; const fl=f.kart?{baslik:'Ad Soyad',alt:'Unvan',firma:SAMPLE.firma,iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com',slogan:'Sloganınız burada'}:f.belge==='cv'?{baslik:'Ad Soyad',alt:'Unvan',firma:'',iletisim:'0555 000 00 00 · ad@firma.com'}:SAMPLE; KSIDE='on'; S.items=build(0,THEMES[S.th],f,fl); tc.getContext('2d').clearRect(0,0,tc.width,tc.height); draw(tc.getContext('2d'),f.w,f.h,tc.width/f.w,false); }catch(_){} finally{ S.items=sv.items; S.th=sv.th; S.bg=sv.bg; S.sel=sv.sel; S.snap=sv.snap; S.fmt=sv.fmt; } }); };
+      const pvCiz=()=>{ root.querySelectorAll('canvas[data-pv]').forEach(tc=>{ const k=tc.dataset.pv, n=+tc.dataset.n, f=FORMATS[k]; const sv={items:S.items,th:S.th,bg:S.bg,sel:S.sel,snap:S.snap,fmt:S.fmt}; try{ S.fmt=k; S.th=onTema(k,n); S.bg={foto:null,dim:.35,renk:null}; S.sel=null; S.snap=null; const fl=f.brosur?{baslik:'Broşür Başlığı',alt:'Kısa açıklama cümlesi buraya',firma:SAMPLE.firma,iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com',slogan:'Sloganınız burada'}:f.kart?{baslik:'Ad Soyad',alt:'Unvan',firma:SAMPLE.firma,iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com',slogan:'Sloganınız burada'}:f.belge==='cv'?{baslik:'Ad Soyad',alt:'Unvan',firma:'',iletisim:'0555 000 00 00 · ad@firma.com'}:SAMPLE; KSIDE='on'; S.demo=true; S.items=build(0,THEMES[S.th],f,fl); tc.getContext('2d').clearRect(0,0,tc.width,tc.height); draw(tc.getContext('2d'),f.w,f.h,tc.width/f.w,false); }catch(_){} finally{ S.demo=false; S.items=sv.items; S.th=sv.th; S.bg=sv.bg; S.sel=sv.sel; S.snap=sv.snap; S.fmt=sv.fmt; } }); };
       const ciz2=q=>{ q=(q||'').toLowerCase(); let h='',n=0; KATS.forEach((kn,ki)=>{ const ks=Object.keys(FORMATS).filter(k=>FORMATS[k].kat===ki&&(!q||(FORMATS[k].ad+' '+FORMATS[k].not+' '+kn).toLowerCase().includes(q))); if(ks.length) h+='<h2 class="tdKat">'+kn+'</h2><div class="tdSiraW"><button class="tdOk l" data-sk="-1" aria-label="Sola kaydır">‹</button><div class="tdSira">'+ks.map(k=>kart(k,n++)).join('')+'</div><button class="tdOk r" data-sk="1" aria-label="Sağa kaydır">›</button></div>'; }); $('#tdK').innerHTML=h||'<p class="muted">Bulunamadı.</p>'; pvCiz(); };
-      $('#tdHizli').innerHTML='<div class="tdHiz">'+[['kartvizit','Kartvizit'],['post','Gönderi'],['hikaye','Hikaye'],['logo','Logo'],['sunum','Sunum'],['afis','Afiş'],['davet','Davetiye'],['flyer','El ilanı'],['cv','Özgeçmiş'],['kapak','YouTube kapağı']].map(a=>'<button data-f="'+a[0]+'"><i>'+esc(a[1].charAt(0))+'</i><span>'+esc(a[1])+'</span></button>').join('')+'</div>';
+      $('#tdHizli').innerHTML='<div class="tdHiz">'+[['kartvizit','Kartvizit'],['brosur','Broşür'],['post','Gönderi'],['hikaye','Hikaye'],['logo','Logo'],['sunum','Sunum'],['afis','Afiş'],['davet','Davetiye'],['flyer','El ilanı'],['cv','Özgeçmiş'],['kapak','YouTube kapağı']].map(a=>'<button data-f="'+a[0]+'"><i>'+esc(a[1].charAt(0))+'</i><span>'+esc(a[1])+'</span></button>').join('')+'</div>';
       ciz2(''); $('#tdAra').oninput=e=>ciz2(e.target.value);
       yenile=pvCiz; FONTYUK.then(()=>{ if(root.isConnected&&!S.started) pvCiz(); });
-      root.querySelector('.tdBas').onclick=e=>{ const sk=e.target.closest('[data-sk]'); if(sk){ const r=sk.parentNode.querySelector('.tdSira'); r.scrollBy({left:+sk.dataset.sk*r.clientWidth*.8,behavior:'smooth'}); return; } const b=e.target.closest('[data-f]'); if(b){ S.fmt=b.dataset.f; S.pid=null; S.ad=''; S.bg={foto:null,dim:.35,renk:null}; S.items=[]; S.li=0; S.flip=false; S.th=KARTT[S.fmt]?1:0; if(FORMATS[S.fmt].kart) S.th=CARDTH[0]; S.side='on'; KSIDE='on'; S.other=null; S.fld.slogan=''; S.fld.baslik=''; S.fld.alt=''; if(FORMATS[S.fmt].kart){ S.fld.baslik=S.fld.baslik||''; } editor(); } };
+      root.querySelector('.tdBas').onclick=e=>{ const sk=e.target.closest('[data-sk]'); if(sk){ const r=sk.parentNode.querySelector('.tdSira'); r.scrollBy({left:+sk.dataset.sk*r.clientWidth*.8,behavior:'smooth'}); return; } const b=e.target.closest('[data-f]'); if(b){ S.fmt=b.dataset.f; S.pid=null; S.ad=''; S.bg={foto:null,dim:.35,renk:null}; S.items=[]; S.li=0; S.flip=false; S.th=KARTT[S.fmt]?1:0; if(FORMATS[S.fmt].kart) S.th=CARDTH[0]; if(FORMATS[S.fmt].brosur) S.th=BROTH[0]; S.side='on'; KSIDE='on'; S.other=null; S.fld.slogan=''; S.fld.baslik=''; S.fld.alt=''; if(FORMATS[S.fmt].kart){ S.fld.baslik=S.fld.baslik||''; } editor(); } };
       DB.all().then(L=>{ const el=$('#tdSon'); if(!el||!L.length) return; el.innerHTML='<h2 class="tdKat">Son tasarımlarım</h2><div class="tdSiraW"><div class="tdSira">'+L.slice(0,10).map(r=>'<button class="tdKart" data-p="'+esc(r.id)+'"><span class="tdOnizle"><img src="'+r.thumb+'" alt=""></span><b>'+esc(r.ad)+'</b><small>'+esc((FORMATS[r.fmt]||{}).ad||'')+'</small></button>').join('')+'</div></div>'; el.onclick=e=>{ const b=e.target.closest('[data-p]'); if(b){ const r=L.find(x=>x.id===b.dataset.p); if(r) projeAc(r); } }; });
     }
 
@@ -400,11 +472,12 @@
           else if(i.kind==='ring'){ c2.lineWidth=i.lw||6; c2.beginPath(); c2.arc(i.x,i.y,i.w/2,0,7); c2.stroke(); }
           else if(i.kind==='ikon'){ const d=i.w; if(!i.plain){ c2.beginPath(); c2.arc(i.x,i.y,d/2,0,7); c2.fill(); } const g=(i.plain?1:.5)*d/24; c2.shadowColor='transparent'; c2.translate(i.x-12*g,i.y-12*g); c2.scale(g,g); c2.lineWidth=2.3; c2.lineCap='round'; c2.lineJoin='round'; c2.strokeStyle=i.plain?i.color:(i.fg||'#FFFFFF'); (GLIF[i.ic]||GLIF.pin).forEach(pp=>c2.stroke(new Path2D(pp))); }
           else{ rrect(c2,i.x-i.w/2,i.y-i.h/2,i.w,i.h,i.radius||0); c2.fill(); } }
+        else if(i.t==='slot'){ slotYol(c2,i); if(i.img){ c2.save(); c2.clip(); const im=i.img, r=Math.max(i.w/im.width,i.h/im.height), iw=im.width*r, ih=im.height*r; c2.drawImage(im,i.x-iw/2,i.y-ih/2,iw,ih); c2.restore(); } else{ c2.globalAlpha=.3; c2.fillStyle=i.color; c2.fill(); c2.globalAlpha=1; if(ui){ c2.setLineDash([14,10]); c2.lineWidth=4; c2.strokeStyle=i.color; c2.stroke(); c2.setLineDash([]); const q=Math.min(i.w,i.h)*.12; c2.beginPath(); c2.arc(i.x,i.y-q*.6,q*.6,0,7); c2.lineWidth=5; c2.stroke(); c2.fillStyle=i.color; c2.font=FONT(700,Math.max(24,Math.min(36,i.w*.08))); c2.textAlign='center'; c2.textBaseline='middle'; c2.fillText('Fotoğraf ekle',i.x,i.y+q*.9); } } }
         else if(i.t==='qr'){ gol(c2,i); const b=bbox(i), q=qrOf(i.text); c2.fillStyle=i.bg||'#FFFFFF'; rrect(c2,b.x,b.y,b.w,b.h,b.w*.06); c2.fill(); c2.shadowColor='transparent'; if(q){ const n=q.getModuleCount(), pad=b.w*.07, sz=(b.w-2*pad)/n; c2.fillStyle=i.color; for(let r=0;r<n;r++) for(let cc=0;cc<n;cc++) if(q.isDark(r,cc)) c2.fillRect(b.x+pad+cc*sz,b.y+pad+r*sz,sz+.6,sz+.6); } }
         else if(i.t==='text'){ const b=bbox(i); gol(c2,i); c2.fillStyle=i.color; c2.textBaseline='top'; setF(c2,i.weight,i.size,i.ls,i.font); c2.textAlign=i.align==='left'?'left':i.align==='right'?'right':'center';
           const tx=i.align==='left'?b.x:i.align==='right'?b.x+b.w:i.x; b.L.forEach((l,k)=>c2.fillText(l,tx,b.y+k*i.size*1.15+i.size*0.075)); }
         else if(i.t==='logo'||i.t==='image'){ const im=i.t==='logo'?S.logo:i.img; const b=bbox(i);
-          if(!im){ if(ui){ c2.setLineDash([14,10]); c2.lineWidth=4; c2.strokeStyle=koyu()?'#fff':'#0F1F4A'; c2.strokeRect(b.x,b.y,b.w,b.h); c2.setLineDash([]); c2.fillStyle=c2.strokeStyle; c2.font=FONT(700,28); c2.textAlign='center'; c2.textBaseline='middle'; c2.fillText('LOGO',i.x,i.y); } }
+          if(!im){ if(ui){ c2.setLineDash([14,10]); c2.lineWidth=4; c2.strokeStyle=koyu()?'#fff':'#0F1F4A'; c2.strokeRect(b.x,b.y,b.w,b.h); c2.setLineDash([]); c2.fillStyle=c2.strokeStyle; c2.font=FONT(700,28); c2.textAlign='center'; c2.textBaseline='middle'; c2.fillText('LOGO',i.x,i.y); } else if(S.demo){ const r=Math.min(b.h,b.w/2)*.42; c2.fillStyle=Th().ac; c2.beginPath(); c2.arc(i.x-b.w*.2,i.y,r,0,7); c2.fill(); c2.fillStyle=lum(Th().ac)<.55?'#FFFFFF':'#222222'; c2.font=FONT(800,r*1.1); c2.textAlign='center'; c2.textBaseline='middle'; c2.fillText('L',i.x-b.w*.2,i.y+r*.05); c2.fillStyle=Th().fg; c2.font=FONT(800,r*1.05); c2.textAlign='left'; c2.fillText('LOGO',i.x-b.w*.2+r*1.3,i.y+r*.05); } }
           else{ if(i.t==='logo'&&koyu()){ const p=b.h*0.18; c2.fillStyle='#fff'; rrect(c2,b.x-p,b.y-p,b.w+2*p,b.h+2*p,p*1.2); c2.fill(); }
             gol(c2,i); if(i.rad){ rrect(c2,b.x,b.y,b.w,b.h,i.rad*Math.min(b.w,b.h)/2); c2.save(); c2.clip(); c2.drawImage(im,b.x,b.y,b.w,b.h); c2.restore(); } else c2.drawImage(im,b.x,b.y,b.w,b.h); } }
         c2.restore(); });
@@ -415,17 +488,18 @@
     }
     function boyutla(){ if(!cv) return; const f=F(); if(cv.width!==f.w||cv.height!==f.h){ cv.width=f.w; cv.height=f.h; } const sah=$('#tdSahne'); const mob=innerWidth<=860; const ozH=(($('#tdOz')||{}).offsetHeight||0)+(($('#tdSide')||{}).offsetHeight||0); const maxH=mob?Math.max(240,innerHeight*.46-ozH):Math.max(300,innerHeight-150-ozH); const kw=Math.max(200,(sah?sah.clientWidth:600)-28); const wMax=Math.min(kw,maxH*f.w/f.h); cv.style.width=wMax+'px'; cv.style.height=(wMax*f.h/f.w)+'px'; ciz(); }
     function ciz(){ if(!c) return; draw(c,F().w,F().h,1,true); if(S.tab==='sablon') thumbCiz(); }
-    function thumbCiz(){ root.querySelectorAll('canvas[data-th]').forEach(tc=>{ const li=+tc.dataset.th, f=F(); const sv={items:S.items,sel:S.sel,snap:S.snap,th:S.th,bg:S.bg,side:KSIDE}; if(f.kart){ S.th=CARDTH[li]||0; S.bg={foto:null,dim:.35,renk:null}; KSIDE='on'; } S.items=build(li,ThE(),f,S.fld); if(S.flip&&mir(li)) mirror(S.items,f.w); S.sel=null; S.snap=null; const sc=tc.width/f.w; tc.height=Math.round(f.h*sc); const tx=tc.getContext('2d'); draw(tx,f.w,f.h,sc,false); S.items=sv.items; S.sel=sv.sel; S.snap=sv.snap; S.th=sv.th; S.bg=sv.bg; KSIDE=sv.side; }); }
+    function demoFld(){ const f=S.fld, n=(f.iletisim||'').split(/\n+/).filter(x=>x.trim()).length; return Object.assign({},f,{baslik:f.baslik||'Ad Soyad',alt:f.alt||'Unvan',firma:f.firma||'Firma Adı',slogan:f.slogan||'Sloganınız burada',iletisim:n>=3?f.iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com\nİstanbul, Türkiye'}); }
+    function thumbCiz(){ root.querySelectorAll('canvas[data-th]').forEach(tc=>{ const li=+tc.dataset.th, f=F(); const sv={items:S.items,sel:S.sel,snap:S.snap,th:S.th,bg:S.bg,side:KSIDE,demo:S.demo}; let fl=S.fld; if(f.cift){ S.th=(f.kart?CARDTH:BROTH)[li]||0; S.bg={foto:null,dim:.35,renk:null}; KSIDE=tc.dataset.side||'on'; S.demo=true; fl=demoFld(); } S.items=build(li,ThE(),f,fl); if(S.flip&&mir(li)) mirror(S.items,f.w); S.sel=null; S.snap=null; const sc=tc.width/f.w; tc.height=Math.round(f.h*sc); const tx=tc.getContext('2d'); draw(tx,f.w,f.h,sc,false); S.items=sv.items; S.sel=sv.sel; S.snap=sv.snap; S.th=sv.th; S.bg=sv.bg; KSIDE=sv.side; S.demo=sv.demo; }); }
     function snapshot(){ S.hist.push({items:S.items.map(i=>Object.assign({},i)),th:S.th,li:S.li,fmt:S.fmt,flip:S.flip,fld:Object.assign({},S.fld),bg:Object.assign({},S.bg),side:S.side,other:S.other?S.other.map(i=>Object.assign({},i)):null}); if(S.hist.length>50) S.hist.shift(); }
     function geri(){ const h=S.hist.pop(); if(!h) return; const fk=S.fmt!==h.fmt; S.items=h.items; S.th=h.th; S.li=h.li; S.fmt=h.fmt; S.flip=h.flip; S.fld=h.fld; S.bg=h.bg; S.side=h.side||'on'; S.other=h.other||null; KSIDE=S.side; sideUi(); S.sel=null; if(fk) $('#tdBoyut').textContent=F().ad; boyutla(); panel(); oz(); ciz(); }
-    function uygula(li,flip){ snapshot(); const keep=S.items.filter(i=>(i.t==='image')||(i.t==='text'&&!i.role)); S.li=li; if(flip!=null) S.flip=flip; S.other=null; S.side='on'; KSIDE='on'; if(F().kart){ S.th=CARDTH[li]||0; S.bg.renk=null; } sideUi(); const y=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(y,F().w); S.items=y.concat(keep); S.sel=null; if(S.tab==='sablon') panel(); oz(); ciz(); }
-    function sideUi(){ const e=$('#tdSide'); if(!e) return; if(!F().kart){ e.hidden=true; e.innerHTML=''; return; } e.hidden=false; e.innerHTML='<button data-sd="on" class="'+(S.side==='on'?'on':'')+'">Ön yüz</button><button data-sd="arka" class="'+(S.side==='arka'?'on':'')+'">Arka yüz</button>'; }
+    function uygula(li,flip){ snapshot(); const keep=S.items.filter(i=>(i.t==='image')||(i.t==='text'&&!i.role)); S.li=li; if(flip!=null) S.flip=flip; S.other=null; S.side='on'; KSIDE='on'; if(F().cift){ S.th=(F().kart?CARDTH:BROTH)[li]||0; S.bg.renk=null; } sideUi(); const y=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(y,F().w); slotTasi(S.items,y); S.items=y.concat(keep); S.sel=null; if(S.tab==='sablon') panel(); oz(); ciz(); }
+    function sideUi(){ const e=$('#tdSide'); if(!e) return; if(!F().cift){ e.hidden=true; e.innerHTML=''; return; } e.hidden=false; e.innerHTML='<button data-sd="on" class="'+(S.side==='on'?'on':'')+'">'+(F().brosur?'Dış yüz':'Ön yüz')+'</button><button data-sd="arka" class="'+(S.side==='arka'?'on':'')+'">'+(F().brosur?'İç yüz':'Arka yüz')+'</button>'; }
     function yuz(sd){ if(S.side===sd) return; const cur0=S.items; let o=S.other; if(!o){ KSIDE=sd; o=build(S.li,ThE(),F(),S.fld); } S.items=o; S.other=cur0; S.side=sd; KSIDE=sd; S.sel=null; sideUi(); oz(); ciz(); }
-    function yenidenKur(){ S.other=null; const keep=S.items.filter(x=>x.t==='image'||(x.t==='text'&&!x.role)); const y=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(y,F().w); S.items=y.concat(keep); }
-    function kartGuncelle(){ const L=kLines(S.fld); const bad=l=>{ const n=l.filter(x=>x.role==='kl').length; return n&&n!==L.length; }; if(bad(S.items)||(S.other&&bad(S.other))){ const o=S.other; yenidenKur(); return; }
+    function yenidenKur(){ S.other=null; const keep=S.items.filter(x=>x.t==='image'||(x.t==='text'&&!x.role)); const y=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(y,F().w); slotTasi(S.items,y); S.items=y.concat(keep); }
+    function kartGuncelle(){ const DN=F().brosur?['Broşür Başlığı','Kısa açıklama cümlesi buraya']:['Ad Soyad','Unvan']; const L=kLines(S.fld); const bad=l=>{ const n=l.filter(x=>x.role==='kl').length; return n&&n!==L.length; }; if(bad(S.items)||(S.other&&bad(S.other))){ const o=S.other; yenidenKur(); return; }
       const ilk=(S.fld.baslik||'Ad Soyad').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-      [S.items].concat(S.other?[S.other]:[]).forEach(l=>l.forEach(i=>{ if(i.t==='qr'){ if(i.auto) i.text=webOf(S.fld); } else if(i.role==='baslik') i.text=S.fld.baslik||'Ad Soyad'; else if(i.role==='alt') i.text=S.fld.alt||'Unvan'; else if(i.role==='firma') i.text=S.fld.firma||'Firma Adı'; else if(i.role==='slogan') i.text=S.fld.slogan||'Sloganınız burada'; else if(i.role==='ilk') i.text=ilk; else if(i.role==='kl'&&L[i.k]!=null) i.text=L[i.k]; else if(i.role==='ki'&&L[i.k]!=null) i.ic=iconOf(L[i.k]); })); }
-    function alanGuncelle(){ if(F().kart){ kartGuncelle(); return; } const gerek=r=>!S.items.some(x=>x.role===r); if((S.fld.alt&&gerek('alt'))||(S.fld.firma&&gerek('firma'))||(S.fld.iletisim&&gerek('tel'))){ yenidenKur(); return; } S.items.forEach(i=>{ if(i.role==='baslik') i.text=S.fld.baslik||'Başlığını yaz'; if(i.role==='alt') i.text=S.fld.alt; if(i.role==='firma') i.text=S.fld.firma; if(i.role==='tel') i.text=S.fld.iletisim; }); }
+      [S.items].concat(S.other?[S.other]:[]).forEach(l=>l.forEach(i=>{ if(i.t==='qr'){ if(i.auto) i.text=webOf(S.fld); } else if(i.role==='baslik') i.text=S.fld.baslik||DN[0]; else if(i.role==='alt') i.text=S.fld.alt||DN[1]; else if(i.role==='firma') i.text=S.fld.firma||'Firma Adı'; else if(i.role==='slogan') i.text=S.fld.slogan||'Sloganınız burada'; else if(i.role==='ilk') i.text=ilk; else if(i.role==='kl'&&L[i.k]!=null) i.text=L[i.k]; else if(i.role==='ki'&&L[i.k]!=null) i.ic=iconOf(L[i.k]); })); }
+    function alanGuncelle(){ if(F().cift){ kartGuncelle(); return; } const gerek=r=>!S.items.some(x=>x.role===r); if((S.fld.alt&&gerek('alt'))||(S.fld.firma&&gerek('firma'))||(S.fld.iletisim&&gerek('tel'))){ yenidenKur(); return; } S.items.forEach(i=>{ if(i.role==='baslik') i.text=S.fld.baslik||'Başlığını yaz'; if(i.role==='alt') i.text=S.fld.alt; if(i.role==='firma') i.text=S.fld.firma; if(i.role==='tel') i.text=S.fld.iletisim; }); }
     function renkGecis(eski,yeni){ const m={}; ['bg','bg2','fg','ac','acfg'].forEach(k=>{ if(S.bg.foto&&k==='fg') return; m[eski[k].toUpperCase()]=yeni[k]; }); S.items.forEach(i=>{ if(i.color){ const k=i.color.toUpperCase(); if(m[k]) i.color=m[k]; } ['sc','fg','bg'].forEach(q=>{ if(typeof i[q]==='string'&&i[q][0]==='#'){ const k=i[q].toUpperCase(); if(m[k]) i[q]=m[k]; } }); }); }
     function yaziRengi(){ const fg=S.bg.foto?'#FFFFFF':Th().fg, eski=S.bg.foto?Th().fg:'#FFFFFF'; if(eski.toUpperCase()===fg.toUpperCase()) return; S.items.forEach(i=>{ if(i.t==='text'&&i.role&&(i.color||'').toUpperCase()===eski.toUpperCase()) i.color=fg; }); }
 
@@ -459,11 +533,11 @@
     function panel(){
       root.querySelectorAll('#tdRail button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.tab));
       const p=$('#tdPanel'), f=S.fld;
-      if(S.tab==='sablon'){ p.innerHTML='<h3>Şablonlar</h3><div class="tdIzgara">'+lays(F()).map((n,k)=>'<button class="tdTh'+(k===S.li?' on':'')+'" data-li="'+k+'"><canvas data-th="'+k+'" width="140"></canvas><span>'+n+'</span></button>').join('')+'</div><p class="muted small">Şablona tıklayınca yazın ve logon otomatik yerleşir. Sonra istediğini sürükle.</p>'; thumbCiz(); }
+      if(S.tab==='sablon'){ p.innerHTML='<h3>Şablonlar</h3><div class="tdIzgara'+(F().cift?' tdB':'')+'">'+lays(F()).map((n,k)=>'<button class="tdTh'+(k===S.li?' on':'')+'" data-li="'+k+'">'+(F().cift?'<canvas data-th="'+k+'" data-side="on" width="560"></canvas><canvas data-th="'+k+'" data-side="arka" width="560"></canvas>':'<canvas data-th="'+k+'" width="140"></canvas>')+'<span>'+n+'</span></button>').join('')+'</div><p class="muted small">Şablona tıklayınca yazın ve logon otomatik yerleşir. Sonra istediğini sürükle.</p>'; thumbCiz(); }
       else if(S.tab==='ogeler'){ p.innerHTML='<h3>Öğeler</h3><div class="tdOge">'+[['rect','Dikdörtgen'],['yuvar','Yuvarlatılmış'],['circle','Daire'],['cizgi','Çizgi'],['ucgen','Üçgen'],['yildiz','Yıldız'],['eskenar','Eşkenar dörtgen'],['frame','Çerçeve'],['qr','QR kod']].map(a=>'<button data-sh="'+a[0]+'"><i class="s-'+a[0]+'"></i><span>'+a[1]+'</span></button>').join('')+'</div>'; }
       else if(S.tab==='yazi'){ p.innerHTML='<h3>Yazı</h3><label for="tsKonu">Konu</label><select id="tsKonu"><option value="">Serbest metin yazacağım</option>'+days.map((d,k)=>'<option value="'+k+'">'+esc(d.ad)+'</option>').join('')+'</select>'+
         '<label for="tsB">'+(F().kart||F().belge==='cv'?'Ad soyad':'Başlık')+'</label><textarea id="tsB" rows="2" maxlength="140" placeholder="'+(F().kart||F().belge==='cv'?'Örn. Ayşe Yılmaz':'Örn. Yeni sezon başladı')+'">'+esc(f.baslik)+'</textarea><label for="tsA">'+(F().kart||F().belge==='cv'?'Unvan':'Alt yazı')+'</label><input id="tsA" maxlength="160" placeholder="'+(F().kart||F().belge==='cv'?'Örn. Satış müdürü':'Örn. Randevu için bize yazın')+'" value="'+esc(f.alt)+'">'+
-        (F().kart?'<label for="tsS">Slogan</label><input id="tsS" maxlength="60" placeholder="Örn. Güvenle yolda" value="'+esc(f.slogan||'')+'">':'')+'<div class="tdIki"><div><label for="tsF">Firma adı</label><input id="tsF" value="'+esc(f.firma)+'"></div><div><label for="tsT">İletişim</label>'+(F().kart||F().belge?'<textarea id="tsT" rows="5" placeholder="Her satıra bir bilgi:\n0555 000 00 00\nad@firma.com\nwww.firma.com\nİstanbul, Türkiye">'+esc(f.iletisim)+'</textarea>':'<input id="tsT" value="'+esc(f.iletisim)+'">')+'</div></div>'+
+        (F().cift?'<label for="tsS">Slogan</label><input id="tsS" maxlength="60" placeholder="Örn. Güvenle yolda" value="'+esc(f.slogan||'')+'">':'')+'<div class="tdIki"><div><label for="tsF">Firma adı</label><input id="tsF" value="'+esc(f.firma)+'"></div><div><label for="tsT">İletişim</label>'+(F().cift||F().belge?'<textarea id="tsT" rows="5" placeholder="Her satıra bir bilgi:\n0555 000 00 00\nad@firma.com\nwww.firma.com\nİstanbul, Türkiye">'+esc(f.iletisim)+'</textarea>':'<input id="tsT" value="'+esc(f.iletisim)+'">')+'</div></div>'+
         '<h3 style="margin-top:16px">Yazı stilleri</h3><div class="tdStil">'+[['b','Başlık ekle'],['a','Alt başlık ekle'],['g','Gölgeli başlık'],['n','Neon yazı'],['e','Etiket (büyük harf)'],['r','Kampanya etiketi'],['m','Metin paragrafı']].map(a=>'<button data-st="'+a[0]+'" class="st-'+a[0]+'">'+a[1]+'</button>').join('')+'</div>'; }
       else if(S.tab==='marka'){ p.innerHTML='<h3>Marka</h3><label>Logo</label><p class="small">'+(S.logo?'Logon yerleşti. Tuvalde sürükleyip yerini ve boyutunu değiştirebilirsin.':'Henüz logon yok. Yükleyince bu cihazda hatırlanır.')+'</p><label class="btn" style="display:inline-block;cursor:pointer">Logo yükle<input type="file" id="tsLogo" accept="image/*" hidden></label><div class="row" style="margin-top:10px"><button class="btn" id="tsLogoEkle">Tuvale logo ekle</button>'+(S.logo?'<button class="btn" id="tsLogoSil">Logoyu kaldır</button>':'')+'</div>'+
         '<label style="margin-top:18px">Marka renklerim</label><p class="muted small">Renge tıkla: seçili yazı ya da şekle uygulanır. Seçili öğe yoksa arka plan olur.</p><div class="tdRenkler">'+S.marka.map((r,k)=>'<button data-mr="'+k+'" title="'+r+'" style="background:'+r+'"></button>').join('')+'</div><div class="row" style="margin-top:10px"><input type="color" id="mrC" value="#2F5BD3" style="width:60px;height:38px;padding:2px"><button class="btn sm" id="mrEkle">Renk ekle</button>'+(S.marka.length?'<button class="btn sm" id="mrTemizle">Temizle</button>':'')+'</div>'; }
@@ -484,6 +558,7 @@
       let h='';
       if(i.t==='text'){ h+='<input id="oT" class="ozGen" value="'+esc(i.text)+'" aria-label="Yazı"><span class="ozG"><button data-s="-8" aria-label="Küçült">A−</button><input id="oS" type="number" min="16" max="400" value="'+i.size+'" aria-label="Boyut"><button data-s="8" aria-label="Büyüt">A+</button></span><input type="color" id="oC" value="'+i.color+'" aria-label="Renk"><select id="oF" aria-label="Yazı tipi" class="ozSel">'+FONTLAR.map(f=>'<option value="'+f[0]+'"'+((i.font||'')===f[0]?' selected':'')+'>'+f[1]+'</option>').join('')+'</select><span class="ozG"><button data-k="b" class="'+(i.weight>=800?'on':'')+'"><b>B</b></button><button data-al="left" class="'+(i.align==='left'?'on':'')+'">Sol</button><button data-al="center" class="'+(i.align==='center'?'on':'')+'">Orta</button><button data-al="right" class="'+(i.align==='right'?'on':'')+'">Sağ</button></span>'; }
       else if(i.t==='shape'){ h+='<input type="color" id="oC" value="'+i.color+'" aria-label="Renk"><label class="ozL">Saydamlık <input type="range" id="oA" min="10" max="100" value="'+Math.round((i.alpha==null?1:i.alpha)*100)+'"></label>'; }
+      else if(i.t==='slot'){ h+='<label class="btn sm" style="cursor:pointer">Fotoğraf yükle<input type="file" id="oSlot" accept="image/*" hidden></label>'+(i.img?'<button class="btn sm" data-a="slotsil">Fotoğrafı kaldır</button>':'')+(i.kind==='round'||i.kind==='rect'?'<label class="ozL">Köşe <input type="range" id="oRd" min="0" max="100" value="'+Math.round((i.radius||0)/Math.min(i.w,i.h)*200)+'"></label>':'')+'<input type="color" id="oC" value="'+i.color+'" aria-label="Boş kutu rengi">'; }
       else if(i.t==='qr'){ h+='<input id="oT" class="ozGen" value="'+esc(i.text)+'" aria-label="QR bağlantısı" placeholder="https://..."><input type="color" id="oC" value="'+i.color+'" aria-label="QR rengi"><label class="ozL">Boyut <input type="range" id="oB" min="80" max="600" value="'+Math.round(i.w)+'"></label>'; }
       else{ h+='<label class="ozL">Boyut <input type="range" id="oB" min="60" max="1400" value="'+Math.round(i.w)+'"></label>'+(i.t==='image'?'<label class="ozL">Köşe <input type="range" id="oR" min="0" max="100" value="'+Math.round((i.rad||0)*100)+'"></label>':''); }
       h+='<span class="ozG"><span class="ozE">Gölge</span>'+sg('yok','Yok')+sg('alt','Alt')+sg('ust','Üst')+sg('cevre','Çevre')+'</span>'+(i.shadow&&i.shadow!=='yok'?'<label class="ozL">Güç <input type="range" id="oG" min="0" max="100" value="'+i.gp+'"></label><input type="color" id="oGc" value="'+(i.sc||'#000000')+'" aria-label="Gölge rengi">':'');
@@ -503,7 +578,7 @@
     }
 
     /* ---- olaylar ---- */
-    async function fotoUygula(im,mod){ if(!im) return; snapshot(); if(mod==='bg'){ S.bg.foto=im; yaziRengi(); } else{ const n=mk({t:'image',img:im,x:F().w/2,y:F().h/2,w:F().w*.6,rad:0}); S.items.push(n); S.sel=n.id; } panel(); oz(); ciz(); }
+    async function fotoUygula(im,mod){ if(!im) return; snapshot(); const sl=(cur()&&cur().t==='slot')?cur():(mod==='ekle'?S.items.find(x=>x.t==='slot'&&!x.img):null); if(sl){ sl.img=im; S.sel=sl.id; panel(); oz(); ciz(); return; } if(mod==='bg'){ S.bg.foto=im; yaziRengi(); } else{ const n=mk({t:'image',img:im,x:F().w/2,y:F().h/2,w:F().w*.6,rad:0}); S.items.push(n); S.sel=n.id; } panel(); oz(); ciz(); }
     function ekle(it){ snapshot(); S.items.push(it); S.sel=it.id; oz(); ciz(); }
     root.addEventListener('click',async e=>{ const b=e.target.closest('button'); if(!b||!S.started&&!b.dataset.f) return;
       if(b.id==='tdKaydet'){ if(await kaydet()){ b.textContent='Kaydedildi ✓'; setTimeout(()=>{ b.textContent='Kaydet'; },1500); } return; }
@@ -541,18 +616,18 @@
       if(b.id==='tsInd'){ const f=F(), sel=S.sel; S.sel=null;
         const foto=items=>new Promise(res=>{ const o=document.createElement('canvas'); o.width=f.w; o.height=f.h; const keep=S.items; S.items=items; draw(o.getContext('2d'),f.w,f.h,1,false); S.items=keep; o.toBlob(res,'image/png'); });
         const indir=(bl,ad)=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
-        if(f.kart){ if(!S.other){ KSIDE=S.side==='on'?'arka':'on'; S.other=build(S.li,ThE(),f,S.fld); KSIDE=S.side; } const on=S.side==='on'?S.items:S.other, ar=S.side==='on'?S.other:S.items; indir(await foto(on),'kartvizit-on-yuz.png'); await new Promise(r=>setTimeout(r,600)); indir(await foto(ar),'kartvizit-arka-yuz.png'); }
+        if(f.cift){ if(!S.other){ KSIDE=S.side==='on'?'arka':'on'; S.other=build(S.li,ThE(),f,S.fld); KSIDE=S.side; } const on=S.side==='on'?S.items:S.other, ar=S.side==='on'?S.other:S.items; indir(await foto(on),(f.kart?'kartvizit-on-yuz.png':'brosur-dis-yuz.png')); await new Promise(r=>setTimeout(r,600)); indir(await foto(ar),(f.kart?'kartvizit-arka-yuz.png':'brosur-ic-yuz.png')); }
         else indir(await foto(S.items),'ai-pro-tasarim.png');
         S.sel=sel; ciz(); return; }
       if(b.id==='tsGon'){ ctx.talepAc&&ctx.talepAc({baslik:'Tasarım talebi',ipucu:'Ne tasarlansın? Ekibe not bırak.',ozet:'Konu/başlık: '+(S.fld.baslik||'-')+'\nAlt yazı: '+(S.fld.alt||'-')+'\nBoyut: '+F().ad+'\nRenk: '+Th().ad}); return; }
       const i=cur(), a=b.dataset.a;
-      if(a&&i){ snapshot(); if(a==='sil'){ S.items=S.items.filter(x=>x.id!==i.id); S.sel=null; } else if(a==='on'){ S.items=S.items.filter(x=>x.id!==i.id).concat(i); } else if(a==='arka'){ S.items=[i].concat(S.items.filter(x=>x.id!==i.id)); } else if(a==='ort'){ i.x=F().w/2; } else if(a==='kop'){ const n=Object.assign({},i,{id:UID++,x:i.x+40,y:i.y+40}); if(n.role) n.role=null; S.items.push(n); S.sel=n.id; } oz(); ciz(); return; }
+      if(a&&i){ snapshot(); if(a==='sil'){ S.items=S.items.filter(x=>x.id!==i.id); S.sel=null; } else if(a==='on'){ S.items=S.items.filter(x=>x.id!==i.id).concat(i); } else if(a==='arka'){ S.items=[i].concat(S.items.filter(x=>x.id!==i.id)); } else if(a==='ort'){ i.x=F().w/2; } else if(a==='slotsil'){ i.img=null; } else if(a==='kop'){ const n=Object.assign({},i,{id:UID++,x:i.x+40,y:i.y+40}); if(n.role) n.role=null; S.items.push(n); S.sel=n.id; } oz(); ciz(); return; }
       if(!i) return;
       if(b.dataset.s){ snapshot(); i.size=Math.max(16,Math.min(400,i.size+ +b.dataset.s)); oz(); ciz(); return; }
       if(b.dataset.k==='b'){ snapshot(); i.weight=i.weight>=800?500:800; oz(); ciz(); return; }
       if(b.dataset.al){ i.align=b.dataset.al; oz(); ciz(); return; }
       if(b.dataset.g){ snapshot(); i.shadow=b.dataset.g; oz(); ciz(); return; } });
-    root.addEventListener('change',e=>{ const t=e.target; if(t.id==='tdFmt'){ snapshot(); const was=lays(F()); S.fmt=t.value; if(lays(F())!==was) S.li=0; else S.li=Math.min(S.li,lays(F()).length-1); boyutla(); S.hist.pop(); uygula(S.li); }
+    root.addEventListener('change',e=>{ const t=e.target; if(t.id==='oSlot'){ const fl0=t.files&&t.files[0], sl=cur(); if(fl0&&sl){ snapshot(); loadImg(URL.createObjectURL(fl0)).then(im=>{ if(im){ sl.img=im; oz(); ciz(); } }); } return; } if(t.id==='tdFmt'){ snapshot(); const was=lays(F()); S.fmt=t.value; if(lays(F())!==was) S.li=0; else S.li=Math.min(S.li,lays(F()).length-1); boyutla(); S.hist.pop(); uygula(S.li); }
       if(t.id==='tsFoto'||t.id==='tsLogo'){ const fs=[...t.files]; fs.forEach(f=>{ if(f.size>12*1024*1024){ alert(f.name+' 12 MB üstünde'); return; } const rd=new FileReader(); rd.onload=async()=>{ const im=await loadImg(rd.result); if(!im) return;
           if(t.id==='tsLogo'){ snapshot(); S.logo=im; try{ localStorage.setItem('aipro_logo',rd.result); }catch(_){} if(!S.items.some(x=>x.t==='logo')) S.items.push(mk({t:'logo',x:F().w/2,y:F().h*.12,w:230})); panel(); ciz(); }
           else{ S.ups.push({im,url:rd.result}); if(fs.length===1) fotoUygula(im,S.fotoMod); panel(); } }; rd.readAsDataURL(f); }); t.value=''; } });
@@ -569,7 +644,7 @@
       else if(t.id==='oS'){ const v=+t.value; if(v>=16&&v<=400){ i.size=v; ciz(); } }
       else if(t.id==='oC'){ i.color=t.value; ciz(); } else if(t.id==='oF'){ i.font=t.value||null; ciz(); }
       else if(t.id==='oA'){ i.alpha=t.value/100; ciz(); }
-      else if(t.id==='oB'){ const r=i.h?i.h/i.w:0; i.w=+t.value; if(r) i.h=i.w*r; ciz(); }
+      else if(t.id==='oRd'){ i.radius=+t.value/200*Math.min(i.w,i.h); ciz(); } else if(t.id==='oB'){ const r=i.h?i.h/i.w:0; i.w=+t.value; if(r) i.h=i.w*r; ciz(); }
       else if(t.id==='oR'){ i.rad=t.value/100; ciz(); }
       else if(t.id==='oG'){ i.gp=+t.value; ciz(); }
       else if(t.id==='oGc'){ i.sc=t.value; ciz(); } });

@@ -248,3 +248,5 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 @media(max-width:860px){.tdOk{display:none}}
 
 #tdSide{margin:0 0 8px;max-width:260px}#tdSide[hidden]{display:none}.tdOge .s-qr{background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/10px 10px;border:2px solid #111;width:26px;height:26px}
+
+.tdIzgara.tdB{grid-template-columns:1fr}.tdIzgara.tdB .tdTh canvas{margin-bottom:2px;box-shadow:0 1px 4px rgba(0,0,0,.18)}@media(max-width:860px){.tdIzgara.tdB{grid-template-columns:1fr 1fr}}
