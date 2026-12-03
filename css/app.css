@@ -250,3 +250,10 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 #tdSide{margin:0 0 8px;max-width:260px}#tdSide[hidden]{display:none}.tdOge .s-qr{background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/10px 10px;border:2px solid #111;width:26px;height:26px}
 
 .tdIzgara.tdB{grid-template-columns:1fr}.tdIzgara.tdB .tdTh canvas{margin-bottom:2px;box-shadow:0 1px 4px rgba(0,0,0,.18)}@media(max-width:860px){.tdIzgara.tdB{grid-template-columns:1fr 1fr}}
+/* şablon formatları: kaydırmalı şerit yerine Envato gibi kareli ızgara */
+.tdSira{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;overflow:visible;padding:4px 2px 12px;scroll-snap-type:none}
+.tdSira .tdKart{min-width:0;max-width:none;width:auto}
+.tdSira .tdOnizle{height:190px;min-width:0}
+.tdSiraW .tdOk{display:none!important}
+.tdSira .tdOnizle{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tdSira .tdOnizle canvas,.tdSira .tdOnizle img{width:auto!important;height:auto!important;max-width:100%!important;max-height:170px!important}
