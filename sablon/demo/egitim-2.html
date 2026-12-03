@@ -1,0 +1,95 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Akademi Plus Kurs Merkezi | Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;line-height:1.55;color:var(--ink);background:var(--page)}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}a{color:inherit;text-decoration:none}
+.demo{background:#FFC21A;color:#1a1300;font-size:13px;text-align:center;padding:8px 14px}.demo a{text-decoration:underline;font-weight:600;margin-left:6px}
+header{position:sticky;top:0;z-index:5;background:var(--hd);color:var(--hdt);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}.lg{font-family:Poppins,sans-serif;font-size:20px;font-weight:600;margin-right:auto}
+nav{display:flex;gap:24px;font-size:15px;opacity:.85}.cta{background:var(--ac);color:var(--tx);font-weight:600;padding:10px 20px;border-radius:var(--r);font-size:15px}
+h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.12;letter-spacing:-.02em}
+.hero{padding:76px 0 40px}.hg{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+h1{font-size:56px;font-weight:600}.ht p{font-size:19px;opacity:.82;margin:18px 0 28px;max-width:560px}
+.bt{display:flex;gap:12px;flex-wrap:wrap}.b1{background:var(--ac);color:var(--tx);font-weight:600;padding:14px 26px;border-radius:var(--r)}.b2{border:1.5px solid currentColor;padding:13px 26px;border-radius:var(--r);font-weight:600;opacity:.85}
+.blob{aspect-ratio:1;border-radius:var(--br);background:var(--blob);display:grid;place-items:center;max-width:360px;margin-left:auto;width:100%}
+.blob svg{width:46%;height:46%;stroke:var(--ac);fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px}.st div{border-top:2px solid var(--ac);padding-top:14px}.st b{font-family:Poppins,sans-serif;font-size:34px;display:block}.st span{opacity:.75;font-size:14.5px}
+section{padding:76px 0}section.alt{background:var(--alt)}h2{font-size:38px;font-weight:600;margin-bottom:10px}.sb{opacity:.75;margin-bottom:34px;font-size:17px}
+.sv{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}.sv>div{background:var(--card);border:1px solid var(--ln);border-radius:var(--r2);padding:24px}
+.ic{width:46px;height:46px;border-radius:12px;background:var(--ac);display:grid;place-items:center;margin-bottom:16px}.ic svg{width:24px;height:24px;stroke:var(--tx);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sv h3{font-size:19px;margin-bottom:8px}.sv p{font-size:15px;opacity:.78}.sv em{display:inline-block;margin-top:14px;font-style:normal;font-size:13px;font-weight:600;color:var(--acd)}
+.pt{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:34px}.pt h3{font-size:21px;margin-bottom:8px}.pt p{opacity:.78}.pt div{border-left:3px solid var(--ac);padding-left:18px}
+.rg{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}.rg p{opacity:.78;margin-top:8px}
+form{background:var(--card);border:1px solid var(--ln);border-radius:var(--r2);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{font-size:13.5px;font-weight:600;display:flex;flex-direction:column;gap:6px}form .f{grid-column:1/-1}
+input,select,textarea{font:inherit;padding:11px 12px;border:1px solid #cfd6e3;border-radius:10px;background:#fff;color:#18202f}
+button{grid-column:1/-1;font:inherit;font-weight:700;background:var(--ac);color:var(--tx);border:0;border-radius:var(--r);padding:14px;cursor:pointer}
+.ok{grid-column:1/-1;background:#E4F7EA;color:#14703A;border-radius:10px;padding:12px 14px;font-weight:600;display:none}
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.ct b{display:block;font-family:Poppins,sans-serif;margin-bottom:4px}.ct span{opacity:.8}
+footer{padding:28px 0;font-size:13.5px;opacity:.7;text-align:center;border-top:1px solid var(--ln)}
+@media(max-width:860px){.hg,.rg{grid-template-columns:1fr}.sv{grid-template-columns:1fr 1fr}.pt,.ct,.st{grid-template-columns:1fr}h1{font-size:38px}nav{display:none}.blob{margin:0;max-width:200px}form{grid-template-columns:1fr}}
+body.v1{--page:var(--bg);--ink:#fff;--hd:rgba(0,0,0,.28);--hdt:#fff;--ln:rgba(255,255,255,.14);--alt:rgba(0,0,0,.2);--card:rgba(255,255,255,.07);--blob:rgba(255,255,255,.07);--r:12px;--r2:16px;--br:50%;--acd:var(--ac)}
+body.v1 input,body.v1 select{background:#fff}body.v1 form label{color:#fff}
+body.v2{--page:#fff;--ink:#18202f;--hd:#fff;--hdt:#18202f;--ln:#E4E9F1;--alt:color-mix(in srgb,var(--ac) 12%,#fff);--card:#fff;--blob:color-mix(in srgb,var(--ac) 18%,#fff);--r:999px;--r2:20px;--br:36px;--acd:#18202f}
+body.v2 .hero{text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 14%,#fff),#fff)}body.v2 .hg{grid-template-columns:1fr}body.v2 .ht p{margin-left:auto;margin-right:auto}body.v2 .bt{justify-content:center}body.v2 .hv{display:none}body.v2 .st div{text-align:left}
+body.v2 .b2{color:#18202f}body.v2 .sv>div{box-shadow:0 10px 30px rgba(24,32,47,.06)}
+body.v3{--page:#F6F3EE;--ink:#1f1b16;--hd:var(--bg);--hdt:#fff;--ln:#E3DDD3;--alt:#EFE9DF;--card:#fff;--blob:var(--bg);--r:10px;--r2:8px;--br:28px;--acd:#1f1b16}
+body.v3 .hero{padding-top:56px}body.v3 .sv{grid-template-columns:1fr;gap:12px}body.v3 .sv>div{display:grid;grid-template-columns:46px 1fr auto;gap:0 20px;align-items:center;padding:18px 22px}body.v3 .sv .ic{margin:0;grid-row:1/3}body.v3 .sv h3{margin:0}body.v3 .sv p{grid-column:2}body.v3 .sv em{grid-column:3;grid-row:1/3;margin:0}
+body.v3 .b2{color:#1f1b16}body.v3 .st div{background:#fff;padding:16px;border-radius:10px;border-top:3px solid var(--ac)}
+@media(max-width:860px){body.v3 .sv>div{grid-template-columns:46px 1fr}body.v3 .sv em{grid-column:2;grid-row:auto}}</style><style>
+.sv .im{display:block;width:calc(100% + 48px);max-width:none;height:150px;margin:-24px -24px 18px;object-fit:cover;border-radius:var(--r2) var(--r2) 0 0}
+.sv .im.g{display:grid;place-items:center;background:linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--bg) 55%,var(--ac)))}
+.sv .im.g svg{width:54px;height:54px;stroke:var(--ac);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.blob{position:relative;overflow:hidden}.blob img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+body.v2 .hero.ph{position:relative;color:#fff;background:var(--bg) center/cover no-repeat;padding:110px 0 60px}
+body.v2 .hero.ph:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 74%,transparent),color-mix(in srgb,var(--bg) 40%,transparent))}
+body.v2 .hero.ph>.w{position:relative}
+body.v2 .hero.ph .b2{color:#fff}
+body.v2 .hero.ph .st div{background:rgba(255,255,255,.12);padding:16px;border-radius:12px}
+body.v3 .sv>div{grid-template-columns:72px 1fr auto}
+body.v3 .sv .im{width:72px;height:72px;margin:0;border-radius:12px;grid-row:1/3}
+body.v3 .sv .im.g svg{width:30px;height:30px}
+@media(max-width:860px){body.v3 .sv>div{grid-template-columns:72px 1fr}body.v2 .hero.ph{padding:80px 0 40px}}
+
+.tb{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.tb th,.tb td{padding:14px 16px;text-align:left;font-size:15px;border-bottom:1px solid #eee}
+.tb th{background:var(--bg);color:#fff;font-weight:600}
+.tb tr:last-child td{border-bottom:0}
+.tbw{overflow-x:auto}
+.tc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tc>div{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.tc .av{width:54px;height:54px;border-radius:50%;background:var(--ac);color:var(--tx);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;margin-bottom:12px}
+.tc h3{margin:0 0 4px;font-size:17px}.tc p{margin:0;font-size:14px;opacity:.8}
+.sl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sl>div{border:2px solid var(--ac);border-radius:14px;padding:18px;background:#fff}
+.sl b{display:block;font-size:17px;margin-bottom:6px}.sl span{font-size:14px;opacity:.8}
+.kd{display:grid;gap:14px}
+.kd>div{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;background:#fff;border-radius:14px;padding:20px 24px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.kd b{font-size:18px}.kd p{margin:0;font-size:15px;opacity:.85}.kd em{font-style:normal;font-weight:600;background:var(--ac);color:var(--tx);padding:6px 12px;border-radius:99px;font-size:13px;white-space:nowrap}
+.ks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ks>div{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.ks img{width:100%;height:190px;object-fit:cover;display:block}
+.ks h3{margin:14px 18px 4px;font-size:17px}.ks p{margin:0 18px 18px;font-size:14px;opacity:.8}
+.ad{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.ad>div{background:#fff;border-radius:14px;padding:20px;border-top:4px solid var(--ac);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.ad h3{margin:0 0 6px;font-size:16px}.ad p{margin:0;font-size:14px;opacity:.8}
+.qa details{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:10px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.qa summary{font-weight:600;cursor:pointer}.qa p{margin:10px 0 0;font-size:15px;opacity:.85}
+.hb{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hb>div{background:rgba(255,255,255,.7);border-radius:14px;padding:22px}
+.hb h3{margin:0 0 6px}.hb p{margin:0;font-size:15px}
+@media(max-width:860px){.tc,.sl,.ad{grid-template-columns:1fr 1fr}.ks,.hb{grid-template-columns:1fr}.kd>div{grid-template-columns:1fr}.kd em{justify-self:start}}
+@media(max-width:520px){.tc,.sl,.ad{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../assets/demo-cam.css?v=7"><style id="dbgx">body:not(#x)::before{filter:blur(4.5px) saturate(1.2);transform:scale(1.04);background:radial-gradient(70vmax 55vmax at 88% 0%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 62%),linear-gradient(color-mix(in srgb,var(--bg) 8%,transparent),color-mix(in srgb,var(--bg) 30%,transparent)),url(../img/spor-blob1.jpg) center 15%/cover no-repeat,var(--bg)!important}.hv{display:none!important}.hg{grid-template-columns:1fr!important}.hero.ph{background:none!important}</style></head>
+<body class="v2" style="--bg:#13203D;--ac:#FFC21A;--tx:#1a1300">
+<div class="demo">Bu sayfa AI Pro Türkiye tarafından hazırlanan bir demodur. Firma adı ve bilgiler örnektir. Telefonda, tablette ve bilgisayarda mobil uyumlu.<a href="../../panel.html#web" target="_top">← Şablonlara dön</a></div>
+<header><div class="w nav"><b class="lg">Akademi Plus Kurs Merkezi</b><nav><a href="#programlar">Programlar</a><a href="#ogretmenler">Öğretmenler</a><a href="#etut">Etüt saatleri</a><a href="#deneme">Deneme sınavları</a><a href="#kayit">Ön kayıt</a></nav><a class="cta" href="#kayit">Seviye tespit sınavı</a></div></header>
+<section class="hero ph" style="background-image:url(../img/egitim2-hero.jpg)"><div class="w hg"><div class="ht"><h1>LGS ve YKS'de hedefe planla yürüyün</h1><p>Küçük sınıflar, haftalık deneme sınavları ve her öğrenciye ayrı çalışma planı. Önce seviyenizi ölçüyoruz, sonra programı birlikte kuruyoruz.</p><div class="bt"><a class="b1" href="#kayit">Ücretsiz seviye tespit sınavı</a><a class="b2" href="#programlar">Programları gör</a></div></div><div class="hv"><div class="blob"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg></div></div></div><div class="w st"><div><b>12 kişi</b><span>Sınıf mevcudu</span></div><div><b>%92</b><span>Hedef okula yerleşme</span></div><div><b>Her hafta</b><span>Deneme sınavı</span></div></div></section>
+<section id="programlar"><div class="w"><h2>Sınav programları</h2><p class="sb">Sınıfınıza ve hedefinize göre grubu seçin.</p><div class="sv"><div><img class="im" src="../img/egitim2-a.jpg" alt="LGS grubu" loading="lazy" width="640" height="420"><h3>LGS hazırlık (8. sınıf)</h3><p>Hafta içi 4 gün, hafta sonu soru çözüm kampı.</p><em>Eylül başlangıç</em></div><div><img class="im" src="../img/egitim2-c.jpg" alt="YKS grubu" loading="lazy" width="640" height="420"><h3>YKS TYT-AYT (12. sınıf ve mezun)</h3><p>Alan bazlı gruplar, konu eksik analizi.</p><em>Eylül ve Şubat</em></div><div><img class="im" src="../img/egitim2-b.jpg" alt="Ortaokul takviye" loading="lazy" width="640" height="420"><h3>Ortaokul takviye (5-7. sınıf)</h3><p>Okul derslerini pekiştiren haftalık program.</p><em>Yıl boyu kayıt</em></div><div><div class="im g"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg></div><h3>Birebir özel ders</h3><p>Zayıf konulara odaklı, esnek gün ve saat.</p><em>Randevu ile</em></div></div></div></section>
+<section id="ogretmenler" class="alt"><div class="w"><h2>Öğretmen kadromuz</h2><p class="sb">Alanında deneyimli, sınav sistemini yakından bilen öğretmenler.</p><div class="tc"><div><div class="av">AY</div><h3>Ayşe Yılmaz</h3><p>Matematik · 14 yıl deneyim</p></div><div><div class="av">MK</div><h3>Murat Kaya</h3><p>Fen Bilimleri ve Fizik · 11 yıl</p></div><div><div class="av">ED</div><h3>Elif Demir</h3><p>Türkçe ve Edebiyat · 9 yıl</p></div><div><div class="av">CA</div><h3>Can Arslan</h3><p>Kimya ve Biyoloji · 10 yıl</p></div></div></div></section>
+<section id="etut"><div class="w"><h2>Etüt saatleri</h2><p class="sb">Okul çıkışı öğretmen eşliğinde ders çalışın, soru çözün.</p><div class="sl"><div><b>Hafta içi</b><span>16:00 – 19:00 soru çözüm etüdü</span></div><div><b>Cumartesi</b><span>10:00 – 14:00 konu tekrarı ve deneme</span></div><div><b>Pazar</b><span>10:00 – 13:00 serbest çalışma salonu</span></div><div><b>Veli bilgisi</b><span>Giriş çıkışta velinize mesaj gider</span></div></div></div></section>
+<section id="deneme" class="alt"><div class="w"><h2>Deneme sınavı takvimi</h2><p class="sb">Kurum dışından katılım serbest. Sonuçlar 48 saat içinde açıklanır.</p><div class="tbw"><table class="tb"><tr><th>Tarih</th><th>Sınav</th><th>Grup</th><th>Saat</th></tr><tr><td>Cumartesi</td><td>LGS genel deneme</td><td>8. sınıf</td><td>10:00</td></tr><tr><td>Pazar</td><td>TYT deneme</td><td>12. sınıf ve mezun</td><td>10:00</td></tr><tr><td>Cumartesi (2 haftada bir)</td><td>AYT deneme</td><td>12. sınıf ve mezun</td><td>14:00</td></tr><tr><td>Her ayın son haftası</td><td>Branş denemesi</td><td>5-7. sınıf</td><td>11:00</td></tr></table></div></div></section>
+<section id="basari"><div class="w"><h2>Neden Akademi Plus?</h2><div class="pt"><div><h3>Seviye tespitiyle başlıyoruz</h3><p>Programı sınav sonucuna göre kuruyoruz.</p></div><div><h3>Haftalık gelişim raporu</h3><p>Veli her hafta net ve konu durumunu görür.</p></div><div><h3>Burs imkânı</h3><p>Seviye tespit sınavında başarılı öğrencilere burs.</p></div></div></div></section>
+<section id="sistem"><div class="w"><h2>Öğrenci ve veli sistemi</h2><p class="sb">Bu sitenin arkasında çalışan yönetim sistemi.</p><div class="hb"><div><h3>Sınav ve devam takibi</h3><p>Deneme sonuçları, devamsızlık ve etüt yoklaması veliye mesajla gider.</p></div><div><h3>Ödeme ve taksit</h3><p>Aylık ödemeler, taksit hatırlatması ve ön muhasebe raporu.</p></div><div><h3>Seviye tespit randevusu</h3><p>Sınav günü seçimi ve salon doluluğu otomatik.</p></div></div></div></section>
+<section id="kayit" class="alt"><div class="w rg"><div><h2>Ön kayıt ve seviye tespit sınavı</h2><p>Formu doldurun, sınav gününü birlikte belirleyelim. Biz sizi arayıp onaylarız.</p></div><form id="f"><label>Öğrenci adı<input required placeholder="Öğrenci adı soyadı"></label><label>Veli telefonu<input required placeholder="05xx xxx xx xx"></label><label>Sınıfı<select><option>5. sınıf</option><option>6. sınıf</option><option>7. sınıf</option><option>8. sınıf (LGS)</option><option>11. sınıf</option><option>12. sınıf (YKS)</option><option>Mezun</option></select></label><label>Hedef<select><option>Fen lisesi / Anadolu lisesi</option><option>Sayısal bölüm</option><option>Eşit ağırlık bölüm</option><option>Sözel bölüm</option><option>Henüz karar vermedim</option></select></label><label class="f">Sınav için uygun gün<input type="date" required></label><label class="f">Notunuz<textarea rows="3" placeholder="Zorlandığı dersler, eklemek istedikleriniz"></textarea></label><button type="submit">Sınav randevusu al</button><div class="ok" id="ok">Talebiniz alındı. Bu bir demodur, gerçek sitede bilgiler size anında ulaşır.</div></form></div></section>
+<section id="iletisim"><div class="w ct"><div><b>Çalışma saatleri</b><span>Hafta içi 09:00 – 20:00 · Cumartesi 09:00 – 17:00</span></div><div><b>Telefon</b><span>0 (000) 000 00 00</span></div><div><b>Adres</b><span>Örnek Mahallesi, Demo Sokak No:1</span></div></div></section>
+<footer><div class="w">© 2026 Akademi Plus Kurs Merkezi · Demo sayfa · AI Pro Türkiye tarafından kodlanmıştır</div></footer>
+<script>document.getElementById("f").onsubmit=function(e){e.preventDefault();document.getElementById("ok").style.display="block";};</script></body></html>

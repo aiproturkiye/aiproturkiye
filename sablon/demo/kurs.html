@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ufuk Yol Sürücü Kursu | Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--blue:#1F5FD1;--amber:#FFB81C;--ink:#14213D;--mut:#5B6B82;--line:#E3E9F2;--bg:#F5F8FC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.demo{background:var(--amber);color:#2b1d00;font-size:13px;font-weight:600;text-align:center;padding:7px 10px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:12px;font-family:Poppins;font-weight:700;font-size:21px;color:var(--navy)}
+.brand i{width:40px;height:40px;border-radius:11px;background:var(--navy);display:grid;place-items:center}
+.brand small{display:block;font-family:Inter;font-weight:500;font-size:12px;color:var(--mut);letter-spacing:.02em;margin-top:-2px}
+nav{display:flex;gap:30px;font-weight:500;font-size:15px;color:#33425b}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;padding:15px 28px;border-radius:12px;font-size:16px;border:0;cursor:pointer;font-family:Inter}
+.btn:hover{background:#174cab}
+.btn.amber{background:var(--amber);color:#2b1d00}.btn.amber:hover{background:#f0a800}
+.btn.line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.hero{position:relative;background:linear-gradient(120deg,#07182f 0%,#0B1F3A 55%,#12315e 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:600px;padding-top:70px;padding-bottom:110px}
+.hero h1{font-size:68px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{font-size:20px;color:#c3d0e4;margin:26px 0 36px;max-width:520px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.road{position:absolute;left:0;right:0;bottom:0;height:120px;background:#0a1830}
+.road:before{content:"";position:absolute;left:0;right:0;top:56px;border-top:5px dashed rgba(255,255,255,.28)}
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:38px 20px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat b{display:block;font-family:Poppins;font-size:42px;color:var(--navy)}
+.stat span{color:var(--mut);font-size:15px}
+section{padding:110px 0}
+.kick{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:14px}
+h2{font-size:48px;font-weight:700;color:var(--navy);max-width:720px}
+.sub{color:var(--mut);font-size:19px;margin-top:18px;max-width:640px}
+.sinif{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.card{border:1px solid var(--line);border-radius:20px;padding:36px;background:#fff;transition:.2s}
+.card:hover{box-shadow:0 20px 50px rgba(11,31,58,.1);transform:translateY(-4px)}
+.card .ic{width:62px;height:62px;border-radius:16px;background:#EAF1FD;display:grid;place-items:center;margin-bottom:24px}
+.card h3{font-size:25px;margin-bottom:10px;color:var(--navy)}
+.card p{color:var(--mut);font-size:16px}
+.card ul{list-style:none;margin-top:18px;font-size:15px}
+.card li{padding:7px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+.card li b{font-weight:600}
+.alt{background:var(--bg)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.steps{margin-top:40px}
+.step{display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.step span{flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-family:Poppins;font-weight:700;display:grid;place-items:center}
+.step h3{font-size:20px;margin-bottom:4px;color:var(--navy)}
+.step p{color:var(--mut);font-size:16px}
+.phone{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 30px 70px rgba(11,31,58,.12);max-width:440px;margin:0 auto}
+.phone h4{font-family:Poppins;font-size:18px;color:var(--navy);margin-bottom:4px}
+.phone .meta{color:var(--mut);font-size:14px;margin-bottom:20px}
+.bar{height:12px;background:#E7EDF6;border-radius:10px;overflow:hidden;margin:8px 0 18px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:10px}
+.row{gap:10px;display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.tag{font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:20px}
+.ok{background:#DDF5E6;color:#14703A}.wait{background:#FFF1CC;color:#7a5200}.next{background:#E3EDFF;color:#1F4FB0}
+.vid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.v{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.v .th{height:190px;background:linear-gradient(135deg,#12315e,#1F5FD1);position:relative;display:grid;place-items:center}
+.v .th:after{content:"";width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.95)}
+.v .th:before{content:"";position:absolute;z-index:2;border-left:20px solid var(--navy);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.v div.t{padding:20px 22px}.v h3{font-size:18px;color:var(--navy)}.v p{font-size:14.5px;color:var(--mut);margin-top:4px}
+.randevu{background:var(--navy);color:#fff}
+.randevu h2{color:#fff}.randevu .sub{color:#b9c8df}
+.form{background:#fff;color:var(--ink);border-radius:22px;padding:36px}
+.form label{display:block;font-weight:600;font-size:14px;margin:0 0 7px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.form input,.form select{width:100%;padding:14px;border:1px solid #cbd6e6;border-radius:11px;font:inherit;background:#fff}
+.slots{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.slots button{padding:11px 18px;border-radius:10px;border:1px solid #cbd6e6;background:#fff;font:inherit;font-weight:500;cursor:pointer}
+.slots button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.msg{display:none;margin-top:18px;padding:16px;border-radius:12px;background:#DDF5E6;color:#14703A;font-weight:500}
+.faq details{border-top:1px solid var(--line);padding:22px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-family:Poppins;font-weight:600;font-size:19px;cursor:pointer;color:var(--navy)}
+.faq p{color:var(--mut);margin-top:10px}
+footer{background:#07182f;color:#b9c8df;padding:60px 0 40px;font-size:15px}
+footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer b{color:#fff;display:block;margin-bottom:10px}
+.wa{position:fixed;right:22px;bottom:22px;z-index:30;background:#22C55E;color:#fff;font-weight:600;padding:14px 22px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media(max-width:900px){
+ body{font-size:16px}nav{display:none}
+ .hero .wrap,.split,.sinif,.vid,footer .g{grid-template-columns:1fr}
+ .hero h1{font-size:42px}h2{font-size:34px}.hero .wrap{min-height:0}.hero svg{max-width:100%}
+ .stats .wrap{grid-template-columns:1fr 1fr}.stat{border-bottom:1px solid var(--line)}
+ section{padding:70px 0}.f2{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+<style>.hero .hp{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.35)}</style></head>
+<body>
+<div class="demo">Bu sayfa AI Pro Türkiye tarafından hazırlanan bir demodur. Kurs adı ve bilgiler örnektir. Telefonda, tablette ve bilgisayarda mobil uyumlu. <a href="../../panel.html#web" target="_top" style="text-decoration:underline;margin-left:10px">← Şablonlara dön</a></div>
+<header><div class="wrap nav">
+ <a class="brand" href="#"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB81C" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 12h6M14.5 12h6M12 14.5V21"/></svg></i><span>Ufuk Yol<small>Sürücü Kursu</small></span></a>
+ <nav><a href="#siniflar">Sertifika sınıfları</a><a href="#surec">Süreç</a><a href="#panel">Kursiyer paneli</a><a href="#egitim">Eğitim videoları</a><a href="#sss">Sık sorulanlar</a></nav>
+ <a class="btn amber" href="#randevu" style="padding:12px 22px">Direksiyon randevusu</a>
+</div></header>
+
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Ehliyete giden yol <em>net ve takipli.</em></h1>
+   <p>Kayıttan sınava kadar her adımı tek ekrandan izleyin. Ders programınız, direksiyon randevunuz ve ödemeleriniz cebinizde.</p>
+   <div class="cta"><a class="btn amber" href="#randevu">Randevu al</a><a class="btn line" href="#siniflar">Sınıfları incele</a></div>
+  </div>
+  <img class="hp" src="../img/kurs-hero.jpg" alt="Direksiyon dersi" width="1000" height="746">
+ </div>
+ <div class="road"></div>
+</div>
+
+<div class="stats"><div class="wrap">
+ <div class="stat"><b>1.200+</b><span>Mezun kursiyer</span></div>
+ <div class="stat"><b>%92</b><span>İlk sınav başarısı</span></div>
+ <div class="stat"><b>12</b><span>Eğitim aracı</span></div>
+ <div class="stat"><b>15 yıl</b><span>Tecrübe</span></div>
+</div></div>
+
+<section id="siniflar"><div class="wrap">
+ <div class="kick">Sertifika sınıfları</div>
+ <h2>Hangi ehliyet sınıfı sizin için?</h2>
+ <p class="sub">Her sınıfın süresi, ders sayısı ve direksiyon saati net yazılı. Sürpriz yok.</p>
+ <div class="sinif">
+  <div class="card"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3M3 16h18M3 16v2h3v-2M18 16v2h3v-2"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/></svg></div><h3>B sınıfı</h3><p>Otomobil ehliyeti. En çok tercih edilen sınıf.</p><ul><li><span>Teorik ders</span><b>34 saat</b></li><li><span>Direksiyon</span><b>16 saat</b></li><li><span>Süre</span><b>~ 6 hafta</b></li></ul></div>
+  <div class="card"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17l4-7h5l4 7M9.5 10L8 7H6M14.5 10l1-3h3"/></svg></div><h3>A2 sınıfı</h3><p>Motosiklet ehliyeti. Pist ve yol eğitimi birlikte.</p><ul><li><span>Teorik ders</span><b>17 saat</b></li><li><span>Direksiyon</span><b>10 saat</b></li><li><span>Süre</span><b>~ 4 hafta</b></li></ul></div>
+  <div class="card"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V7h11v10M14 10h4l3 3v4h-7M3 17h18"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div><h3>C ve D sınıfı</h3><p>Kamyon ve otobüs. Mesleki yeterlilik hazırlığı dahil.</p><ul><li><span>Teorik ders</span><b>40 saat</b></li><li><span>Direksiyon</span><b>20 saat</b></li><li><span>Süre</span><b>~ 8 hafta</b></li></ul></div>
+ </div>
+</div></section>
+
+<section class="alt" id="surec"><div class="wrap split">
+ <div>
+  <div class="kick">Süreç</div>
+  <h2>Kayıttan sınava dört adım</h2>
+  <div class="steps">
+   <div class="step"><span>1</span><div><h3>Ön kayıt</h3><p>Formu doldurun, evraklarınızı birlikte tamamlayalım.</p></div></div>
+   <div class="step"><span>2</span><div><h3>Teorik dersler</h3><p>Sınıfta ya da online. Katıldığınız dersler panelinize işlenir.</p></div></div>
+   <div class="step"><span>3</span><div><h3>Direksiyon</h3><p>Uygun saati kendiniz seçin, hatırlatma mesajı gelir.</p></div></div>
+   <div class="step"><span>4</span><div><h3>Sınav ve teslim</h3><p>Sınav tarihiniz bildirilir, sonuçta yanınızdayız.</p></div></div>
+  </div>
+ </div>
+ <div class="phone" id="panel">
+  <h4>Ayşe Yılmaz</h4><div class="meta">B sınıfı kursiyeri · Örnek ekran</div>
+  <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>Direksiyon ilerlemesi</span><span>11 / 16 saat</span></div>
+  <div class="bar"><i style="width:69%"></i></div>
+  <div class="row"><span>Teorik ders</span><span class="tag ok">Tamamlandı</span></div>
+  <div class="row"><span>Direksiyon · Cuma</span><span class="tag next">Yaklaşan</span></div>
+  <div class="row"><span>3. taksit · 15 Kasım</span><span class="tag wait">Bekliyor</span></div>
+  <div class="row"><span>Sınav tarihi</span><span class="tag wait">Henüz yok</span></div>
+ </div>
+</div></section>
+
+<section id="egitim"><div class="wrap">
+ <div class="kick">Eğitim videoları</div>
+ <h2>Her an izleyin, sınava hazırlanın</h2>
+ <p class="sub">Kursiyerlerimize özel kısa anlatımlar. Dersi kaçırsanız bile arkada kalmazsınız.</p>
+ <div class="vid">
+  <div class="v"><div class="th"></div><div class="t"><h3>Trafik işaretleri</h3><p>12 dakika · Teorik ders</p></div></div>
+  <div class="v"><div class="th"></div><div class="t"><h3>Yokuş kalkış</h3><p>8 dakika · Direksiyon</p></div></div>
+  <div class="v"><div class="th"></div><div class="t"><h3>Park teknikleri</h3><p>10 dakika · Direksiyon</p></div></div>
+ </div>
+</div></section>
+
+<section class="randevu" id="randevu"><div class="wrap split">
+ <div>
+  <div class="kick" style="color:var(--amber)">Direksiyon randevusu</div>
+  <h2>Uygun saatinizi şimdi seçin</h2>
+  <p class="sub">Arama yok, bekleme yok. Talebiniz kursa anında ulaşır ve onay mesajı alırsınız.</p>
+ </div>
+ <form class="form" id="f">
+  <div class="f2"><div><label>Ad soyad</label><input required id="ad"></div><div><label>Telefon</label><input required id="tel" inputmode="tel"></div></div>
+  <div class="f2"><div><label>Sınıf</label><select id="sn"><option>B sınıfı</option><option>A2 sınıfı</option><option>C / D sınıfı</option></select></div><div><label>Tarih</label><input type="date" id="tr" required></div></div>
+  <label>Saat</label>
+  <div class="slots" id="sl"></div>
+  <button class="btn" type="submit" style="width:100%">Randevu talebi gönder</button>
+  <div class="msg" id="m"></div>
+ </form>
+</div></section>
+
+<section id="sss"><div class="wrap" style="max-width:860px">
+ <div class="kick">Sık sorulanlar</div>
+ <h2>Aklınıza takılanlar</h2>
+ <div class="faq" style="margin-top:44px">
+  <details><summary>Ehliyet için hangi evraklar gerekli?</summary><p>Kimlik, sağlık raporu, biyometrik fotoğraf ve öğrenim belgesi. Eksiklerinizi kayıtta birlikte tamamlarız.</p></details>
+  <details><summary>Ödemeyi taksitle yapabilir miyim?</summary><p>Evet. Taksit planınız panelinizde görünür, tarihler yaklaşınca hatırlatma gelir.</p></details>
+  <details><summary>Direksiyon randevumu değiştirebilir miyim?</summary><p>Dersten en az 24 saat önce panelden ya da WhatsApp'tan yeni saat seçebilirsiniz.</p></details>
+  <details><summary>Dersi kaçırırsam ne olur?</summary><p>Teorik dersler video olarak kayıtlıdır. Direksiyon dersi için yeni randevu verilir.</p></details>
+ </div>
+</div></section>
+
+<footer><div class="wrap g">
+ <div><b>Ufuk Yol Sürücü Kursu</b>Demo amaçlı örnek firmadır. Gerçek bir kursu temsil etmez.</div>
+ <div><b>İletişim</b>0 (312) 000 00 00<br>Örnek Mah. Örnek Cad. No: 1</div>
+ <div><b>Çalışma saatleri</b>Hafta içi 08:30 – 19:00<br>Cumartesi 09:00 – 16:00</div>
+</div></footer>
+<a class="wa" href="#randevu">WhatsApp ile yazın</a>
+
+<script>
+(function(){
+ var saat=["09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],secili="",sl=document.getElementById("sl"),dolu=[1,4];
+ saat.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.textContent=s;if(dolu.indexOf(i)>-1)b.disabled=true;
+  b.onclick=function(){secili=s;[].forEach.call(sl.children,function(x){x.classList.remove("on")});b.classList.add("on")};sl.appendChild(b)});
+ var t=document.getElementById("tr");t.min=new Date().toISOString().slice(0,10);
+ document.getElementById("f").onsubmit=function(e){e.preventDefault();var m=document.getElementById("m");
+  if(!secili){m.style.display="block";m.style.background="#FFF1CC";m.style.color="#7a5200";m.textContent="Lütfen bir saat seçin.";return}
+  m.style.background="#DDF5E6";m.style.color="#14703A";m.style.display="block";
+  m.textContent="Teşekkürler "+document.getElementById("ad").value+". "+t.value+" tarihli "+secili+" randevu talebiniz alındı. Size onay mesajı gönderilecek. (Demo)";};
+})();
+</script>
+</body>
+</html>
