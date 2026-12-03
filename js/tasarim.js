@@ -27,13 +27,14 @@
     logo:{ad:'Logo alanı',w:1000,h:1000,not:'Kare',kat:2},
     menu:{ad:'Menü / fiyat listesi',w:1240,h:1754,not:'A4 dikey',kat:2},
     etiket:{ad:'Etiket / rozet',w:800,h:800,not:'Kare',kat:2},
+    a4:{ad:'A4 belge',w:1240,h:1754,not:'A4 dikey',kat:2},
     antetli:{ad:'Antetli kağıt',w:1240,h:1754,not:'A4 dikey',kat:2,belge:'antetli'},
     cv:{ad:'Özgeçmiş',w:1240,h:1754,not:'A4 dikey',kat:2,belge:'cv'},
     fatura:{ad:'Fatura / teklif',w:1240,h:1754,not:'A4 dikey',kat:2,belge:'fatura'},
     hediye:{ad:'Hediye çeki',w:1650,h:750,not:'Yatay kupon',kat:2},
     kapak:{ad:'YouTube kapağı',w:1280,h:720,not:'16:9 yatay',kat:3},
     ytbanner:{ad:'YouTube kanal bannerı',w:2560,h:1440,not:'16:9 yatay',kat:3},
-    sunum:{ad:'Sunum slaytı',w:1920,h:1080,not:'16:9 yatay',kat:3},
+    sunum:{ad:'Yatay tasarım (1920 × 1080)',w:1920,h:1080,not:'16:9 yatay',kat:3},
     reel:{ad:'Instagram Reel (9:16)',w:1080,h:1920,not:'Kapak ve başlık kartı',kat:3},
     tiktok:{ad:'TikTok videosu',w:1080,h:1920,not:'Kapak ve başlık kartı',kat:3},
     yvideo:{ad:'Yatay video',w:1920,h:1080,not:'Kapak ve başlık kartı',kat:3},
@@ -2333,7 +2334,7 @@
       const kart=(k,n)=>{ const f=FORMATS[k], [w,h]=boy(k); return '<button class="tdKart" data-f="'+k+'"><span class="tdOnizle"><canvas data-pv="'+k+'" data-n="'+n+'" width="'+w*2+'" height="'+h*2+'" style="width:'+w+'px;height:'+h+'px"></canvas></span><b>'+esc(f.ad)+'</b><small>'+f.w+' × '+f.h+' px · '+esc(f.not)+'</small></button>'; };
       const pvCiz=()=>{ root.querySelectorAll('canvas[data-pv]').forEach(tc=>{ const k=tc.dataset.pv, n=+tc.dataset.n, f=FORMATS[k]; const sv={items:S.items,th:S.th,bg:S.bg,sel:S.sel,snap:S.snap,fmt:S.fmt}; try{ S.fmt=k; S.th=onTema(k,n); S.bg={foto:null,dim:.35,renk:null}; S.sel=null; S.snap=null; const fl=(f.fly||f.dl)?{}:f.brosur?{baslik:'Broşür Başlığı',alt:'Kısa açıklama cümlesi buraya',firma:SAMPLE.firma,iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com',slogan:'Sloganınız burada'}:f.kart?{baslik:'Ad Soyad',alt:'Unvan',firma:SAMPLE.firma,iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com',slogan:'Sloganınız burada'}:f.belge==='cv'?{baslik:'Ad Soyad',alt:'Unvan',firma:'',iletisim:'0555 000 00 00 · ad@firma.com'}:SAMPLE; KSIDE='on'; S.demo=true; S.items=build(0,THEMES[S.th],f,fl); tc.getContext('2d').clearRect(0,0,tc.width,tc.height); draw(tc.getContext('2d'),f.w,f.h,tc.width/f.w,false); }catch(_){} finally{ S.demo=false; S.items=sv.items; S.th=sv.th; S.bg=sv.bg; S.sel=sv.sel; S.snap=sv.snap; S.fmt=sv.fmt; } }); };
       const ciz2=q=>{ q=(q||'').toLowerCase(); let h='',n=0; KATS.forEach((kn,ki)=>{ const ks=Object.keys(FORMATS).filter(k=>FORMATS[k].kat===ki&&!FORMATS[k].gizli&&(!q||(FORMATS[k].ad+' '+FORMATS[k].not+' '+kn).toLowerCase().includes(q))); if(ks.length) h+='<h2 class="tdKat">'+kn+'</h2><div class="tdSiraW"><button class="tdOk l" data-sk="-1" aria-label="Sola kaydır">‹</button><div class="tdSira">'+ks.map(k=>kart(k,n++)).join('')+'</div><button class="tdOk r" data-sk="1" aria-label="Sağa kaydır">›</button></div>'; }); $('#tdK').innerHTML=h||'<p class="muted">Bulunamadı.</p>'; pvCiz(); };
-      $('#tdHizli').innerHTML='<div class="tdHiz">'+[['kartvizit','Kartvizit'],['brosur','Broşür'],['post','Instagram gönderisi'],['hikaye','Instagram hikayesi'],['logo','Logo'],['sunum','Sunum'],['afis','Afiş'],['davetiyed','Davetiye'],['flyer','El ilanı'],['cv','Özgeçmiş'],['kapak','YouTube kapağı']].map(a=>'<button data-f="'+a[0]+'"><i>'+esc(a[1].charAt(0))+'</i><span>'+esc(a[1])+'</span></button>').join('')+'</div>';
+      $('#tdHizli').innerHTML='<div class="tdHiz">'+[['kartvizit','Kartvizit'],['brosur','Broşür'],['post','Instagram gönderisi'],['hikaye','Instagram hikayesi'],['logo','Logo'],['sunum','Yatay tasarım'],['afis','Afiş'],['davetiyed','Davetiye'],['flyer','El ilanı'],['cv','Özgeçmiş'],['kapak','YouTube kapağı']].map(a=>'<button data-f="'+a[0]+'"><i>'+esc(a[1].charAt(0))+'</i><span>'+esc(a[1])+'</span></button>').join('')+'</div>';
       ciz2(''); $('#tdAra').oninput=e=>ciz2(e.target.value);
       yenile=pvCiz; FONTYUK.then(()=>{ if(root.isConnected&&!S.started) pvCiz(); });
       root.querySelector('.tdBas').onclick=e=>{ const sk=e.target.closest('[data-sk]'); if(sk){ const r=sk.parentNode.querySelector('.tdSira'); r.scrollBy({left:+sk.dataset.sk*r.clientWidth*.8,behavior:'smooth'}); return; } const b=e.target.closest('[data-f]'); if(b){ S.fmt=b.dataset.f; S.pid=null; S.ad=''; S.bg={foto:null,dim:.35,renk:null}; S.items=[]; S.li=0; S.flip=false; S.th=KARTT[S.fmt]?1:0; if(FORMATS[S.fmt].kart) S.th=CARDTH[0]; if(FORMATS[S.fmt].brosur) S.th=BROTH[0]; S.side='on'; KSIDE='on'; S.other=null; S.fld.slogan=''; S.fld.baslik=''; S.fld.alt=''; if(FORMATS[S.fmt].kart){ S.fld.baslik=S.fld.baslik||''; } editor(); } };
