@@ -1,15 +1,16 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Poppins:wght@500;700;800&family=Playfair+Display:wght@700;900&family=Bebas+Neue&family=Pacifico&family=Oswald:wght@500;700&family=Abril+Fatface&family=Archivo+Black&family=Lora:wght@500;700&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Mrs+Saint+Delafield&family=Great+Vibes&family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@400&family=Kaushan+Script&display=swap"><link rel="stylesheet" href="css/app.css?v=14"><title>Panelim · AI Pro Türkiye</title></head>
-<body>
+<body class="koyu">
 <div id="yuk" class="wrap" style="padding-block:60px"><p class="muted">Yükleniyor...</p></div>
 <div class="app" id="app" hidden>
-  <aside class="side">
-    <img src="img/logo.png" alt="AI Pro Türkiye">
+  <div class="mbar"><img src="img/logo-koyu.png" alt="AI Pro Türkiye"><button id="hmb" aria-label="Menü" aria-expanded="false">&#9776;</button></div><div class="mper" id="mper"></div>
+  <aside class="side" id="side">
+    <img src="img/logo-koyu.png" alt="AI Pro Türkiye">
     <nav class="nav" id="nav" aria-label="Menü"></nav>
     <div class="bot"><div id="kim" class="muted" style="margin-bottom:8px"></div><a id="yonLink" class="btn sm dark" href="yonetim.html" hidden>Yönetim paneli</a> <button class="btn sm" id="cik">Çıkış</button></div>
   </aside>
   <main class="main" id="main"></main>
 </div>
-<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js"></script><script src="js/qrcode.js?v=11"></script><script src="js/tasarim.js?v=69"></script><script src="js/film.js"></script>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js"></script><script src="js/qrcode.js?v=11"></script><script src="js/tasarim.js?v=70"></script><script src="js/film.js"></script>
 <script>
 (async()=>{
 const ses=await getSession(); if(!ses){ location.href='giris.html'; return; }
@@ -25,7 +26,7 @@ $('#kim').textContent=P.firma_adi||P.eposta; $('#cik').onclick=cikis; if(P.rol==
 const VIEWS = aktif
  ? [['ana','Ana sayfa'],['bugun','Bugün'],['tasarim','Tasarım stüdyosu',1],['ses','Ses stüdyosu',1],['film','Film stüdyosu',1],['web','Web sitesi',1],['takvim','Takvim 2027'],['kutuphane','Kütüphane'],['icerik','Hazır içeriklerim'],['gelir','Gelir gider'],['strateji','Strateji kütüphanesi'],['talepler','Ekstra talepler'],['paket','Paketim']]
  : [['paket','Paket ve başvuru']];
-const nav=$('#nav'); nav.innerHTML=VIEWS.map((v,i)=>(v[2]&&!VIEWS[i-1][2]?'<div class="hotlbl">Sık kullanılanlar</div>':'')+'<button data-v="'+v[0]+'"'+(v[2]?' class="hot"':'')+'>'+v[1]+'</button>'+(v[2]&&!(VIEWS[i+1]&&VIEWS[i+1][2])?'<div class="hotend"></div>':'')).join('');
+const nav=$('#nav'); nav.innerHTML=VIEWS.map((v,i)=>(v[2]&&!VIEWS[i-1][2]?'<div class="hotlbl">Stüdyolar</div>':'')+'<button data-v="'+v[0]+'"'+(v[2]?' class="hot"':'')+'>'+v[1]+'</button>'+(v[2]&&!(VIEWS[i+1]&&VIEWS[i+1][2])?'<div class="hotend"></div>':'')).join('');
 const main=$('#main');
 const R={};
 const linkle=t=>esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
@@ -49,7 +50,9 @@ async function talepAc(o){
     yukle().then(()=>{ const ms=d.querySelector('#cMs'); ms.scrollTop=ms.scrollHeight; t.focus(); }); clearInterval(timer); timer=setInterval(yukle,6000); };
   form(); }
 function go(v){ if(!VIEWS.find(x=>x[0]===v)) v=VIEWS[0][0]; $$('button',nav).forEach(b=>b.removeAttribute('aria-current')); $('[data-v="'+v+'"]',nav).setAttribute('aria-current','page'); history.replaceState(null,'','#'+v); main.innerHTML=''; main.onclick=null; R[v](); window.scrollTo(0,0); }
-nav.onclick=e=>{ const b=e.target.closest('button'); if(b) go(b.dataset.v); };
+const yanK=()=>{ $('#side').classList.remove('acik'); $('#mper').classList.remove('acik'); $('#hmb').setAttribute('aria-expanded','false'); };
+$('#hmb').onclick=()=>{ const a=$('#side').classList.toggle('acik'); $('#mper').classList.toggle('acik',a); $('#hmb').setAttribute('aria-expanded',a?'true':'false'); }; $('#mper').onclick=yanK;
+nav.onclick=e=>{ const b=e.target.closest('button'); if(b){ yanK(); go(b.dataset.v); } };
 const head=(t,p)=>'<div class="head"><h1>'+t+'</h1>'+(p?'<p class="muted">'+p+'</p>':'')+'</div>';
 
 /* ---------- Paket ---------- */
@@ -77,28 +80,33 @@ const dstr=e=>e.bas_gun===e.bit_gun?e.bas_gun+' '+MON[e.ay]:e.bas_gun+'–'+e.bi
 R.ana=async()=>{
   const SB=[['kartvizit','Kartvizit',12,'Kartvizit'],['flyer','El ilanı',12,'El ilanı'],['brosura4','Broşür',4,'Broşür (2 katlı)'],['brosur3','Broşür',6,'Broşür (3 katlı)'],['brosur','Broşür',2,'Broşür DL'],['davetiyed','Davetiye',11,'Davetiye'],['davetiye','Davetiye',1,'Davetiye (kare)']];
   const SAB=[]; SB.forEach(s=>{ for(let i=0;i<s[2];i++) SAB.push({f:s[0],i:i,k:s[1],ad:s[3]+' '+(i+1)}); });
+  const BOY=[['post','Gönderi 4:5','1080 × 1350'],['kare','Kare 1:1','1080 × 1080'],['hikaye','Hikaye 9:16','1080 × 1920'],['fb','Facebook gönderisi','1200 × 630'],['fbkapak','Facebook kapağı','1640 × 924'],['x','X (Twitter)','1600 × 900'],['linkedin','LinkedIn','1200 × 627'],['pinterest','Pinterest pini','1000 × 1500'],['afis','Afiş A4','1240 × 1754'],['a3','Afiş A3','1748 × 2480'],['kartvizit','Kartvizit','9 × 5,4 cm'],['brosura4','Broşür A4','2 katlı'],['brosur3','Broşür A4','3 katlı'],['brosur','Broşür DL','2 katlı'],['flyer','El ilanı A4','A4'],['davetiyed','Davetiye','10,5 × 14,7 cm'],['davetiye','Davetiye kare','15 × 15 cm'],['sertifika','Sertifika','A4 yatay'],['kartpostal','Kartpostal','A6 yatay'],['poster','Poster','50 × 70 cm'],['logo','Logo alanı','Kare'],['menu','Menü / fiyat','A4'],['antetli','Antetli kağıt','A4'],['sunum','Sunum','16:9'],['cv','Özgeçmiş','A4'],['kapak','YouTube kapağı','16:9']];
   const KAT=['Hepsi','Kartvizit','El ilanı','Broşür','Davetiye']; let kat='Hepsi', ara='';
   const STOK=[['is-4','Fotoğraf'],['guzel-1','Güzellik'],['spor-hero','Spor'],['tekstil-hero','Tekstil'],['saglik-b','Sağlık'],['surucu-1','Sürücü kursu']];
   const ST=[['tasarim','Tasarım stüdyosu','Afiş, kartvizit, broşür, gönderi','#FF5A36'],['film','Film stüdyosu','Video ve reklam filmi','#7B4DFF'],['ses','Ses stüdyosu','Spot, jingle, ses efekti','#1FA97A'],['web','Web sitesi','Hazır şablon, hızlı kurulum','#2F7BFF']];
-  main.innerHTML='<div class="anaK"><div class="anaT"><h1>Ne yapmak istiyorsun? <em>Hadi başlayalım!</em></h1><div class="anaAra"><input id="anaQ" type="search" placeholder="Kartvizit, broşür, davetiye, video, müzik ara…" autocomplete="off"><button id="anaGo" aria-label="Ara">&#9906;</button></div></div>'
+  main.innerHTML='<div class="anaK"><div class="anaT"><h1>Ne yapmak istiyorsun? <em>Hadi başlayalım!</em></h1><div class="anaAra"><select id="anaC" aria-label="Kategori"><option>Hepsi</option><option>Kartvizit</option><option>El ilanı</option><option>Broşür</option><option>Davetiye</option></select><input id="anaQ" type="search" placeholder="Kartvizit, broşür, davetiye, video, müzik ara…" autocomplete="off"><button id="anaGo" aria-label="Ara">&#9906;</button></div><button class="anaCta" id="anaCta" type="button">Şimdi keşfet</button></div>'
    +'<div class="anaYol"><button class="yBos" data-y="bos"><span>+</span><b>Boş sayfada çalış</b><small>Boyutu seç, sıfırdan tasarla</small></button><button class="ySab" data-y="sab"><span>&#9638;</span><b>Şablondan başla</b><small>Hazır tasarımı kendine göre düzenle</small></button><button class="yAi" data-y="ai"><span>&#10022;</span><b>AI Pro\'ya gönder</b><small>Ne istediğini yaz, biz hazırlayalım</small></button></div>'
    +'<section id="anaSab"><div class="anaBas"><h2>Şablonlar</h2><div class="anaKat" id="anaKat"></div></div><div class="anaSira" id="anaSira"></div></section>'
+   +'<section id="anaBoy"><div class="anaBas"><h2>Boş sayfada çalış</h2><span class="anaLnk">Boyutu seç, sıfırdan tasarla</span></div><div class="anaBoy">'+BOY.map(b=>'<button data-b="'+b[0]+'"><b>'+b[1]+'</b><small>'+b[2]+'</small></button>').join('')+'</div></section>'
    +'<section><div class="anaBas"><h2>Stüdyolar</h2></div><div class="anaSt">'+ST.map(s=>'<button data-g="'+s[0]+'" style="--c:'+s[3]+'"><b>'+s[1]+'</b><small>'+s[2]+'</small></button>').join('')+'</div></section>'
    +'<section><div class="anaBas"><h2>Stok</h2><a href="#kutuphane" data-g="kutuphane" class="anaLnk">Tümünü gör ›</a></div><div class="anaSira anaSt2">'+STOK.map(s=>'<button data-g="kutuphane"><img src="sablon/img/'+s[0]+'.jpg" alt="" loading="lazy"><b>'+s[1]+'</b></button>').join('')+'</div></section></div>';
-  const ciz=()=>{ $('#anaKat').innerHTML=KAT.map(k=>'<button class="'+(k===kat?'on':'')+'" data-k="'+k+'">'+k+'</button>').join('');
+  const ciz=()=>{ if($('#anaC')) $('#anaC').value=kat; $('#anaKat').innerHTML=KAT.map(k=>'<button class="'+(k===kat?'on':'')+'" data-k="'+k+'">'+k+'</button>').join('');
     const q=ara.toLocaleLowerCase('tr-TR'); const L=SAB.filter(s=>(kat==='Hepsi'||s.k===kat)&&(!q||(s.ad+' '+s.k).toLocaleLowerCase('tr-TR').includes(q)));
     $('#anaSira').innerHTML=L.length?L.map(s=>'<button class="anaSb" data-f="'+s.f+'" data-i="'+s.i+'"><img src="sablon/tt/'+s.f+'-'+s.i+'.jpg" alt="'+esc(s.ad)+'" loading="lazy"><b>'+esc(s.ad)+'</b></button>').join(''):'<p class="muted" style="padding:20px">Eşleşen şablon yok.</p>'; };
   ciz();
   const basla=(f,i)=>{ try{ sessionStorage.setItem('aipro_baslat',JSON.stringify({f:f,i:i})); }catch(_){} go('tasarim'); };
   const aiGonder=()=>talepAc({baslik:'AI Pro\'ya gönder',ipucu:'Ne istediğini yaz: ne tasarlansın, hangi boyut, kimin için, hangi tarihe lazım',alanlar:[['Ne istiyorsun?','Örn. 3 adet kartvizit, 1 afiş'],['Firma / marka','']],hak:true});
   const git=q=>{ const s=q.toLocaleLowerCase('tr-TR'); if(/video|film|reklam/.test(s)) return go('film'); if(/müzik|ses|spot|jingle|efekt/.test(s)) return go('ses'); if(/web|site/.test(s)) return go('web'); if(/foto|stok|görsel/.test(s)) return go('kutuphane'); ara=q; kat='Hepsi'; ciz(); $('#anaSab').scrollIntoView({behavior:'smooth'}); };
+  $('#anaC').onchange=e=>{ kat=e.target.value; ciz(); };
+  $('#anaCta').onclick=()=>$('#anaSab').scrollIntoView({behavior:'smooth'});
   $('#anaQ').oninput=e=>{ ara=e.target.value.trim(); ciz(); };
   $('#anaQ').onkeydown=e=>{ if(e.key==='Enter') git(e.target.value.trim()); };
   $('#anaGo').onclick=()=>git($('#anaQ').value.trim());
-  main.onclick=e=>{ const y=e.target.closest('[data-y]'); if(y){ if(y.dataset.y==='bos') go('tasarim'); else if(y.dataset.y==='sab') $('#anaSab').scrollIntoView({behavior:'smooth'}); else aiGonder(); return; }
+  main.onclick=e=>{ const y=e.target.closest('[data-y]'); if(y){ if(y.dataset.y==='bos') $('#anaBoy').scrollIntoView({behavior:'smooth'}); else if(y.dataset.y==='sab') $('#anaSab').scrollIntoView({behavior:'smooth'}); else aiGonder(); return; }
     const k=e.target.closest('[data-k]'); if(k){ kat=k.dataset.k; ciz(); return; }
+    const bb=e.target.closest('[data-b]'); if(bb){ basla(bb.dataset.b,null); return; }
     const s=e.target.closest('.anaSb'); if(s){ basla(s.dataset.f,+s.dataset.i); return; }
-    const g=e.target.closest('[data-g]'); if(g){ e.preventDefault(); go(g.dataset.g); } };
+    const g=e.target.closest('[data-g]'); if(g){ e.preventDefault(); if(g.dataset.g==='tasarim') $('#anaSab').scrollIntoView({behavior:'smooth'}); else go(g.dataset.g); } };
 };
 R.bugun=async()=>{
   await takvim(); const n=new Date(); const ref=n.getFullYear()>=2027?n:new Date(2027,0,1);
@@ -179,8 +187,8 @@ R.talepler=async()=>{
 };
 
 /* ---------- Tasarım stüdyosu ---------- */
-function aipBasla(){ let b=null; try{ b=JSON.parse(sessionStorage.getItem('aipro_baslat')||'null'); sessionStorage.removeItem('aipro_baslat'); }catch(_){} if(!b) return; let n=0; const t=setInterval(()=>{ n++; const f=main.querySelector('[data-f="'+b.f+'"]'); if(f&&!main.querySelector('[data-li]')){ f.click(); } const l=main.querySelector('[data-li="'+b.i+'"]'); if(l){ clearInterval(t); setTimeout(()=>l.click(),300); } else if(n>40) clearInterval(t); },250); }
-R.tasarim=async()=>{ await takvim(); TasarimStudyo.render(main,{P:P,days:TV,talepAc:talepAc,kutuphane:async(tur)=>{ const {data}=await sb.from('kutuphane').select('*').eq('tur',tur||'gorsel').order('olusturma',{ascending:false}).limit(500); const rows=data||[]; if(!rows.length) return []; const yol=[...new Set(rows.flatMap(r=>[r.kucuk_yolu,r.dosya_yolu]).filter(Boolean))]; const {data:u}=await sb.storage.from('kutuphane').createSignedUrls(yol,3600); const m={}; (u||[]).forEach(x=>{ if(x.signedUrl) m[x.path]=x.signedUrl; }); return rows.map(r=>({ad:r.ad,etiket:r.etiketler,thumb:m[r.kucuk_yolu||r.dosya_yolu],url:m[r.dosya_yolu]})).filter(x=>x.url); },logoUrl:async()=>{ const {data}=await sb.storage.from('icerikler').createSignedUrl(P.id+'/logo.png',3600); return data&&data.signedUrl; }}); aipBasla(); };
+function aipBasla(){ let b=null; try{ b=JSON.parse(sessionStorage.getItem('aipro_baslat')||'null'); sessionStorage.removeItem('aipro_baslat'); }catch(_){} if(!b) return; let n=0; const t=setInterval(()=>{ n++; const f=main.querySelector('[data-f="'+b.f+'"]'); if(f&&!main.querySelector('[data-li]')){ f.click(); } if(b.i==null){ if(main.querySelector('[data-li]')||n>40) clearInterval(t); return; } const l=main.querySelector('[data-li="'+b.i+'"]'); if(l){ clearInterval(t); setTimeout(()=>l.click(),300); } else if(n>40) clearInterval(t); },250); }
+R.tasarim=async()=>{ if(!sessionStorage.getItem('aipro_baslat')) return R.ana(); await takvim(); TasarimStudyo.render(main,{P:P,ana:()=>{ main.onclick=null; R.ana(); },days:TV,talepAc:talepAc,kutuphane:async(tur)=>{ const {data}=await sb.from('kutuphane').select('*').eq('tur',tur||'gorsel').order('olusturma',{ascending:false}).limit(500); const rows=data||[]; if(!rows.length) return []; const yol=[...new Set(rows.flatMap(r=>[r.kucuk_yolu,r.dosya_yolu]).filter(Boolean))]; const {data:u}=await sb.storage.from('kutuphane').createSignedUrls(yol,3600); const m={}; (u||[]).forEach(x=>{ if(x.signedUrl) m[x.path]=x.signedUrl; }); return rows.map(r=>({ad:r.ad,etiket:r.etiketler,thumb:m[r.kucuk_yolu||r.dosya_yolu],url:m[r.dosya_yolu]})).filter(x=>x.url); },logoUrl:async()=>{ const {data}=await sb.storage.from('icerikler').createSignedUrl(P.id+'/logo.png',3600); return data&&data.signedUrl; }}); aipBasla(); };
 /* ---------- Kütüphane ---------- */
 R.kutuphane=async()=>{
   main.innerHTML=head('Kütüphane','Telifsiz görseller, müzikler, ses efektleri ve videolar. Etiketle ara, dinle, indir.')+'<div class="row" style="margin-bottom:12px"><button class="btn sm dark" data-kt="gorsel">Görseller</button><button class="btn sm" data-kt="muzik">Müzikler</button><button class="btn sm" data-kt="efekt">Efektler</button><button class="btn sm" data-kt="video">Videolar</button><input id="kA" type="search" placeholder="Ara: 29 Ekim, bayrak, jingle..." style="flex:1;min-width:180px"></div><div id="kL"><p class="muted">Yükleniyor...</p></div>';

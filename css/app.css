@@ -293,3 +293,87 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 .anaSt button{text-align:left;border:0;border-radius:14px;padding:18px;background:#222329;border-left:5px solid var(--c);color:#fff;display:flex;flex-direction:column;gap:3px}
 .anaSt button:hover{background:#2A2B31}.anaSt small{color:#9A9CA8}
 @media(max-width:800px){.anaYol,.anaSt{grid-template-columns:1fr}.anaT h1{font-size:24px}.anaK{padding:22px 16px}}
+
+/* ---------- Giriş öncesi ana sayfa (koyu) ---------- */
+body.ln{background:#16171B;color:#F2F2F4}
+.lnH{max-width:1240px;margin:0 auto;padding:18px max(20px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center}
+.lnH img{width:150px}
+.lnK{max-width:1240px;margin:0 auto;border-radius:0;min-height:0;padding:20px max(20px,env(safe-area-inset-left,0px)) 40px}
+.anaYol a,.anaSt a{text-decoration:none}
+.anaYol a{position:relative;text-align:left;border-radius:16px;padding:22px;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;color:#fff}
+.anaYol a:hover{transform:translateY(-2px)}
+.anaSt a,.anaSt>div{text-align:left;border-radius:14px;padding:18px;background:#222329;border-left:5px solid var(--c,#3A3C45);color:#fff;display:flex;flex-direction:column;gap:3px}
+.anaSt a:hover{background:#2A2B31}
+.anaSt>div small{line-height:1.5}
+.anaSt2 a{flex:0 0 auto;position:relative;background:#222329;border-radius:12px;overflow:hidden;height:150px;color:#fff;text-decoration:none}
+.anaSt2 a:hover,.anaSb:hover{outline:2px solid var(--a)}
+.anaSb{text-decoration:none}
+.lnOz .anaSt{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lnM{color:#9A9CA8;margin-bottom:14px}
+.lnK .card{background:#222329;border-color:#2E3037;color:#F2F2F4;box-shadow:none}
+.lnK .card .muted,.lnK .card .small{color:#9A9CA8}
+.lnK .pk .price{color:#fff}.lnK .pk.hl{border-color:var(--a)}
+.lnK .btn{background:#2A2B31;border-color:#3A3C45;color:#fff}.lnK .btn.pri{background:var(--a);border-color:var(--a)}
+.lnH .btn{background:#2A2B31;border-color:#3A3C45;color:#fff}.lnH .btn.pri{background:#FF5A36;border-color:#FF5A36}
+.lnK .pill{background:#2A2B31;color:#E5E6EC}
+.lnF{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#222329;border-radius:18px;padding:24px;color:#C9CAD3;margin-top:30px}
+@media(max-width:800px){.lnOz .anaSt{grid-template-columns:1fr}}
+
+/* ---------- Koyu tema (panel) ---------- */
+body.koyu{--bg:#16171B;--surface:#1F2025;--ink:#F2F2F4;--muted:#9A9CA8;--line:#2E3037;--navy:#2A2B31;--navy-2:#3A3C45;--yellow:#FF5A36;--blue:#FF8A66;--chip:#2A2B31;--good:#4CD39A;--good-bg:#183326;--warn:#F0B64A;--warn-bg:#3A2E14;--bad:#FF8A80;--bad-bg:#3A1C1A;--shadow:none}
+body.koyu .side{background:#1B1C21;border-right:1px solid #2A2B31}
+body.koyu .side img{width:150px}
+body.koyu .nav button,body.koyu .nav a{color:#C9CAD3}
+body.koyu .nav button:hover{background:#26272D}
+body.koyu .nav [aria-current="page"]{background:#2E3037;color:#fff}
+body.koyu .nav .hotlbl{color:#8B8D99;letter-spacing:.08em;text-transform:uppercase}
+body.koyu .nav button.hot{background:none;color:#E5E6EC;border-left:0;padding-left:12px}
+body.koyu .nav button.hot:hover{background:#26272D}
+body.koyu .nav button.hot[aria-current="page"]{background:#2E3037;color:#fff}
+body.koyu input,body.koyu select,body.koyu textarea{background:#222329;border-color:#3A3C45;color:#F2F2F4}
+body.koyu input::placeholder,body.koyu textarea::placeholder{color:#7C7E8A}
+body.koyu .btn{background:#26272D;border-color:#3A3C45;color:#F2F2F4}
+body.koyu .btn.pri{background:#FF5A36;border-color:#FF5A36;color:#fff}
+body.koyu .btn.dark{background:#3A3C45;border-color:#3A3C45;color:#fff}
+body.koyu .card{background:#1F2025;border-color:#2E3037}
+body.koyu .anaK{background:transparent;margin:0;min-height:0;padding:10px 6px 40px}
+.anaBoy{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.anaBoy button{text-align:left;border:1px solid #2E3037;background:#222329;color:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.anaBoy button:hover{border-color:var(--a);background:#2A2B31}
+.anaBoy small{color:#9A9CA8;font-size:11.5px}
+body.koyu .tdTh{background:#26272D;border-color:#3A3C45;color:#E5E6EC}
+body.koyu .tdTh.on{border-color:#FF5A36}
+
+/* ---------- Mobil (Envato tarzı) ---------- */
+.mbar,.mper{display:none}
+.anaAra select{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:auto;max-width:150px;background:transparent;border:0;border-right:1px solid #3A3C45;border-radius:0;color:#fff;font-weight:700;font-size:13px;padding:8px 10px;height:auto}
+.anaAra select option{background:#222329;color:#fff}
+.anaAra input{padding-left:160px}
+.anaCta{display:none}
+@media(max-width:860px){
+ body.koyu .app{display:block}
+ body.koyu .mbar{display:flex;position:sticky;top:0;z-index:30;justify-content:space-between;align-items:center;padding:12px max(16px,env(safe-area-inset-left,0px));background:#16171B;border-bottom:1px solid #26272D}
+ body.koyu .mbar img{width:120px}
+ body.koyu .mbar button{background:none;border:0;color:#fff;font-size:28px;line-height:1;padding:4px 8px}
+ body.koyu .side{position:fixed;left:0;top:0;bottom:0;width:280px;max-width:84vw;height:100vh;z-index:50;transform:translateX(-102%);transition:transform .22s ease;flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding:18px 14px;overflow-y:auto}
+ body.koyu .side.acik{transform:none}
+ body.koyu .nav{flex-direction:column;flex-wrap:nowrap}
+ body.koyu .nav .hotlbl{display:block}
+ body.koyu .side .bot{margin-top:auto}
+ .mper.acik{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40}
+ body.koyu .main{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+ .anaT{align-items:stretch;text-align:left;gap:16px}
+ .anaT h1{font-size:34px;line-height:1.12}
+ .anaT h1 em{display:block}
+ .anaAra{width:100%}
+ .anaAra select{max-width:112px;font-size:12px;padding-inline:6px}
+ .anaAra input{padding-left:122px;padding-right:56px;font-size:13px}
+ .anaCta{display:block;width:100%;background:#FF5A36;color:#fff;border:0;border-radius:99px;padding:16px;font-weight:800;font-size:16px}
+ .anaYol{grid-template-columns:1fr}
+ .anaYol button,.anaYol a{min-height:100px}
+ .anaSb,.anaSt2 button,.anaSt2 a{height:130px}
+ .anaSira{margin-inline:-16px;padding-inline:16px;scroll-snap-type:x proximity}
+ .lnH{padding-inline:16px}
+ .lnK{padding-inline:16px}
+ .anaBoy{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

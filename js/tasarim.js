@@ -2487,7 +2487,7 @@
       if(b.dataset.mr!=null){ const col=S.marka[+b.dataset.mr]; snapshot(); const i=cur(); if(i&&i.t!=='logo'&&i.t!=='image'){ i.color=col; } else S.bg.renk=col; oz(); ciz(); return; }
       if(b.id==='mrEkle'){ const v=$('#mrC').value; if(!S.marka.includes(v)&&S.marka.length<12){ S.marka.push(v); try{ localStorage.setItem('aipro_marka',JSON.stringify(S.marka)); }catch(_){} } panel(); return; }
       if(b.id==='mrTemizle'){ S.marka=[]; try{ localStorage.removeItem('aipro_marka'); }catch(_){} panel(); return; }
-      if(b.id==='tdYeni'){ baslangic(); cv=null; c=null; return; }
+      if(b.id==='tdYeni'){ if(ctx.ana){ ctx.ana(); return; } baslangic(); cv=null; c=null; return; }
       if(b.closest('#tdRail')){ S.tab=b.dataset.k; if(S.tab==='proje'&&S.projeler===null){ panel(); S.projeler=await DB.all(); } panel(); boyutla(); if(S.tab==='foto'&&S.lib===null){ S.lib=[]; try{ S.lib=(ctx.kutuphane?await ctx.kutuphane():[])||[]; }catch(_){ S.lib=[]; } if(S.tab==='foto') panel(); } return; }
       if(b.dataset.sd){ yuz(b.dataset.sd); return; }
       if(b.dataset.li!=null){ uygula(+b.dataset.li); return; }
