@@ -239,12 +239,35 @@
   function webOf(fl){ const l=kLines(fl).find(s=>!/@/.test(s)&&/\.[a-z]{2,}/i.test(s)); return l?(/^https?:/i.test(l)?l:'https://'+l):'https://www.firma.com'; }
   const QRC={};
   function qrOf(text){ if(QRC[text]) return QRC[text]; let q=null; try{ if(typeof qrcode==='function'){ q=qrcode(0,'M'); q.addData(text||'https://'); q.make(); } }catch(_){ q=null; } if(Object.keys(QRC).length>40) for(const k in QRC) delete QRC[k]; return (QRC[text]=q); }
+  const SAMP=[
+    ['Murat Meriç','Grafik Tasarımcı','Meriç Tasarım Stüdyosu','Yaratıcı Çözümler','0532 412 36 85','merictasarim.com','Tunalı Hilmi Cd. No:48, Çankaya/Ankara'],
+    ['Ahmet Zorlu','Yazılım Mühendisi','Zorlu Yazılım','Kodla Geleceği','0533 218 47 09','zorluyazilim.com','Maslak Mh. Büyükdere Cd. No:128, Sarıyer/İstanbul'],
+    ['Av. Hakan Tepe','Avukat','Tepe Hukuk Bürosu','Hakkınızı Savunuruz','0505 331 62 74','tepehukuk.com','Kızılay Mh. Atatürk Blv. No:76, Çankaya/Ankara'],
+    ['Serhat Çelik','Operasyon Müdürü','Çelik Lojistik','Zamanında Teslimat','0536 704 18 25','celiklojistik.com','Ostim OSB Mh. 1203. Sk. No:9, Yenimahalle/Ankara'],
+    ['Serhat Özgüven','Genel Müdür','Özgüven Holding','Güven ve Başarı','0542 876 30 41','ozguvenholding.com','Levent Mh. Büyükdere Cd. No:201, Beşiktaş/İstanbul'],
+    ['Can Öztürk','Teknoloji Danışmanı','Öztürk Teknoloji','Akıllı Sistemler','0555 129 84 63','ozturkteknoloji.com','Çayyolu Mh. 2431. Sk. No:15, Çankaya/Ankara'],
+    ['Mehmet Kara','Proje Yöneticisi','Kara Mühendislik','Sağlam Temeller','0537 645 22 18','karamuhendislik.com','Batıkent Mh. 1892. Cd. No:34, Yenimahalle/Ankara'],
+    ['Burak Şahin','Finans Müdürü','Şahin Danışmanlık','Doğru Yatırım','0541 303 57 96','sahindanismanlik.com','Ataşehir Mh. Barbaros Blv. No:52, Ataşehir/İstanbul'],
+    ['Ahmet Yılmaz','Mimar','Yılmaz Mimarlık','Mekana Ruh Katarız','0530 782 41 60','yilmazmimarlik.com','Bahçelievler Mh. Emek Cd. No:27, Çankaya/Ankara'],
+    ['Zeynep Arslan','İç Mimar','Arslan İç Mimarlık','Evinize Dokunuş','0544 216 93 07','arslanicmimarlik.com','Nişantaşı Mh. Teşvikiye Cd. No:18, Şişli/İstanbul'],
+    ['Emre Doğan','Fotoğrafçı','Doğan Medya','Anı Yakalıyoruz','0538 459 20 71','doganmedya.com','Moda Cd. No:64, Kadıköy/İstanbul'],
+    ['Dt. Elif Aksoy','Diş Hekimi','Aksoy Diş Kliniği','Gülüşünüz Emin Ellerde','0531 927 08 35','aksoydis.com','Bilkent Center No:5, Çankaya/Ankara'],
+    ['Onur Aydın','Satış Müdürü','Aydın Otomotiv','Yolunuz Açık Olsun','0539 560 14 82','aydinotomotiv.com','Sanayi Mh. Eskişehir Yolu No:112, Yenimahalle/Ankara'],
+    ['Gökhan Polat','Emlak Danışmanı','Polat Gayrimenkul','Hayalinizdeki Ev','0543 118 76 29','polatgayrimenkul.com','Etiler Mh. Nispetiye Cd. No:90, Beşiktaş/İstanbul'],
+    ['Av. Derya Kaplan','Avukat','Kaplan Hukuk & Danışmanlık','Adalet İçin','0506 842 53 17','kaplanhukuk.com','Söğütözü Mh. 2178. Cd. No:3, Çankaya/Ankara'],
+    ['Tolga Erdem','Kuyumcu','Erdem Kuyumculuk','Değerin Işıltısı','0535 297 61 04','erdemkuyumculuk.com','Kapalıçarşı Kalpakçılar Başı Cd. No:21, Fatih/İstanbul'],
+    ['Ecz. Merve Çetin','Eczacı','Çetin Eczanesi','Sağlığınız Bizim İşimiz','0532 674 39 80','cetineczanesi.com','Kurtuluş Mh. Ziya Gökalp Cd. No:41, Çankaya/Ankara'],
+    ['Hasan Kılıç','Berber','Kılıç Erkek Kuaförü','Tarz Sahibi Erkekler','0553 408 17 92','kilickuafor.com','Beşiktaş Çarşı Mh. Sinanpaşa Sk. No:7, Beşiktaş/İstanbul'],
+    ['Selin Yıldız','Stilist','Yıldız Butik','Tarzınızı Keşfedin','0545 731 28 56','yildizbutik.com','Bağdat Cd. No:312, Kadıköy/İstanbul'],
+    ['Ayşe Korkmaz','Güzellik Uzmanı','Korkmaz Güzellik Merkezi','Doğal Güzellik','0537 219 84 30','korkmazguzellik.com','Çankaya Mh. Tunus Cd. No:25, Çankaya/Ankara']
+  ].map(r=>[r[0],r[1],r[2],r[3],r[4]+'\n'+r[0].toLowerCase().replace(/(av\.|dt\.|ecz\.)\s*/,'').split(' ')[0].replace(/[ğ]/g,'g').replace(/[ıİ]/g,'i').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ö/g,'o').replace(/ü/g,'u')+'@'+r[5]+'\nwww.'+r[5]+'\n'+r[6]]);
   const NP=[{d:'#2E1F1B',a:'#F6F5F2',c:'#E0A12B',tx:'#2B2B2E'},{d:'#3A3566',c:'#E5393F'},{d:'#26335E',c:'#E5393F',hf:'Montserrat'},{d:'#1E1E22',c:'#F28C28'},{d:'#26324A',c:'#E8A33D'},{d:'#44563F',c:'#E8B33D'},{d:'#14264A',c:'#5BB8DA',c2:'#2E9ED0'},{d:'#0E2238',c:'#2F80D8'},{d:'#16264B',c:'#E19A2B'},{a:'#F3F3EE',c:'#B3B83A',hf:'Montserrat'},{d:'#202020',c:'#F6C400'},{d:'#1D5A40',g:'#D4AF37'},{d:'#1B1B1D',c:'#2F7FD8'},{d:'#17171A',g:'#D4AF37'},{d:'#5A1525',g:'#C9A24A'},{d:'#2E4D3C',a:'#F3EEE0',g:'#C9A24A'},{c:'#D42B2B'},{d:'#111111',c:'#555555'},{a:'#E8E1CB',tx:'#4E3D30'},{a:'#F9E4E4',c:'#C4627E',tx:'#4A2B35'}];
   function cardBuild(li,Th,F,fl,side){
     li=CARDMAP[li]||0;
     const W=F.w,H=F.h,it=[],arka=side==='arka';
-    const nm=fl.baslik||'Ad Soyad', un=fl.alt||'Unvan', fm=fl.firma||'Firma Adı', sl=fl.slogan||'Sloganınız burada';
-    const L=kLines(fl), ilk=nm.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    const SM=li>=30?SAMP[li-30]:null;
+    const nm=fl.baslik||(SM?SM[0]:'Ad Soyad'), un=fl.alt||(SM?SM[1]:'Unvan'), fm=fl.firma||(SM?SM[2]:'Firma Adı'), sl=fl.slogan||(SM?SM[3]:'Sloganınız burada');
+    const L=kLines(SM&&!(fl.iletisim||'').trim()?Object.assign({},fl,{iletisim:SM[4]}):fl), ilk=nm.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
     const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
     const tx=(role,text,e,y,w,sz,col,al,o)=>it.push(T(role,text,ex(e,al,w),y,Math.min(sz,role==='baslik'?38:role==='ilk'?999:26),col,Object.assign({align:al,w},o||{})));
     const name=(e,y,w,sz,col,al,o)=>tx('baslik',nm,e,y,w,sz,col,al,o);
@@ -608,7 +631,7 @@
     }
     function boyutla(){ if(!cv) return; const f=F(); if(cv.width!==f.w||cv.height!==f.h){ cv.width=f.w; cv.height=f.h; } const sah=$('#tdSahne'); const mob=innerWidth<=860; const ozH=(($('#tdOz')||{}).offsetHeight||0)+(($('#tdSide')||{}).offsetHeight||0); const maxH=mob?Math.max(240,innerHeight*.46-ozH):Math.max(300,innerHeight-150-ozH); const kw=Math.max(200,(sah?sah.clientWidth:600)-28); const wMax=Math.min(kw,maxH*f.w/f.h); cv.style.width=wMax+'px'; cv.style.height=(wMax*f.h/f.w)+'px'; ciz(); }
     function ciz(){ if(!c) return; draw(c,F().w,F().h,1,true); if(S.tab==='sablon') thumbCiz(); }
-    function demoFld(){ const f=S.fld, n=(f.iletisim||'').split(/\n+/).filter(x=>x.trim()).length; return Object.assign({},f,{baslik:f.baslik||'Elif Demir',alt:f.alt||'Genel Müdür',firma:f.firma||'Demir Tasarım Ltd.',slogan:f.slogan||'Yaratıcı Çözümler',iletisim:n>=3?f.iletisim:'0532 555 12 34\nelif@demirtasarim.com\nwww.demirtasarim.com\nMithatpaşa Cd. No:12, Ankara'}); }
+    function demoFld(){ const f=S.fld; if(F().kart) return Object.assign({},f); const n=(f.iletisim||'').split(/\n+/).filter(x=>x.trim()).length; return Object.assign({},f,{baslik:f.baslik||'Elif Demir',alt:f.alt||'Genel Müdür',firma:f.firma||'Demir Tasarım Ltd.',slogan:f.slogan||'Yaratıcı Çözümler',iletisim:n>=3?f.iletisim:'0532 555 12 34\nelif@demirtasarim.com\nwww.demirtasarim.com\nMithatpaşa Cd. No:12, Ankara'}); }
     function thumbCiz(){ root.querySelectorAll('canvas[data-th]').forEach(tc=>{ const li=+tc.dataset.th, f=F(); const sv={items:S.items,sel:S.sel,snap:S.snap,th:S.th,bg:S.bg,side:KSIDE,demo:S.demo}; let fl=S.fld; if(f.cift){ S.th=(f.kart?CARDTH:BROTH)[li]||0; S.bg={foto:null,dim:.35,renk:null}; KSIDE=tc.dataset.side||'on'; S.demo=true; fl=demoFld(); } S.items=build(li,ThE(),f,fl); if(S.flip&&mir(li)) mirror(S.items,f.w); S.sel=null; S.snap=null; const sc=tc.width/f.w; tc.height=Math.round(f.h*sc); const tx=tc.getContext('2d'); draw(tx,f.w,f.h,sc,false); S.items=sv.items; S.sel=sv.sel; S.snap=sv.snap; S.th=sv.th; S.bg=sv.bg; KSIDE=sv.side; S.demo=sv.demo; }); }
     function snapshot(){ S.hist.push({items:S.items.map(i=>Object.assign({},i)),th:S.th,li:S.li,fmt:S.fmt,flip:S.flip,fld:Object.assign({},S.fld),bg:Object.assign({},S.bg),side:S.side,other:S.other?S.other.map(i=>Object.assign({},i)):null}); if(S.hist.length>50) S.hist.shift(); }
     function geri(){ const h=S.hist.pop(); if(!h) return; const fk=S.fmt!==h.fmt; S.items=h.items; S.th=h.th; S.li=h.li; S.fmt=h.fmt; S.flip=h.flip; S.fld=h.fld; S.bg=h.bg; S.side=h.side||'on'; S.other=h.other||null; KSIDE=S.side; sideUi(); S.sel=null; if(fk) $('#tdBoyut').textContent=F().ad; boyutla(); panel(); oz(); ciz(); }
