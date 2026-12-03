@@ -13,13 +13,17 @@
     afis:{ad:'Afiş A4 dikey',w:1240,h:1754,not:'Baskı için',kat:1},
     a3:{ad:'Afiş A3 dikey',w:1748,h:2480,not:'Baskı için',kat:1},
     brosur:{ad:'Broşür A4 yatay',w:1754,h:1240,not:'Baskı için',kat:1},
-    flyer:{ad:'El ilanı A5',w:874,h:1240,not:'Baskı için',kat:1},
+    flyer:{ad:'El ilanı A4',w:1240,h:1754,not:'Baskı için',kat:1,fly:true},
     davet:{ad:'Davetiye',w:1050,h:1470,not:'5:7 dikey',kat:1},
     sertifika:{ad:'Sertifika A4 yatay',w:1754,h:1240,not:'Baskı için',kat:1},
     kartpostal:{ad:'Kartpostal',w:1480,h:1050,not:'A6 yatay',kat:1},
     poster:{ad:'Poster 50 × 70 cm',w:1500,h:2100,not:'Baskı için',kat:1},
     kartvizit:{ad:'Kartvizit',w:1063,h:638,not:'9 × 5,4 cm · ön ve arka yüz',kat:2,kart:true,cift:true},
-    brosur:{ad:'Broşür (3 katlı)',w:1980,h:1400,not:'A4 yatay · dış ve iç yüz',kat:1,brosur:true,cift:true},
+    brosura4:{ad:'Broşür A4 (2 katlı)',w:2480,h:1754,not:'Sayfa 210 × 297 mm · açık 420 × 297 mm',kat:1,brosur:true,dl:true,a4:true,cift:true},
+    brosur3:{ad:'Broşür A4 (3 katlı)',w:1754,h:1240,not:'Açık 297 × 210 mm · panel 99 × 210 mm',kat:1,brosur:true,dl:true,k3:true,cift:true},
+    davetiye:{ad:'Davetiye (kare)',w:1500,h:1500,not:'15 × 15 cm · ön ve arka yüz',kat:1,dav:true,cift:true},
+    davetiyed:{ad:'Davetiye (dikey)',w:1050,h:1470,not:'10,5 × 14,7 cm · ön ve arka yüz',kat:1,dav:true,dd:true,cift:true},
+    brosur:{ad:'Broşür DL (2 katlı)',w:1170,h:1240,not:'99 × 210 mm · dış ve iç yüz',kat:1,brosur:true,dl:true,cift:true},
     logo:{ad:'Logo alanı',w:1000,h:1000,not:'Kare',kat:2},
     menu:{ad:'Menü / fiyat listesi',w:1240,h:1754,not:'A4 dikey',kat:2},
     etiket:{ad:'Etiket / rozet',w:800,h:800,not:'Kare',kat:2},
@@ -62,11 +66,11 @@
   ];
   const LAYOUTS=['Merkez','Sol blok','Çerçeve','Alt panel','Daire','Şerit','Üst bant','Köşe kart','Gölgeli','Rozet','Çapraz','İki renk','Kart','Çizgi','Neon','Çift şerit','Zarif','Büyük yazı','El yazısı','Dergi','Minimal','Poster','Hap etiket','İki sütun','Kutulu','Alıntı','Üst başlık','Çapraz şerit'];
   const ANT=['Üst başlıklı','Yan şeritli','Alt iletişimli'], CV=['Üst bantlı','Yan sütunlu'], FAT=['Klasik','Modern'];
-  const lays=f=>f.brosur?BRO:f.kart?CARD:f.belge==='antetli'?ANT:f.belge==='cv'?CV:f.belge==='fatura'?FAT:LAYOUTS;
-  const FONTLAR=[['','Montserrat'],['Poppins','Poppins'],['Playfair Display','Playfair Display'],['Bebas Neue','Bebas Neue'],['Oswald','Oswald'],['Abril Fatface','Abril Fatface'],['Archivo Black','Archivo Black'],['Lora','Lora'],['Cormorant Garamond','Cormorant Garamond'],['Pacifico','Pacifico'],['Dancing Script','Dancing Script']];
-  const FONTYUK=Promise.all(['500 40px Montserrat','700 40px Montserrat','800 40px Montserrat','500 40px Poppins','700 40px Poppins','800 40px Poppins','700 40px "Playfair Display"','900 40px "Playfair Display"','400 40px "Bebas Neue"','400 40px Pacifico','500 40px Oswald','700 40px Oswald','400 40px "Abril Fatface"','400 40px "Archivo Black"','500 40px Lora','700 40px Lora','600 40px "Cormorant Garamond"','700 40px "Cormorant Garamond"','700 40px "Dancing Script"'].map(f=>document.fonts?document.fonts.load(f).catch(()=>0):0));
+  const lays=f=>f.dd?DAVD:f.dav?DAV:f.k3?BRK3:f.a4?BRA4:f.brosur?BRO:f.kart?CARD:f.fly?FLY:f.belge==='antetli'?ANT:f.belge==='cv'?CV:f.belge==='fatura'?FAT:LAYOUTS;
+  const FONTLAR=[['','Montserrat'],['Poppins','Poppins'],['Playfair Display','Playfair Display'],['Bebas Neue','Bebas Neue'],['Oswald','Oswald'],['Abril Fatface','Abril Fatface'],['Archivo Black','Archivo Black'],['Lora','Lora'],['Cormorant Garamond','Cormorant Garamond'],['Pacifico','Pacifico'],['Dancing Script','Dancing Script'],['Kaushan Script','Kaushan Script']];
+  const FONTYUK=Promise.all(['500 40px Montserrat','700 40px Montserrat','800 40px Montserrat','500 40px Poppins','700 40px Poppins','800 40px Poppins','700 40px "Playfair Display"','900 40px "Playfair Display"','400 40px "Bebas Neue"','400 40px Pacifico','500 40px Oswald','700 40px Oswald','400 40px "Abril Fatface"','400 40px "Archivo Black"','500 40px Lora','700 40px Lora','600 40px "Cormorant Garamond"','700 40px "Cormorant Garamond"','700 40px "Dancing Script"','400 40px "Mrs Saint Delafield"','400 40px "Great Vibes"','400 40px "Courier Prime"','700 40px "Courier Prime"','400 40px "Playfair Display"','400 40px "Kaushan Script"'].map(f=>document.fonts?document.fonts.load(f).catch(()=>0):0));
   const MIRROR=[1,4,7,9,10];
-  const BUILTIN=[['spor-hero','spor fitness salon'],['spor-a','spor fitness'],['spor-b','spor salon'],['spor-c','spor ekipman'],['saglik-b','sağlık klinik'],['saglik-blob1','sağlık doktor'],['saglik-blob3','sağlık bakım'],['tekstil-hero','tekstil kumaş'],['tekstil-a','tekstil giyim'],['tekstil-b','tekstil mağaza'],['tekstil-c','tekstil giyim'],['tekstil-blob1','kumaş renk'],['tekstil-blob3','giyim mağaza'],['spor-blob1','spor'],['surucu-1','araba otomobil sürücü yol sonbahar mavi ehliyet sürücü kursu'],['surucu-2','araba sürücü direksiyon ehliyet sürücü kursu torpido'],['surucu-3','araba sürücü vites direksiyon ehliyet sürücü kursu'],['surucu-4','araba gösterge hız torpido sürücü kursu'],['surucu-5','araba otoyol yol hız sürüş'],['surucu-6','araba anahtar teslim ehliyet kiralık'],['surucu-7','araba far lüks otomobil galeri'],['surucu-8','araba anahtar teslim galeri satış'],['surucu-9','araba kırmızı otomobil stüdyo galeri'],['surucu-10','araba sürücü direksiyon kadın yol ehliyet sürücü kursu']].map(a=>({ad:a[0],etiket:a[1],thumb:'sablon/img/'+a[0]+'.jpg',url:'sablon/img/'+a[0]+'.jpg'}));
+  const BUILTIN=[['spor-hero','spor fitness salon'],['spor-a','spor fitness'],['spor-b','spor salon'],['spor-c','spor ekipman'],['saglik-b','sağlık klinik'],['saglik-blob1','sağlık doktor'],['saglik-blob3','sağlık bakım'],['tekstil-hero','tekstil kumaş'],['tekstil-a','tekstil giyim'],['tekstil-b','tekstil mağaza'],['tekstil-c','tekstil giyim'],['tekstil-blob1','kumaş renk'],['tekstil-blob3','giyim mağaza'],['guzel-1','güzellik bakım cilt'],['guzel-2','güzellik makyaj'],['guzel-3','güzellik orkide spa'],['guzel-4','güzellik cilt bakım maske'],['guzel-5','güzellik spa orkide'],['is-1','iş ofis ekip toplantı'],['is-2','iş ofis görüşme kadın'],['is-3','iş ofis öğrenci kadın'],['is-4','iş ofis toplantı sunum yönetici ekip'],['spor-blob1','spor'],['surucu-1','araba otomobil sürücü yol sonbahar mavi ehliyet sürücü kursu'],['surucu-2','araba sürücü direksiyon ehliyet sürücü kursu torpido'],['surucu-3','araba sürücü vites direksiyon ehliyet sürücü kursu'],['surucu-4','araba gösterge hız torpido sürücü kursu'],['surucu-5','araba otoyol yol hız sürüş'],['surucu-6','araba anahtar teslim ehliyet kiralık'],['surucu-7','araba far lüks otomobil galeri'],['surucu-8','araba anahtar teslim galeri satış'],['surucu-9','araba kırmızı otomobil stüdyo galeri'],['surucu-10','araba sürücü direksiyon kadın yol ehliyet sürücü kursu']].map(a=>({ad:a[0],etiket:a[1],thumb:'sablon/img/'+a[0]+'.jpg',url:'sablon/img/'+a[0]+'.jpg'}));
   const IC={
     sablon:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
     ogeler:'<circle cx="8" cy="8" r="4.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><path d="M3 21l4.5-7 4.5 7z"/>',
@@ -114,7 +118,7 @@
   function Ci(cx,cy,d,color,o){ return mk(Object.assign({t:'shape',kind:'circle',x:cx,y:cy,w:d,h:d,color,alpha:1},o||{})); }
   function Po(cx,cy,w,h,pts,color,o){ return mk(Object.assign({t:'shape',kind:'poly',pts,x:cx,y:cy,w,h,color,alpha:1},o||{})); }
   function build(li,Th,F,fl){
-    if(F.brosur) return brosurBuild(li,Th,F,fl,KSIDE); if(F.kart) return cardBuild(li,Th,F,fl,KSIDE); if(F.belge) return belgeBuild(li,Th,F,fl);
+    if(F.dav) return F.dd?davdBuild(li,Th,F,fl,KSIDE):davBuild(li,Th,F,fl,KSIDE); if(F.fly) return flyerBuild(li,Th,F,fl); if(F.brosur) return F.dl?dlBuild(li,Th,F,fl,KSIDE):brosurBuild(li,Th,F,fl,KSIDE); if(F.kart) return cardBuild(li,Th,F,fl,KSIDE); if(F.belge) return belgeBuild(li,Th,F,fl);
     const W=F.w,H=F.h,it=[]; const hd=fl.baslik||'Başlığını yaz', sb=fl.alt||'', fm=fl.firma||'', tl=fl.iletisim||'';
     const foot=(x,y,col,al,w)=>{ if(fm) it.push(T('firma',fm,x,y,34,col,{align:al,w:w||800,weight:800})); if(tl) it.push(T('tel',tl,x,y+(fm?46:0),30,col,{align:al,w:w||800,weight:600})); };
     const logo=(x,y,w)=>it.push(mk({t:'logo',x,y,w}));
@@ -224,14 +228,15 @@
 
   /* ---- kartvizit: ön + arka yüzlü, küçük puntolu şablonlar ---- */
   let KSIDE='on';
-  const CARD=['Designer kahve','Zenkyren lacivert','Drake çerçeveli','Lojistik turuncu','Monarch monogram','Izgara yeşil','Matere turkuaz','Midnight','Montero','Minosel','Malistx','Montana altın','Vantena','Siyah altın çerçeve','Bordo hukuk','Altındam yeşil','Eczane kırmızı','Monogram daire','Bej zarif','Pembe güzellik'];
-  const CARDTH=[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1];
-  const CARDMAP=[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49];
+  const CARD=['Gri diyagonal','Siyah-beyaz üçgen','Siyah-beyaz çizgili','Siyah-beyaz dikey','Gri-beyaz eğik bant','Turuncu-koyu hap','Kırmızı-siyah çizgili','Gri yaprak','Altıgen siyah-beyaz','Siyah-altın çizgi','Serif geometrik','Çelik mavisi'];
+  const CARDTH=[1,1,1,1,1,1,1,1,1,1,1,1];
+  const CARDMAP=[50,51,52,53,54,55,56,57,58,59,60,61];
   const GLIF={
     tel:['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'],
     mail:['M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z','M22 6l-10 7L2 6'],
     web:['M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z','M2 12h20','M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'],
     pin:['M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z','M12 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6z'],
+    check:['M20 6L9 17l-5-5'], bolt:['M13 2L3 14h9l-1 8 10-12h-9l1-8z'], star:['M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z'],
     ig:['M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z','M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z','M17.5 6.5h.01']
   };
   function iconOf(s){ if(/^@[\w.]+$/.test(s)||/instagram/i.test(s)) return 'ig'; if(/\S+@\S+\.\S+/.test(s)) return 'mail'; if(/^(https?:\/\/|www\.)|\.(com|net|org|tr|io|co)\b/i.test(s)) return 'web'; if(/^[+\d\s()\-]{7,}$/.test(s)) return 'tel'; return 'pin'; }
@@ -262,6 +267,436 @@
     ['Ayşe Korkmaz','Güzellik Uzmanı','Korkmaz Güzellik Merkezi','Doğal Güzellik','0537 219 84 30','korkmazguzellik.com','Çankaya Mh. Tunus Cd. No:25, Çankaya/Ankara']
   ].map(r=>[r[0],r[1],r[2],r[3],r[4]+'\n'+r[0].toLowerCase().replace(/(av\.|dt\.|ecz\.)\s*/,'').split(' ')[0].replace(/[ğ]/g,'g').replace(/[ıİ]/g,'i').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ö/g,'o').replace(/ü/g,'u')+'@'+r[5]+'\nwww.'+r[5]+'\n'+r[6]]);
   const NP=[{d:'#2E1F1B',a:'#F6F5F2',c:'#E0A12B',tx:'#2B2B2E'},{d:'#3A3566',c:'#E5393F'},{d:'#26335E',c:'#E5393F',hf:'Montserrat'},{d:'#1E1E22',c:'#F28C28'},{d:'#26324A',c:'#E8A33D'},{d:'#44563F',c:'#E8B33D'},{d:'#14264A',c:'#5BB8DA',c2:'#2E9ED0'},{d:'#0E2238',c:'#2F80D8'},{d:'#16264B',c:'#E19A2B'},{a:'#F3F3EE',c:'#B3B83A',hf:'Montserrat'},{d:'#202020',c:'#F6C400'},{d:'#1D5A40',g:'#D4AF37'},{d:'#1B1B1D',c:'#2F7FD8'},{d:'#17171A',g:'#D4AF37'},{d:'#5A1525',g:'#C9A24A'},{d:'#2E4D3C',a:'#F3EEE0',g:'#C9A24A'},{c:'#D42B2B'},{d:'#111111',c:'#555555'},{a:'#E8E1CB',tx:'#4E3D30'},{a:'#F9E4E4',c:'#C4627E',tx:'#4A2B35'}];
+  SAMP.push(['Kerem Aydoğan','Grafik Tasarımcı','Aydoğan Reklam','Tasarım Marka Kalite','0532 745 18 63\nkerem@aydoganreklam.com\nwww.aydoganreklam.com\nTunalı Hilmi Cd. No:48, Çankaya/Ankara']);
+  NP.push({d:'#303030',a:'#FFFFFF',c:'#C4C4C4',tx:'#303030'});
+  SAMP.push(['Serkan Demirci','Mimar','Demirci Mimarlık','Tasarım Planlama Uygulama','0535 612 47 90\nserkan@demircimimarlik.com\nwww.demircimimarlik.com\nAtatürk Blv. No:76, Çankaya/Ankara']);
+  NP.push({d:'#151515',a:'#F3F3F3',c:'#2B2B2B',tx:'#1B1B1B'});
+  SAMP.push(['Emre Yalçın','Yazılım Geliştirici','Yalçın Bilişim','Kod Sistem Çözüm','0544 391 27 58\nemre@yalcinbilisim.com\nwww.yalcinbilisim.com\nBilkent Center No:5, Çankaya/Ankara']);
+  NP.push({d:'#0E0E0E',a:'#F1F1F1',c:'#2B2B2B',tx:'#1B1B1B'});
+  SAMP.push(['Cem Karaca','Genel Müdür','Karaca Danışmanlık','Doğru Strateji','0537 288 41 06\ncem@karacadanismanlik.com\nwww.karacadanismanlik.com\nKavaklıdere Mh. Tunalı Hilmi Cd. No:90, Ankara']);
+  NP.push({d:'#121212',a:'#FAFAFA',c:'#222222',tx:'#1B1B1B'});
+  SAMP.push(['Mert Aksoy','Pazarlama Müdürü','Aksoy Reklam','Marka Strateji Medya','0538 417 29 63\nmert@aksoyreklam.com\nwww.aksoyreklam.com\nÇankaya Mh. Atatürk Blv. No:112, Ankara']);
+  NP.push({d:'#2B2B2B',a:'#E3E3E5',c:'#2B2B2B',tx:'#1B1B1B'});
+  SAMP.push(['Orhan Bozkurt','Proje Müdürü','Bozkurt İnşaat','Güvenle Yapar Kaliteyle Teslim Ederiz','0532 509 74 13\norhan@bozkurtinsaat.com\nwww.bozkurtinsaat.com\nÇayyolu Mh. 2519. Sk. No:6, Ankara']);
+  NP.push({d:'#2F2F31',a:'#FFFFFF',c:'#F28C28',tx:'#1B1B1B'});
+  SAMP.push(['Ali Rıza Demir','Satış Müdürü','Demir Makina','Kalite Güven Hız','0533 640 18 27\nali@demirmakina.com\nwww.demirmakina.com\nOstim OSB Mh. 1203. Sk. No:9, Ankara']);
+  NP.push({d:'#000000',a:'#FFFFFF',c:'#B8312F',tx:'#1B1B1B'});
+  SAMP.push(['Selim Kurt','Mimar','Kurt Mimarlık','Çizgiden Yapıya','0541 326 80 15\nselim@kurtmimarlik.com\nwww.kurtmimarlik.com\nMimar Sinan Cd. No:21, Ankara']);
+  NP.push({d:'#D9D9DB',a:'#FFFFFF',c:'#1F1F1F',tx:'#1F1F1F'});
+  SAMP.push(['Barış Ekinci','Proje Yöneticisi','Ekinci Yapı','Planlı Güvenli Zamanında','0530 214 67 38\nbaris@ekinciyapi.com\nwww.ekinciyapi.com\nAtatürk Mh. 1020. Sk. No:3, Ankara']);
+  NP.push({d:'#2D2D2D',a:'#FFFFFF',c:'#111111',tx:'#1B1B1B'});
+  SAMP.push(['Tarık Sezer','Genel Koordinatör','Sezer Organizasyon','Her Anı Özel Kılarız','0532 118 45 92\ntarik@sezerorganizasyon.com\nwww.sezerorganizasyon.com\nKızılay Mh. Atatürk Blv. No:76, Ankara']);
+  NP.push({d:'#111111',a:'#FFFFFF',c:'#B8893C',tx:'#111111'});
+  SAMP.push(['Levent Aksu','Girişimci & Yatırımcı','Aksu Holding','Vizyon Güven Gelecek','0532 764 20 18\nlevent@aksuholding.com\nwww.aksuholding.com\nKızılay Mh. Atatürk Blv. 76, Ankara']);
+  NP.push({d:'#232325',a:'#FFFFFF',c:'#232325',tx:'#232325'});
+  SAMP.push(['Murat Kaya','Genel Müdür','Kaya Teknoloji','Güvenilir Çözüm Ortağı','0312 345 67 89\nmurat@kayateknoloji.com\nwww.kayateknoloji.com\nÇankaya Mh. Tunalı Hilmi Cd. 48, Ankara']);
+  NP.push({d:'#262B33',a:'#FFFFFF',c:'#6F93B5',tx:'#262B33'});
+  function polyClip(poly){ let out=poly; const E=[[p=>p[0]>=0,(a,b)=>{const t=(0-a[0])/(b[0]-a[0]);return [0,a[1]+t*(b[1]-a[1])];}],[p=>p[0]<=1,(a,b)=>{const t=(1-a[0])/(b[0]-a[0]);return [1,a[1]+t*(b[1]-a[1])];}],[p=>p[1]>=0,(a,b)=>{const t=(0-a[1])/(b[1]-a[1]);return [a[0]+t*(b[0]-a[0]),0];}],[p=>p[1]<=1,(a,b)=>{const t=(1-a[1])/(b[1]-a[1]);return [a[0]+t*(b[0]-a[0]),1];}]];
+    E.forEach(([ins,cut])=>{ const inp=out; out=[]; inp.forEach((cur,i)=>{ const prv=inp[(i+inp.length-1)%inp.length]; if(ins(cur)){ if(!ins(prv)) out.push(cut(prv,cur)); out.push(cur); } else if(ins(prv)) out.push(cut(prv,cur)); }); }); return out; }
+
+  /* ---- el ilanı (flyer, A4): hazır şablonlar ---- */
+  const FLY=['Dalgalı kurumsal','Fotoğraflı kıvrımlı','Seyahat dalgalı','Ajans altın','Seyahat fotoğraflı','Seyahat yuvarlak','Seyahat baklava','Doğa yeşil','Kurumsal petrol','Seyahat turuncu','İş dünyası dalgalı','Kurumsal etkinlik'];
+  const FSAMP=[
+    {baslik:'DİJİTAL ÇÖZÜMLER',alt:'İşinizi büyüten teknoloji',firma:'Aksoy Yazılım',slogan:'Kurumsal tanıtım',iletisim:'0312 345 67 89\ninfo@aksoyyazilim.com\nwww.aksoyyazilim.com\nTunalı Hilmi Cd. No:48, Çankaya/Ankara'},
+    {baslik:'KAMPANYA',alt:'Yaratıcı çözüm stüdyosu',firma:'Aksoy Reklam',slogan:'Reklam & Tasarım',iletisim:'0312 345 67 89\ninfo@aksoyreklam.com\nwww.aksoyreklam.com\nTunalı Hilmi Cd. No:48, Çankaya/Ankara'},
+    {baslik:'Tatil',alt:'Dünyayı keşfet',firma:'Rota Turizm',slogan:'%50’ye varan',iletisim:'0850 123 45 67\ninfo@rotaturizm.com\nwww.rotaturizm.com\nAtatürk Bulvarı No:112, Çankaya/Ankara'},
+    {baslik:'Dijital Pazarlama Ajansı',alt:'Markanızı büyüten strateji, tasarım ve reklam çözümleri tek çatı altında.',firma:'Mavera Ajans',slogan:'“Pazarlama ve satış çözümleriyle işinizi büyütün”',iletisim:'0532 456 78 90\ninfo@maveraajans.com\nwww.maveraajans.com\nİnönü Bulvarı No:12, Çankaya/Ankara'},
+    {baslik:'Tatil Fırsatları',alt:'Yurt içi ve yurt dışı tur paketleri',firma:'Ufuk Tur',slogan:'Seyahatin keyfi',iletisim:'0850 222 24 53\ninfo@ufuktur.com\nwww.ufuktur.com\nAtatürk Bulvarı No:7, Çankaya/Ankara'},
+    {baslik:'Yaz 2027',alt:'Yeni sezon',firma:'Ufuk Tur',slogan:'Tur fırsatı',iletisim:'0850 222 24 53\ninfo@ufuktur.com\nwww.ufuktur.com\nAtatürk Bulvarı No:7, Çankaya/Ankara'},
+    {baslik:'Kapadokya',alt:'Yeni tatil rotanız',firma:'Ufuk Tur',slogan:'Seyahatin keyfi',iletisim:'0850 222 24 53\ninfo@ufuktur.com\nwww.ufuktur.com\nAtatürk Bulvarı No:7, Çankaya/Ankara'},
+    {baslik:'Doğa İçin',alt:'Çevre dostu yaşam rehberi',firma:'Yeşil Adım',slogan:'Çevre dostu iş yapmanın farklı yolları',iletisim:'0312 555 12 34\ninfo@yesiladim.com\nwww.yesiladim.com\nKızılay Meydanı No:5, Çankaya/Ankara'},
+    {baslik:'Kampanya',alt:'Yeni sezon',firma:'Aksoy Mimarlık',slogan:'“En iyi hizmet sizin için”',iletisim:'0312 345 67 89\ninfo@aksoymimarlik.com\nwww.aksoymimarlik.com\nTunalı Hilmi Cd. No:48, Ankara'},
+    {baslik:'Seyahat',alt:'Tatil fırsatı',firma:'Ufuk Tur',slogan:'Hemen ayırt',iletisim:'+90 850 222 24 53\ninfo@ufuktur.com\nwww.ufuktur.com\nAtatürk Bulvarı No:7, Çankaya/Ankara'},
+    {baslik:'Kurumsal Tanıtım',alt:'Danışmanlık hizmetleri',firma:'Aksoy Danışmanlık',slogan:'Hakkımızda',iletisim:'0312 345 67 89\ninfo@aksoydanismanlik.com\nwww.aksoydanismanlik.com\nTunalı Hilmi Cd. No:48, Ankara'},
+    {baslik:'Etkinlikler',alt:'Kurumsal',firma:'Aksoy Organizasyon',slogan:'Hakkımızda',iletisim:'0312 345 67 89\ninfo@aksoyorg.com\nwww.aksoyorg.com\nTunalı Hilmi Cd. No:48, Ankara'}
+  ];
+  function flyerBuild(li,Th,F,fl){
+    const W=F.w,H=F.h,it=[], SM=FSAMP[li]||FSAMP[0], u=W/874;
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const hd=g('baslik'), sb=g('alt'), fm=g('firma'), kk=g('slogan');
+    const L=kLines((fl.iletisim||'').trim()?fl:Object.assign({},fl,{iletisim:SM.iletisim}));
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+    const para=(text,x,top,w,sz,col,o)=>{ const n=Math.max(1,wrap(scratch,text,w,sz,(o&&o.weight)||400,0,(o&&o.font)||'Montserrat').length); const h=n*sz*1.15; it.push(T('ek',text,x+w/2,top+h/2,sz,col,Object.assign({align:'left',w,weight:400,font:'Montserrat'},o||{}))); return h; };
+    const poly=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts,col,o));
+    const curve=(f,from,to,n)=>{ const a=[]; for(let i=0;i<=n;i++){ const x=from+(to-from)*i/n; a.push([x,f(x)]); } return a; };
+    const ico=(cx,cy,d,col,fg,ic,k)=>it.push(mk({t:'shape',kind:'ikon',role:'ki',k,x:cx,y:cy,w:d,h:d,color:col,fg,ic,plain:false,alpha:1}));
+    const g2=t=>L.find(s0=>iconOf(s0)===t), rows=['pin','tel','mail','web'].map(g2).filter(Boolean);
+    const webTxt=(L.find(s0=>iconOf(s0)==='web')||'').replace(/^https?:\/\//,'');
+    if(li===1){ /* Fotoğraflı kıvrımlı: üstte fotoğraf, büyük dalga, koyu zemin + üç özellik */
+      const AC='#8DB33A', DK='#2E3640', INK='#1D242C';
+      it.push(Rc(0,0,W,H,'#fff'));
+      it.push(mk({t:'slot',kind:'rect',x:W/2,y:H*.33,w:W,h:H*.66,color:'#D9DEE3',radius:0,img:null}));
+      const yD=x=>.668-.39*Math.pow(x,1.8), wd=x=>.05, yU=x=>yD(x)-wd(x), yB=x=>.90-.10*Math.pow(x,1.5);
+      poly(curve(yD,0,1,40).concat(curve(yB,1,0,40)),DK);
+      poly(curve(yU,0,1,40).concat(curve(yD,1,0,40)),'#fff');
+      poly(curve(x=>yU(x)-.036,0,1,40).concat(curve(yU,1,0,40)),AC);
+      poly(curve(x=>yB(x)+.028,0,1,40).concat(curve(x=>yB(x)+.008,1,0,40)),AC);
+      /* üst etiket */
+      poly([[0,0],[1,0],[.92,1],[0,1]].map(q=>[q[0]*.46,.03+q[1]*.04]),AC);
+      tt('kl',webTxt,W*.06,H*.05,W*.38,22*u,'#fff','left',{k:9,font:'Montserrat',weight:700,ls:4});
+      /* başlık bloğu */
+      it.push(Rc(0,H*.245,W*.74,H*.185,'#fff',{alpha:.86}));
+      tt('slogan',kk,W*.06,H*.272,W*.66,26*u,INK,'left',{font:'Montserrat',weight:700,up:true,ls:8});
+      poly([[0,0],[1,0],[.95,1],[0,1]].map(q=>[.06+q[0]*.6,.302+q[1]*.04]),AC);
+      tt('alt',sb,W*.06+22*u,H*.322,W*.54,20*u,'#fff','left',{font:'Montserrat',weight:700,up:true,ls:4});
+      const bs=Math.max(70,Math.min(190,Math.floor(W*.66/(hd.length*.78))));
+      tt('baslik',hd,W*.06,H*.378,W*.68,bs,INK,'left',{font:'Montserrat',weight:800,up:true});
+      it.push(Rc(W*.06,H*.425,W*.38,4*u,INK));
+      /* üç özellik */
+      const fe=[['Kaliteli Hizmet','Her projede titiz işçilik ve ayrıntıya özen gösteriyoruz.','check'],['Hızlı Teslimat','Söz verdiğimiz tarihte, eksiksiz ve zamanında teslim ediyoruz.','bolt'],['Uygun Fiyat','Bütçenize uygun, şeffaf ve sürpriz içermeyen fiyatlar sunuyoruz.','star']], ty=[.738,.703,.665];
+      fe.forEach((f0,i)=>{ const x=W*(.06+i*.32), w=W*.25, y=H*ty[i]; ico(x+22*u,y,44*u,AC,'#fff',f0[2],10+i); tt('ek',f0[0],x+58*u,y,w-58*u,18*u,'#fff','left',{font:'Montserrat',weight:700}); para(f0[1],x,y+H*.028,w,16*u,'#E3E7EC',{font:'Montserrat'}); if(i<2) it.push(Rc(W*(.06+(i+1)*.32)-W*.03,H*(ty[i]+ty[i+1])/2-H*.02,2*u,H*.105,'#fff',{alpha:.5})); });
+      /* alt: iletişim + logo */
+      const c4=['tel','mail','web','pin'].map(g2).filter(Boolean);
+      c4.forEach((s0,i)=>{ const cx=W*(.06+(i%2)*.29), cy=H*(.952+Math.floor(i/2)*.027); ico(cx+11*u,cy,22*u,AC,'#fff',iconOf(s0),i); tt('kl',s0,cx+30*u,cy,W*(i%2?.33:.25),14*u,INK,'left',{k:i,font:'Montserrat',weight:600}); });
+      it.push(mk({t:'logo',x:W*.86,y:H*.905,w:110*u}));
+      tt('firma',fm,W*.86,H*.968,W*.24,18*u,INK,'center',{font:'Montserrat',weight:800,up:true,ls:2});
+      return it;
+    }
+    if(li===3){ /* Ajans: altın panel + fotoğraf, iki sütun hizmetler, alt bant */
+      const GD='#B98C4F', CH='#3A3A3C', INK='#26292E', GR='#6B7078';
+      it.push(Rc(0,0,W,H,'#fff'));
+      poly([[0,0],[.56,0],[.40,.16],[0,.16]],'#EDEFF1');
+      it.push(mk({t:'slot',kind:'rect',x:W*.62,y:H*.345,w:W*.76,h:H*.43,color:GD,radius:40*u,img:null}));
+      poly([[0,.15],[.42,.15],[.63,.56],[0,.56]],GD,{alpha:.95});
+      poly([[.42,.15],[.432,.15],[.642,.56],[.63,.56]],'#fff',{alpha:.9});
+      poly([[.62,.027],[1,.027],[1,.11],[.58,.11]],GD);
+      tt('slogan',kk,W*.81,H*.069,W*.33,15*u,'#fff','center',{font:'Montserrat',weight:600});
+      it.push(mk({t:'logo',x:W*.1,y:H*.058,w:72*u}));
+      tt('firma',fm,W*.18,H*.052,W*.34,24*u,INK,'left',{font:'Montserrat',weight:800});
+      tt('ek','Şirket Sloganı',W*.18,H*.076,W*.34,12*u,GR,'left',{font:'Montserrat',weight:500});
+      const bs=Math.max(40,Math.min(64*u,Math.floor(W*.4/(Math.max(6,hd.split(/\s+/).reduce((m,w0)=>Math.max(m,w0.length),0))*.62))));
+      tt('baslik',hd,W*.06,H*.30,W*.42,bs,'#fff','left',{font:'Montserrat',weight:800});
+      it.push(Rc(W*.06,H*.415,W*.09,3*u,'#fff'));
+      tt('alt',sb,W*.06,H*.475,W*.38,15*u,'#fff','left',{font:'Montserrat',weight:500});
+      /* hizmetler */
+      tt('ek','Hizmetlerimiz',W*.06,H*.615,W*.4,21*u,INK,'left',{font:'Montserrat',weight:700});
+      [['Yaratıcı Fikirler','Markanıza özel kampanya ve içerik fikirleri üretiyor, hedef kitlenize ulaştırıyoruz.','bolt'],['İş Planlaması','İhtiyacınıza uygun, ölçülebilir ve uygulanabilir bir yol haritası hazırlıyoruz.','star'],['Pazarlama Stratejisi','Reklam ve sosyal medya çalışmalarınızı tek bir strateji altında yönetiyoruz.','check']].forEach((s0,i)=>{ const y=H*(.665+i*.078); it.push(mk({t:'shape',kind:'ikon',role:'ki',k:20+i,x:W*.08,y,w:32*u,h:32*u,color:GD,fg:GD,ic:s0[2],plain:true,alpha:1})); tt('ek',s0[0],W*.125,y,W*.3,16*u,INK,'left',{font:'Montserrat',weight:700}); para(s0[1],W*.125,y+H*.014,W*.34,13*u,GR,{font:'Montserrat'}); });
+      /* neden biz + hakkımızda */
+      tt('ek','Neden Biz?',W*.55,H*.615,W*.4,21*u,INK,'left',{font:'Montserrat',weight:700});
+      ['Deneyimli ve uzman ekip ile çalışırız, her aşamada size düzenli rapor veririz.','Şeffaf fiyatlandırma: sürpriz maliyet yok, süreç boyunca açık iletişim.','Zamanında teslim ve teslimden sonra ücretsiz destek sağlarız.'].forEach((s0,i)=>{ const y=H*(.662+i*.047); it.push(mk({t:'shape',kind:'ikon',role:'ki',k:30+i,x:W*.565,y:y+H*.006,w:22*u,h:22*u,color:GD,fg:GD,ic:'check',plain:true,alpha:1})); para(s0,W*.6,y-H*.006,W*.34,13*u,GR,{font:'Montserrat'}); });
+      tt('ek','Şirketimiz Hakkında',W*.55,H*.815,W*.4,21*u,INK,'left',{font:'Montserrat',weight:700});
+      para('2012’den bu yana yüzlerce markanın dijital büyümesine destek verdik. Amacımız, işinizi doğru kitleyle buluşturmak.',W*.55,H*.835,W*.4,13*u,GR,{font:'Montserrat'});
+      /* alt bant */
+      poly([[0,.915],[.49,.915],[.56,1],[0,1]],GD); poly([[.50,.915],[1,.915],[1,1],[.57,1]],CH);
+      it.push(Rc(W*.07,H*.93,3*u,H*.055,'#fff'));
+      tt('ek','İLETİŞİM',W*.09,H*.935,W*.3,18*u,'#fff','left',{font:'Montserrat',weight:700});
+      const tl=g2('tel'), ml=g2('mail'), pn=g2('pin');
+      if(tl) tt('kl',tl,W*.09,H*.957,W*.38,13*u,'#fff','left',{k:0,font:'Montserrat',weight:500});
+      if(ml) tt('kl',ml,W*.09,H*.975,W*.38,13*u,'#fff','left',{k:1,font:'Montserrat',weight:500});
+      if(pn){ it.push(mk({t:'shape',kind:'ikon',role:'ki',k:3,x:W*.64,y:H*.958,w:22*u,h:22*u,color:GD,fg:GD,ic:'pin',plain:true,alpha:1})); tt('kl',pn,W*.665,H*.958,W*.32,13*u,'#fff','left',{k:3,font:'Montserrat',weight:500}); }
+      return it;
+    }
+    if(li===2){ /* Seyahat: üstte fotoğraf, elle yazılmış başlık, turuncu-lacivert dalgalar */
+      const AC='#F2994A', NV='#1E4670', GR='#46586B', BG='#F3F5F7';
+      it.push(Rc(0,0,W,H,BG));
+      it.push(mk({t:'slot',kind:'rect',x:W/2,y:H*.29,w:W,h:H*.58,color:'#C9D6E2',radius:0,img:null}));
+      const yP=x=>.425+.045*Math.sin(Math.PI*x*1.25), yB=x=>.90+.014*Math.sin(Math.PI*x*1.3)-.09*Math.pow(x,3);
+      poly(curve(yP,0,1,60).concat([[1,1],[0,1]]),BG);
+      poly(curve(x=>yP(x)+.003,0,1,60).concat(curve(x=>yP(x)+.036,1,0,60)),AC);
+      poly(curve(x=>yP(x)+.044,0,1,60).concat(curve(x=>yP(x)+.09,1,0,60)),NV);
+      poly(curve(yB,0,1,60).concat([[1,1],[0,1]]),NV);
+      poly(curve(x=>yB(x)-.030,0,1,60).concat(curve(x=>yB(x)-.008,1,0,60)),AC);
+      /* indirim sekmesi */
+      it.push(Rc(W*.07,-H*.05,W*.2,H*.14,AC,{radius:W*.05}));
+      tt('slogan',kk,W*.17,H*.019,W*.19,13*u,'#fff','center',{font:'Montserrat',weight:700,up:true,ls:1});
+      tt('ek','İNDİRİM',W*.17,H*.05,W*.19,34*u,'#fff','center',{font:'Montserrat',weight:800});
+      /* logo + firma */
+      it.push(Rc(W*.66,H*.018,W*.3,H*.095,'#fff',{alpha:.7,radius:14*u}));
+      it.push(mk({t:'logo',x:W*.81,y:H*.047,w:70*u}));
+      tt('firma',fm,W*.81,H*.093,W*.27,16*u,NV,'center',{font:'Montserrat',weight:800,up:true,ls:1});
+      /* başlık */
+      const bs=Math.max(90,Math.min(230*u,Math.floor(W*.5/(Math.max(2,hd.length)*.5))));
+      tt('baslik',hd,W*.06,H*.335,W*.55,bs,NV,'left',{font:'Kaushan Script',weight:400});
+      poly([[0,0],[1,0],[.95,1],[.0,1]].map(q=>[.075+q[0]*.36,.378+q[1]*.03]),AC);
+      tt('alt',sb,W*.095,H*.393,W*.33,17*u,'#fff','left',{font:'Montserrat',weight:700,up:true,ls:3});
+      /* sol: hizmetler */
+      tt('ek','Hizmetlerimiz',W*.07,H*.585,W*.4,24*u,NV,'left',{font:'Montserrat',weight:800});
+      tt('ek','Tatil Paketi.',W*.07,H*.614,W*.4,24*u,NV,'left',{font:'Montserrat',weight:800});
+      ['Uçak ve otel rezervasyonu','Transfer ve rehberlik','Vize danışmanlığı','Yurt içi ve yurt dışı turlar','Taksitli ödeme kolaylığı'].forEach((s0,i)=>{ const y=H*(.655+i*.034); it.push(mk({t:'shape',kind:'ikon',role:'ki',k:20+i,x:W*.085,y,w:24*u,h:24*u,color:AC,fg:AC,ic:'check',plain:true,alpha:1})); tt('ek',s0,W*.115,y,W*.34,16*u,NV,'left',{font:'Montserrat',weight:600}); });
+      /* sağ: başlık + metin + iletişim */
+      tt('ek','Gezinizi Biz',W*.53,H*.585,W*.42,38*u,AC,'left',{font:'Montserrat',weight:800});
+      tt('ek','Planlıyoruz.',W*.53,H*.62,W*.42,38*u,AC,'left',{font:'Montserrat',weight:800});
+      para('Hayalinizdeki tatili sizin için planlıyor, uçaktan otele her ayrıntıyı bizim ekibimiz hazırlıyor. Erken rezervasyon fırsatlarını kaçırmayın.',W*.53,H*.648,W*.41,16*u,GR);
+      ['pin','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ const y=H*(.737+i*.033); ico(W*.545,y,28*u,AC,'#fff',iconOf(s0),i); tt('kl',s0,W*.575,y,W*.37,14*u,NV,'left',{k:i,font:'Montserrat',weight:500}); });
+      /* alt bant */
+      const tl=g2('tel')||'';
+      tt('ek','BİZE ULAŞIN:',W*.07,H*.936,W*.4,13*u,'#fff','left',{font:'Montserrat',weight:700,ls:3});
+      tt('kl',tl,W*.07,H*.962,W*.5,28*u,'#fff','left',{k:0,font:'Montserrat',weight:700,ls:2});
+      ['web','mail','pin'].forEach((t,i)=>ico(W*(.72+i*.095),H*.955,34*u,AC,'#fff',t,20+i));
+      return it;
+    }
+    if(li===4){ /* Seyahat 2: tam genişlik fotoğraf, paralel şeritler, ortalı başlıklar */
+      const NV='#2A4375', GD='#F2A93B', INK='#1F2D4D', GR='#6B7078';
+      it.push(Rc(0,0,W,H,'#fff'));
+      it.push(mk({t:'slot',kind:'rect',x:W/2,y:H*.27,w:W,h:H*.54,color:'#9DB4D3',radius:0,img:null}));
+      const yS=x=>.435+.045*Math.sin(Math.PI*x), yF=x=>.925-.014*Math.sin(Math.PI*x);
+      poly(curve(x=>yS(x)-.008,0,1,60).concat([[1,1],[0,1]]),'#fff');
+      poly(curve(x=>yS(x)+.004,0,1,60).concat(curve(x=>yS(x)+.044,1,0,60)),NV);
+      poly(curve(x=>yS(x)+.048,0,1,60).concat(curve(x=>yS(x)+.058,1,0,60)),GD);
+      /* logo sekmesi */
+      it.push(Rc(W*.7,-H*.05,W*.21,H*.19,NV,{radius:W*.04}));
+      it.push(mk({t:'logo',x:W*.805,y:H*.048,w:64*u}));
+      tt('firma',fm,W*.805,H*.095,W*.19,14*u,'#fff','center',{font:'Montserrat',weight:800,up:true});
+      tt('slogan',kk,W*.805,H*.115,W*.19,10*u,'#fff','center',{font:'Montserrat',weight:500,up:true,ls:1});
+      /* başlıklar */
+      tt('baslik',hd,W/2,H*.595,W*.8,Math.max(34,Math.min(46*u,Math.floor(W*.8/(hd.length*.78)))),INK,'center',{font:'Montserrat',weight:800,up:true,ls:6*u});
+      tt('alt',sb,W/2,H*.627,W*.8,19*u,GR,'center',{font:'Montserrat',weight:500,up:true,ls:2*u});
+      tt('ek','Hayalinizdeki tatili birlikte planlıyoruz. Uçak, otel, transfer ve rehberlik hizmetlerini tek pakette sunuyor, erken rezervasyonda size özel fiyatlar sağlıyoruz.',W/2,H*.676,W*.72,14*u,GR,'center',{font:'Montserrat',weight:500});
+      tt('ek','TUR PAKETLERİ',W/2,H*.762,W*.8,36*u,INK,'center',{font:'Montserrat',weight:800,ls:6*u});
+      tt('ek','Size özel fırsatlar',W/2,H*.79,W*.8,17*u,GR,'center',{font:'Montserrat',weight:500,up:true,ls:2*u});
+      [['Kültür Turları','Anadolu’nun tarihi şehirlerinde rehberli geziler.'],['Tatil Köyleri','Her bütçeye uygun, her şey dahil otel seçenekleri.'],['Yurt Dışı Turları','Vize ve transfer işlemleri bizden, keyfi sizden.']].forEach((c0,i)=>{ const cx=W*(.2+i*.3); tt('ek',c0[0],cx,H*.822,W*.24,15*u,INK,'center',{font:'Montserrat',weight:700}); tt('ek',c0[1],cx,H*.855,W*.23,13*u,GR,'center',{font:'Montserrat',weight:500}); if(i<2) it.push(Rc(W*(.35+i*.3),H*.812,2*u,H*.06,GD)); });
+      /* alt şerit */
+      poly(curve(x=>yF(x)-.016,0,1,60).concat(curve(x=>yF(x)-.006,1,0,60)),GD);
+      poly(curve(yF,0,1,60).concat([[1,1],[0,1]]),NV);
+      const tl=g2('tel'), ml=g2('mail'), wb=g2('web'), pn=g2('pin');
+      if(pn){ it.push(mk({t:'shape',kind:'ikon',role:'ki',k:3,x:W*.075,y:H*.962,w:22*u,h:22*u,color:'#fff',fg:'#fff',ic:'pin',plain:true,alpha:1})); tt('kl',pn,W*.1,H*.962,W*.3,12*u,'#fff','left',{k:3,font:'Montserrat',weight:500}); }
+      if(tl){ it.push(mk({t:'shape',kind:'ikon',role:'ki',k:0,x:W*.465,y:H*.962,w:22*u,h:22*u,color:'#fff',fg:'#fff',ic:'tel',plain:true,alpha:1})); tt('kl',tl,W*.49,H*.962,W*.2,14*u,'#fff','left',{k:0,font:'Montserrat',weight:600}); }
+      if(ml) tt('kl',ml,W*.7,H*.954,W*.27,12*u,'#fff','left',{k:1,font:'Montserrat',weight:500});
+      if(wb) tt('kl',wb,W*.7,H*.973,W*.27,12*u,'#fff','left',{k:2,font:'Montserrat',weight:500});
+      return it;
+    }
+    if(li===5){ /* Seyahat 3: sol şerit, çapraz fotoğraf kenarı, iki yuvarlak fotoğraf */
+      const OR='#F28A2E', PU='#3A3552', INK='#1B1B2B', GR='#6B7078';
+      it.push(Rc(0,0,W,H,'#fff'));
+      it.push(mk({t:'slot',kind:'rect',x:W*.58,y:H*.30,w:W*.84,h:H*.60,color:'#BBD0E6',radius:0,img:null}));
+      const yC=x=>.60-.30*Math.pow(x,1.5);
+      poly(curve(x=>yC(x)+.002,0,1,60).concat([[1,1],[0,1]]),'#fff');
+      poly(curve(x=>yC(x)-.026,0,1,60).concat(curve(x=>yC(x)-.004,1,0,60)),PU);
+      poly(curve(x=>yC(x)+.002,0,1,60).concat(curve(x=>yC(x)+.034,1,0,60)),OR);
+      /* sol şerit */
+      it.push(Rc(0,0,W*.165,H*.5,'#fff',{alpha:.94,radius:26*u}));
+      [['tel',.30],['mail',.34],['web',.38]].forEach((q,i)=>ico(W*.082,H*q[1],30*u,OR,'#fff',q[0],i));
+      /* logo + firma */
+      it.push(Rc(W*.62,H*.03,W*.35,H*.07,'#fff',{alpha:.85,radius:12*u}));
+      it.push(mk({t:'logo',x:W*.69,y:H*.065,w:50*u}));
+      tt('firma',fm,W*.735,H*.057,W*.22,20*u,INK,'left',{font:'Montserrat',weight:800});
+      tt('ek','Şirket Sloganı',W*.735,H*.08,W*.22,11*u,GR,'left',{font:'Montserrat',weight:500,up:true,ls:2});
+      /* yuvarlak fotoğraflar */
+      it.push(Ci(W*.75,H*.235,W*.27+22*u,'#fff')); it.push(mk({t:'slot',kind:'circle',x:W*.75,y:H*.235,w:W*.27,h:W*.27,color:'#6FA8C8',img:null}));
+      it.push(Ci(W*.48,H*.50,W*.31+22*u,'#fff')); it.push(mk({t:'slot',kind:'circle',x:W*.48,y:H*.50,w:W*.31,h:W*.31,color:'#C9A88A',img:null}));
+      /* sağ başlık */
+      tt('slogan',kk,W*.73,H*.488,W*.26,18*u,OR,'left',{font:'Montserrat',weight:800,up:true,ls:3});
+      tt('baslik',hd,W*.73,H*.527,W*.26,Math.max(30,Math.min(52*u,Math.floor(W*.26/(hd.length*.62)))),INK,'left',{font:'Montserrat',weight:800});
+      /* sol alt başlık */
+      tt('alt',sb,W*.07,H*.705,W*.4,20*u,OR,'left',{font:'Montserrat',weight:700,up:true,ls:3});
+      tt('ek','TATİL REHBERİ',W*.07,H*.74,W*.5,38*u,INK,'left',{font:'Montserrat',weight:800});
+      tt('ek','Uçak, otel ve transfer dahil, rehberli yurt içi ve yurt dışı tur paketlerimiz için bizi arayın.',W*.07,H*.8,W*.36,13*u,GR,'left',{font:'Montserrat',weight:500});
+      /* alıntı */
+      tt('ek','“',W*.585,H*.705,W*.08,70*u,OR,'left',{font:'Montserrat',weight:800});
+      tt('ek','Seyahat etmek, kendini yeniden keşfetmenin en güzel yoludur. Hayalinizdeki rotayı birlikte çizelim.',W*.64,H*.745,W*.31,13*u,GR,'left',{font:'Montserrat',weight:500});
+      /* alt dalga */
+      const yG=x=>.935-.10*Math.pow(x,1.4);
+      poly(curve(x=>yG(x)-.026,0,1,60).concat(curve(x=>yG(x)-.010,1,0,60)),OR);
+      poly(curve(yG,0,1,60).concat([[1,1],[0,1]]),'#E4E5E8');
+      const wb=g2('web'), ml=g2('mail');
+      if(wb) tt('kl',wb,W*.07,H*.972,W*.3,13*u,INK,'left',{k:2,font:'Montserrat',weight:600});
+      if(ml) tt('kl',ml,W*.40,H*.972,W*.3,13*u,INK,'left',{k:1,font:'Montserrat',weight:600});
+      return it;
+    }
+    if(li===6){ /* Seyahat 4: baklava fotoğraflar, yeşil bant, üç ikonlu sütun */
+      const GN='#6C8F55', DG='#1E3B2C', INK='#1F2D26', GR='#6B7078';
+      it.push(Rc(0,0,W,H,'#fff'));
+      poly([[0,0],[.30,0],[0,.12]],GN,{alpha:.28}); poly([[.10,0],[.21,0],[.155,.032]],GN,{alpha:.4}); poly([[.17,0],[.27,0],[.22,.03]],GN,{alpha:.3});
+      poly([[1,0],[.70,0],[1,.12]],GN,{alpha:.28}); poly([[.90,0],[.79,0],[.845,.032]],GN,{alpha:.4}); poly([[.83,0],[.73,0],[.78,.03]],GN,{alpha:.3});
+      poly([[.12,0],[.88,0],[1,.5],[.88,1],[.12,1],[0,.5]].map(q=>[.36+q[0]*.28,.03+q[1]*.07]),GN);
+      it.push(mk({t:'logo',x:W*.5,y:H*.046,w:34*u}));
+      tt('firma',fm,W*.5,H*.077,W*.24,15*u,'#fff','center',{font:'Montserrat',weight:800,up:true});
+      tt('slogan',kk,W*.5,H*.091,W*.24,9*u,'#fff','center',{font:'Montserrat',weight:500,up:true,ls:1});
+      tt('alt',sb,W/2,H*.148,W*.8,26*u,INK,'center',{font:'Montserrat',weight:800,up:true,ls:2*u});
+      tt('baslik',hd,W/2,H*.205,W*.86,Math.max(60,Math.min(116*u,Math.floor(W*.84/(hd.length*.74)))),GN,'center',{font:'Montserrat',weight:800,up:true});
+      const cx=W/2, cy=H*.495, a=W*.168, r=W*.152, cl=['#8CB5D6','#B79A7C','#7FA8C4','#A38B75'];
+      [[-a,0],[a,0],[0,-a],[0,a]].forEach((d,i)=>it.push(mk({t:'slot',kind:'diamond',x:cx+d[0],y:cy+d[1],w:2*r,h:2*r,color:cl[i],img:null})));
+      it.push(Ci(cx,cy,W*.115,GN,{}));
+      tt('ek','%30',cx,cy-14*u,W*.1,32*u,'#fff','center',{font:'Montserrat',weight:800});
+      tt('ek','İNDİRİM',cx,cy+16*u,W*.1,13*u,'#fff','center',{font:'Montserrat',weight:800});
+      poly([[.04,0],[.96,0],[1,.5],[.96,1],[.04,1],[0,.5]].map(q=>[.17+q[0]*.665,.742+q[1]*.036]),GN);
+      tt('ek','NE SUNUYORUZ?',W/2,H*.76,W*.6,24*u,'#fff','center',{font:'Montserrat',weight:800,up:true});
+      [['En İyi Oteller','Konforlu ve merkezi konumdaki otellerde unutulmaz konaklama.','pin'],['Rehberli Turlar','Deneyimli rehberlerle, ayrıntılı planlanmış gezi programları.','star'],['Uygun Fiyatlar','Şeffaf fiyatlar ve taksit imkânıyla bütçenize uygun tatil.','check']].forEach((c0,i)=>{ const x=W*(.19+i*.31);
+        it.push(mk({t:'shape',kind:'ring',x,y:H*.822,w:62*u,h:62*u,color:GN,lw:4,alpha:1}));
+        it.push(mk({t:'shape',kind:'ikon',role:'ki',k:20+i,x,y:H*.822,w:34*u,h:34*u,color:GN,fg:GN,ic:c0[2],plain:true,alpha:1}));
+        tt('ek',c0[0],x,H*.868,W*.27,17*u,INK,'center',{font:'Montserrat',weight:800,up:true});
+        tt('ek',c0[1],x,H*.9,W*.26,13*u,GR,'center',{font:'Montserrat',weight:500}); });
+      it.push(Rc(0,H*.945,W,H*.055,DG));
+      const tl=g2('tel'), ml=g2('mail'), wb=g2('web');
+      if(tl) tt('kl',tl,W*.06,H*.973,W*.25,14*u,'#fff','left',{k:0,font:'Montserrat',weight:700});
+      if(ml) tt('kl',ml,W*.5,H*.973,W*.3,14*u,'#fff','center',{k:1,font:'Montserrat',weight:700});
+      if(wb) tt('kl',wb,W*.94,H*.973,W*.28,14*u,'#fff','right',{k:2,font:'Montserrat',weight:700});
+      return it;
+    }
+    if(li===7){ /* Doğa: koyu başlık, yeşil hap şekilleri, geniş fotoğraf, üç kare ikon */
+      const G1='#7AB648', G2='#3E9E5A', DK='#33343A', INK='#26302B', GR='#6B7078';
+      it.push(Rc(0,0,W,H,'#fff'));
+      it.push(mk({t:'slot',kind:'rect',x:W/2,y:H*.343,w:W,h:H*.39,color:'#9DBB9A',radius:0,img:null}));
+      it.push(Rc(W*.07,H*.12,W*.86,H*.06,G2,{radius:34*u})); it.push(Rc(W*.19,H*.12,W*.62,H*.085,G1,{radius:40*u}));
+      it.push(Rc(W*.07,H*.52,W*.86,H*.06,G2,{radius:34*u})); it.push(Rc(W*.19,H*.52,W*.62,H*.085,G1,{radius:40*u}));
+      it.push(Rc(0,0,W,H*.149,DK));
+      tt('baslik',hd,W*.05,H*.06,W*.62,Math.max(36,Math.min(58*u,Math.floor(W*.6/(hd.length*.74)))),'#8CCB52','left',{font:'Montserrat',weight:800,up:true});
+      tt('alt',sb,W*.05,H*.107,W*.62,19*u,'#fff','left',{font:'Montserrat',weight:400,up:true,ls:1*u});
+      it.push(mk({t:'logo',x:W*.915,y:H*.06,w:46*u}));
+      tt('firma',fm,W*.87,H*.06,W*.3,14*u,'#fff','right',{font:'Montserrat',weight:800,up:true});
+      tt('ek','Şirket sloganınız bu alana yazılır.',W*.95,H*.112,W*.34,10*u,'#fff','right',{font:'Montserrat',weight:500});
+      tt('slogan',kk,W/2,H*.645,W*.86,21*u,G2,'center',{font:'Montserrat',weight:700});
+      [['Geri Dönüşüm','Atıklarınızı ayrıştırarak doğaya ve ekonomiye katkı sağlayın.','check'],['Yeşil Enerji','Güneş ve rüzgâr gibi temiz enerji kaynaklarına geçiş yapın.','bolt'],['Doğa Dostu Ürünler','Sürdürülebilir malzemelerle üretilmiş ürünleri tercih edin.','star']].forEach((c0,i)=>{ const x=W*(.19+i*.31);
+        it.push(Rc(x-26*u,H*.695-26*u,52*u,52*u,G2)); it.push(Rc(x-21*u,H*.695-21*u,42*u,42*u,'#fff'));
+        it.push(mk({t:'shape',kind:'ikon',role:'ki',k:20+i,x,y:H*.695,w:28*u,h:28*u,color:'#9AA0A6',fg:'#9AA0A6',ic:c0[2],plain:true,alpha:1}));
+        tt('ek',c0[0],x,H*.745,W*.27,15*u,INK,'center',{font:'Montserrat',weight:800});
+        tt('ek',c0[1],x,H*.795,W*.26,12*u,GR,'center',{font:'Montserrat',weight:500}); });
+      it.push(Rc(0,H*.90,W,H*.10,G1));
+      const tl=g2('tel'), ml=g2('mail'), wb=g2('web');
+      if(tl){ ico(W*.075,H*.95,34*u,'#fff',G1,'tel',0); tt('kl',tl,W*.115,H*.95,W*.25,14*u,'#fff','left',{k:0,font:'Montserrat',weight:600}); }
+      if(ml) tt('kl',ml,W*.50,H*.95,W*.3,14*u,'#fff','center',{k:1,font:'Montserrat',weight:600});
+      if(wb) tt('kl',wb,W*.95,H*.95,W*.3,16*u,'#fff','right',{k:2,font:'Montserrat',weight:500,ls:1});
+      return it;
+    }
+    if(li===8){ /* Kurumsal petrol-krem: fotoğraf + paralel şeritler + altıgen alıntı */
+      const TL='#1F4152', PC='#E3BFA5', INK='#1B3040', GB='#8E9AA8', GR='#5F6B77';
+      it.push(Rc(0,0,W,H,'#fff'));
+      it.push(mk({t:'slot',kind:'rect',x:W/2,y:H*.26,w:W,h:H*.52,color:'#B9C7D3',radius:0,img:null}));
+      const yC=x=>x<=.55?.35+.13*Math.sin(Math.PI/2*x/.55):.48-.28*Math.pow((x-.55)/.45,1.6);
+      poly(curve(yC,0,1,60).concat([[1,1],[0,1]]),'#fff');
+      poly(curve(yC,0,1,60).concat(curve(x=>yC(x)+.032,1,0,60)),PC);
+      poly(curve(x=>yC(x)+.032,0,1,60).concat(curve(x=>yC(x)+.075,1,0,60)),TL);
+      /* logo + başlık */
+      it.push(mk({t:'logo',x:W*.09,y:H*.05,w:56*u}));
+      tt('firma',fm,W*.15,H*.05,W*.3,20*u,TL,'left',{font:'Montserrat',weight:800,up:true});
+      tt('alt',sb,W*.95,H*.125,W*.5,28*u,'#fff','right',{font:'Montserrat',weight:800,up:true});
+      tt('baslik',hd,W*.95,H*.165,W*.5,Math.max(36,Math.min(66*u,Math.floor(W*.5/(hd.length*.74)))),PC,'right',{font:'Montserrat',weight:800,up:true});
+      /* altıgen alıntı */
+      const hx=W*.745, hy=H*.375, hw=W*.40, hh=H*.215, HP=[[.2,0],[.8,0],[1,.5],[.8,1],[.2,1],[0,.5]];
+      it.push(Po(hx,hy,hw,hh,HP,PC)); it.push(Po(hx,hy,hw*.975,hh*.975,HP,TL));
+      tt('slogan',kk,hx,hy-4*u,hw*.74,30*u,'#fff','center',{font:'Montserrat',weight:700,up:true});
+      tt('ek','- Sektör Dergisi',hx,hy+hh*.25,hw*.7,13*u,'#fff','center',{font:'Montserrat',weight:500});
+      /* sol: hakkımızda + liste */
+      tt('ek','HAKKIMIZDA',W*.07,H*.57,W*.5,28*u,INK,'left',{font:'Montserrat',weight:800,up:true});
+      tt('ek','Güvenilir çözüm ortağınız',W*.07,H*.597,W*.5,20*u,GB,'left',{font:'Montserrat',weight:700,up:true});
+      [['Deneyimli Ekip','Alanında uzman ekibimizle her projede yanınızdayız ve süreci birlikte yönetiriz.'],['Zamanında Teslim','Söz verdiğimiz tarihte, eksiksiz ve kaliteli şekilde teslim ediyoruz.'],['Satış Sonrası Destek','Teslimden sonra da ihtiyaç duyduğunuz her an yanınızdayız.']].forEach((c0,i)=>{ const y=H*(.643+i*.07); tt('ek',String(i+1),W*.075,y+H*.004,W*.05,32*u,INK,'left',{font:'Montserrat',weight:800}); tt('ek',c0[0],W*.125,y,W*.34,14*u,INK,'left',{font:'Montserrat',weight:800,up:true}); para(c0[1],W*.125,y+H*.012,W*.34,11*u,GR,{font:'Montserrat'}); });
+      /* sağ: hizmetler */
+      it.push(Rc(W*.488,H*.62,2*u,H*.24,'#C9CFD6'));
+      tt('ek','HİZMETLERİMİZ',W*.54,H*.592,W*.4,17*u,INK,'left',{font:'Montserrat',weight:800,up:true});
+      [['Mimari Tasarım','Konsept çizimden uygulama projesine kadar tüm tasarım hizmetleri.','pin'],['Proje Yönetimi','Bütçe, süre ve kalite takibini tek elden yürütüyoruz.','star'],['Keşif ve Danışmanlık','Yerinde inceleme ve size özel öneriler sunuyoruz.','check']].forEach((c0,i)=>{ const y=H*(.655+i*.06); it.push(Ci(W*.555,y,56*u,PC)); it.push(mk({t:'shape',kind:'ikon',role:'ki',k:20+i,x:W*.555,y,w:26*u,h:26*u,color:TL,fg:TL,ic:c0[2],plain:true,alpha:1})); tt('ek',c0[0],W*.615,y-H*.016,W*.33,12*u,INK,'left',{font:'Montserrat',weight:800,up:true}); para(c0[1],W*.615,y-H*.003,W*.33,11*u,GR,{font:'Montserrat'}); });
+      /* alt şeritler */
+      const yF=x=>x<=.4?.83+.06*Math.sin(Math.PI/2*x/.4):.89-.12*Math.pow((x-.4)/.6,1.5);
+      poly(curve(yF,0,1,60).concat(curve(x=>yF(x)+.03,1,0,60)),PC);
+      poly(curve(x=>yF(x)+.03,0,1,60).concat([[1,1],[0,1]]),TL);
+      const pn=g2('pin'), tl=g2('tel'), ml=g2('mail'), wb=g2('web');
+      if(pn) tt('kl',pn,W*.05,H*.955,W*.4,13*u,'#fff','left',{k:3,font:'Montserrat',weight:700});
+      if(tl) tt('kl',tl,W*.05,H*.977,W*.3,13*u,'#fff','left',{k:0,font:'Montserrat',weight:500});
+      if(wb) tt('kl',wb,W*.45,H*.966,W*.2,12*u,'#fff','left',{k:2,font:'Montserrat',weight:500});
+      if(ml) tt('kl',ml,W*.64,H*.966,W*.22,12*u,'#fff','left',{k:1,font:'Montserrat',weight:500});
+      tt('ek','2027',W*.95,H*.966,W*.12,30*u,PC,'right',{font:'Montserrat',weight:500});
+      return it;
+    }
+    if(li===9){ /* Seyahat turuncu baklava: büyük baklava fotoğraf + iki küçük baklava */
+      const OR='#F2A03D', DG='#4B4F55', GR='#6B7078', DM=[[.5,0],[1,.5],[.5,1],[0,.5]];
+      it.push(Rc(0,0,W,H,'#fff'));
+      it.push(mk({t:'slot',kind:'diamond',x:W*.66,y:H*.33,w:W*.82,h:W*.82,color:'#E7B77E',img:null}));
+      it.push(mk({t:'slot',kind:'diamond',x:W*.235,y:H*.455,w:W*.38,h:W*.38,color:'#8FC1DC',img:null}));
+      it.push(Po(W*.635,H*.855,W*.2,W*.2,DM,OR,{alpha:.92}));
+      it.push(mk({t:'slot',kind:'diamond',x:W*.735,y:H*.86,w:W*.41,h:W*.41,color:'#E9B98A',img:null}));
+      it.push(mk({t:'logo',x:W*.09,y:H*.04,w:40*u}));
+      tt('firma',fm,W*.14,H*.04,W*.3,17*u,DG,'left',{font:'Montserrat',weight:800,up:true});
+      tt('baslik',hd,W*.06,H*.098,W*.55,Math.max(44,Math.min(72*u,Math.floor(W*.5/(hd.length*.72)))),OR,'left',{font:'Montserrat',weight:800,up:true});
+      tt('alt',sb,W*.06,H*.145,W*.5,26*u,DG,'left',{font:'Montserrat',weight:700,up:true});
+      poly([[0,0],[1,0],[.5,1]].map(q=>[.06+q[0]*.37,.205+q[1]*.125]),OR);
+      tt('slogan',kk,W*.245,H*.226,W*.34,19*u,'#fff','center',{font:'Montserrat',weight:800,up:true});
+      poly([[0,0],[1,0],[.5,1]].map(q=>[.225+q[0]*.04,.247+q[1]*.014]),'#fff');
+      it.push(Po(W*.465,H*.585,W*.24,W*.24,DM,OR));
+      tt('ek','ÖZEL FİYAT',W*.465,H*.572,W*.2,11*u,'#fff','center',{font:'Montserrat',weight:700,up:true});
+      tt('ek','₺5.500',W*.465,H*.596,W*.2,26*u,'#fff','center',{font:'Montserrat',weight:800});
+      [['Uçak Bileti','Tüm destinasyonlara uygun fiyatlı uçak bileti ve esnek tarih seçenekleri.','star'],['Otel Rezervasyonu','Her bütçeye uygun, merkezi konumlarda konforlu konaklama imkânı.','pin'],['Transfer ve Rehber','Havalimanı transferi ve deneyimli rehberlerle rahat bir yolculuk.','check']].forEach((c0,i)=>{ const y=H*(.682+i*.065);
+        it.push(mk({t:'shape',kind:'ring',x:W*.075,y:y+H*.012,w:40*u,h:40*u,color:DG,lw:3,alpha:1}));
+        it.push(mk({t:'shape',kind:'ikon',role:'ki',k:20+i,x:W*.075,y:y+H*.012,w:22*u,h:22*u,color:DG,fg:DG,ic:c0[2],plain:true,alpha:1}));
+        tt('ek',c0[0],W*.125,y,W*.4,14*u,OR,'left',{font:'Montserrat',weight:800,up:true}); para(c0[1],W*.125,y+H*.011,W*.4,10*u,GR,{font:'Montserrat'}); });
+      poly([[0,0],[.74,0],[.86,1],[0,1]].map(q=>[q[0]*.75,.92+q[1]*.08]),OR);
+      const tl=g2('tel'), wb=g2('web');
+      if(tl) tt('kl',tl,W*.06,H*.95,W*.4,24*u,'#fff','left',{k:0,font:'Montserrat',weight:700});
+      if(wb) tt('kl',wb,W*.06,H*.981,W*.4,11*u,'#fff','left',{k:2,font:'Montserrat',weight:500});
+      return it;
+    }
+    if(li===10){ /* İş dünyası: dalgalı fotoğraf, turkuaz şeritler, organik fotoğraf */
+      const BL='#2E7DA3', DB='#1D4E6E', TQ='#7AD9C6', GR='#5F6B77', INK='#4B4F55';
+      it.push(Rc(0,0,W,H,'#fff'));
+      it.push(mk({t:'slot',kind:'rect',x:W/2,y:H*.31,w:W,h:H*.54,color:'#35566E',radius:0,img:null}));
+      const yT=x=>.26-.22*Math.sin(Math.PI/2*Math.pow(x,.9)), yB=x=>x<=.5?.50+.06*(x/.5):.56-.18*Math.pow((x-.5)/.5,1.4);
+      poly([[0,0],[1,0]].concat(curve(yT,1,0,60)),'#fff');
+      poly(curve(yB,0,1,60).concat([[1,1],[0,1]]),'#fff');
+      poly(curve(x=>yT(x)-.028,0,1,60).concat(curve(x=>yT(x)-.012,1,0,60)),TQ);
+      poly(curve(yT,0,1,60).concat(curve(x=>yT(x)+.032,1,0,60)),DB);
+      poly(curve(x=>yB(x)-.034,0,1,60).concat(curve(x=>yB(x),1,0,60)),DB);
+      poly(curve(x=>yB(x)+.006,0,1,60).concat(curve(x=>yB(x)+.026,1,0,60)),BL);
+      poly(curve(x=>yB(x)+.034,0,1,60).concat(curve(x=>yB(x)+.06,1,0,60)),TQ,{alpha:.7});
+      it.push(mk({t:'logo',x:W*.08,y:H*.045,w:46*u}));
+      tt('firma',fm,W*.13,H*.045,W*.3,18*u,INK,'left',{font:'Montserrat',weight:800,up:true});
+      tt('baslik',hd,W*.05,H*.442,W*.6,Math.max(30,Math.min(44*u,Math.floor(W*.58/(hd.length*.7)))),'#fff','left',{font:'Montserrat',weight:800,up:true});
+      tt('alt',sb,W*.05,H*.485,W*.6,13*u,'#fff','left',{font:'Montserrat',weight:600,up:true,ls:7*u});
+      tt('slogan',kk,W*.53,H*.64,W*.42,32*u,INK,'left',{font:'Montserrat',weight:800,up:true});
+      [['Alanında uzman ekibimizle işletmenize özel çözümler üretiyor, her aşamada şeffaf ve ölçülebilir sonuçlar sunuyoruz.',.705],['Yılların deneyimi ve güçlü iş ortaklarımızla büyümenize destek oluyor, hedeflerinize birlikte ulaşıyoruz.',.80]].forEach(([tx0,y])=>{ para(tx0,W*.53,H*y,W*.38,12*u,GR,{font:'Montserrat'}); it.push(Rc(W*.935,H*y,5*u,H*.07,TQ)); });
+      it.push(Rc(W*.04,H*.672,W*.42,H*.27,TQ,{radius:110*u}));
+      it.push(Rc(W*.05,H*.68,W*.4,H*.254,'#fff',{radius:100*u}));
+      it.push(mk({t:'slot',kind:'rect',x:W*.25,y:H*.807,w:W*.38,h:H*.24,color:'#9FB6C8',radius:92*u,img:null}));
+      it.push(Rc(0,H*.955,W,H*.045,BL));
+      const tl=g2('tel'), ml=g2('mail'), wb=g2('web');
+      if(tl) tt('kl',tl,W*.06,H*.9775,W*.25,12*u,'#fff','left',{k:0,font:'Montserrat',weight:600});
+      if(ml) tt('kl',ml,W*.5,H*.9775,W*.3,12*u,'#fff','center',{k:1,font:'Montserrat',weight:600});
+      if(wb) tt('kl',wb,W*.94,H*.9775,W*.28,12*u,'#fff','right',{k:2,font:'Montserrat',weight:600});
+      return it;
+    }
+    if(li===11){ /* Kurumsal etkinlik: fotoğraf + sarı dalga + zaman çizgisi */
+      const YL='#EDB958', BL='#244F8B', INK='#1B1F27', GR='#5F6670';
+      it.push(Rc(0,0,W,H,'#fff'));
+      it.push(mk({t:'slot',kind:'rect',x:W/2,y:H*.25,w:W,h:H*.50,color:'#7E94AD',radius:0,img:null}));
+      const yP=x=>.335+.105*Math.sin(Math.PI*Math.pow(x,.85));
+      poly(curve(yP,0,1,60).concat([[1,1],[0,1]]),'#fff');
+      poly(curve(yP,0,1,60).concat(curve(x=>yP(x)+.06,1,0,60)),YL);
+      it.push(mk({t:'logo',x:W*.09,y:H*.045,w:44*u}));
+      tt('firma',fm,W*.14,H*.045,W*.3,16*u,BL,'left',{font:'Montserrat',weight:800,up:true});
+      tt('alt',sb,W*.07,H*.592,W*.5,32*u,INK,'left',{font:'Montserrat',weight:800,up:true});
+      tt('baslik',hd,W*.07,H*.643,W*.52,Math.max(34,Math.min(60*u,Math.floor(W*.5/(hd.length*.74)))),BL,'left',{font:'Montserrat',weight:800,up:true});
+      tt('slogan',kk,W*.07,H*.725,W*.4,22*u,INK,'left',{font:'Montserrat',weight:800});
+      tt('ek','Sektörün deneyimli ekibiyle konferans, lansman ve kurumsal organizasyonlarınızı baştan sona planlıyor, her ayrıntıyı sizin için yönetiyoruz.',W*.07,H*.79,W*.42,13*u,GR,'left',{font:'Montserrat',weight:500});
+      const tl=g2('tel'), ml=g2('mail'), wb=g2('web');
+      if(tl){ it.push(Rc(W*.07-0,H*.883,30*u,30*u,YL,{radius:4*u})); it.push(mk({t:'shape',kind:'ikon',role:'ki',k:0,x:W*.07+15*u,y:H*.883+15*u,w:18*u,h:18*u,color:'#fff',fg:'#fff',ic:'tel',plain:true,alpha:1})); tt('kl',tl,W*.07+40*u,H*.883+15*u,W*.22,11*u,INK,'left',{k:0,font:'Montserrat',weight:600}); }
+      if(ml){ it.push(Rc(W*.34,H*.883,30*u,30*u,YL,{radius:4*u})); it.push(mk({t:'shape',kind:'ikon',role:'ki',k:1,x:W*.34+15*u,y:H*.883+15*u,w:18*u,h:18*u,color:'#fff',fg:'#fff',ic:'mail',plain:true,alpha:1})); tt('kl',ml,W*.34+40*u,H*.883+15*u,W*.24,11*u,INK,'left',{k:1,font:'Montserrat',weight:600}); }
+      const tm=[['Planlama','Etkinlik hedefleri ve bütçe birlikte belirlenir.','star',BL],['Uygulama','Mekân, ekip ve ekipman tek elden yönetilir.','bolt',YL],['Raporlama','Etkinlik sonrası sonuçlar size sunulur.','check',BL]];
+      it.push(Rc(W*.628,H*.665,2*u,H*.145,BL));
+      tm.forEach((c0,i)=>{ const y=H*(.64+i*.082); it.push(Rc(W*.62,y-18*u,36*u,36*u,c0[3],{radius:5*u})); it.push(mk({t:'shape',kind:'ikon',role:'ki',k:20+i,x:W*.62+18*u,y,w:20*u,h:20*u,color:'#fff',fg:'#fff',ic:c0[2],plain:true,alpha:1})); tt('ek',c0[0],W*.69,y-H*.008,W*.28,17*u,INK,'left',{font:'Montserrat',weight:700}); para(c0[1],W*.69,y+H*.003,W*.27,11*u,GR,{font:'Montserrat'}); });
+      it.push(Rc(0,H*.948,W,H*.052,BL));
+      if(wb) tt('kl',wb,W/2,H*.974,W*.5,14*u,'#fff','center',{k:2,font:'Montserrat',weight:600});
+      return it;
+    }
+    const BL='#1F5FD1', NV='#14213D', GR='#5A6270';
+    const yT=x=>.235-.11*x+.035*Math.sin(x*7.5+.4), yB=x=>.955-.035*x+.025*Math.sin(x*6);
+    it.push(Rc(0,0,W,H,'#F4F6F9'));
+    /* üst dalga */
+    poly([[0,0],[1,0]].concat(curve(yT,1,0,28)),BL);
+    poly(curve(x=>yT(x)+.006,0,1,28).concat(curve(x=>yT(x)+.04,1,0,28)),NV);
+    it.push(mk({t:'logo',x:W*.19,y:H*.075,w:150*u}));
+    tt('firma',fm,W*.07,H*.13,W*.5,22*u,'#fff','left',{font:'Montserrat',weight:700,up:true,ls:2});
+    /* başlık bloğu */
+    tt('slogan',kk,W/2,H*.335,W*.8,26*u,NV,'center',{font:'Montserrat',weight:700,up:true,ls:14*u});
+    it.push(Rc(W*.12,H*.355,W*.76,2*u,'#9AA3AF'));
+    const bs=Math.max(44,Math.min(120*u,Math.floor((W*.86-hd.length*8*u)/(hd.length*.66))));
+    tt('baslik',hd,W/2,H*.408,W*.9,bs,NV,'center',{font:'Montserrat',weight:300,up:true,ls:8*u});
+    it.push(Rc(W*.12,H*.46,W*.76,2*u,'#9AA3AF'));
+    tt('alt',sb,W/2,H*.492,W*.8,30*u,NV,'center',{font:'Montserrat',weight:400,up:true,ls:5*u});
+    /* sol sütun: üç bölüm */
+    const sec=[['HİZMETLERİMİZ','Web sitesi, mobil uygulama ve kurumsal yazılımları işletmenize özel tasarlıyoruz. Projeler zamanında teslim edilir.'],['NEDEN BİZ?','Deneyimli ekip, şeffaf fiyat ve teslimden sonra ücretsiz destek ile her adımda yanınızdayız.'],['ÇALIŞMA SAATLERİ','Hafta içi 09.00 - 18.00, cumartesi 10.00 - 14.00. Randevu için bizi arayabilirsiniz.']];
+    const x0=W*.07, cw=W*.4, y0=.545;
+    sec.forEach((s0,i)=>{ const top=H*(y0+i*.1); it.push(Rc(x0,top,W*.27,34*u,BL,{radius:5*u})); tt('ek',s0[0],x0+14*u,top+17*u,W*.25,18*u,'#fff','left',{font:'Montserrat',weight:700}); para(s0[1],x0,top+46*u,cw,17*u,GR); });
+    it.push(Rc(W*.5,H*y0,2*u,H*.29,'#B9C0CA'));
+    /* sağ sütun */
+    const x1=W*.54, cw2=W*.39;
+    tt('ek','HAKKIMIZDA',x1,H*(y0+.012),cw2,22*u,NV,'left',{font:'Montserrat',weight:700});
+    para('2014 yılından bu yana 300’den fazla işletmeye dijital dönüşümde destek verdik. Amacımız size zaman kazandıran, sağlam ve kolay çözümler üretmek.',x1,H*(y0+.036),cw2,17*u,GR);
+    it.push(Rc(x1,H*(y0+.135),cw2,H*.092,BL,{radius:14*u})); tt('ek','İLK AY ÜCRETSİZ',x1+22*u,H*(y0+.163),cw2-30*u,30*u,'#fff','left',{font:'Montserrat',weight:700}); tt('ek','Yeni müşterilere özel bakım ve destek',x1+22*u,H*(y0+.197),cw2-30*u,16*u,'#fff','left',{font:'Montserrat',weight:500});
+    rows.forEach((s0,i)=>{ const y=H*(y0+.249+i*.0225); ico(x1+13*u,y,26*u,BL,'#fff',iconOf(s0),i); tt('kl',s0,x1+36*u,y,cw2-40*u,15*u,NV,'left',{k:i,font:'Montserrat',weight:500}); });
+    /* alt dalga */
+    poly(curve(x=>yB(x)-.04,0,1,28).concat(curve(x=>yB(x)-.006,1,0,28)),NV);
+    poly(curve(yB,0,1,28).concat([[1,1],[0,1]]),BL);
+    tt('kl',webTxt,W/2,H*.968,W*.8,22*u,'#fff','center',{k:9,font:'Montserrat',weight:700,ls:2*u});
+    return it;
+  }
   function cardBuild(li,Th,F,fl,side){
     li=CARDMAP[li]||0;
     const W=F.w,H=F.h,it=[],arka=side==='arka';
@@ -295,7 +730,234 @@
       const lines=(x,y,w,h,n,col,al)=>{ for(let i=0;i<n;i++) it.push(Rc(x,y+i*(h/n),w,1.5,col,{alpha:al||.12})); };
       const nm1=(x,y,w,col,al,sz)=>name(x,y,w,sz||38,col,al,{font:HF,weight:700});
       const un1=(x,y,w,col,al)=>unv(x,y,w,21,col,al,{weight:600});
-      if(k===0){ /* Designer: koyu kahve + ince çizgi dokusu, beyaz arka + kahve bant */
+      if(k===31){ /* Çelik mavisi: koyu arduvaz + mavi-gri vurgu */
+        const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        const AC='#6F93B5', SL='#262B33';
+        if(arka){ /* ön: beyaz yüz, solda koyu çubuk içinde ikonlar, ad sağ üstte */
+          full('#fff'); bar(0,0,W,H,[[.1,0],[.5,0],[.3,1],[.1,1]],'#EEF2F6'); it.push(Rc(0,0,W*.075,H,'#C5D0DA')); it.push(Rc(W*.075,0,W*.1,H,'#2A2F36'));
+          tt('baslik',nm,W*.94,H*.14,W*.62,Math.max(24,Math.min(36,Math.floor(W*.62/(nm.length*.8)))),SL,'right',{font:'Montserrat',weight:800,up:true,ls:1});
+          tt('alt',un,W*.94,H*.215,W*.62,19,AC,'right',{font:'Montserrat',weight:700,up:true,ls:2}); it.push(Rc(W*.3,H*.265,W*.64,3,'#B8C7D6'));
+          const rows=['tel','mail','pin','web'].map(t=>L.find(s0=>iconOf(s0)===t)).filter(Boolean), n=rows.length;
+          const KS=Math.max(15,Math.min(23,Math.floor(W*.66/(Math.max.apply(null,rows.map(r=>r.length))*.58))));
+          rows.forEach((s0,i)=>{ const y=H*.48+i*H*.12; ikon(W*.125,y,30,'#fff','#fff',iconOf(s0),i,true); tt('kl',s0,W*.22,y,W*.7,KS,'#2F343B','left',{k:i,font:'Montserrat',weight:500}); });
+        } else { /* arka: koyu arduvaz, cam çizgiler, logo + firma, alt bant */
+          full(SL); bar(0,0,W,H,[[.2,0],[.34,0],[.14,.78],[.04,.78]],'#fff',{alpha:.07}); bar(0,0,W,H,[[.62,0],[.8,0],[.58,.78],[.42,.78]],'#fff',{alpha:.07});
+          it.push(Rc(0,H*.78,W,H*.22,'#1C2027')); it.push(Rc(0,H*.78,W,4,'#C9D6E2'));
+          logo(W*.27,H*.39,140);
+          tt('firma',fm,W*.4,H*.36,W*.5,Math.max(26,Math.min(44,Math.floor(W*.5/(fm.length*.78)))),'#fff','left',{font:'Montserrat',weight:800,up:true});
+          tt('slogan',sl,W*.4,H*.46,W*.5,16,AC,'left',{font:'Montserrat',weight:600,up:true,ls:2});
+        } }
+      else if(k===30){ /* Serif geometrik: koyu çevrik çizgili zemin + beyaz yüz */
+        const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        const chev=(bx,by,bw,bh,n,tk,col)=>{ const st=1/n; for(let i=-4;i<n+1;i++){ const y0=i*st, a=.5*(bh>0?1:1); const q=[[0,y0],[.5,y0+st*3],[1,y0],[1,y0+tk],[.5,y0+st*3+tk],[0,y0+tk]]; const c2=polyClip(q); if(c2.length>2) bar(bx,by,bw,bh,c2,col); } };
+        const DK='#232325', LN='#46464B';
+        if(arka){ /* ön: beyaz yüz, üstte koyu şerit, ad serif solda, altta iki sütun iletişim */
+          full('#fff'); it.push(Rc(0,0,W,H*.11,DK)); chev(0,0,W,H*.11,3,.18,LN);
+          it.push(Rc(0,H*.33,W*.025,H*.2,DK)); it.push(Rc(W*.86,H*.33,W*.14,H*.2,DK));
+          const x0=W*.07; tt('baslik',nm,x0,H*.4,W*.76,Math.max(30,Math.min(60,Math.floor(W*.76/(nm.length*.72)))),'#232325','left',{font:'Playfair Display',weight:500,up:true,ls:3});
+          tt('alt',un,x0,H*.49,W*.76,15,'#232325','left',{font:'Montserrat',weight:600,up:true,ls:4});
+          it.push(Rc(0,H*.63,W,2,'#CFCFD2')); it.push(Rc(W*.5,H*.7,2,H*.2,'#BDBDC2'));
+          const g=t=>L.find(s0=>iconOf(s0)===t), c1=[g('pin'),g('mail')].filter(Boolean), c2=[g('tel'),g('web')].filter(Boolean);
+          const KS=Math.max(11,Math.min(16,Math.floor(W*.36/(Math.max.apply(null,L.map(r=>r.length))*.74))));
+          [[c1,W*.07],[c2,W*.55]].forEach(([col,xx])=>col.forEach((s0,i)=>{ const y=H*.75+i*H*.105; ikon(xx+10,y,20,'#232325','#232325',iconOf(s0),i,true); tt('kl',s0,xx+34,y,W*.4,KS,'#232325','left',{k:i,font:'Montserrat',weight:600,up:true,ls:1.5}); }));
+        } else { /* arka: koyu zemin, çevrik çizgiler, logo + firma serif */
+          full(DK); chev(0,0,W,H,7,.012,LN);
+          logo(W/2,H*.36,170);
+          tt('firma',fm,W/2,H*.6,W*.8,Math.max(30,Math.min(56,Math.floor(W*.8/(fm.length*.72)))),'#fff','center',{font:'Playfair Display',weight:500,up:true,ls:3});
+          tt('slogan',sl,W/2,H*.7,W*.7,15,'#fff','center',{font:'Montserrat',weight:600,up:true,ls:5});
+        } }
+      else if(k===29){ /* Siyah-altın çizgi */
+        const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        const GD=c, ln=(pts)=>bar(0,0,W,H,pts,GD);
+        if(arka){ /* ön: solda beyaz + ad, sağda siyah, altın çizgi boyunca altın ikonlar */
+          full('#fff'); dots(34,30,W*.52,H-60,44,3,'#BEBEBE');
+          bar(0,0,W,H,[[.58,0],[1,0],[1,1],[.38,1]],'#111'); ln([[.58,0],[.588,0],[.388,1],[.38,1]]);
+          const x0=W*.07; tt('baslik',nm,x0,H*.22,W*.4,Math.max(34,Math.min(62,Math.floor(W*.4/(nm.length*.5)))),'#111','left',{font:'Bebas Neue',weight:400,up:true,ls:4});
+          tt('alt',un,x0,H*.3,W*.4,22,'#111','left',{font:'Montserrat',weight:600}); it.push(Rc(x0,H*.345,130,3,'#111'));
+          const rows=['pin','tel','mail','web'].map(t=>L.find(s0=>iconOf(s0)===t)).filter(Boolean), n=rows.length;
+          const pos=rows.map((r,i)=>{ const yf=n>1?(.3+i*(.5/(n-1))):.55; return [W*(.584-.2*yf), H*yf]; });
+          const KS=Math.max(15,Math.min(22,Math.floor(Math.min.apply(null,pos.map((q,i)=>(W*.96-q[0]-60)/(rows[i].length*.62))))));
+          rows.forEach((s0,i)=>{ const q=pos[i]; ikon(q[0],q[1],40,GD,'#111',iconOf(s0),i); tt('kl',s0,q[0]+34,q[1],W*.96-q[0]-40,KS,'#fff','left',{k:i,font:'Montserrat',weight:500,ls:1}); });
+        } else { /* arka: siyah zemin, altın çizgiler, logo + firma */
+          full('#111'); dots(34,30,W-68,H-60,44,3,GD,.6);
+          ln([[.2,0],[.226,0],[0,.74],[0,.65]]); ln([[.8,1],[.774,1],[1,.26],[1,.35]]);
+          logo(W/2,H*.38,190);
+          tt('firma',fm,W/2,H*.62,W*.6,56,'#fff','center',{font:'Bebas Neue',weight:400,up:true,ls:5});
+          tt('slogan',sl,W/2,H*.7,W*.6,16,'#fff','center',{font:'Montserrat',weight:600,up:true,ls:5});
+        } }
+      else if(k===28){ /* Altıgenli siyah-beyaz */
+        const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        const HX=[[.5,0],[1,.25],[1,.75],[.5,1],[0,.75],[0,.25]], HT=[[.5,0],[1,.08],[1,.92],[.5,1],[0,.92],[0,.08]];
+        full('#fff');
+        if(arka){ /* ön: solda ad + altıgenli iletişim, sağda koyu panel */
+          const px=W*.62; it.push(Rc(px,0,W-px,H,'#2D2D2D')); it.push(Rc(W*.585,0,W*.018,H,'#111')); it.push(Rc(W*.612,0,W*.006,H,'#111'));
+          const cx=W*(.81); it.push(Po(cx,H*.43,200,220,HX,'#fff')); it.push(Po(cx,H*.43,182,201,HX,'#2D2D2D')); tx('ilk',ilk,cx,H*.43,140,64,'#fff','center',{font:'Montserrat',weight:800});
+          tt('firma',fm,cx,H*.7,W*.3,20,'#fff','center',{font:'Montserrat',weight:800,up:true,ls:3}); tt('slogan',sl,cx,H*.77,W*.3,13,'#fff','center',{font:'Montserrat',weight:500});
+          const x0=W*.07; it.push(Po(x0+24,H*.25,56,64,HX,'#111')); tx('ilk',ilk,x0+24,H*.25,50,20,'#fff','center',{font:'Montserrat',weight:800});
+          tt('baslik',nm,x0+66,H*.235,W*.4,Math.max(22,Math.min(34,Math.floor(W*.4/(nm.length*.8)))),'#111','left',{font:'Montserrat',weight:800,up:true,ls:1});
+          tt('alt',un,x0+66,H*.295,W*.4,21,'#444','left',{font:'Montserrat',weight:500});
+          const rows=['tel','mail','web','pin'].map(t=>L.find(s0=>iconOf(s0)===t)).filter(Boolean), n=rows.length, st=H*.085, yc=H*.56;
+          it.push(Po(x0+24,yc,56,(n-1)*st+70,HT,'#111'));
+          const KS=Math.max(15,Math.min(22,Math.floor(W*.38/(Math.max.apply(null,rows.map(r=>r.length))*.58))));
+          rows.forEach((s0,i)=>{ const y=yc+(i-(n-1)/2)*st; ikon(x0+24,y,20,'#fff','#fff',iconOf(s0),i,true); tt('kl',s0,x0+66,y,W*.4,KS,'#222','left',{k:i,font:'Montserrat',weight:500}); });
+        } else { /* arka: logo + firma, altta iki koyu bant */
+          logo(W/2,H*.37,190);
+          tt('firma',fm,W/2,H*.59,W*.6,34,'#111','center',{font:'Montserrat',weight:800,up:true,ls:2});
+          tt('slogan',sl,W/2,H*.67,W*.6,17,'#444','center',{font:'Montserrat',weight:500,ls:2});
+          it.push(Rc(0,H*.8,W,H*.05,'#111')); it.push(Rc(0,H*.88,W,H*.12,'#2D2D2D'));
+          tt('kl',(L.find(s0=>iconOf(s0)==='web')||'').replace(/^https?:\/\//,''),W/2,H*.94,W*.6,22,'#fff','center',{k:9,font:'Montserrat',weight:600,ls:2});
+        } }
+      else if(k===27){ /* Gri yaprak: gri zemin + beyaz yaprak şekil (müşteri şekli/yeri değiştirebilir) */
+        const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        const bx=W*.07, by=H*.12, bw=W*.86, bh=H*.76;
+        it.push(Rc(0,0,W,H,'#D9D9DB',{radius:40}));
+        bar(0,0,W,H,[[.6,1],[1,.55],[1,1]],'#C6C6C9');
+        it.push(Rc(bx,by,bw,bh,'#fff',{radius:Math.round(H*.3)})); it.push(Rc(bx,by,bw/2,bh/2,'#fff')); it.push(Rc(bx+bw/2,by+bh/2,bw/2,bh/2,'#fff'));
+        if(arka){ /* ön: ad solda, iletişim sağda */
+          const x0=W*.13; tt('baslik',nm,x0,H*.47,W*.36,Math.max(38,Math.min(66,Math.floor(W*.36/(nm.length*.5)))),'#1F1F1F','left',{font:'Bebas Neue',weight:400,up:true,ls:4});
+          tt('alt',un,x0,H*.555,W*.36,24,'#1F1F1F','left',{font:'Montserrat',weight:600});
+          const rows=['pin','tel','mail','web'].map(t=>L.find(s0=>iconOf(s0)===t)).filter(Boolean), n=rows.length;
+          const KS=Math.max(15,Math.min(22,Math.floor(W*.33/(Math.max.apply(null,rows.map(r=>r.length))*.58))));
+          rows.forEach((s0,i)=>{ const y=H*.5+(i-(n-1)/2)*H*.095; ring(W*.545,y,34,'#1F1F1F',2,1); ikon(W*.545,y,17,'#1F1F1F','#1F1F1F',iconOf(s0),i,true); tt('kl',s0,W*.585,y,W*.33,KS,'#1F1F1F','left',{k:i,font:'Montserrat',weight:500}); });
+        } else { /* arka: logo + firma */
+          logo(W/2,H*.43,200);
+          tt('firma',fm,W/2,H*.62,W*.6,52,'#1F1F1F','center',{font:'Bebas Neue',weight:400,up:true,ls:4});
+          tt('slogan',sl,W/2,H*.7,W*.6,15,'#1F1F1F','center',{font:'Montserrat',weight:600,up:true,ls:5});
+        } }
+      else if(k===26){ /* Kırmızı + koyu gri çizgili doku */
+        const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        const clip=(poly)=>{ let out=poly; const edges=[[p=>p[0]>=0,(a,b)=>{const t=(0-a[0])/(b[0]-a[0]);return [0,a[1]+t*(b[1]-a[1])];}],[p=>p[0]<=1,(a,b)=>{const t=(1-a[0])/(b[0]-a[0]);return [1,a[1]+t*(b[1]-a[1])];}],[p=>p[1]>=0,(a,b)=>{const t=(0-a[1])/(b[1]-a[1]);return [a[0]+t*(b[0]-a[0]),0];}],[p=>p[1]<=1,(a,b)=>{const t=(1-a[1])/(b[1]-a[1]);return [a[0]+t*(b[0]-a[0]),1];}]];
+          edges.forEach(([ins,cut])=>{ const inp=out; out=[]; inp.forEach((cur,i)=>{ const prv=inp[(i+inp.length-1)%inp.length]; if(ins(cur)){ if(!ins(prv)) out.push(cut(prv,cur)); out.push(cur); } else if(ins(prv)) out.push(cut(prv,cur)); }); }); return out; };
+        const dg=(bx,by,bw,bh,st,lw,col,al)=>{ const d=bh/bw*.9; for(let x=0;x<1+d;x+=st){ const q=clip([[x,0],[x+lw,0],[x+lw-d,1],[x-d,1]]); if(q.length>2) bar(bx,by,bw,bh,q,col,{alpha:al}); } };
+        const RD=c;
+        if(arka){ /* ön: solda koyu panel (monogram), sağda ad + iletişim */
+          full('#fff'); const pw=W*.36; it.push(Rc(0,0,pw,H,d)); dg(0,0,pw,H,.05,.006,'#fff',.14);
+          ring(pw/2,H*.44,150,RD,5,1); tx('ilk',ilk,pw/2,H*.44,100,54,'#fff','center',{font:'Montserrat',weight:800});
+          tt('firma',fm,pw/2,H*.7,pw-30,17,RD,'center',{font:'Montserrat',weight:800,up:true,ls:1}); tt('slogan',sl,pw/2,H*.77,pw-30,13,'#fff','center',{font:'Montserrat',weight:600});
+          const x0=W*.43; tt('baslik',nm,x0,H*.2,W*.5,Math.max(24,Math.min(36,Math.floor(W*.5/(nm.length*.8)))),'#1B1B1B','left',{font:'Montserrat',weight:800,up:true,ls:1});
+          tt('alt',un,x0,H*.275,W*.5,21,RD,'left',{font:'Montserrat',weight:600});
+          const rows=['web','pin','tel','mail'].map(t=>L.find(s0=>iconOf(s0)===t)).filter(Boolean), n=rows.length;
+          const KS=Math.max(15,Math.min(22,Math.floor(W*.46/(Math.max.apply(null,rows.map(r=>r.length))*.58))));
+          rows.forEach((s0,i)=>{ const y=H*.85-(n-1-i)*H*.125; ikon(x0+20,y,40,RD,'#fff',iconOf(s0),i); tt('kl',s0,x0+54,y,W*.46,KS,'#333','left',{k:i,font:'Montserrat',weight:500}); });
+          it.push(Rc(W*.962,H*.3,W*.038,H*.28,RD));
+        } else { /* arka: koyu çizgili zemin, logo + firma, altta kırmızı bant */
+          full(d); dg(0,0,W,H,.03,.004,'#fff',.14); it.push(Rc(0,H*.92,W,H*.08,RD));
+          logo(W/2,H*.38,200);
+          tt('firma',fm,W/2,H*.64,W*.7,30,'#fff','center',{font:'Montserrat',weight:800,up:true,ls:2});
+          tt('slogan',sl,W/2,H*.73,W*.6,16,'#fff','center',{font:'Montserrat',weight:500,ls:2});
+        } }
+      else if(k===25){ /* Turuncu + koyu gri: dikey çizgi + hap ikonlar; arkada alt bant */
+        const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        full('#fff');
+        if(arka){ /* ön: solda ad, sağda koyu panel + hap */
+          const sx=W*.42; it.push(Rc(sx,0,W-sx,H,'#2F2F31')); it.push(Rc(sx-3,0,6,H,c));
+          const x0=W*.06; tt('baslik',nm,x0,H*.43,W*.33,Math.max(20,Math.min(34,Math.floor(W*.31/(nm.length*.8)))),'#1B1B1B','left',{font:'Montserrat',weight:800,up:true,ls:2});
+          tt('alt',un,x0,H*.495,W*.33,22,c,'left',{font:'Montserrat',weight:700}); it.push(Rc(x0,H*.55,80,5,c));
+          const rows=['pin','tel','mail','web'].map(t=>L.find(s0=>iconOf(s0)===t)).filter(Boolean), n=rows.length, st=H*.14, ph=(n-1)*st+84;
+          it.push(Rc(sx-38,H*.5-ph/2,76,ph,'#fff',{radius:38})); it.push(Rc(sx-30,H*.5-ph/2+8,60,ph-16,c,{radius:30}));
+          const KS=Math.max(15,Math.min(24,Math.floor(W*.48/(Math.max.apply(null,rows.map(r=>r.length))*.58))));
+          rows.forEach((s0,i)=>{ const y=H*.5+(i-(n-1)/2)*st; ikon(sx,y,26,'#fff','#fff',iconOf(s0),i,true);
+            tt('kl',s0,sx+62,y,W*.5,KS,'#fff','left',{k:i,font:'Montserrat',weight:500}); });
+        } else { /* arka: ortada logo, altta turuncu çizgi + koyu bant + firma hapı */
+          logo(W/2,H*.4,240);
+          it.push(Rc(0,H*.82,W,7,c)); it.push(Rc(0,H*.82+7,W,H*.18-7,'#2F2F31'));
+          const pw=W*.46; it.push(Rc(W/2-pw/2,H*.82+3.5-38,pw,76,'#fff',{radius:38})); it.push(Rc(W/2-pw/2+8,H*.82+3.5-30,pw-16,60,c,{radius:30}));
+          tt('firma',fm,W/2,H*.82+3.5,pw-50,24,'#fff','center',{font:'Montserrat',weight:800,up:true,ls:4});
+        } }
+      else if(k===24){ /* Gri-beyaz eğik bant */
+        const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        const fac=(pts,col,al)=>bar(0,0,W,H,pts,col,al==null?{}:{alpha:al});
+        full('#E3E3E5');
+        if(arka){ /* ön: ad solda üstte, eğik koyu şeritte ikonlar, iletişim sağda */
+          fac([[0,0],[.5,0],[.2,1],[0,1]],'#fff',.35); fac([[.5,0],[1,0],[1,1],[.28,1]],'#fff');
+          const x0=W*.07; tt('baslik',nm,x0,H*.15,W*.42,Math.max(38,Math.min(70,Math.floor(W*.42/(nm.length*.5)))),'#1B1B1B','left',{font:'Bebas Neue',weight:400,up:true,ls:4});
+          tt('alt',un,x0,H*.235,W*.42,24,'#333','left',{font:'Montserrat',weight:600}); it.push(Rc(x0,H*.285,120,3,'#1B1B1B'));
+          fac([[.46,.34],[.57,.34],[.47,.94],[.36,.94]],'#2B2B2B');
+          const rows=['pin','tel','mail','web'].map(t=>L.find(s0=>iconOf(s0)===t)).filter(Boolean), n=rows.length;
+          const KS=Math.max(15,Math.min(24,Math.floor(W*.36/(Math.max.apply(null,rows.map(r=>r.length))*.58))));
+          rows.forEach((s0,i)=>{ const y=H*.64+(i-(n-1)/2)*H*.12-(4-n)*0, bx=W*(.515-.1*((y/H)-.34)/.6); ikon(bx,y,24,'#fff','#fff',iconOf(s0),i,true);
+            tt('kl',s0,W*.6,y,W*.37,KS,'#2B2B2B','left',{k:i,font:'Montserrat',weight:500}); });
+        } else { /* arka: koyu yatay bant içinde logo + firma, altta üç kelime */
+          fac([[.62,0],[1,0],[1,1],[.4,1]],'#fff'); fac([[0,.3],[.8,.3],[.66,.74],[0,.74]],'#2B2B2B');
+          logo(W*.19,H*.52,140);
+          tt('firma',fm,W*.34,H*.48,W*.4,50,'#fff','left',{font:'Bebas Neue',weight:400,up:true,ls:3});
+          tt('slogan',sl,W*.34,H*.58,W*.4,15,'#fff','left',{font:'Montserrat',weight:600,up:true,ls:4});
+          tt('kl',(L.find(s0=>iconOf(s0)==='web')||'').replace(/^https?:\/\//,''),W*.07,H*.88,W*.5,22,'#2B2B2B','left',{k:9,font:'Montserrat',weight:600});
+        } }
+      else if(k===23){ /* Siyah-beyaz dikey dilimler */
+        const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        const fac=(pts,col,al)=>bar(0,0,W,H,pts,col,{alpha:al});
+        if(arka){ /* ön: beyaz, solda gri dilimler, ad + iletişim sağda */
+          full('#FAFAFA');
+          fac([[0,0],[.3,0],[.16,1],[0,1]],'#000',.05); fac([[.3,0],[.47,0],[.35,1],[.16,1]],'#000',.025); fac([[.47,0],[.58,0],[.5,1],[.35,1]],'#000',.07); fac([[.58,0],[1,0],[1,1],[.5,1]],'#fff',.5);
+          const x0=W*.5; tt('baslik',nm,x0,H*.25,W*.45,Math.max(26,Math.min(40,Math.floor(W*.45/(nm.length*.66)))),'#1B1B1B','left',{font:'Montserrat',weight:800,up:true,ls:2});
+          tt('alt',un,x0,H*.33,W*.45,21,'#333','left',{font:'Montserrat',weight:600}); it.push(Rc(x0,H*.375,W*.38,2,'#1B1B1B',{alpha:.6})); it.push(Rc(x0,H*.372,70,6,'#1B1B1B'));
+          const rows=['pin','tel','mail','web'].map(t=>L.find(s0=>iconOf(s0)===t)).filter(Boolean), n=rows.length;
+          const KS=Math.max(15,Math.min(23,Math.floor((W*.44)/(Math.max.apply(null,rows.map(r=>r.length))*.58))));
+          rows.forEach((s0,i)=>{ const y=H*.9-(n-1-i)*H*.1; ring(x0+20,y,40,'#222',2,1); ikon(x0+20,y,20,'#222','#222',iconOf(s0),i,true);
+            tt('kl',s0,x0+56,y,W*.44,KS,'#2B2B2B','left',{k:i,font:'Montserrat',weight:500}); });
+        } else { /* arka: siyah, sağda dikey dilimler, solda logo + firma */
+          full('#121212');
+          fac([[.56,0],[.74,0],[.62,1],[.44,1]],'#fff',.05); fac([[.74,0],[.9,0],[.8,1],[.62,1]],'#000',.35); fac([[.9,0],[1,0],[1,1],[.8,1]],'#fff',.09); fac([[.3,0],[.34,0],[.24,1],[.2,1]],'#fff',.04);
+          logo(W*.28,H*.36,170);
+          tt('firma',fm,W*.28,H*.59,W*.42,34,'#fff','center',{font:'Montserrat',weight:800,up:true,ls:3});
+          tt('slogan',sl,W*.28,H*.66,W*.42,15,'#fff','center',{font:'Montserrat',weight:600,up:true,ls:4});
+          tt('kl',(L.find(s0=>iconOf(s0)==='web')||'').replace(/^https?:\/\//,''),W*.07,H*.9,W*.4,24,'#fff','left',{k:9,font:'Montserrat',weight:700});
+        } }
+      else if(k===22){ /* Siyah-beyaz eğik çizgili */
+        const R=40, tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        const st=(x,w,col,al)=>bar(0,0,W,H,[[x+.14,0],[x+.14+w,0],[x+w-.1,1],[x-.1,1]],col,{alpha:al});
+        if(arka){ /* ön: açık gri çizgili, ad üstte solda, iletişim sağda */
+          it.push(Rc(0,0,W,H,'#F1F1F1',{radius:R}));
+          st(.16,.12,'#fff',.8); st(.36,.05,'#fff',.7); st(.5,.16,'#fff',.55); st(.74,.08,'#000',.04); st(.3,.04,'#000',.05); st(.62,.03,'#000',.06);
+          const nmx=W*.07; tt('baslik',nm,nmx,H*.25,W*.5,Math.max(40,Math.min(74,Math.floor(W*.5/(nm.length*.5)))),'#1B1B1B','left',{font:'Bebas Neue',weight:400,up:true,ls:4});
+          tt('alt',un,nmx,H*.345,W*.5,26,'#444','left',{font:'Montserrat',weight:600}); it.push(Rc(nmx,H*.4,90,3,'#1B1B1B'));
+          const rows=['pin','tel','mail','web'].map(t=>L.find(s0=>iconOf(s0)===t)).filter(Boolean), n=rows.length;
+          const KS=Math.max(15,Math.min(25,Math.floor(W*.5/(Math.max.apply(null,rows.map(r=>r.length))*.58))));
+          rows.forEach((s0,i)=>{ const y=H*.8-(n-1-i)*H*.105; it.push(Ci(W*.915,y,42,'#1B1B1B')); ikon(W*.915,y,20,'#fff','#fff',iconOf(s0),i,true);
+            tt('kl',s0,W*.86,y,W*.55,KS,'#2B2B2B','right',{k:i,font:'Montserrat',weight:500}); });
+        } else { /* arka: siyah eğik çizgiler + logo + firma */
+          it.push(Rc(0,0,W,H,'#0E0E0E',{radius:R}));
+          st(.1,.1,'#fff',.07); st(.3,.03,'#fff',.12); st(.42,.12,'#fff',.05); st(.62,.04,'#fff',.1); st(.76,.1,'#fff',.06);
+          logo(W/2,H*.37,190);
+          tt('firma',fm,W/2,H*.64,W*.6,58,'#fff','center',{font:'Bebas Neue',weight:400,up:true,ls:4});
+          tt('slogan',sl,W/2,H*.73,W*.6,17,'#fff','center',{font:'Montserrat',weight:600,up:true,ls:5});
+        } }
+      else if(k===21){ /* Siyah-beyaz üçgen yüzeyler (kırık cam dokusu) */
+        const R=40, tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        const fac=(pts,col,al)=>bar(0,0,W,H,pts,col,{alpha:al});
+        if(arka){ /* ön: açık gri üçgenler, ad + iletişim */
+          it.push(Rc(0,0,W,H,'#F3F3F3',{radius:R}));
+          fac([[.1,0],[.6,0],[.35,.55]],'#fff',.8); fac([[.6,0],[.9,0],[1,.3],[.35,.55]],'#000',.035); fac([[0,.15],[.35,.55],[0,.9]],'#000',.03); fac([[.35,.55],[1,.3],[1,.85],[.8,1],[.55,1]],'#fff',.7); fac([[0,.9],[.35,.55],[.55,1],[.1,1]],'#000',.05);
+          const nmx=W*.07; tt('baslik',nm,nmx,H*.46,W*.38,Math.max(40,Math.min(74,Math.floor(W*.38/(nm.length*.5)))),'#1B1B1B','left',{font:'Bebas Neue',weight:400,up:true,ls:4});
+          tt('alt',un,nmx,H*.555,W*.38,26,'#444','left',{font:'Montserrat',weight:600}); it.push(Rc(nmx,H*.6,130,3,'#1B1B1B'));
+          it.push(Rc(W*.49,H*.27,2,H*.46,'#1B1B1B',{alpha:.18}));
+          const rows=['pin','tel','mail','web'].map(t=>L.find(s0=>iconOf(s0)===t)).filter(Boolean), n=rows.length;
+          const KS=Math.max(15,Math.min(25,Math.floor(W*.4/(Math.max.apply(null,rows.map(r=>r.length))*.58))));
+          rows.forEach((s0,i)=>{ const y=H*.5+(i-(n-1)/2)*H*.115; it.push(Rc(W*.53,y-20,40,40,'#1B1B1B',{radius:8})); ikon(W*.53+20,y,22,'#fff','#fff',iconOf(s0),i,true);
+            tt('kl',s0,W*.53+58,y,W*.4,KS,'#2B2B2B','left',{k:i,font:'Montserrat',weight:500}); });
+        } else { /* arka: siyah üçgenler + logo + firma */
+          it.push(Rc(0,0,W,H,'#151515',{radius:R}));
+          fac([[.12,0],[.55,0],[.28,.5]],'#fff',.05); fac([[.55,0],[.9,0],[1,.25],[.62,.45]],'#000',.35); fac([[0,.2],[.28,.5],[0,.85]],'#fff',.035); fac([[.28,.5],[.62,.45],[.5,1],[.1,1],[0,.85]],'#000',.3); fac([[.62,.45],[1,.25],[1,.8],[.9,1],[.5,1]],'#fff',.045);
+          logo(W/2,H*.37,190);
+          tt('firma',fm,W/2,H*.64,W*.6,58,'#fff','center',{font:'Bebas Neue',weight:400,up:true,ls:4});
+          tt('slogan',sl,W/2,H*.73,W*.6,17,'#fff','center',{font:'Montserrat',weight:600,up:true,ls:5});
+        } }
+      else if(k===20){ /* Gri diyagonal: beyaz + koyu gri, yarım daire girintili, yuvarlak köşe (1:1 örnek) */
+        const R=40, DK=d, tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w},o||{})));
+        if(arka){ /* ön: ad + iletişim */
+          it.push(Rc(0,0,W,H,'#fff',{radius:R}));
+          const px=W*.488; it.push(Rc(px,0,W-px,H,DK,{radius:R})); it.push(Rc(px,0,70,H,DK));
+          const nmx=W*.086; tt('baslik',nm,nmx,H*.39,W*.36,Math.max(40,Math.min(80,Math.floor(W*.36/(nm.length*.5)))),DK,'left',{font:'Bebas Neue',weight:400,up:true,ls:4});
+          tt('alt',un,nmx,H*.495,W*.38,27,DK,'left',{font:'Montserrat',weight:500});
+          const rows=['pin','tel','mail','web'].map(t=>L.find(s0=>iconOf(s0)===t)).filter(Boolean), n=rows.length;
+          const KS=Math.max(15,Math.min(26,Math.floor(W*.42/(Math.max.apply(null,rows.map(r=>r.length))*.58)))); rows.forEach((s0,i)=>{ const y=H*.5+(i-(n-1)/2)*H*.15; it.push(Ci(px,y,104,'#fff')); ikon(px,y,56,DK,'#fff',iconOf(s0),i);
+            tt('kl',s0,W*.565,y,W*.42,KS,'#fff','left',{k:i,font:'Montserrat',weight:500}); });
+        } else { /* arka: düz beyaz + logo */
+          it.push(Rc(0,0,W,H,'#fff',{radius:R}));
+          logo(W/2,H*.5,260);
+        } }
+      else if(k===0){ /* Designer: koyu kahve + ince çizgi dokusu, beyaz arka + kahve bant */
         if(arka){ full(a); lines(0,0,W*.42,H*.62,22,'#000',.07); for(let x=0;x<W*.42;x+=26) it.push(Rc(x,0,1,H*.62,'#000',{alpha:.04}));
           it.push(Rc(0,0,W*.15,H,d)); logo(W*.075,H*.2,92);
           const x0=W*.3; nm1(x0,H*.3,W*.62,pt,'left'); un1(x0,H*.4,W*.62,'#8A8580','left'); it.push(Rc(x0,H*.47,150,3,c));
@@ -456,9 +1118,602 @@
     return it;
   }
 
+  /* ---- broşür DL (2 katlı, 99 × 210 mm): dış yüz = arka + ön kapak, iç yüz = iki sayfa ---- */
+  const BSAMP=[
+    {baslik:'Yeşil Köşe',alt:'Kafe ve çiçek atölyesi',firma:'Yeşil Köşe',slogan:'Doğal, taze, size özel',iletisim:'0312 555 12 34\ninfo@yesilkose.com\nwww.yesilkose.com\nKızılay Sk. No:15, Çankaya/Ankara'},
+    {baslik:'Mimar Atölye',alt:'İç mimarlık ve dekorasyon',firma:'Atölye Bej',slogan:'Yaşam alanlarınıza stil katıyoruz',iletisim:'0312 444 55 66\ninfo@atolyebej.com\nwww.atolyebej.com\nÇankaya Cd. No:21, Çankaya/Ankara'},
+    {baslik:'Pınar Klinik',alt:'Sağlık ve estetik merkezi',firma:'Pınar Klinik',slogan:'Sağlığınız için, her zaman yanınızdayız.',iletisim:'0312 333 44 55\ninfo@pinarklinik.com\nwww.pinarklinik.com\nTunalı Hilmi Cd. No:44, Çankaya/Ankara'},
+    {baslik:'Atlas Spor',alt:'Fitness ve yaşam merkezi',firma:'Atlas Spor Merkezi',slogan:'Sağlıklı yaşam, doğru adreste.',iletisim:'0312 222 33 44\ninfo@atlasspor.com\nwww.atlasspor.com\nAtatürk Blv. No:120, Çankaya/Ankara'},
+    {baslik:'Atölye Mimarlık',alt:'Mimarlık ve iç tasarım',firma:'Atölye Mimarlık',slogan:'Zamansız mekânlar tasarlıyoruz.',iletisim:'0312 666 77 88\ninfo@atolyemimarlik.com\nwww.atolyemimarlik.com\nCinnah Cd. No:60, Çankaya/Ankara'},
+    {baslik:'Nilüfer Spa',alt:'Güzellik ve bakım merkezi',firma:'Nilüfer Spa',slogan:'Kendinize zaman ayırın.',iletisim:'0312 777 88 99\ninfo@niluferspa.com\nwww.niluferspa.com\nTunalı Hilmi Cd. No:12, Çankaya/Ankara'},
+    {baslik:'Elif Güzellik',alt:'Cilt bakımı ve spa',firma:'Elif Güzellik',slogan:'Güzelliğiniz bizim işimiz.',iletisim:'0312 888 99 00\ninfo@elifguzellik.com\nwww.elifguzellik.com\nBahçelievler 7. Cd. No:9, Çankaya/Ankara'},
+    {baslik:'Maison Mobilya',alt:'Ev ve ofis mobilyaları',firma:'Maison Mobilya',slogan:'Evinizin her köşesi bir hikâye.',iletisim:'0312 999 00 11\ninfo@maisonmobilya.com\nwww.maisonmobilya.com\nİvedik OSB No:24, Yenimahalle/Ankara'},
+    {baslik:'Zirve Danışmanlık',alt:'Kurumsal danışmanlık',firma:'Zirve Danışmanlık',slogan:'İşinizi geleceğe birlikte taşıyoruz. Güçlü strateji, net sonuç.',iletisim:'0312 111 22 33\ninfo@zirvedanismanlik.com\nwww.zirvedanismanlik.com\nKızılay Mah. No:8, Çankaya/Ankara'},
+    {baslik:'Kuzey Mobilya',alt:'Ev ve ofis mobilyaları',firma:'Kuzey Mobilya',slogan:'Tasarım kolay değil, ama doğru mobilyayla çok keyifli.',iletisim:'0312 555 66 77\ninfo@kuzeymobilya.com\nwww.kuzeymobilya.com\nİvedik OSB No:12, Yenimahalle/Ankara'},
+    {baslik:'Kurumsal Broşür',alt:'Reklam ve tasarım ajansı',firma:'Ajans Atölye',slogan:'Markanızın sesi oluyoruz.',iletisim:'0312 333 22 11\ninfo@ajansatolye.com\nwww.ajansatolye.com\nKızılay Mah. No:30, Çankaya/Ankara'},
+    {baslik:'Dijital Pazarlama ve SEO',alt:'Kurumsal broşür',firma:'Piksel Ajans',slogan:'Veriye dayalı büyüme.',iletisim:'0312 444 11 22\ninfo@pikselajans.com\nwww.pikselajans.com\nKızılay Mah. No:45, Çankaya/Ankara'}
+  ];
+  function dlBuild(li,Th,F,fl,side){
+    const W=F.w,H=F.h,PW=F.k3?W/3:W/2,it=[], SM=(F.k3?BSAMP[[3,4,5,6,7,10][li]||3]:F.a4?BSAMP[[2,8,9,11][li]||2]:BSAMP[li])||BSAMP[0];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const hd=g('baslik'), sb=g('alt'), fm=g('firma'), kk=g('slogan');
+    const L=kLines((fl.iletisim||'').trim()?fl:Object.assign({},fl,{iletisim:SM.iletisim}));
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:'Montserrat'},o||{})));
+    const para=(text,x,top,w,sz,col,o)=>{ const n=Math.max(1,wrap(scratch,text,w,sz,(o&&o.weight)||500,0,'Montserrat').length); const h=n*sz*1.2; it.push(T('ek',text,x+w/2,top+h/2,sz,col,Object.assign({align:'left',w,weight:500,font:'Montserrat'},o||{}))); return h; };
+    const ico=(cx,cy,d,col,fg,ic,k)=>it.push(mk({t:'shape',kind:'ikon',role:'ki',k,x:cx,y:cy,w:d,h:d,color:col,fg,ic,plain:false,alpha:1}));
+    const g2=t=>L.find(s0=>iconOf(s0)===t);
+    const SG='#6E806C', SD='#54664F', SL='#8A9B86', INK='#2B332A', GR='#6B726A';
+    if(F.k3&&li===5){ /* A4 3 katlı: ajans, turkuaz çift tonlu fotoğraf + sarı vurgu */
+      const TQ='#2BA4B8', TD='#1B7F90', YL='#F4B31F', DK='#1D2A33', GY='#5C6770', WH='#FFFFFF';
+      const sl=(x,y,w,h,demo,fx,fy)=>it.push(mk({t:'slot',kind:'rect',x:x+w/2,y:y+h/2,w,h,color:'#9FD2DB',radius:0,img:null,demo,fx:fx==null?.5:fx,fy:fy==null?.5:fy}));
+      const hs=(len,w,mx)=>Math.max(30,Math.min(mx,Math.floor(w/(Math.max(6,len)*.6))));
+      const X0=0,X1=PW,X2=PW*2,P='sablon/img/';
+      it.push(Rc(0,0,W,H,WH));
+      if(side!=='arka'){ /* DIŞ YÜZ: biz kimiz | iletişim | ön kapak */
+        tt('ek','Biz kimiz?',X0+44,H*.11,PW-88,42,DK,'left',{weight:800});
+        it.push(Rc(X0+44,H*.15,70,6,YL));
+        para('Reklam, tasarım ve dijital çözümlerde işletmenizin sesi oluyoruz. Fikirden uygulamaya tek ekip, net sonuç.',X0+44,H*.20,PW-88,19,GY);
+        para('Her projeye markanızın kimliğini yansıtan özgün bir bakışla yaklaşıyoruz.',X0+44,H*.35,PW-88,19,GY);
+        sl(X0+44,H*.49,PW-88,H*.30,P+'is-2.jpg',.5,.2);
+        tt('ek','25+',X0+44,H*.88,200,70,TQ,'left',{weight:800});
+        tt('ek','uzman ekip arkadaşı',X0+190,H*.89,PW-250,20,DK,'left',{weight:700});
+        it.push(Rc(X1,0,PW,H,TQ));
+        it.push(mk({t:'logo',x:X1+PW/2,y:H*.14,w:120}));
+        tt('firma',fm,X1+PW/2,H*.26,PW-60,hs(fm.length,PW-60,32),WH,'center',{weight:800,up:true,ls:2});
+        tt('ek',kk,X1+PW/2,H*.33,PW-80,19,'#E8F7FA','center',{weight:500});
+        it.push(Rc(X1+PW/2-35,H*.38,70,6,YL));
+        ['pin','tel','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ const y=H*(.50+i*.085); ico(X1+66,y,44,YL,DK,iconOf(s0),i); tt('kl',s0,X1+102,y,PW-130,18,WH,'left',{k:i,weight:600}); });
+        it.push(mk({t:'logo',x:X2+80,y:H*.09,w:90}));
+        tt('firma',fm,X2+150,H*.09,PW-200,20,DK,'left',{weight:800,up:true,ls:2});
+        sl(X2+40,H*.17,PW-80,H*.58,P+'is-1.jpg',.5,.5);
+        it.push(Rc(X2+40,H*.17,PW-80,H*.58,TQ,{alpha:.62}));
+        tt('baslik',hd,X2+76,H*.64,PW-150,hs(hd.length,PW-150,56),WH,'left',{weight:800});
+        tt('alt',sb,X2+76,H*.705,PW-150,20,YL,'left',{weight:700,up:true,ls:2});
+        tt('ek',g2('web')||'',X2+PW/2,H*.86,PW-60,18,GY,'center',{weight:700,ls:2});
+        it.push(Rc(X2+PW/2-35,H*.91,70,6,YL));
+        it.push(Rc(X1-1,0,2,H,'#000',{alpha:.14})); it.push(Rc(X2-1,0,2,H,'#000',{alpha:.14}));
+        return it;
+      }
+      /* İÇ YÜZ: hizmetler | neden biz | süreç */
+      tt('ek','Hizmetlerimiz',X0+44,H*.10,PW-88,40,DK,'left',{weight:800});
+      it.push(Rc(X0+44,H*.14,70,6,YL));
+      [['Marka kimliği','Logo, renk ve kurumsal dil.'],['Dijital reklam','Sosyal medya ve arama reklamları.'],['Web tasarım','Hızlı, mobil uyumlu siteler.'],['Baskı ve tasarım','Broşür, katalog, afiş ve daha fazlası.']].forEach((c0,i)=>{ const y=H*(.22+i*.19); it.push(Rc(X0+44,y,56,56,YL)); tt('ek','0'+(i+1),X0+72,y+28,56,24,DK,'center',{weight:800}); tt('ek',c0[0],X0+125,y+14,PW-170,23,DK,'left',{weight:800}); para(c0[1],X0+125,y+38,PW-170,17,GY); });
+      it.push(Rc(X1,0,PW,H,TQ));
+      sl(X1,0,PW,H*.46,P+'is-2.jpg',.5,.22);
+      tt('ek','Neden biz?',X1+44,H*.55,PW-88,40,WH,'left',{weight:800});
+      it.push(Rc(X1+44,H*.595,70,6,YL));
+      [['Deneyimli ekip','Alanında uzman kadro.'],['Hızlı teslim','Planlı ve zamanında iş teslimi.'],['Şeffaf fiyat','Gizli maliyet yok.']].forEach((c0,i)=>{ const y=H*(.67+i*.1); ico(X1+66,y,44,YL,DK,'check',20+i); tt('ek',c0[0],X1+102,y-14,PW-140,22,WH,'left',{weight:800}); tt('ek',c0[1],X1+102,y+14,PW-140,16,'#E8F7FA','left',{weight:500}); });
+      tt('ek','Çalışma sürecimiz',X2+44,H*.10,PW-88,38,DK,'left',{weight:800});
+      it.push(Rc(X2+44,H*.14,70,6,YL));
+      it.push(Rc(X2+71,H*.25,3,H*.46,TQ));
+      [['Tanışma','İhtiyaçlarınızı dinleriz.'],['Strateji','Hedef ve yol haritası.'],['Tasarım','Fikirleri görselleştiririz.'],['Yayın','Uygular, raporlarız.']].forEach((c0,i)=>{ const y=H*(.25+i*.153); it.push(Ci(X2+72,y,40,TQ)); tt('ek',String(i+1),X2+72,y,40,20,WH,'center',{weight:800}); tt('ek',c0[0],X2+116,y-12,PW-160,22,DK,'left',{weight:800}); tt('ek',c0[1],X2+116,y+14,PW-160,16,GY,'left',{weight:500}); });
+      sl(X2+44,H*.78,PW-88,H*.16,P+'is-3.jpg',.45,.3);
+      it.push(Rc(X1-1,0,2,H,'#000',{alpha:.14})); it.push(Rc(X2-1,0,2,H,'#000',{alpha:.14}));
+      return it;
+    }
+    if(F.k3&&li===4){ /* A4 3 katlı: mobilya / iç mekân, kömür grisi + beyaz, geniş harf aralıklı */
+      const CH='#2C3535', CD='#222A2A', LG='#C8C8C6', WH='#FFFFFF', DK='#2A2D2D', GY='#6F7373', SF='Playfair Display';
+      const sl=(x,y,w,h,demo,fx)=>it.push(mk({t:'slot',kind:'rect',x:x+w/2,y:y+h/2,w,h,color:'#9AA3A3',radius:0,img:null,demo,fx:fx==null?.5:fx}));
+      const hs=(len,w,mx)=>Math.max(26,Math.min(mx,Math.floor(w/(Math.max(5,len)*.95))));
+      const X0=0,X1=PW,X2=PW*2,P='sablon/img/';
+      it.push(Rc(0,0,W,H,WH));
+      if(side!=='arka'){ /* DIŞ YÜZ: söz | iletişim | ön kapak */
+        const bx=X0+PW/2-150; it.push(Rc(bx,H*.08,300,2,DK)); it.push(Rc(bx,H*.08+46,300,2,DK)); it.push(Rc(bx,H*.08,2,48,DK)); it.push(Rc(bx+298,H*.08,2,48,DK));
+        tt('ek','KOLEKSİYON 2026',X0+PW/2,H*.08+24,290,15,DK,'center',{weight:600,ls:5});
+        para('Yaşam alanlarınıza sıcaklık ve karakter katan, el işçiliği detaylarla üretilmiş mobilyalar.',X0+44,H*.21,PW-88,18,GY);
+        it.push(Rc(X0+PW/2-30,H*.37,60,2,DK));
+        tt('ek','“Evinizin her köşesi bir hikâye anlatsın.”',X0+PW/2,H*.47,PW-110,34,DK,'center',{weight:700,font:SF});
+        sl(X0+44,H*.60,PW-88,H*.33,P+'saglik-b.jpg',.55);
+        it.push(Rc(X1,0,PW,H,CH));
+        tt('firma',fm,X1+PW/2,H*.07,PW-40,hs(fm.length,PW-40,22),WH,'center',{weight:500,up:true,ls:9});
+        sl(X1+44,H*.12,PW-88,H*.32,P+'tekstil-c.jpg',.5);
+        tt('ek','İLETİŞİM',X1+PW/2,H*.52,PW-60,16,LG,'center',{weight:600,ls:7});
+        it.push(Rc(X1+PW/2-30,H*.555,60,2,LG));
+        ['pin','tel','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ tt('kl',s0,X1+PW/2,H*(.62+i*.065),PW-70,17,WH,'center',{k:i,weight:500}); });
+        it.push(mk({t:'logo',x:X1+PW/2,y:H*.92,w:90}));
+        sl(X2,0,PW,H*.76,P+'saglik-blob3.jpg',.4);
+        it.push(Rc(X2,0,PW,H*.76,CD,{alpha:.35}));
+        it.push(Rc(X2,H*.76,PW,H*.24,LG));
+        tt('baslik',hd,X2+PW/2,H*.835,PW-50,hs(hd.length,PW-50,30),DK,'center',{weight:500,up:true,ls:9});
+        tt('alt',sb,X2+PW/2,H*.895,PW-60,15,GY,'center',{weight:600,up:true,ls:4});
+        tt('ek',g2('web')||'',X2+PW/2,H*.955,PW-60,14,GY,'center',{weight:600,ls:2});
+        it.push(Rc(X1-1,0,2,H,'#000',{alpha:.18})); it.push(Rc(X2-1,0,2,H,'#000',{alpha:.18}));
+        return it;
+      }
+      /* İÇ YÜZ: ürünler | öne çıkan | galeri */
+      sl(X0+40,40,PW-80,H*.43,P+'tekstil-b.jpg',.5);
+      tt('ek','OTURMA GRUBU',X0+44,H*.535,PW-88,16,DK,'left',{weight:700,ls:6});
+      it.push(Rc(X0+44,H*.565,50,2,DK));
+      para('Yumuşak hatlı koltuklar, doğal dokular ve zamansız tasarım. Her parça dayanıklılık için özenle seçilmiş malzemeden.',X0+44,H*.60,PW-88,17,GY);
+      tt('ek','YEMEK MASASI',X0+44,H*.76,PW-88,16,DK,'left',{weight:700,ls:6});
+      it.push(Rc(X0+44,H*.79,50,2,DK));
+      para('Geniş aile sofraları için masif ahşap masa ve sandalye takımları.',X0+44,H*.82,PW-88,17,GY);
+      it.push(Rc(X0+44,H*.915,190,H*.06,CH)); tt('ek','Sipariş ver',X0+139,H*.945,180,17,WH,'center',{weight:700,ls:2});
+      it.push(Rc(X1,0,PW,H,CH));
+      sl(X1+30,30,PW-60,H*.56,P+'saglik-b.jpg',.5);
+      tt('ek','ÖNE ÇIKAN',X1+PW/2,H*.64,PW-60,16,LG,'center',{weight:600,ls:7});
+      tt('ek','Antik kol koltuk',X1+PW/2,H*.70,PW-60,34,WH,'center',{weight:700,font:SF});
+      para('Klasik çizgileri modern mekânlarla buluşturan, el yapımı dokuma kumaşlı koltuk.',X1+44,H*.75,PW-88,17,LG);
+      it.push(Rc(X1+PW/2-40,H*.86,80,2,LG));
+      tt('firma',fm,X1+PW/2,H*.93,PW-40,hs(fm.length,PW-40,18),WH,'center',{weight:500,up:true,ls:8});
+      sl(X2+40,40,PW-80,H*.43,P+'tekstil-hero.jpg',.5);
+      sl(X2+40,H*.50,PW-80,H*.43,P+'saglik-blob3.jpg',.4);
+      tt('ek',g2('web')||'',X2+PW/2,H*.965,PW-60,14,GY,'center',{weight:600,ls:2});
+      it.push(Rc(X1-1,0,2,H,'#000',{alpha:.18})); it.push(Rc(X2-1,0,2,H,'#000',{alpha:.18}));
+      return it;
+    }
+    if(F.k3&&li===3){ /* A4 3 katlı: güzellik / spa, bej + elle yazılmış başlıklar */
+      const BJ='#E7E3D3', TP='#B8B39B', TD='#A8A38B', DK='#2A2926', GY='#6B675C', WH='#FFFFFF', SC='Dancing Script';
+      const sl=(x,y,w,h,demo,fx)=>it.push(mk({t:'slot',kind:'rect',x:x+w/2,y:y+h/2,w,h,color:TP,radius:0,img:null,demo,fx:fx==null?.5:fx}));
+      const hs=(len,w,mx)=>Math.max(34,Math.min(mx,Math.floor(w/(Math.max(6,len)*.42))));
+      const X0=0,X1=PW,X2=PW*2, P='sablon/img/';
+      it.push(Rc(0,0,W,H,WH));
+      if(side!=='arka'){ /* DIŞ YÜZ: hikâyemiz | iletişim | ön kapak */
+        sl(X0+30,40,300,400,P+'guzel-4.jpg'); sl(X0+350,40,205,190,P+'guzel-1.jpg',.4); sl(X0+350,250,205,190,P+'guzel-5.jpg',.65);
+        tt('ek','Hikâyemiz',X0+PW/2,H*.45,PW-80,58,DK,'center',{weight:700,font:SC});
+        para('Güzellik ve bakımı bir yaşam biçimi olarak görüyoruz. Uzman ekibimiz, doğal ürünler ve size özel uygulamalarla kendinizi yenilemeniz için burada.',X0+44,H*.52,PW-88,19,GY);
+        para('Her ziyaretinizde huzurlu bir ortam ve kişiye özel ilgi sizi bekliyor.',X0+44,H*.69,PW-88,19,GY);
+        tt('ek','Ayşe Demir',X0+PW-70,H*.86,PW-100,40,DK,'right',{weight:700,font:SC});
+        tt('firma',fm,X0+PW/2,H*.95,PW-60,15,GY,'center',{weight:700,up:true,ls:3});
+        sl(X1,0,PW,H*.50,P+'guzel-3.jpg',.9);
+        it.push(Rc(X1,H*.50,PW,H*.50,BJ));
+        it.push(mk({t:'logo',x:X1+PW/2,y:H*.60,w:100}));
+        tt('firma',fm,X1+PW/2,H*.69,PW-60,22,DK,'center',{weight:800,up:true,ls:3});
+        ['pin','tel','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ const y=H*(.76+i*.055); ico(X1+66,y,36,DK,BJ,iconOf(s0),i); tt('kl',s0,X1+100,y,PW-130,17,DK,'left',{k:i,weight:600}); });
+        it.push(Rc(X2,0,PW,H,'#C9C7C0'));
+        it.push(mk({t:'logo',x:X2+PW/2,y:H*.08,w:100}));
+        sl(X2+40,H*.15,PW-80,H*.60,P+'guzel-2.jpg',.5);
+        tt('baslik',hd,X2+PW/2,H*.83,PW-60,hs(hd.length,PW-60,70),DK,'center',{weight:700,font:SC});
+        tt('alt',sb,X2+PW/2,H*.91,PW-60,18,GY,'center',{weight:700,up:true,ls:3});
+        it.push(Rc(X1-1,0,2,H,'#000',{alpha:.12})); it.push(Rc(X2-1,0,2,H,'#000',{alpha:.12}));
+        return it;
+      }
+      /* İÇ YÜZ: paketler | ana görsel | a la carte */
+      tt('ek','Paketlerimiz',X0+PW/2,H*.09,PW-60,54,DK,'center',{weight:700,font:SC});
+      para('Size özel hazırlanan bakım paketlerimizden birini seçin.',X0+44,H*.15,PW-88,18,GY);
+      [['Paket 1','1.500 ₺','Cilt analizi, derin temizlik ve nem maskesi.'],['Paket 2','2.400 ₺','Masaj, cilt bakımı ve aroma terapi.'],['Paket 3','3.800 ₺','Tam gün bakım, masaj ve ikram.']].forEach((c0,i)=>{ const y=H*(.25+i*.23); it.push(Rc(X0,y,PW,H*.2,i%2?TD:BJ)); tt('ek',c0[0],X0+44,y+H*.05,200,34,DK,'left',{weight:700,font:SC}); tt('ek',c0[1],X0+PW-44,y+H*.05,200,26,DK,'right',{weight:800}); it.push(Rc(X0+44,y+H*.085,PW-88,1,DK,{alpha:.3})); para(c0[2],X0+44,y+H*.105,PW-88,17,GY); });
+      sl(X1,0,PW,H*.72,P+'guzel-1.jpg',.42);
+      it.push(Rc(X1,H*.72,PW,H*.28,WH));
+      it.push(mk({t:'logo',x:X1+PW/2,y:H*.775,w:70}));
+      tt('ek','Kendinize iyi bakın',X1+PW/2,H*.845,PW-60,46,DK,'center',{weight:700,font:SC});
+      para('Yoğun tempoda kendinize ayıracağınız zaman, her şeyden değerli.',X1+44,H*.89,PW-88,17,GY);
+      it.push(Rc(X2,0,PW,H*.52,BJ)); it.push(Rc(X2,H*.52,PW,H*.48,WH));
+      sl(X2+36,40,255,200,P+'guzel-4.jpg',.5); sl(X2+309,40,240,200,P+'guzel-5.jpg',.65);
+      tt('ek','A la Carte',X2+PW/2,H*.235,PW-60,52,DK,'center',{weight:700,font:SC});
+      [['Cilt bakımı',['Klasik','Derin','Nemlendirici','Leke karşıtı','Yaşlanma karşıtı'],['600','750','650','800','900']],['Masaj',['Klasik','Aroma','Sıcak taş','Bölgesel','Çift kişilik'],['700','850','900','450','1.600']]].forEach((c0,ci)=>{ const x=X2+36+ci*(PW-72)/2; tt('ek',c0[0],x,H*.31,200,22,DK,'left',{weight:800}); c0[1].forEach((n0,i)=>{ const y=H*(.355+i*.034); tt('ek',n0,x,y,150,16,GY,'left',{weight:600}); tt('ek',c0[2][i]+' ₺',x+(PW-72)/2-24,y,90,16,DK,'right',{weight:800}); }); });
+      tt('ek','Hediye paketleri',X2+36,H*.575,PW-72,22,DK,'left',{weight:800});
+      para('Sevdiklerinize özel hediye kartları ve paketler mevcuttur. Detaylar için bize ulaşın.',X2+36,H*.61,PW-72,17,GY);
+      tt('ek',g2('web')||'',X2+PW/2,H*.93,PW-60,16,GY,'center',{weight:700,ls:2});
+      it.push(Rc(X1-1,0,2,H,'#000',{alpha:.12})); it.push(Rc(X2-1,0,2,H,'#000',{alpha:.12}));
+      return it;
+    }
+    if(F.k3&&li===2){ /* A4 3 katlı: spa, turkuaz + şeftali, daire fotoğraflar */
+      const TL='#2A8C97', TD='#1D6F80', TS='#5FB3C4', PE='#F6B99C', WH='#FFFFFF', PS='#DDF0F3', SF='Playfair Display';
+      const pp=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts.map(q=>[q[0]/W,q[1]/H]),col,o));
+      const sl=(x,y,w,h,demo)=>it.push(mk({t:'slot',kind:'rect',x:x+w/2,y:y+h/2,w,h,color:'#7FBBC6',radius:0,img:null,demo}));
+      const cs=(cx,cy,d,demo)=>it.push(mk({t:'slot',kind:'circle',x:cx,y:cy,w:d,h:d,color:'#7FBBC6',radius:0,img:null,demo}));
+      const wave=(x0,yb,amp,col,th)=>{ const pts=[]; for(let k=0;k<=24;k++){ const t=k/24; pts.push([x0+t*PW,yb+amp*Math.sin(t*Math.PI*2+.4)]); } for(let k=24;k>=0;k--){ const t=k/24; pts.push([x0+t*PW,yb+th+amp*Math.sin(t*Math.PI*2+.4)]); } pp(pts,col); };
+      const hs=(len,w,mx)=>Math.max(30,Math.min(mx,Math.floor(w/(Math.max(6,len)*.55))));
+      const X0=0,X1=PW,X2=PW*2;
+      it.push(Rc(0,0,W,H,TL));
+      if(side!=='arka'){ /* DIŞ YÜZ: iç kanat | arka kapak | ön kapak */
+        it.push(Rc(X0,0,PW,H,TL));
+        tt('ek','Yenilen & Dinlen',X0+PW/2,H*.11,PW-80,36,WH,'center',{weight:700,font:SF});
+        para('Uzman terapistlerimizle bedeninizi ve zihninizi dinlendiren, doğal içerikli bakımlar sunuyoruz.',X0+44,H*.17,PW-88,18,PS);
+        sl(X0,H*.34,PW,H*.22,'sablon/img/saglik-blob3.jpg');
+        wave(X0,H*.545,10,TS,H*.04);
+        tt('ek','Doğal bir yaşam tarzı',X0+PW/2,H*.66,PW-60,26,WH,'center',{weight:700,font:SF});
+        [['Masaj','Rahatlatıcı tam vücut masajı.','750 ₺'],['Cilt bakımı','Nemlendirici yüz bakımı.','650 ₺']].forEach((c0,i)=>{ const x=X0+44+i*(PW-88)/2, w=(PW-88)/2-14; tt('ek',c0[0],x,H*.725,w,22,WH,'left',{weight:700,font:SF}); para(c0[1],x,H*.75,w,16,PS); tt('ek',c0[2],x,H*.835,w,22,PE,'left',{weight:800}); });
+        it.push(Rc(X0+44,H*.89,PW-88,H*.06,PE,{radius:30})); tt('ek','Seçilmiş doğal bitkilerle',X0+PW/2,H*.92,PW-110,18,TD,'center',{weight:800});
+        /* arka kapak */
+        it.push(Rc(X1,0,PW,H,TD));
+        it.push(mk({t:'logo',x:X1+PW/2,y:H*.14,w:130}));
+        tt('firma',fm,X1+PW/2,H*.27,PW-60,hs(fm.length,PW-60,44),WH,'center',{weight:700,font:SF});
+        tt('ek',kk,X1+PW/2,H*.34,PW-80,19,PS,'center',{weight:500});
+        it.push(Rc(X1+PW/2-35,H*.39,70,4,PE));
+        ['pin','tel','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ const y=H*(.50+i*.085); ico(X1+66,y,42,PE,TD,iconOf(s0),i); tt('kl',s0,X1+102,y,PW-130,18,WH,'left',{k:i,weight:600}); });
+        wave(X1,H*.86,12,TL,H*.15);
+        /* ön kapak */
+        sl(X2,0,PW,H*.62,'sablon/img/saglik-b.jpg');
+        wave(X2,H*.60,12,TS,H*.04);
+        wave(X2,H*.64,12,TL,H*.4);
+        it.push(mk({t:'logo',x:X2+PW/2,y:H*.72,w:110}));
+        tt('baslik',hd,X2+PW/2,H*.82,PW-60,hs(hd.length,PW-60,50),WH,'center',{weight:700,font:SF});
+        tt('alt',sb,X2+PW/2,H*.885,PW-60,20,PS,'center',{weight:600,up:true,ls:3});
+        it.push(Rc(X1-1,0,2,H,'#000',{alpha:.15})); it.push(Rc(X2-1,0,2,H,'#000',{alpha:.15}));
+        return it;
+      }
+      /* İÇ YÜZ: fiyat listesi | randevu | daire fotoğraflar */
+      it.push(Rc(X0,0,PW,H,TD)); it.push(Rc(X1,0,PW,H,TL)); it.push(Rc(X2,0,PW,H,TL));
+      tt('ek','Spa Uygulamaları',X0+PW/2,H*.09,PW-60,34,WH,'center',{weight:700,font:SF});
+      [['Rahatlatıcı masaj','750 ₺'],['Aroma terapi','850 ₺'],['Cilt bakımı','650 ₺'],['Sıcak taş masajı','900 ₺'],['Vücut peelingi','500 ₺'],['Paket bakım','1.450 ₺']].forEach((c0,i)=>{ const y=H*(.17+i*.075); tt('ek',c0[0],X0+44,y,PW-170,20,WH,'left',{weight:700,font:SF}); tt('ek',c0[1],X0+PW-44,y,120,20,PE,'right',{weight:800}); it.push(Rc(X0+44,y+H*.027,PW-88,1,PS,{alpha:.5})); });
+      sl(X0,H*.66,PW,H*.34,'sablon/img/saglik-blob3.jpg');
+      wave(X0,H*.645,10,TS,H*.035);
+      sl(X1,0,PW,H*.30,'sablon/img/saglik-blob1.jpg');
+      wave(X1,H*.285,10,TS,H*.035);
+      it.push(mk({t:'logo',x:X1+PW/2,y:H*.40,w:90}));
+      tt('ek','Hemen randevu alın',X1+PW/2,H*.50,PW-60,30,WH,'center',{weight:700,font:SF});
+      tt('ek',g2('tel')||'',X1+PW/2,H*.57,PW-60,28,WH,'center',{weight:800});
+      tt('ek','İLK SEANSTA',X1+PW/2,H*.66,PW-60,20,PS,'center',{weight:600,ls:4});
+      tt('ek','%50',X1+PW/2,H*.75,PW-60,110,PE,'center',{weight:800});
+      tt('ek','İNDİRİM',X1+PW/2,H*.84,PW-60,26,WH,'center',{weight:700,ls:5});
+      tt('ek','Güzellik ve bakım paketleri',X1+PW/2,H*.93,PW-60,20,PS,'center',{weight:600,font:SF});
+      cs(X2+PW/2,H*.24,330,'sablon/img/saglik-b.jpg');
+      cs(X2+PW/2-100,H*.46,150,'sablon/img/saglik-blob3.jpg'); cs(X2+PW/2+100,H*.46,150,'sablon/img/saglik-blob1.jpg');
+      tt('ek','Kendinizi iyi hissedin',X2+PW/2,H*.60,PW-60,30,WH,'center',{weight:700,font:SF});
+      para('Günlük yoğunluğun yorgunluğunu geride bırakın. Size özel hazırladığımız bakım ve masaj programlarıyla kendinizi yenileyin.',X2+44,H*.65,PW-88,19,PS);
+      it.push(Rc(X2,H*.84,PW,H*.16,TD)); tt('ek','Sizi bekliyoruz',X2+PW/2,H*.92,PW-60,26,WH,'center',{weight:700,font:SF});
+      it.push(Rc(X1-1,0,2,H,'#000',{alpha:.15})); it.push(Rc(X2-1,0,2,H,'#000',{alpha:.15}));
+      return it;
+    }
+    if(F.k3&&li===1){ /* A4 3 katlı: mimari, çelik mavisi + bej çubuk */
+      const SL='#5F8396', SD='#3F5B6B', GO='#B7A57E', IN='#1F2A33', GY='#5C666E', PL='#E8EFF2', WH='#FFFFFF';
+      const sl=(x,y,w,h,demo)=>it.push(mk({t:'slot',kind:'rect',x:x+w/2,y:y+h/2,w,h,color:'#C9D6DD',radius:0,img:null,demo}));
+      const hs=(len,w,mx)=>Math.max(30,Math.min(mx,Math.floor(w/(Math.max(6,len)*.62))));
+      const X0=0,X1=PW,X2=PW*2;
+      it.push(Rc(0,0,W,H,WH));
+      if(side!=='arka'){ /* DIŞ YÜZ: hakkımızda | iletişim | ön kapak */
+        sl(X0,0,PW,H*.42,'sablon/img/saglik-blob3.jpg');
+        it.push(Rc(X0,H*.36,80,32,GO));
+        tt('ek','HAKKIMIZDA',X0+44,H*.52,PW-88,30,IN,'left',{weight:800,ls:2});
+        it.push(Rc(X0+44,H*.555,60,5,GO));
+        para('Yılların deneyimiyle konut, ofis ve ticari projelerde işlevsel, zamansız ve estetik çözümler üretiyoruz.',X0+44,H*.60,PW-88,19,GY);
+        para('Fikirden uygulamaya tüm süreci tek ekiple yönetir, her aşamada şeffaf ilerleriz.',X0+44,H*.74,PW-88,19,GY);
+        tt('firma',fm,X0+44,H*.95,PW-88,16,SL,'left',{weight:800,up:true,ls:2});
+        sl(X1+44,44,PW-88,H*.46,'sablon/img/saglik-b.jpg');
+        tt('ek','İLETİŞİM',X1+44,H*.64,PW-88,30,IN,'left',{weight:800,ls:2});
+        it.push(Rc(X1+44,H*.675,60,5,GO));
+        ['pin','tel','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ const y=H*(.74+i*.065); ico(X1+66,y,40,SL,WH,iconOf(s0),i); tt('kl',s0,X1+100,y,PW-130,18,IN,'left',{k:i,weight:600}); });
+        it.push(Rc(X2,0,PW,H,SL));
+        sl(X2,0,PW,H,'sablon/img/tekstil-hero.jpg');
+        it.push(Rc(X2,0,PW,H,SD,{alpha:.58}));
+        it.push(mk({t:'logo',x:X2+90,y:H*.09,w:90}));
+        it.push(Rc(X2+44,H*.68,80,6,GO));
+        tt('baslik',hd,X2+44,H*.76,PW-88,hs(hd.length,PW-88,58),WH,'left',{weight:800});
+        tt('alt',sb,X2+44,H*.84,PW-88,22,'#E3EBEF','left',{weight:600,up:true,ls:2});
+        it.push(Rc(X1-1,0,2,H,'#000',{alpha:.14})); it.push(Rc(X2-1,0,2,H,'#000',{alpha:.14}));
+        return it;
+      }
+      /* İÇ YÜZ: hizmetler | projeler | süreç */
+      tt('ek','HİZMETLERİMİZ',X0+44,H*.10,PW-88,30,IN,'left',{weight:800,ls:2});
+      it.push(Rc(X0+44,H*.135,60,5,GO));
+      [['Konsept tasarım','Mekâna özel plan, kroki ve üç boyutlu görselleştirme.'],['Uygulama projesi','Teknik çizim, malzeme listesi ve detay çözümleri.'],['Şantiye kontrolü','Uygulama sürecinin yerinde takibi ve teslimi.']].forEach((c0,i)=>{ const y=H*(.21+i*.25); tt('ek','0'+(i+1),X0+44,y+14,100,44,SL,'left',{weight:800}); tt('ek',c0[0],X0+44,y+72,PW-88,23,IN,'left',{weight:800}); para(c0[1],X0+44,y+100,PW-88,18,GY); it.push(Rc(X0+44,y+175,PW-88,2,'#000',{alpha:.1})); });
+      it.push(Rc(X1,0,PW,H,PL));
+      tt('ek','PROJELERİMİZ',X1+44,H*.10,PW-88,30,IN,'left',{weight:800,ls:2});
+      it.push(Rc(X1+44,H*.135,60,5,GO));
+      sl(X1+44,H*.18,PW-88,H*.30,'sablon/img/saglik-b.jpg');
+      tt('ek','Merkez ofis',X1+44,H*.505,PW-88,21,IN,'left',{weight:800}); tt('ek','Ankara · 2024',X1+44,H*.535,PW-88,16,GY,'left',{weight:600});
+      sl(X1+44,H*.58,PW-88,H*.30,'sablon/img/tekstil-hero.jpg');
+      tt('ek','Mağaza projesi',X1+44,H*.905,PW-88,21,IN,'left',{weight:800}); tt('ek','İstanbul · 2023',X1+44,H*.935,PW-88,16,GY,'left',{weight:600});
+      it.push(Rc(X2,0,PW,H,SD));
+      tt('ek','SÜRECİMİZ',X2+44,H*.10,PW-88,30,WH,'left',{weight:800,ls:2});
+      it.push(Rc(X2+44,H*.135,60,5,GO));
+      [['Keşif','Yerinde inceleme ve ihtiyaç analizi.'],['Tasarım','Konsept ve görsellerin onayı.'],['Uygulama','Ekip ve malzeme yönetimi.'],['Teslim','Son kontrol ve anahtar teslim.']].forEach((c0,i)=>{ const y=H*(.22+i*.14); it.push(Ci(X2+70,y+16,52,GO)); tt('ek',String(i+1),X2+70,y+16,40,26,IN,'center',{weight:800}); tt('ek',c0[0],X2+125,y,PW-170,22,WH,'left',{weight:800}); para(c0[1],X2+125,y+22,PW-170,17,'#D6E0E6'); });
+      it.push(Rc(X2+44,H*.80,PW-88,2,GO));
+      tt('ek','120+',X2+44,H*.865,PW-88,64,GO,'left',{weight:800}); tt('ek','tamamlanan proje',X2+44,H*.935,PW-88,20,WH,'left',{weight:600});
+      it.push(Rc(X1-1,0,2,H,'#000',{alpha:.14})); it.push(Rc(X2-1,0,2,H,'#000',{alpha:.14}));
+      return it;
+    }
+    if(F.k3){ /* A4 3 katlı: lacivert + mercan, daire fotoğraflı, açık 297 × 210 mm */
+      const NV='#1E2A5A', ND='#17214A', NL='#2A386F', CO='#EE6B5B', YL='#F2B134', WH='#FFFFFF', SO='#C9D1EE';
+      const pp=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts.map(q=>[q[0]/W,q[1]/H]),col,o));
+      const cs=(cx,cy,d,demo)=>it.push(mk({t:'slot',kind:'circle',x:cx,y:cy,w:d,h:d,color:'#3A4A86',radius:0,img:null,demo}));
+      const dots=(x,y,r,c,n,m)=>{ for(let a=0;a<n;a++) for(let b=0;b<m;b++) it.push(Ci(x+a*20,y+b*20,4,c)); };
+      const hs=(len,w,mx)=>Math.max(30,Math.min(mx,Math.floor(w/(Math.max(6,len)*.62))));
+      if(side!=='arka'){ /* DIŞ YÜZ: iç kanat | arka kapak | ön kapak */
+        const X0=0,X1=PW,X2=PW*2;
+        it.push(Rc(X0,0,PW,H,NL)); it.push(Rc(X1,0,PW,H,NV)); it.push(Rc(X2,0,PW,H,NV));
+        /* kanat: neden biz */
+        tt('ek','Neden biz?',X0+44,H*.12,PW-88,40,WH,'left',{weight:800});
+        it.push(Rc(X0+44,H*.165,70,5,YL));
+        [['Uzman kadro','Alanında deneyimli, sertifikalı eğitmenler.','star'],['Modern ekipman','Düzenli bakımı yapılan yeni nesil cihazlar.','bolt'],['Esnek saatler','Sabah 07.00 – gece 23.00 arası açık.','check'],['Kolay ulaşım','Merkezi konum, ücretsiz otopark.','pin']].forEach((c0,i)=>{ const y=H*(.28+i*.17); it.push(Ci(X0+70,y,34,CO)); it.push(mk({t:'shape',kind:'ikon',role:'ki',k:20+i,x:X0+70,y,w:30,h:30,color:WH,fg:WH,ic:c0[2],plain:true,alpha:1})); tt('ek',c0[0],X0+130,y-14,PW-170,24,WH,'left',{weight:800}); para(c0[1],X0+130,y+8,PW-170,20,SO); });
+        /* arka kapak */
+        it.push(mk({t:'logo',x:X1+PW/2,y:H*.13,w:110}));
+        tt('firma',fm,X1+PW/2,H*.23,PW-80,26,WH,'center',{weight:800,up:true,ls:2});
+        tt('ek',kk,X1+PW/2,H*.30,PW-100,21,SO,'center',{weight:500});
+        it.push(Rc(X1+PW/2-35,H*.35,70,5,YL));
+        tt('ek','Bize ulaşın',X1+44,H*.45,PW-88,30,CO,'left',{weight:800});
+        ['pin','tel','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ const y=H*(.54+i*.085); ico(X1+66,y,44,CO,WH,iconOf(s0),i); tt('kl',s0,X1+102,y,PW-130,19,WH,'left',{k:i,weight:600}); });
+        it.push(Rc(X1,H*.89,PW,H*.11,CO)); tt('ek','İlk hafta ücretsiz deneme',X1+PW/2,H*.945,PW-60,22,NV,'center',{weight:800});
+        /* ön kapak */
+        const pts=[[X2,0],[X2+PW,0]]; for(let k=20;k>=0;k--){ const t=k/20; pts.push([X2+t*PW,H*(.43+.05*Math.sin(t*Math.PI*1.4+.6))]); }
+        pp(pts,CO);
+        dots(X2+PW-150,H*.12,4,YL,5,5);
+        it.push(mk({t:'logo',x:X2+70,y:H*.07,w:80}));
+        cs(X2+PW/2,H*.275,360,'sablon/img/spor-a.jpg');
+        it.push(mk({t:'shape',kind:'ring',x:X2+PW/2,y:H*.275,w:392,h:392,color:YL,alpha:1,lw:6}));
+        tt('baslik',hd,X2+44,H*.60,PW-88,hs(hd.length,PW-88,62),WH,'left',{weight:800});
+        tt('alt',sb,X2+44,H*.69,PW-88,24,YL,'left',{weight:700});
+        para('Sağlıklı yaşam için doğru adres. Size özel programlar, uzman eğitmenler ve modern salon.',X2+44,H*.74,PW-88,22,SO);
+        tt('firma',fm,X2+44,H*.945,PW-88,17,WH,'left',{weight:700,up:true,ls:2});
+        it.push(Rc(X1-1,0,2,H,'#000',{alpha:.18})); it.push(Rc(X2-1,0,2,H,'#000',{alpha:.18}));
+        return it;
+      }
+      /* İÇ YÜZ: programlar | yorumlar | paketler */
+      it.push(Rc(0,0,PW,H,NV)); it.push(Rc(PW,0,PW,H,ND)); it.push(Rc(PW*2,0,PW,H,CO));
+      tt('ek','Programlarımız',44,H*.10,PW-88,38,WH,'left',{weight:800});
+      it.push(Rc(44,H*.145,70,5,YL));
+      [['Kardiyo','Koşu bandı ve bisiklet ile kondisyon.','spor-a'],['Fitness','Her seviyeye uygun cihaz alanı.','spor-b'],['Ağırlık','Serbest ağırlık ve kuvvet bölümü.','spor-c'],['Geniş salon','Işıklı, ferah ve havadar ortam.','spor-hero']].forEach((c0,i)=>{ const y=H*(.27+i*.19); cs(110,y,150,'sablon/img/'+c0[2]+'.jpg'); tt('ek',c0[0],205,y-26,PW-250,24,CO,'left',{weight:800}); para(c0[1],205,y-4,PW-250,19,SO); });
+      const X1=PW;
+      tt('ek','Üye yorumları',X1+44,H*.10,PW-88,38,WH,'left',{weight:800});
+      it.push(Rc(X1+44,H*.145,70,5,YL));
+      [['Hem ekipman hem eğitmenler çok iyi. İlk ayda farkı hissettim.','Elif Yıldız'],['Ferah ve temiz bir salon. Programım tam bana göre hazırlandı.','Mehmet Kaya'],['Esnek saatler sayesinde işten sonra rahatça gelebiliyorum.','Ayşe Demir'],['Eğitmenler çok ilgili, motivasyonum hiç düşmüyor.','Burak Şahin']].forEach((c0,i)=>{ const y=H*(.21+i*.19); const h=para('“'+c0[0]+'”',X1+44,y,PW-88,20,SO); tt('ek',c0[1],X1+44,y+h+24,PW-88,20,YL,'left',{weight:800}); });
+      const X2=PW*2;
+      tt('ek','Üyelik paketleri',X2+44,H*.10,PW-88,38,NV,'left',{weight:800});
+      it.push(Rc(X2+44,H*.145,70,5,NV));
+      [['Aylık','1.250 ₺'],['6 aylık','6.000 ₺'],['Yıllık','10.500 ₺']].forEach((c0,i)=>{ const y=H*(.27+i*.15); it.push(Rc(X2+44,y-H*.0575,PW-88,H*.115,WH,{radius:18})); tt('ek',c0[0],X2+70,y,200,24,NV,'left',{weight:800}); tt('ek',c0[1],X2+PW-70,y,200,28,CO,'right',{weight:800}); });
+      tt('ek','Tüm paketlerde',X2+PW/2,H*.74,PW-88,20,NV,'center',{weight:600});
+      tt('ek','sınırsız giriş + ücretsiz danışmanlık',X2+PW/2,H*.775,PW-60,19,NV,'center',{weight:700});
+      it.push(Rc(X2+44,H*.90-H*.045,PW-88,H*.09,NV,{radius:45})); tt('ek','Hemen üye olun',X2+PW/2,H*.90,PW-120,24,WH,'center',{weight:800});
+      it.push(Rc(PW-1,0,2,H,'#000',{alpha:.18})); it.push(Rc(PW*2-1,0,2,H,'#000',{alpha:.18}));
+      return it;
+    }
+    if(F.a4&&li===3){ /* A4 tek kırım: dijital pazarlama, antrasit + sarı paralel çapraz bantlar */
+      const DK='#1C2226', YL='#F2B233', WH='#FFFFFF', GY='#5C666B', LG='#C9CFD2', AB='Archivo Black';
+      const pp=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts.map(q=>[q[0]/W,q[1]/H]),col,o));
+      const sl=(x,y,w,h,demo,fx,fy,rad)=>it.push(mk({t:'slot',kind:'rect',x:x+w/2,y:y+h/2,w,h,color:'#7C878C',radius:rad||0,img:null,demo,fx:fx==null?.5:fx,fy:fy==null?.5:fy}));
+      const hs=(len,w,mx)=>Math.max(44,Math.min(mx,Math.floor(w/(Math.max(8,len)*.34))));
+      const P='sablon/img/';
+      it.push(Rc(0,0,W,H,WH));
+      if(side!=='arka'){ /* DIŞ YÜZ */
+        pp([[0,0],[PW,0],[0,H*.40]],DK);
+        pp([[PW,0],[PW,H*.05],[0,H*.45],[0,H*.40]],YL);
+        pp([[PW,H*.075],[PW,H*.095],[0,H*.495],[0,H*.475]],DK);
+        it.push(mk({t:'logo',x:170,y:H*.58,w:110}));
+        tt('firma',fm,260,H*.58,PW-380,28,DK,'left',{weight:800,up:true,ls:3});
+        tt('ek','İLETİŞİM',110,H*.66,PW-220,34,DK,'left',{weight:800,font:AB,ls:3});
+        it.push(Rc(110,H*.695,100,8,YL));
+        ['pin','tel','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ const y=H*.755+i*95; ico(138,y,56,YL,DK,iconOf(s0),i); tt('kl',s0,200,y,PW-330,28,DK,'left',{k:i,weight:600}); });
+        sl(PW,0,PW,H*.66,P+'is-1.jpg',.5,.5);
+        it.push(Rc(PW,0,PW,H*.66,DK,{alpha:.55}));
+        pp([[PW,H*.66],[W,H*.52],[W,H],[PW,H]],WH);
+        pp([[PW,H*.66],[W,H*.52],[W,H*.565],[PW,H*.705]],YL);
+        pp([[PW,H*.735],[W,H*.595],[W,H*.615],[PW,H*.755]],DK);
+        it.push(mk({t:'logo',x:PW+170,y:150,w:110}));
+        tt('baslik',hd,PW+110,H*.85,PW-220,Math.min(70,hs(hd.length,PW-220,70)),DK,'left',{weight:400,font:AB,up:true});
+        tt('alt',sb,PW+110,H*.935,PW-220,26,GY,'left',{weight:700,up:true,ls:4});
+        it.push(Rc(PW-1,0,2,H,'#000',{alpha:.1}));
+        return it;
+      }
+      /* İÇ YÜZ */
+      pp([[0,0],[PW,0],[PW,H*.11],[0,H*.19]],YL);
+      tt('ek','HOŞ GELDİNİZ',110,H*.075,PW-220,70,DK,'left',{weight:400,font:AB});
+      sl(110,H*.26,PW-220,H*.40,P+'is-1.jpg',.5,.5);
+      pp([[110/1,H*.66],[PW-110,H*.66],[PW-110,H*.675],[110,H*.675]].map(q=>[q[0],q[1]]),YL);
+      tt('ek','BİZ KİMİZ',110,H*.735,PW-220,40,DK,'left',{weight:400,font:AB});
+      para('Dijital pazarlama ve arama motoru optimizasyonunda markaların büyümesine destek oluyoruz. Veriye dayalı stratejilerle doğru kitleye ulaşırız.',110,H*.775,PW-220,30,GY);
+      para('Uzman ekibimiz her aşamada yanınızda; planlama, uygulama ve raporlama tek elden.',110,H*.89,PW-220,30,GY);
+      it.push(Rc(PW,0,PW,H,DK));
+      tt('ek','HİZMETLERİMİZ',PW+110,H*.085,PW-220,60,YL,'left',{weight:400,font:AB});
+      [['SEO','Arama sonuçlarında üst sıralara çıkın.','1.500'],['Sosyal medya','Düzenli içerik ve topluluk yönetimi.','2.500'],['Dijital reklam','Google ve sosyal reklam yönetimi.','3.000'],['Web analitik','Ölçüm, rapor ve iyileştirme.','1.200']].forEach((c0,i)=>{ const y=H*(.20+i*.14); it.push(Ci(PW+170,y+40,130,YL)); tt('ek','₺'+c0[2],PW+170,y+40,120,30,DK,'center',{weight:800}); tt('ek',c0[0],PW+270,y+14,PW-390,34,WH,'left',{weight:800}); para(c0[1],PW+270,y+52,PW-390,22,LG); it.push(Rc(PW+110,y+H*.12-10,PW-220,2,WH,{alpha:.18})); });
+      sl(PW+110,H*.78,PW-220,H*.17,P+'is-3.jpg',.45,.3);
+      pp([[PW+0,H*.76],[W,H*.76],[W,H*.775],[PW,H*.775]],YL);
+      return it;
+    }
+    if(F.a4&&li===2){ /* A4 tek kırım: mobilya, lacivert + sarı, yuvarlak köşeli bloklar */
+      const NV='#0B1F3F', YL='#F5C518', WH='#FFFFFF', IN='#1B2430', GY='#5F6872';
+      const sl=(x,y,w,h,demo,rad,fx)=>it.push(mk({t:'slot',kind:'rect',x:x+w/2,y:y+h/2,w,h,color:'#B9C2D0',radius:rad||0,img:null,demo,fx:fx==null?.5:fx}));
+      const hs=(len,w,mx)=>Math.max(44,Math.min(mx,Math.floor(w/(Math.max(6,len)*.55))));
+      const rr=(x,y,w,h,col,r)=>it.push(Rc(x,y,w,h,col,{radius:r}));
+      const P='sablon/img/';
+      it.push(Rc(0,0,W,H,WH));
+      if(side!=='arka'){ /* DIŞ YÜZ */
+        sl(110,110,PW-220,700,P+'tekstil-c.jpg',110,.5);
+        rr(110,880,PW-220,760,NV,90);
+        it.push(mk({t:'logo',x:190,y:980,w:100}));
+        tt('firma',fm,270,980,PW-460,26,YL,'left',{weight:800,up:true,ls:3});
+        tt('ek','Bize ulaşın',170,1110,PW-340,52,WH,'left',{weight:800});
+        it.push(Rc(170,1160,100,6,YL));
+        ['pin','tel','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ const y=1250+i*95; ico(196,y,56,YL,NV,iconOf(s0),i); tt('kl',s0,260,y,PW-420,26,WH,'left',{k:i,weight:600}); });
+        rr(PW+360,-120,PW-360+120,700,NV,110);
+        it.push(mk({t:'logo',x:PW+170,y:150,w:110}));
+        tt('baslik',hd,PW+420,250,PW-540,hs(hd.length,PW-540,104),YL,'left',{weight:800});
+        tt('alt',sb,PW+420,430,PW-540,28,WH,'left',{weight:600,up:true,ls:3});
+        sl(PW+90,480,860,820,P+'saglik-b.jpg',210,.45);
+        rr(PW+300,1180,PW-420,520,NV,200);
+        para(kk,PW+380,1310,PW-580,36,WH,{weight:700});
+        it.push(Rc(PW-1,0,2,H,'#000',{alpha:.08}));
+        return it;
+      }
+      /* İÇ YÜZ */
+      tt('ek','Ürün Genel Bakış',110,200,PW-220,56,IN,'left',{weight:800});
+      sl(110,290,330,380,P+'tekstil-b.jpg',60,.55);
+      para('Konforu ve şıklığı bir araya getiren koltuk, kanepe ve masa gruplarımız, her tarza uygun modeller sunar.',480,300,PW-590,26,GY);
+      para('Sağlam gövde, yüksek kaliteli kumaş ve uzun ömürlü mekanizmalarla üretilen ürünlerimiz günlük kullanıma uygun tasarlandı.',480,480,PW-590,26,GY);
+      para('Renk, ölçü ve kumaş seçeneklerini mekânınıza göre birlikte belirleyelim. Ücretsiz keşif için bizi arayın.',110,760,PW-220,26,GY);
+      para('Siparişleriniz özenle paketlenir ve randevulu olarak adresinize teslim edilir.',110,920,PW-220,26,GY);
+      rr(110,1180,PW-220,460,NV,130);
+      tt('ek','Kalite ve konfor',200,1300,PW-400,50,YL,'left',{weight:800});
+      para('Her parça, size uzun yıllar eşlik etmesi için titizlikle seçilen malzemelerden üretilir.',200,1380,PW-400,30,WH);
+      rr(PW+300,110,640,150,NV,75);
+      tt('ek','Ürünlerimiz',PW+620,185,560,56,YL,'center',{weight:800});
+      sl(PW+110,330,500,640,P+'saglik-blob3.jpg',70,.4);
+      [['Koltuk','12.900 ₺','tekstil-c.jpg'],['Yemek masası','18.500 ₺','tekstil-hero.jpg'],['Kanepe','24.900 ₺','saglik-b.jpg'],['Sehpa','4.200 ₺','tekstil-b.jpg']].forEach((c0,i)=>{ const x=PW+650+(i%2)*255, y=330+Math.floor(i/2)*400; sl(x,y,225,200,P+c0[2],36,.5); tt('ek',c0[0],x,y+240,225,24,IN,'left',{weight:800}); tt('ek',c0[1],x,y+285,225,26,NV,'left',{weight:800}); it.push(Rc(x,y+318,60,6,YL)); });
+      para('Fiyatlara KDV dahildir.',PW+110,1010,500,20,GY);
+      rr(PW+110,1250,PW-220,390,NV,110);
+      tt('ek','Ücretsiz teslimat ve kurulum',PW+190,1370,PW-380,40,YL,'left',{weight:800});
+      para('Şehir içi siparişlerde teslimat ve montaj ücretsizdir. Detaylar için bizi arayın.',PW+190,1430,PW-380,30,WH);
+      return it;
+    }
+    if(F.a4&&li===1){ /* A4 tek kırım (4 sayfa): kurumsal turkuaz, yuvarlak köşeli fotoğraf + daire, içindekiler */
+      const TL='#2E8B8E', TD='#1F6F73', PA='#EAF3F3', IN='#1E2A2E', GY='#667275', WH='#FFFFFF';
+      const sl=(x,y,w,h,demo,rad,fx)=>it.push(mk({t:'slot',kind:'rect',x:x+w/2,y:y+h/2,w,h,color:'#9CC6C7',radius:rad||0,img:null,demo,fx:fx==null?.5:fx}));
+      const hs=(len,w,mx)=>Math.max(44,Math.min(mx,Math.floor(w/(Math.max(6,len)*.62))));
+      const P='sablon/img/';
+      it.push(Rc(0,0,W,H,WH));
+      if(side!=='arka'){ /* DIŞ YÜZ: solda arka kapak, sağda ön kapak */
+        it.push(mk({t:'logo',x:170,y:150,w:110}));
+        tt('firma',fm,250,150,PW-400,28,IN,'left',{weight:800,up:true,ls:3});
+        sl(110,260,PW-220,620,P+'saglik-blob3.jpg',90,.5);
+        tt('ek','Bize ulaşın',110,1010,PW-220,50,TL,'left',{weight:800});
+        it.push(Rc(110,1060,100,6,TL));
+        ['pin','tel','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ const y=1150+i*100; ico(138,y,56,TL,WH,iconOf(s0),i); tt('kl',s0,200,y,PW-330,28,IN,'left',{k:i,weight:600}); });
+        sl(PW+110,150,PW-220,780,P+'saglik-blob1.jpg',390,.4);
+        it.push(Ci(PW+260,800,520,TL,{alpha:.88}));
+        tt('ek','Kurumsal',PW+110,1130,PW-220,70,IN,'left',{weight:400});
+        tt('baslik',hd,PW+110,1235,PW-220,hs(hd.length,PW-220,110),IN,'left',{weight:800});
+        tt('alt',sb,PW+110,1345,PW-220,30,TL,'left',{weight:700,up:true,ls:3});
+        para(kk,PW+110,1420,PW-220,26,GY);
+        it.push(Rc(PW-1,0,2,H,'#000',{alpha:.08}));
+        return it;
+      }
+      /* İÇ YÜZ */
+      it.push(Rc(0,0,PW,H,TL));
+      tt('ek','Geleceğe',110,230,PW-220,104,WH,'left',{weight:800});
+      tt('ek','hoş geldiniz',110,350,PW-220,104,WH,'left',{weight:800});
+      it.push(Rc(110,440,100,6,WH,{alpha:.7}));
+      para('Güçlü ortaklıklar, düşünülmüş stratejiler ve sektörü derinden tanıyan bir ekiple ilerlediğimize inanıyoruz.',110,520,PW-220,28,WH);
+      para('İşletmenizin hedeflerini birlikte belirler, yaratıcılığımızı ve deneyimimizi anlamlı sonuçlara dönüştürürüz. Her projede şeffaf süreç ve ölçülebilir başarı bizim önceliğimiz.',110,710,PW-220,28,WH);
+      para('Birlikte çalışmaya başlamak için bize ulaşmanız yeterli.',110,980,PW-220,28,WH);
+      it.push(Rc(110,1480,PW-220,2,WH,{alpha:.4}));
+      tt('ek','Bize ulaşın',110,1550,PW-220,34,WH,'left',{weight:800});
+      tt('ek',g2('tel')||'',110,1610,PW-220,28,WH,'left',{weight:600});
+      tt('ek',g2('mail')||'',110,1660,PW-220,28,WH,'left',{weight:600});
+      tt('ek','İçindekiler',PW+110,210,PW-220,84,IN,'left',{weight:800});
+      it.push(Rc(PW+110,290,100,6,TL));
+      [['Hoş geldiniz','Kısa tanıtım'],['Hakkımızda','Hikâyemiz ve değerlerimiz'],['Vizyon ve misyon','Hedeflerimiz'],['Hizmetlerimiz','Sunduğumuz çözümler'],['Çalışma sürecimiz','Adım adım yöntem'],['Referanslar','Birlikte çalıştıklarımız']].forEach((c0,i)=>{ const y=380+i*115; tt('ek','0'+(i+1),PW+110,y+30,110,64,TL,'left',{weight:400}); tt('ek',c0[0],PW+260,y+14,PW-420,32,IN,'left',{weight:800}); tt('ek',c0[1],PW+260,y+54,PW-420,22,GY,'left',{weight:500}); it.push(Rc(PW+110,y+92,PW-220,2,'#000',{alpha:.1})); });
+      sl(PW+PW-110-300,1110,300,420,P+'saglik-b.jpg',36,.35);
+      tt('ek','Genel Müdür',PW+110,1380,PW-540,26,IN,'left',{weight:800});
+      para('“Güven, kalite ve sürekli gelişim.”',PW+110,1420,PW-540,24,GY);
+      return it;
+    }
+    if(F.a4){ /* A4 sayfalı 2 katlı broşür: sade, serif başlıklı, açık 420 × 297 mm */
+      const IN='#1F1F1F', GD='#C9A227', MU='#66625A', LT='#F4F0E7', PH='#E4DDCB', SF='Playfair Display';
+      const sl=(x,y,w,h,demo)=>it.push(mk({t:'slot',kind:'rect',x:x+w/2,y:y+h/2,w,h,color:PH,radius:0,img:null,demo}));
+      const hs=(len,w,mx)=>Math.max(44,Math.min(mx,Math.floor(w/(Math.max(6,len)*.55))));
+      it.push(Rc(0,0,W,H,'#fff'));
+      if(side!=='arka'){ /* DIŞ YÜZ: solda arka kapak, sağda ön kapak */
+        sl(110,110,PW-220,760,'sablon/img/saglik-blob3.jpg');
+        tt('ek','İLETİŞİM',110,1010,PW-220,26,IN,'left',{weight:800,ls:5});
+        it.push(Rc(110,1052,90,5,GD));
+        ['pin','tel','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ const y=1135+i*90; ico(134,y,50,GD,'#fff',iconOf(s0),i); tt('kl',s0,188,y,PW-330,26,IN,'left',{k:i,weight:600}); });
+        it.push(mk({t:'logo',x:170,y:1640,w:110}));
+        tt('firma',fm,250,1640,PW-400,26,IN,'left',{weight:800,up:true,ls:2});
+        it.push(Rc(PW,0,PW,H,LT));
+        sl(PW+110,110,PW-220,1010,'sablon/img/saglik-b.jpg');
+        it.push(Rc(PW+110,1225,90,5,GD));
+        tt('baslik',hd,PW+110,1345,PW-220,hs(hd.length,PW-220,104),IN,'left',{weight:900,font:SF});
+        tt('alt',sb,PW+110,1445,PW-220,28,MU,'left',{weight:600,up:true,ls:3});
+        para(kk,PW+110,1500,PW-220,26,MU);
+        it.push(Rc(PW-1,0,2,H,'#000',{alpha:.1}));
+        return it;
+      }
+      /* İÇ YÜZ */
+      tt('ek','Hakkımızda',110,190,PW-220,76,IN,'left',{weight:900,font:SF});
+      it.push(Rc(110,262,90,5,GD));
+      para('Yılların deneyimiyle müşterilerimize güvenilir, şeffaf ve kaliteli hizmet sunuyoruz. Uzman ekibimiz her adımda yanınızda.',110,330,PW-220,26,MU);
+      para('Amacımız yalnızca bir hizmet vermek değil, uzun soluklu bir güven ilişkisi kurmak. Modern altyapımız ve kişiye özel yaklaşımımızla beklentilerin ötesine geçiyoruz.',110,500,PW-220,26,MU);
+      sl(110,780,480,640,'sablon/img/saglik-b.jpg');
+      tt('ek','“',650,830,80,170,GD,'left',{weight:900,font:SF});
+      para('Her detayda kalite, her adımda güven.',650,960,PW-760,48,IN,{weight:900,font:SF});
+      it.push(Rc(650,1250,70,5,GD));
+      tt('ek','Kurucu',650,1310,PW-760,24,MU,'left',{weight:700,up:true,ls:3});
+      tt('firma',fm,110,1680,PW-220,22,MU,'left',{weight:700,up:true,ls:3});
+      it.push(Rc(PW-1,0,2,H,'#000',{alpha:.08}));
+      sl(PW,0,PW,760,'sablon/img/saglik-blob1.jpg');
+      tt('ek','Hizmetlerimiz',PW+110,880,PW-220,76,IN,'left',{weight:900,font:SF});
+      it.push(Rc(PW+110,952,90,5,GD));
+      [['Ücretsiz ön görüşme','Beklentilerinizi dinler, size uygun planı birlikte belirleriz.'],['Kişiye özel çözüm','Her ihtiyaca özel hazırlanan, net ve anlaşılır teklif.'],['Uygulama ve takip','Süreç boyunca düzenli bilgilendirme ve kontrol.'],['Satış sonrası destek','İşiniz bittikten sonra da yanınızdayız.']].forEach((c0,i)=>{ const y=1075+i*150; tt('ek',String(i+1).padStart(2,'0'),PW+110,y,100,56,GD,'left',{weight:900,font:SF}); tt('ek',c0[0],PW+240,y-16,PW-350,30,IN,'left',{weight:800}); tt('ek',c0[1],PW+240,y+26,PW-350,22,MU,'left',{weight:500}); it.push(Rc(PW+110,y+70,PW-220,2,'#000',{alpha:.1})); });
+      return it;
+    }
+    it.push(Rc(0,0,W,H,'#fff'));
+    if(li===1){ /* Bej iç mimari: fotoğraflı kapak, bej paneller, numaralı hizmetler */
+      const poly=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts,col,o));
+      const BG='#F6F3EC', BE='#D4C7AE', BD='#B9A98A', DK='#2B2A28', TP='#6F6350';
+      const sl=(x,y,w,h,demo)=>it.push(mk({t:'slot',kind:'rect',x:x+w/2,y:y+h/2,w,h,color:BD,radius:0,img:null,demo}));
+      it.push(Rc(0,0,W,H,BG));
+      if(side!=='arka'){ /* DIŞ YÜZ */
+        /* arka kapak */
+        sl(0,0,PW,H*.46,'sablon/img/saglik-blob3.jpg');
+        it.push(Rc(0,H*.46,PW,H*.54,BE));
+        tt('ek','BİZE ULAŞIN',44,H*.53,PW-88,30,DK,'left',{weight:800});
+        it.push(Rc(44,H*.565,60,4,DK));
+        ['pin','tel','mail','web'].map(g2).filter(Boolean).forEach((s0,i)=>{ const y=H*.62+i*H*.062; ico(62,y,34,DK,BE,iconOf(s0),i); tt('kl',s0,92,y,PW-130,18,DK,'left',{k:i,weight:600}); });
+        it.push(mk({t:'logo',x:80,y:H*.925,w:80}));
+        tt('firma',fm,135,H*.925,PW-180,22,DK,'left',{weight:800,up:true});
+        /* ön kapak */
+        it.push(Rc(PW,0,PW,H,BG));
+        sl(PW,0,PW,H*.40,'sablon/img/saglik-b.jpg');
+        poly([[PW/W,.34],[1,.30],[1,.40],[PW/W,.44]],BE);
+        tt('baslik',hd,PW+40,H*.505,PW-80,Math.max(34,Math.min(50,Math.floor((PW-80)/(Math.max(6,hd.length)*.7)))),DK,'left',{weight:800,up:true});
+        tt('alt',sb,PW+40,H*.57,PW-80,20,TP,'left',{weight:600,up:true,ls:2});
+        para('İç mekânlarınızı kişiliğinize uygun, işlevsel ve estetik çözümlerle yeniden tasarlıyoruz.',PW+40,H*.61,PW-80,19,TP);
+        tt('ek','HİZMETLERİMİZ',PW+40,H*.715,PW-80,22,DK,'left',{weight:800,ls:2});
+        [['Konsept','star'],['3D Tasarım','bolt'],['Uygulama','check'],['Danışmanlık','pin']].forEach((c0,i)=>{ const x=PW+40+(i%2)*255, y=H*(.78+Math.floor(i/2)*.09); it.push(Rc(x,y-26,52,52,BE)); it.push(mk({t:'shape',kind:'ikon',role:'ki',k:20+i,x:x+26,y,w:28,h:28,color:DK,fg:DK,ic:c0[1],plain:true,alpha:1})); tt('ek',c0[0],x+66,y,170,20,DK,'left',{weight:700}); });
+        it.push(Rc(PW,H*.94,PW,H*.06,BE)); tt('firma',fm,PW+PW/2,H*.97,PW-80,18,DK,'center',{weight:800,up:true,ls:3});
+        it.push(Rc(PW-1,0,2,H,'#000',{alpha:.12}));
+        return it;
+      }
+      /* İÇ YÜZ */
+      it.push(Rc(40,70,230,H*.5,BE));
+      tt('firma',fm,60,H*.115,190,24,DK,'left',{weight:800,up:true});
+      for(let r=0;r<5;r++) for(let c0=0;c0<8;c0++) it.push(Ci(66+c0*22,H*.165+r*22,6,BD));
+      tt('ek','BİLGİ',60,H*.285,190,18,DK,'left',{weight:800,ls:2});
+      ['pin','tel','mail'].map(g2).filter(Boolean).forEach((s0,i)=>{ tt('kl',s0,60,H*.33+i*H*.07,190,15,DK,'left',{k:i,weight:600}); });
+      sl(285,70,260,300,'sablon/img/saglik-b.jpg');
+      sl(285,385,260,300,'sablon/img/tekstil-b.jpg');
+      it.push(Rc(40,H*.58,230,H*.37,BE));
+      it.push(mk({t:'logo',x:155,y:H*.67,w:90}));
+      tt('firma',fm,155,H*.76,190,20,DK,'center',{weight:800,up:true});
+      para('Her proje, yaşam alanınızın size özel hikâyesidir.',285,H*.585,260,18,TP);
+      para('Ölçü, çizim ve uygulama aşamalarını tek elden yönetiyoruz. Malzeme seçiminden son detaya kadar yanınızdayız.',285,H*.65,260,18,TP);
+      it.push(Rc(PW-1,0,2,H,'#000',{alpha:.08}));
+      sl(PW,0,PW,H*.36,'sablon/img/saglik-blob3.jpg');
+      para('Yılların deneyimiyle ev, ofis ve mağaza projelerinde fonksiyonel ve şık çözümler üretiyoruz. Renk, doku ve ışığı bir araya getirerek yaşam alanlarınıza karakter katıyoruz.',PW+44,H*.395,PW-88,20,TP);
+      para('Ücretsiz keşif ve ilk görüşme için bizi arayabilirsiniz.',PW+44,H*.5,PW-88,20,TP);
+      it.push(Rc(PW,H*.58,PW,H*.42,BE));
+      tt('ek','HİZMETLERİMİZ',PW+44,H*.64,PW-88,32,DK,'left',{weight:800});
+      [['Konsept ve proje çizimi','Mekâna özel plan ve görselleştirme.'],['3D görselleştirme','Uygulamadan önce sonucu görün.'],['Uygulama ve takip','Süreç boyunca yerinde kontrol.']].forEach((c0,i)=>{ const y=H*(.72+i*.088); tt('ek',String(i+1),PW+60,y,40,34,TP,'left',{weight:800}); tt('ek',c0[0],PW+110,y-12,PW-150,22,DK,'left',{weight:800}); tt('ek',c0[1],PW+110,y+16,PW-150,17,TP,'left',{weight:500}); });
+      return it;
+    }
+    if(side!=='arka'){ /* DIŞ YÜZ: solda arka kapak, sağda ön kapak */
+      it.push(Rc(0,0,PW,H,SL));
+      const cx=PW/2;
+      it.push(mk({t:'logo',x:cx,y:H*.27,w:170}));
+      tt('slogan',kk,cx,H*.43,PW-110,34,'#fff','center',{weight:800});
+      it.push(Rc(cx-40,H*.485,80,5,'#fff'));
+      tt('ek','Taze çiçekler, günlük kavrulan kahveler ve ev yapımı lezzetler. Bizi ziyaret edin, birlikte keşfedelim.',cx,H*.57,PW-120,21,'#fff','center',{weight:500});
+      const rows=['tel','mail','web','pin'].map(g2).filter(Boolean);
+      rows.forEach((s0,i)=>{ const y=H*.72+i*H*.055; ico(70,y,34,'#fff',SD,iconOf(s0),i); tt('kl',s0,95,y,PW-130,18,'#fff','left',{k:i,weight:600}); });
+      it.push(Rc(PW,0,PW,H,SG));
+      it.push(mk({t:'slot',kind:'rect',x:PW+PW/2,y:H*.62,w:PW,h:H*.76,color:'#C9D8C4',radius:0,img:null,demo:'sablon/img/saglik-b.jpg'}));
+      it.push(Rc(PW,H*.86,PW,H*.14,'#000',{alpha:.32}));
+      tt('baslik',hd,PW+44,H*.115,PW-88,Math.max(40,Math.min(66,Math.floor((PW-88)/(Math.max(6,hd.length)*.62)))),'#fff','left',{weight:800,up:true});
+      tt('alt',sb,PW+44,H*.215,PW-88,22,'#fff','left',{weight:500});
+      it.push(Rc(PW+44,H*.255,70,4,'#fff'));
+      it.push(mk({t:'logo',x:PW+88,y:H*.93,w:70}));
+      tt('firma',fm,PW+140,H*.93,PW-190,24,'#fff','left',{weight:800,up:true});
+      it.push(Rc(PW-1,0,2,H,'#000',{alpha:.12}));
+      return it;
+    }
+    /* İÇ YÜZ: sol sayfa hakkımızda, sağ sayfa ürünler */
+    tt('ek','Hakkımızda',44,H*.085,PW-88,38,SD,'left',{weight:800});
+    it.push(Rc(44,H*.118,60,5,SG));
+    para('Kafemiz ve çiçek atölyemizde her gün taze ürünlerle sizi ağırlıyoruz. Doğal malzemeler, özenli hazırlık ve samimi hizmet anlayışıyla mahallenin buluşma noktası olmayı hedefliyoruz.',44,H*.15,PW-88,21,GR);
+    para('Özel günleriniz için çiçek aranjmanları, toplantı ve davetleriniz için ikram menüleri hazırlıyoruz. Sorularınız için bizi arayabilirsiniz.',44,H*.30,PW-88,21,GR);
+    it.push(mk({t:'slot',kind:'rect',x:PW/2,y:H*.66,w:PW-88,h:H*.32,color:SG,radius:0,img:null,demo:'sablon/img/saglik-blob3.jpg'}));
+    tt('ek','“Her fincanda bir sıcaklık, her çiçekte bir gülümseme.”',PW/2,H*.9,PW-100,23,SD,'center',{weight:700});
+    it.push(Rc(PW-1,0,2,H,'#000',{alpha:.08}));
+    const x1=PW+44, w1=PW-88;
+    tt('ek','Ürünlerimiz',x1,H*.085,w1,38,SD,'left',{weight:800});
+    it.push(Rc(x1,H*.118,60,5,SG));
+    [['Filtre Kahve','Günlük kavrulmuş çekirdekten, el yapımı demleme.','₺85'],['Çiçek Aranjmanı','Mevsim çiçekleriyle hazırlanan özel tasarım buket.','₺450'],['Ev Yapımı Pasta','Taze meyveli, katkısız ve günlük hazırlanır.','₺120']].forEach((c0,i)=>{ const y=H*(.2+i*.22);
+      it.push(mk({t:'slot',kind:'rect',x:x1+85,y:y+85,w:170,h:170,color:SG,radius:0,img:null}));
+      tt('ek',c0[0],x1+195,y+25,w1-195,26,INK,'left',{weight:800});
+      para(c0[1],x1+195,y+50,w1-195,19,GR);
+      tt('ek',c0[2],x1+195,y+150,w1-195,30,SD,'left',{weight:800}); });
+    it.push(Rc(x1,H*.87,w1,2,'#000',{alpha:.12}));
+    const tl=g2('tel'), wb=g2('web');
+    if(tl) tt('kl',tl,x1,H*.915,w1,20,SD,'left',{k:0,weight:700});
+    if(wb) tt('kl',wb,x1,H*.95,w1,20,GR,'left',{k:2,weight:600});
+    return it;
+  }
   /* ---- broşür: 3 katlı, dış + iç yüz, fotoğraf yerli ---- */
-  const BRO=['Kurumsal dalga','Spa ve güzellik','Koyu ajans','Mavi kurumsal','Turuncu dinamik','Seyahat daireli','Pastel spa','Minimal siyah beyaz','Eğitim lacivert-sarı'];
-  const BROTH=[4,11,2,1,6,13,5,12,0];
+  const BRO=['Adaçayı yeşili','Bej iç mimari'];
+  const BRA4=['Sade altın serif','Kurumsal turkuaz','Mobilya lacivert sarı','Dijital pazarlama sarı'];
+  const BRK3=['Lacivert mercan','Mimari çelik mavisi','Spa turkuaz','Bej güzellik','Mobilya kömür','Ajans turkuaz sarı'];
+  const BROTH=[1,1,1,1,1,1,1,1,1];
   const BROS=[
     {hf:'Poppins',slot:'round',dec:'wave',on:[['lt','serv'],['dk','back'],['lt','cover']],in:[['dk','about'],['lt','gal'],['lt','contact']]},
     {hf:'Playfair Display',slot:'round',dec:'none',on:[['mid','serv'],['mid','back'],['lt','cover']],in:[['mid','about'],['lt','price'],['mid','contact']]},
@@ -470,8 +1725,9 @@
     {hf:'Playfair Display',slot:'rect',dec:'none',on:[['lt','serv'],['dk','back'],['lt','cover']],in:[['lt','about'],['mid','gal'],['lt','contact']]},
     {hf:'Poppins',slot:'round',dec:'diag',up:false,on:[['dk','serv'],['ac','back'],['dk','cover']],in:[['lt','about'],['dk','price'],['lt','contact']]}
   ];
+  const DEMOIMG={}; function demoGet(u){ let e=DEMOIMG[u]; if(!e){ e=DEMOIMG[u]={im:new Image(),ok:false}; e.im.onload=()=>{ e.ok=true; if(window.__tdRedraw) window.__tdRedraw(); }; e.im.src=u; } return e.ok?e.im:null; }
   function slotTasi(eski,yeni){ const im=eski.filter(x=>x.t==='slot'&&x.img).map(x=>x.img); let k=0; yeni.forEach(x=>{ if(x.t==='slot'&&k<im.length) x.img=im[k++]; }); }
-  function slotYol(c2,i){ const x=i.x-i.w/2,y=i.y-i.h/2,w=i.w,h=i.h; c2.beginPath(); if(i.kind==='circle'){ c2.ellipse(i.x,i.y,w/2,h/2,0,0,7); } else if(i.kind==='arch'){ c2.moveTo(x,y+h); c2.lineTo(x,y+w/2); c2.arc(x+w/2,y+w/2,w/2,Math.PI,0); c2.lineTo(x+w,y+h); c2.closePath(); } else rrect(c2,x,y,w,h,i.radius||0); }
+  function slotYol(c2,i){ const x=i.x-i.w/2,y=i.y-i.h/2,w=i.w,h=i.h; c2.beginPath(); if(i.kind==='circle'){ c2.ellipse(i.x,i.y,w/2,h/2,0,0,7); } else if(i.kind==='diamond'){ c2.moveTo(i.x,y); c2.lineTo(x+w,i.y); c2.lineTo(i.x,y+h); c2.lineTo(x,i.y); c2.closePath(); } else if(i.kind==='arch'){ c2.moveTo(x,y+h); c2.lineTo(x,y+w/2); c2.arc(x+w/2,y+w/2,w/2,Math.PI,0); c2.lineTo(x+w,y+h); c2.closePath(); } else rrect(c2,x,y,w,h,i.radius||0); }
   function brosurBuild(li,Th,F,fl,side){
     const W=F.w,H=F.h,it=[],Sx=BROS[li]||BROS[0];
     const nm=fl.baslik||'Broşür Başlığı', un=fl.alt||'Kısa açıklama cümlesi buraya', fm=fl.firma||'Firma Adı', sl=fl.slogan||'Sloganınız burada';
@@ -518,6 +1774,497 @@
     return it;
   }
 
+  /* ---- davetiye: kare, ön yüz (tarihi not et) + arka yüz (davet) ---- */
+  const DAV=['Siyah altın'];
+  const DSAMP=[{baslik:'Elif & Mert',alt:'evleniyoruz',firma:'Elif ve Mert',slogan:'Mutluluğumuza ortak olun',iletisim:'Grand Salon\nAtatürk Bulvarı No: 12, Ankara\nDüğün sonrası yemek ikramı vardır'},{baslik:'Zeynep & Emre',alt:'',firma:'Zeynep ve Emre',slogan:'Bu özel günümüzde bizimle olduğunuz için teşekkür ederiz',iletisim:'Grand Salon\nAtatürk Bulvarı No: 12, Ankara\nCevap için: 0532 555 12 34'},{baslik:'Ayşe & Kerem',alt:'',firma:'Ayşe ve Kerem',slogan:'Düğün sonrası yemek ikramı',iletisim:'Grand Salon, Ankara\nSaat 17:00\nCevap için: 0532 555 12 34'},{baslik:'Selin & Kaan',alt:'',firma:'Selin ve Kaan',slogan:'Düğün sonrası yemek ikramı',iletisim:'Grand Salon, Ankara\nSaat 17:00\nCevap için: 0532 555 12 34'},{baslik:'Elif & Mert',alt:'',firma:'Elif ve Mert',slogan:'Düğün sonrası yemek ikramı',iletisim:'Grand Salon, Ankara\nSaat 17:00\nCevap için: 0532 555 12 34'},{baslik:'Yıl Sonu Akşam Yemeği',alt:'',firma:'Demir Holding',slogan:'Yıl sonu buluşmamızda sizi de aramızda görmekten onur duyarız.',iletisim:'Grand Hotel, Ankara\n18 Aralık 2026 · 20:00\nCevap için: 0532 555 12 34'},{baslik:'Yıl Sonu Yemeği',alt:'Kurumsal buluşma',firma:'Demir Holding',slogan:'',iletisim:'Cumartesi, 18 Aralık · 20:00\nGrand Hotel, Ankara\nCevap için: 0532 555 12 34'},{baslik:'Yönetim Toplantısı Daveti',alt:'Yıllık değerlendirme ve akşam yemeği',firma:'Demir Holding',slogan:'Güvenle büyüyoruz',iletisim:'Grand Hotel, Ankara\n18 Aralık 2026\n20:00\nwww.demirholding.com'},{baslik:'Lansman ve Gala Yemeği',alt:'Yeni dönem tanıtım buluşması',firma:'Demir Holding',slogan:'Birlikte daha güçlü',iletisim:'Grand Hotel, Ankara\n18 Aralık 2026\n20:00\n0532 555 12 34\ninfo@demirholding.com\nwww.demirholding.com'},{baslik:'Yıl Sonu Gala Gecesi',alt:'Resepsiyon ve akşam yemeği',firma:'Demir Holding',slogan:'Mehmet Demir',iletisim:'Grand Hotel, Ankara\n18 Aralık 2026\n19:30\nwww.demirholding.com\n0532 555 12 34'},{baslik:'Defne & Kerem',alt:'',firma:'Defne ve Kerem',slogan:'Mutluluğumuza ortak olun',iletisim:'R Otel & Bağ Evi\nCumartesi, 12 Haziran 2026\nÇankaya, Ankara'},{baslik:'Yeni Yıl Partisi',alt:'Yılbaşı gecesi',firma:'Demir Holding',slogan:'BİRLİKTE KUTLAYALIM',iletisim:'Grand Hotel, Ankara\nSaat 20:00\nCevap için: 0532 555 12 34\nwww.demirholding.com'}];
+  function davBuild(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[], SM=DSAMP[li]||DSAMP[0];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), sb=g('alt'), kk=g('slogan');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const BK='#0E0E10', GD='#D9C47A', GL='#EAD99A', GS='#9C8A4C';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:'Playfair Display',weight:400},o||{})));
+    const SC='Mrs Saint Delafield';
+    it.push(Rc(0,0,W,H,BK));
+    /* sulu boya bulutları */
+    [[.12,.12,.55,.10],[.9,.82,.6,.13],[.5,.98,.7,.08],[.88,.12,.4,.07]].forEach(a=>it.push(Ci(W*a[0],H*a[1],W*a[2],'#34353A',{alpha:a[3]})));
+    /* altın toz: yan kenarda dağınık noktalar */
+    let sd=side==='arka'?7:3; const rnd=()=>{ sd=(sd*9301+49297)%233280; return sd/233280; };
+    const dust=(cx,cy0,cy1,wd,n)=>{ for(let i=0;i<n;i++){ const y=cy0+(cy1-cy0)*rnd(), dx=(rnd()+rnd()-1)*wd*(.4+.6*Math.sin(Math.PI*(y-cy0)/(cy1-cy0))); const r=3+rnd()*rnd()*11; it.push(Ci(cx+dx,y,r*2,rnd()>.5?GD:GL,{alpha:.35+rnd()*.6})); } };
+    if(side!=='arka'){
+      dust(W*.08,H*.28,H*.80,W*.12,55);
+      tt('alt','Save',W*.46,H*.24,W*.7,Math.round(W*.17),GL,'center',{font:SC,weight:400});
+      tt('ek','TARİHİ',W*.50,H*.395,W*.5,Math.round(W*.032),GS,'center',{ls:4});
+      tt('ek','not    et',W*.52,H*.525,W*.8,Math.round(W*.2),GL,'center',{font:SC,weight:400});
+      tt('baslik',nm,W*.50,H*.69,W*.7,Math.round(W*.058),GL,'center');
+      tt('alt',sb,W*.50,H*.745,W*.6,Math.round(W*.027),GD,'center');
+      [['14',-.07],['10',0],['23',.07]].forEach(d=>tt('ek',d[0],W*(.5+d[1]),H*.83,W*.07,Math.round(W*.034),GD,'center',{ls:2}));
+      [-.035,.035].forEach(dx=>it.push(Rc(W*(.5+dx)-1.5,H*.805,3,H*.05,GD)));
+    } else {
+      dust(W*.94,H*.14,H*.72,W*.12,60);
+      tt('ek','Evlilik törenimize davetlisiniz',W*.50,H*.17,W*.7,Math.round(W*.027),GD,'center');
+      tt('baslik',nm.split('&')[0].trim(),W*.48,H*.31,W*.8,Math.round(W*.16),GL,'center',{font:SC,weight:400});
+      tt('ek','&',W*.50,H*.43,W*.2,Math.round(W*.09),GD,'center',{font:SC,weight:400});
+      tt('ek',(nm.split('&')[1]||'').trim(),W*.52,H*.55,W*.8,Math.round(W*.16),GL,'center',{font:SC,weight:400});
+      [['14',-.07],['10',0],['23',.07]].forEach(d=>tt('ek',d[0],W*(.5+d[1]),H*.70,W*.07,Math.round(W*.034),GD,'center',{ls:2}));
+      [-.035,.035].forEach(dx=>it.push(Rc(W*(.5+dx)-1.5,H*.675,3,H*.05,GD)));
+      if(L[0]) tt('kl',L[0],W*.50,H*.775,W*.8,Math.round(W*.03),GD,'center',{k:0,weight:700});
+      if(L[1]) tt('kl',L[1],W*.50,H*.82,W*.7,Math.round(W*.028),GD,'center',{k:1});
+      tt('slogan',kk,W*.50,H*.92,W*.8,Math.round(W*.032),GL,'center');
+    }
+    return it;
+  }
+
+  const DAVD=['Koyu çiçekli','Zeytin dalı krem','Çiçekli çerçeve krem','Monogram kemer','İş daveti siyah altın','İş daveti beyaz mühür','İş daveti lacivert köşeli','İş daveti siyah mühür','Daktilo gala','Işıklı tel siyah','Yılbaşı lacivert altın'];
+  function davd3(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[], SM=DSAMP[2];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), kk=g('slogan');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const BG='#F8F5F2', INK='#7B7773';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:'Cormorant Garamond',weight:600},o||{})));
+    const SC='Mrs Saint Delafield';
+    const pp=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts.map(q=>[q[0]/W,q[1]/H]),col,o));
+    const lens=(cx,cy,len,wid,ang,k)=>{ const a=[],c=[]; for(let i=0;i<=16;i++){ const s=i/16, x=(s-.5)*len*(k>.9?1:.93), h=wid/2*Math.pow(Math.sin(Math.PI*s),.8)*k; a.push([x,h]); c.push([x,-h]); } const q=a.concat(c.reverse()), ca=Math.cos(ang), sa=Math.sin(ang); return q.map(p=>[cx+p[0]*ca-p[1]*sa,cy+p[0]*sa+p[1]*ca]); };
+    const leaf=(bx,by,len,wid,ang)=>{ const cx=bx+Math.cos(ang)*len/2, cy=by+Math.sin(ang)*len/2; pp(lens(cx,cy,len,wid,ang,1),INK); pp(lens(cx,cy,len,wid,ang,.78),BG); };
+    const branch=(p0,p1,p2,n,sz,flip)=>{ const q=t=>[(1-t)*(1-t)*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)*(1-t)*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]]; const tg=t=>{ const a=q(Math.max(0,t-.01)), b=q(Math.min(1,t+.01)); return Math.atan2(b[1]-a[1],b[0]-a[0]); };
+      const L1=[],L2=[]; for(let i=0;i<=20;i++){ const t=i/20, p=q(t), a=tg(t)+Math.PI/2; L1.push([p[0]+Math.cos(a)*2.5,p[1]+Math.sin(a)*2.5]); L2.push([p[0]-Math.cos(a)*2.5,p[1]-Math.sin(a)*2.5]); } pp(L1.concat(L2.reverse()),INK);
+      for(let i=1;i<=n;i++){ const t=i/(n+1), p=q(t), a=tg(t), s=(i%2?1:-1)*(flip?-1:1), len=sz*(1.05-.5*Math.abs(t-.45)), wid=len*.36; leaf(p[0],p[1],len,wid,a+s*.75); }
+      const e=q(1), a=tg(1); leaf(e[0],e[1],sz*.95,sz*.4,a-.15); };
+    it.push(Rc(0,0,W,H,BG));
+    const bw=4, x1=W*.133, x2=W*.874, y1=H*.081, y2=H*.918;
+    if(side!=='arka'){
+      it.push(Rc(x1,y1,W*.36,bw,INK)); it.push(Rc(x1,y1,bw,H*.18,INK));
+      it.push(Rc(x2,H*.426,bw,H*.492,INK)); it.push(Rc(W*.661,y2,W*.213+bw,bw,INK));
+      branch([W*.56,H*.075],[W*.62,H*.30],[W*.88,H*.43],9,W*.15,false);
+      tt('baslik',nm.split('&')[0].trim().toLocaleUpperCase('tr-TR'),W*.107,H*.33,W*.8,150,INK,'left');
+      tt('ek','ve',W*.107,H*.455,W*.4,130,INK,'left',{font:SC});
+      tt('baslik',(nm.split('&')[1]||'').trim().toLocaleUpperCase('tr-TR'),W*.107,H*.55,W*.8,150,INK,'left');
+      tt('ek','DÜĞÜNÜMÜZE DAVETLİSİNİZ',W*.107,H*.655,W*.8,36,INK,'left',{ls:3});
+      tt('ek','TARİH',W*.107,H*.72,W*.4,30,INK,'left',{ls:3});
+      tt('ek','26 AĞUSTOS 2026',W*.107,H*.75,W*.8,44,INK,'left',{ls:3});
+      if(L[0]) tt('kl',L[0].toLocaleUpperCase('tr-TR'),W*.107,H*.805,W*.8,34,INK,'left',{k:0,ls:3});
+      if(L[1]) tt('kl',L[1].toLocaleUpperCase('tr-TR'),W*.107,H*.83,W*.8,34,INK,'left',{k:1,ls:3});
+      tt('slogan',kk,W*.107,H*.885,W*.5,40,INK,'left',{ls:1});
+    } else {
+      
+      it.push(Rc(x2,y1,bw,H*.492,INK)); it.push(Rc(W*.661,y1,W*.213+bw,bw,INK));
+      branch([W*.04,H*.96],[W*.2,H*.84],[W*.45,H*.80],8,W*.14,true);
+      tt('ek','PROGRAM',W*.107,H*.16,W*.7,40,INK,'left',{ls:5});
+      tt('ek','AYŞE & KEREM',W*.107,H*.24,W*.8,84,INK,'left');
+      [['17:00','Nikah töreni'],['19:00','Akşam yemeği'],['21:00','Eğlence ve pasta']].forEach((r,i)=>{ const y=H*(.36+i*.08); tt('ek',r[0],W*.107,y,W*.2,48,INK,'left',{ls:2}); tt('ek',r[1].toLocaleUpperCase('tr-TR'),W*.30,y,W*.55,34,INK,'left',{ls:3}); });
+      if(L[0]) tt('kl',L[0].toLocaleUpperCase('tr-TR'),W*.107,H*.62,W*.8,36,INK,'left',{k:0,ls:3});
+      if(L[1]) tt('kl',L[1].toLocaleUpperCase('tr-TR'),W*.107,H*.65,W*.8,30,INK,'left',{k:1,ls:3});
+      if(L[2]) tt('kl',L[2].toLocaleUpperCase('tr-TR'),W*.107,H*.68,W*.8,30,INK,'left',{k:2,ls:3});
+    }
+    return it;
+  }
+  function davd4(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[], SM=DSAMP[3];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), kk=g('slogan');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const BG='#F3EDE5', INK='#333333', BR='#8A6A4E', LB='#B9A58E';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:'Montserrat',weight:500},o||{})));
+    const pp=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts.map(q=>[q[0]/W,q[1]/H]),col,o));
+    const lens=(cx,cy,len,wid,ang,k)=>{ const a=[],c=[]; for(let i=0;i<=14;i++){ const s=i/14, x=(s-.5)*len*(k>.9?1:.93), h=wid/2*Math.pow(Math.sin(Math.PI*s),.8)*k; a.push([x,h]); c.push([x,-h]); } const q=a.concat(c.reverse()), ca=Math.cos(ang), sa=Math.sin(ang); return q.map(p=>[cx+p[0]*ca-p[1]*sa,cy+p[0]*sa+p[1]*ca]); };
+    const petal=(bx,by,len,wid,ang,col)=>{ const cx=bx+Math.cos(ang)*len/2, cy=by+Math.sin(ang)*len/2; pp(lens(cx,cy,len,wid,ang,1),col); pp(lens(cx,cy,len,wid,ang,.78),BG); };
+    const flower=(cx,cy,R,n,a0,col)=>{ for(let i=0;i<n;i++) petal(cx,cy,R,R*.62,a0+i*2*Math.PI/n,col); it.push(Ci(cx,cy,R*.34,col)); it.push(Ci(cx,cy,R*.2,BG)); };
+    const stem=(p0,p1,p2,col)=>{ const q=t=>[(1-t)*(1-t)*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)*(1-t)*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]]; const A=[],B=[]; for(let i=0;i<=16;i++){ const t=i/16, p=q(t), a=q(Math.min(1,t+.02)), b=q(Math.max(0,t-.02)), ang=Math.atan2(a[1]-b[1],a[0]-b[0])+Math.PI/2; A.push([p[0]+Math.cos(ang)*2,p[1]+Math.sin(ang)*2]); B.push([p[0]-Math.cos(ang)*2,p[1]-Math.sin(ang)*2]); } pp(A.concat(B.reverse()),col); const e=q(1); it.push(Ci(e[0],e[1],14,col)); };
+    const corner=(fx,fy)=>{ const X=x=>(fx?1-x:x)*W, Y=y=>(fy?1-y:y)*H, s=fx?-1:1;
+      stem([X(.2),Y(.10)],[X(.31),Y(.13)],[X(.44),Y(.065)],BR); stem([X(.13),Y(.15)],[X(.10),Y(.21)],[X(.15),Y(.27)],BR); stem([X(.19),Y(.15)],[X(.26),Y(.21)],[X(.21),Y(.265)],BR);
+      flower(X(.14),Y(.08),W*.1,6,.3,BR); flower(X(.42),Y(.125),W*.05,5,.9,BR); flower(X(.07),Y(.27),W*.045,5,1.5,BR); flower(X(.34),Y(.04),W*.035,5,.2,BR); };
+    const orn=(cx,cy,fl_)=>{ [-1,1].forEach(s=>{ flower(cx+s*W*.07,cy,W*.028,5,s>0?.4:2.4,LB); stem([cx+s*W*.045,cy+H*.004],[cx+s*W*.02,cy+H*.012],[cx+s*W*.005,cy+H*.004],LB); }); };
+    it.push(Rc(0,0,W,H,BG));
+    const lw=3, o=W*.013;
+    const frame=(a)=>{ it.push(Rc(W*.457,H*.033+a,W*.483-a,lw,LB)); it.push(Rc(W*.94-a,H*.033+a,lw,H*.16,LB)); it.push(Rc(W*.045+a,H*.29,lw,H*.67-a,LB)); it.push(Rc(W*.045+a,H*.955-a,W*.5,lw,LB)); };
+    frame(0); frame(o);
+    if(side!=='arka'){
+      corner(false,false); corner(true,true);
+      tt('ek','LÜTFEN DÜĞÜNÜMÜZE',W*.5,H*.305,W*.7,22,BR,'center',{ls:9,weight:500}); tt('ek','KATILIN',W*.5,H*.33,W*.7,22,BR,'center',{ls:9,weight:500});
+      orn(W*.5,H*.385);
+      tt('baslik',nm.split('&')[0].trim().toLocaleUpperCase('tr-TR'),W*.5,H*.45,W*.8,100,INK,'center',{weight:800,ls:30});
+      it.push(Rc(W*.34,H*.52,W*.14,3,INK)); it.push(Rc(W*.52,H*.52,W*.14,3,INK)); tt('ek','&',W*.5,H*.52,W*.1,66,INK,'center',{font:'Playfair Display',weight:700});
+      tt('baslik',(nm.split('&')[1]||'').trim().toLocaleUpperCase('tr-TR'),W*.5,H*.595,W*.8,100,INK,'center',{weight:800,ls:30});
+      orn(W*.5,H*.68);
+      tt('ek','21 HAZİRAN 2026',W*.5,H*.74,W*.7,28,INK,'center',{ls:8,weight:800});
+      if(L[0]) tt('kl',L[0].toLocaleUpperCase('tr-TR'),W*.5,H*.772,W*.7,24,INK,'center',{k:0,ls:7});
+      tt('slogan',kk.toLocaleUpperCase('tr-TR'),W*.46,H*.815,W*.6,20,INK,'center',{ls:7});
+    } else {
+      corner(true,false); corner(false,true);
+      tt('ek','PROGRAM',W*.5,H*.26,W*.6,26,BR,'center',{ls:12,weight:600});
+      tt('ek',nm.toLocaleUpperCase('tr-TR').replace('&','&'),W*.5,H*.33,W*.8,52,INK,'center',{weight:800,ls:10});
+      orn(W*.5,H*.40);
+      [['17:00','NİKAH TÖRENİ'],['19:00','AKŞAM YEMEĞİ'],['21:00','EĞLENCE VE PASTA']].forEach((r,i)=>{ const y=H*(.49+i*.07); tt('ek',r[0],W*.44,y,W*.2,34,INK,'right',{weight:800,ls:3}); tt('ek',r[1],W*.47,y,W*.4,26,INK,'left',{ls:6}); });
+      if(L[0]) tt('kl',L[0].toLocaleUpperCase('tr-TR'),W*.5,H*.74,W*.7,26,INK,'center',{k:0,ls:7,weight:800});
+      if(L[1]) tt('kl',L[1].toLocaleUpperCase('tr-TR'),W*.5,H*.775,W*.7,22,INK,'center',{k:1,ls:6});
+      if(L[2]) tt('kl',L[2].toLocaleUpperCase('tr-TR'),W*.5,H*.81,W*.7,22,INK,'center',{k:2,ls:6});
+    }
+    return it;
+  }
+  function davd5(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[], SM=DSAMP[4];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), kk=g('slogan');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const BG='#FAF8F4', PN='#E6EBE1', INK='#2F3D36', GD='#A57E3A', GY='#7D857F';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:'Montserrat',weight:500},o||{})));
+    const pp=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts.map(q=>[q[0]/W,q[1]/H]),col,o));
+    const lens=(cx,cy,len,wid,ang,k)=>{ const a=[],c=[]; for(let i=0;i<=14;i++){ const s=i/14, x=(s-.5)*len*(k>.9?1:.93), h=wid/2*Math.pow(Math.sin(Math.PI*s),.8)*k; a.push([x,h]); c.push([x,-h]); } const q=a.concat(c.reverse()), ca=Math.cos(ang), sa=Math.sin(ang); return q.map(p=>[cx+p[0]*ca-p[1]*sa,cy+p[0]*sa+p[1]*ca]); };
+    const leaf=(bx,by,len,wid,ang,bgc)=>{ const cx=bx+Math.cos(ang)*len/2, cy=by+Math.sin(ang)*len/2; pp(lens(cx,cy,len,wid,ang,1),INK); pp(lens(cx,cy,len,wid,ang,.74),bgc); };
+    const sprig=(x0,y0,x1,y1,n,sz,bgc)=>{ const ang=Math.atan2(y1-y0,x1-x0), len=Math.hypot(x1-x0,y1-y0), nx=-Math.sin(ang), ny=Math.cos(ang); pp([[x0+nx*1.5,y0+ny*1.5],[x1+nx*1.5,y1+ny*1.5],[x1-nx*1.5,y1-ny*1.5],[x0-nx*1.5,y0-ny*1.5]],INK);
+      for(let i=1;i<=n;i++){ const t=i/(n+1), px=x0+(x1-x0)*t, py=y0+(y1-y0)*t, s=i%2?1:-1; leaf(px,py,sz*(1.1-.5*t),sz*.3,ang+s*.8,bgc); } leaf(x1,y1,sz*.7,sz*.24,ang,bgc); it.push(Ci(x0+(x1-x0)*.7+nx*sz*.5,y0+(y1-y0)*.7+ny*sz*.5,16,INK)); it.push(Ci(x0+(x1-x0)*.45-nx*sz*.5,y0+(y1-y0)*.45-ny*sz*.5,13,INK)); };
+    const arch=(cx,top,w,h,col)=>{ const r=w/2, a=[]; for(let i=0;i<=24;i++){ const t=Math.PI*(1-i/24); a.push([cx+Math.cos(t)*r,top+r-Math.sin(t)*r]); } a.push([cx+r,top+h]); a.push([cx-r,top+h]); pp(a,col); };
+    it.push(Rc(0,0,W,H,BG));
+    it.push(mk({t:'shape',kind:'frame',x:W/2,y:H/2,w:W-W*.09,h:H-H*.065,color:GD,lw:3}));
+    it.push(mk({t:'shape',kind:'frame',x:W/2,y:H/2,w:W-W*.12,h:H-H*.09,color:GD,lw:1.5}));
+    const [a1,a2]=(nm.split('&').concat(['','']));
+    const n1=a1.trim(), n2=(a2||'').trim();
+    if(side!=='arka'){
+      arch(W*.5,H*.085,W*.44,H*.30,PN);
+      tt('ek',(n1[0]||'E').toLocaleUpperCase('tr-TR'),W*.425,H*.20,W*.2,170,INK,'center',{font:'Playfair Display',weight:700});
+      tt('ek',(n2[0]||'M').toLocaleUpperCase('tr-TR'),W*.585,H*.315,W*.2,170,INK,'center',{font:'Playfair Display',weight:700});
+      sprig(W*.46,H*.335,W*.535,H*.205,4,W*.05,PN);
+      tt('ek','DÜĞÜNÜMÜZE',W*.5,H*.44,W*.7,24,INK,'center',{ls:9,weight:500});
+      tt('ek','DAVETLİSİNİZ',W*.5,H*.466,W*.7,24,INK,'center',{ls:9,weight:500});
+      tt('baslik',n1,W*.34,H*.57,W*.4,120,INK,'center',{font:'Dancing Script',weight:700});
+      tt('ek','ile',W*.5,H*.585,W*.1,40,GD,'center',{font:'Dancing Script',weight:700});
+      tt('baslik',n2,W*.66,H*.57,W*.4,120,INK,'center',{font:'Dancing Script',weight:700});
+      it.push(Rc(W*.36,H*.655,W*.28,2,GD)); it.push(mk({t:'shape',kind:'diamond',x:W*.5,y:H*.655+1,w:16,h:16,color:GD,alpha:1}));
+      tt('ek','12 EKİM 2026',W*.5,H*.71,W*.7,32,GD,'center',{ls:10,weight:800});
+      if(L[0]) tt('kl',L[0],W*.5,H*.765,W*.7,28,GY,'center',{k:0,ls:3});
+      if(L[1]) tt('kl',L[1],W*.5,H*.795,W*.7,28,GY,'center',{k:1,ls:3});
+      tt('slogan',kk,W*.5,H*.87,W*.7,24,INK,'center',{ls:6});
+    } else {
+      sprig(W*.49,H*.14,W*.36,H*.115,4,W*.05,BG); sprig(W*.51,H*.14,W*.64,H*.115,4,W*.05,BG); it.push(Ci(W*.5,H*.14,16,INK));
+      tt('ek','PROGRAM',W*.5,H*.25,W*.6,28,GD,'center',{ls:12,weight:800});
+      tt('baslik',n1+' ile '+n2,W*.5,H*.33,W*.8,90,INK,'center',{font:'Dancing Script',weight:700});
+      it.push(Rc(W*.36,H*.395,W*.28,2,GD)); it.push(mk({t:'shape',kind:'diamond',x:W*.5,y:H*.395+1,w:16,h:16,color:GD,alpha:1}));
+      [['17:00','Nikah töreni'],['19:00','Akşam yemeği'],['21:00','Eğlence ve pasta']].forEach((r,i)=>{ const y=H*(.48+i*.08); tt('ek',r[0],W*.44,y,W*.2,36,GD,'right',{weight:800,ls:3}); tt('ek',r[1],W*.47,y,W*.4,30,INK,'left',{ls:2}); });
+      if(L[0]) tt('kl',L[0],W*.5,H*.76,W*.7,32,INK,'center',{k:0,weight:700,ls:3});
+      if(L[1]) tt('kl',L[1],W*.5,H*.795,W*.7,28,GY,'center',{k:1,ls:3});
+      if(L[2]) tt('kl',L[2],W*.5,H*.83,W*.7,28,GY,'center',{k:2,ls:3});
+    }
+    return it;
+  }
+  function davd6(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[], SM=DSAMP[5];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), kk=g('slogan'), fm=g('firma');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const BG='#2A2A2F', FT='#35343B', GD='#D4A24C', GL='#F0CF8A';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:'Montserrat',weight:500},o||{})));
+    const pp=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts.map(q=>[q[0]/W,q[1]/H]),col,o));
+    const lens=(cx,cy,len,wid,ang,k)=>{ const a=[],c=[]; for(let i=0;i<=12;i++){ const s=i/12, x=(s-.5)*len*(k>.9?1:.93), h=wid/2*Math.pow(Math.sin(Math.PI*s),.8)*k; a.push([x,h]); c.push([x,-h]); } const q=a.concat(c.reverse()), ca=Math.cos(ang), sa=Math.sin(ang); return q.map(p=>[cx+p[0]*ca-p[1]*sa,cy+p[0]*sa+p[1]*ca]); };
+    const petal=(cx,cy,r0,len,wid,ang,col,bgc)=>{ const mx=cx+Math.cos(ang)*(r0+len/2), my=cy+Math.sin(ang)*(r0+len/2); pp(lens(mx,my,len,wid,ang,1),col); pp(lens(mx,my,len,wid,ang,.7),bgc); };
+    const mandala=(cx,cy,R,col,bgc,fine)=>{ const n=fine?18:16; for(let i=0;i<n;i++) petal(cx,cy,R*.5,R*.5,R*.26,i*2*Math.PI/n,col,bgc); for(let i=0;i<n;i++) petal(cx,cy,R*.22,R*.36,R*.2,(i+.5)*2*Math.PI/n,col,bgc); it.push(Ci(cx,cy,R*.5,col)); it.push(Ci(cx,cy,R*.4,bgc)); it.push(Ci(cx,cy,R*.22,col)); it.push(Ci(cx,cy,R*.12,bgc)); for(let i=0;i<n;i++){ const a=i*2*Math.PI/n; it.push(Ci(cx+Math.cos(a)*R*1.04,cy+Math.sin(a)*R*1.04,Math.max(5,R*.05),col)); } };
+    it.push(Rc(0,0,W,H,BG));
+    if(side!=='arka'){
+      mandala(W*.5,H*.07,W*.36,FT,BG,true); mandala(W*.5,H*.93,W*.36,FT,BG,true);
+      it.push(Rc(W*.1,H*.30,W*.8,2,GD)); it.push(Rc(W*.1,H*.70,W*.8,2,GD));
+      mandala(W*.5,H*.42,W*.09,GD,BG,false);
+      tt('ek','DAVET',W*.5,H*.525,W*.5,24,GD,'center',{ls:12,weight:600});
+      tt('baslik',nm.toLocaleUpperCase('tr-TR'),W*.5,H*.585,W*.8,58,GL,'center',{font:'Cormorant Garamond',weight:600,ls:4});
+      it.push(Rc(W*.45,H*.64,W*.1,2,GD));
+      if(L[1]) tt('kl',L[1].toLocaleUpperCase('tr-TR'),W*.5,H*.745,W*.7,28,GD,'center',{k:1,ls:5,weight:700});
+      if(L[0]) tt('kl',L[0].toLocaleUpperCase('tr-TR'),W*.5,H*.78,W*.7,24,GL,'center',{k:0,ls:5});
+      tt('slogan',kk,W*.5,H*.855,W*.62,26,GD,'center');
+    } else {
+      mandala(W*.5,H*.07,W*.36,FT,BG,true); mandala(W*.5,H*.93,W*.36,FT,BG,true);
+      it.push(mk({t:'logo',x:W*.5,y:H*.2,w:220}));
+      tt('firma',fm.toLocaleUpperCase('tr-TR'),W*.5,H*.29,W*.7,28,GL,'center',{ls:8,weight:600});
+      it.push(Rc(W*.1,H*.335,W*.8,2,GD));
+      tt('ek','PROGRAM',W*.5,H*.40,W*.6,26,GD,'center',{ls:12,weight:600});
+      [['19:30','Karşılama'],['20:00','Akşam yemeği'],['22:00','Teşekkür konuşması']].forEach((r,i)=>{ const y=H*(.48+i*.075); tt('ek',r[0],W*.42,y,W*.2,34,GD,'right',{weight:800,ls:3}); tt('ek',r[1],W*.45,y,W*.45,30,GL,'left',{ls:2}); });
+      it.push(Rc(W*.1,H*.70,W*.8,2,GD));
+      if(L[0]) tt('kl',L[0].toLocaleUpperCase('tr-TR'),W*.5,H*.77,W*.8,30,GL,'center',{k:0,ls:5,weight:700});
+      if(L[2]) tt('kl',L[2].toLocaleUpperCase('tr-TR'),W*.5,H*.815,W*.8,26,GD,'center',{k:2,ls:4});
+    }
+    return it;
+  }
+  function davd7(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[], SM=DSAMP[6];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), sb=g('alt'), fm=g('firma');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const NV='#232A36', LN='#55627A', WH='#FFFFFF', GR='#C9CBC8', DK='#262C38';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:'Montserrat',weight:500},o||{})));
+    const pp=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts.map(q=>[q[0]/W,q[1]/H]),col,o));
+    const lens=(cx,cy,len,wid,ang,k)=>{ const a=[],c=[]; for(let i=0;i<=12;i++){ const s=i/12, x=(s-.5)*len*(k>.9?1:.95), h=wid/2*Math.pow(Math.sin(Math.PI*s),.8)*k; a.push([x,h]); c.push([x,-h]); } const q=a.concat(c.reverse()), ca=Math.cos(ang), sa=Math.sin(ang); return q.map(p=>[cx+p[0]*ca-p[1]*sa,cy+p[0]*sa+p[1]*ca]); };
+    const petal=(cx,cy,r0,len,wid,ang,col,bgc)=>{ const mx=cx+Math.cos(ang)*(r0+len/2), my=cy+Math.sin(ang)*(r0+len/2); pp(lens(mx,my,len,wid,ang,1),col); pp(lens(mx,my,len,wid,ang,.95),bgc); };
+    const line=(cx,cy,R,n,col,bgc)=>{ for(let i=0;i<n;i++) petal(cx,cy,R*.1,R*.9,R*.38,i*2*Math.PI/n,col,bgc); for(let i=0;i<n;i++) petal(cx,cy,R*.1,R*.62,R*.26,(i+.5)*2*Math.PI/n,col,bgc); it.push(mk({t:'shape',kind:'ring',x:cx,y:cy,w:R*2.1,h:R*2.1,color:col,lw:2,alpha:1})); it.push(mk({t:'shape',kind:'ring',x:cx,y:cy,w:R*1.5,h:R*1.5,color:col,lw:2,alpha:1})); };
+    if(side!=='arka'){
+      it.push(Rc(0,0,W,H,WH));
+      const cx=W*.5, cy=H*.37, R=W*.27;
+      for(let i=0;i<40;i++){ const a=i*2*Math.PI/40; it.push(Ci(cx+Math.cos(a)*R,cy+Math.sin(a)*R,W*.03,'#D9DBD8')); }
+      it.push(mk({t:'shape',kind:'ring',x:cx,y:cy,w:R*1.76,h:R*1.76,color:'#D9DBD8',lw:3,alpha:1}));
+      it.push(Ci(cx,cy,R*1.6,DK)); it.push(Ci(cx,cy,R*1.52,WH)); it.push(Ci(cx,cy,R*1.44,GR));
+      tt('ek','ÖZEL DAVET',cx,cy-R*.42,R*1.2,22,DK,'center',{ls:8,weight:800});
+      tt('ek','2026',cx,cy+R*.0,R*1.4,130,WH,'center',{font:'Playfair Display',weight:700});
+      tt('ek','yılsonu buluşması',cx,cy+R*.42,R*1.2,26,DK,'center',{font:'Playfair Display',weight:400});
+      it.push(Rc(W*.36,H*.715,W*.28,2,GR)); it.push(Rc(W*.36,H*.86,W*.28,2,GR));
+      tt('firma',fm.toLocaleUpperCase('tr-TR'),W*.5,H*.79,W*.8,40,DK,'center',{font:'Playfair Display',weight:700,ls:6});
+    } else {
+      it.push(Rc(0,0,W,H,NV));
+      line(W*.5,H*.0,W*.34,12,LN,NV); line(W*.5,H*1.0,W*.52,14,LN,NV);
+      tt('ek','SİZİ DAVET EDİYORUZ',W*.5,H*.285,W*.8,22,WH,'center',{ls:8,weight:700});
+      tt('baslik',nm,W*.5,H*.35,W*.9,110,'#E8EAEE','center',{font:'Dancing Script',weight:700});
+      tt('alt',sb.toLocaleUpperCase('tr-TR'),W*.5,H*.415,W*.8,20,WH,'center',{ls:7,weight:700});
+      it.push(Rc(W*.22,H*.465,W*.56,2,'#C8CDD6')); it.push(Rc(W*.22,H*.53,W*.56,2,'#C8CDD6'));
+      tt('firma',fm.toLocaleUpperCase('tr-TR'),W*.5,H*.4975,W*.7,34,'#E8EAEE','center',{font:'Playfair Display',weight:700,ls:6});
+      if(L[0]) tt('kl',L[0],W*.5,H*.585,W*.8,26,WH,'center',{k:0,weight:700});
+      if(L[1]) tt('kl',L[1],W*.5,H*.625,W*.8,24,WH,'center',{k:1});
+      if(L[2]) tt('kl',L[2],W*.5,H*.66,W*.8,22,'#C8CDD6','center',{k:2});
+    }
+    return it;
+  }
+  function davd8(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[], SM=DSAMP[7];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), sb=g('alt'), fm=g('firma'), kk=g('slogan');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const NV='#242B3A', GD='#E0B070', CR='#F2E6D0', WH='#FFFFFF', TX='#3A4150';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:'Montserrat',weight:500},o||{})));
+    const para=(text,x,top,w,sz,col,o)=>{ const n=Math.max(1,wrap(scratch,text,w,sz,(o&&o.weight)||500,0,'Montserrat').length); const h=n*sz*1.45; it.push(T('ek',text,x+w/2,top+h/2,sz,col,Object.assign({align:'left',w,weight:500,font:'Montserrat'},o||{}))); return h; };
+    const brackets=()=>{ const m=W*.04, l=W*.1, t=14; [[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]].forEach(c=>{ const x=c[0], y=c[1], sx=c[2], sy=c[3]; it.push(Rc(sx>0?x:x-l,sy>0?y:y-t,l,t,GD)); it.push(Rc(sx>0?x:x-t,sy>0?y:y-l,t,l,GD)); }); };
+    const box=(cx,cy,w,h,col)=>{ it.push(mk({t:'shape',kind:'frame',x:cx,y:cy,w,h,color:col,lw:5})); it.push(Rc(cx-w/2+22,cy-h/2,4,h,col)); it.push(Rc(cx+w/2-26,cy-h/2,4,h,col)); };
+    if(side!=='arka'){
+      it.push(Rc(0,0,W,H,NV)); brackets();
+      box(W*.5,H*.34,W*.74,H*.165,GD);
+      tt('firma',fm.toLocaleUpperCase('tr-TR'),W*.5,H*.325,W*.62,70,GD,'center',{ls:8,weight:500});
+      tt('slogan',kk.toLocaleUpperCase('tr-TR'),W*.5,H*.375,W*.6,26,GD,'center',{ls:12,weight:700});
+      it.push(Rc(W*.45,H*.505,W*.1,3,GD));
+      tt('ek','DAVET',W*.5,H*.55,W*.5,24,GD,'center',{ls:12,weight:700});
+      tt('baslik',nm.toLocaleUpperCase('tr-TR'),W*.5,H*.62,W*.72,44,CR,'center',{ls:5,weight:600});
+      tt('alt',sb,W*.5,H*.71,W*.7,28,CR,'center',{ls:2});
+      if(L[3]) tt('kl',L[3].toLocaleUpperCase('tr-TR'),W*.5,H*.915,W*.7,22,GD,'center',{k:3,ls:6,weight:600});
+    } else {
+      it.push(Rc(0,0,W,H,WH)); brackets();
+      it.push(Rc(W*.28,H*.09,W*.44,H*.1,NV)); it.push(mk({t:'shape',kind:'frame',x:W*.5,y:H*.14,w:W*.42,h:H*.088,color:GD,lw:3}));
+      tt('firma',fm.toLocaleUpperCase('tr-TR'),W*.5,H*.133,W*.4,38,GD,'center',{ls:6,weight:500});
+      tt('slogan',kk.toLocaleUpperCase('tr-TR'),W*.5,H*.166,W*.4,14,GD,'center',{ls:8,weight:700});
+      tt('ek','Değerli Konuğumuz,',W*.19,H*.27,W*.62,30,NV,'left',{weight:800});
+      para('Şirketimizin düzenleyeceği toplantı ve akşam yemeğinde sizi de aramızda görmekten memnuniyet duyarız. Katılımınız bizim için büyük bir onur olacaktır.',W*.19,H*.30,W*.62,24,TX);
+      [['YER',L[0]],['TARİH',L[1]],['SAAT',L[2]]].forEach((r,i)=>{ const y=H*(.5+i*.065); tt('ek',r[0],W*.19,y,W*.2,20,GD,'left',{ls:6,weight:800}); if(r[1]) tt('kl',r[1],W*.36,y,W*.45,28,NV,'left',{k:i,weight:600}); it.push(Rc(W*.19,y+H*.027,W*.62,2,'#E4E4E8')); });
+      tt('ek','Saygılarımızla',W*.81,H*.73,W*.3,24,TX,'right',{weight:500}); it.push(Rc(W*.57,H*.775,W*.24,3,NV));
+      tt('ek',fm,W*.81,H*.80,W*.4,22,NV,'right',{weight:700});
+      if(L[3]) tt('kl',L[3],W*.19,H*.905,W*.5,20,TX,'left',{k:3});
+    }
+    return it;
+  }
+  function davd9(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[], SM=DSAMP[8];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), sb=g('alt'), fm=g('firma'), kk=g('slogan');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const BK='#161617', GD='#D6A83E', GH='#F2D27A', CR='#E9E1CF', MT='#B7B0A0';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:'Montserrat',weight:500},o||{})));
+    const para=(text,x,top,w,sz,col,o)=>{ const n=Math.max(1,wrap(scratch,text,w,sz,(o&&o.weight)||500,0,'Montserrat').length); const h=n*sz*1.5; it.push(T('ek',text,x+w/2,top+h/2,sz,col,Object.assign({align:'left',w,weight:500,font:'Montserrat'},o||{}))); return h; };
+    it.push(Rc(0,0,W,H,BK));
+    it.push(Rc(0,0,W,H,'#FFFFFF',{alpha:.02}));
+    if(side!=='arka'){
+      const cx=W*.5, cy=H*.27, R=W*.15;
+      for(let i=0;i<16;i++){ const a=i*2*Math.PI/16; it.push(Ci(cx+Math.cos(a)*R*.88,cy+Math.sin(a)*R*.88,R*.5,GD)); }
+      it.push(Ci(cx,cy,R*1.85,GD)); it.push(Ci(cx,cy,R*1.55,GH)); it.push(Ci(cx,cy,R*1.45,GD));
+      it.push(mk({t:'logo',x:cx,y:cy,w:R*1.1}));
+      tt('ek','ÖZEL DAVET',W*.5,H*.50,W*.6,24,GD,'center',{ls:12,weight:700});
+      tt('baslik',nm,W*.5,H*.585,W*.8,62,CR,'center',{ls:3,weight:600});
+      it.push(Rc(W*.44,H*.67,W*.12,3,GD));
+      tt('alt',sb,W*.5,H*.715,W*.7,28,MT,'center',{ls:1});
+      if(L[1]) tt('kl',L[1].toLocaleUpperCase('tr-TR')+(L[2]?'  ·  '+L[2]:''),W*.5,H*.79,W*.8,26,GD,'center',{k:1,ls:5,weight:700});
+      if(L[0]) tt('kl',L[0].toLocaleUpperCase('tr-TR'),W*.5,H*.83,W*.8,22,CR,'center',{k:0,ls:5});
+      tt('firma',fm.toLocaleUpperCase('tr-TR'),W*.5,H*.92,W*.7,24,GD,'center',{ls:10,weight:700});
+    } else {
+      it.push(mk({t:'logo',x:W*.15,y:H*.095,w:170}));
+      tt('firma',fm,W*.27,H*.075,W*.6,26,GD,'left',{weight:800});
+      tt('slogan',kk,W*.27,H*.105,W*.6,18,MT,'left');
+      tt('kl',L[1]||'',W*.27,H*.23,W*.4,24,CR,'left',{k:1});
+      tt('ek','Sayın Konuğumuz,',W*.27,H*.285,W*.6,26,CR,'left',{weight:700});
+      para('Şirketimizin düzenleyeceği özel toplantı ve akşam yemeğinde sizi de aramızda görmekten onur duyarız. Katılımınız bizim için çok değerlidir.',W*.27,H*.31,W*.62,24,CR);
+      [['YER',L[0]],['SAAT',L[2]]].forEach((r,i)=>{ const y=H*(.52+i*.055); tt('ek',r[0],W*.27,y,W*.2,18,GD,'left',{ls:6,weight:800}); if(r[1]) tt('kl',r[1],W*.40,y,W*.5,26,CR,'left',{k:i?2:0,weight:600}); });
+      tt('ek','Saygılarımızla,',W*.27,H*.66,W*.5,24,CR,'left',{weight:500});
+      tt('ek',fm,W*.27,H*.70,W*.5,26,GD,'left',{weight:800});
+      [['TEL',L[3]],['MAİL',L[4]],['WEB',L[5]]].forEach((r,i)=>{ const y=H*(.82+i*.034); tt('ek',r[0],W*.10,y,W*.14,16,GD,'left',{ls:4,weight:800}); if(r[1]) tt('kl',r[1],W*.20,y,W*.6,20,CR,'left',{k:i+3}); });
+    }
+    return it;
+  }
+  function davd10(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[], SM=DSAMP[9];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), sb=g('alt'), fm=g('firma'), kk=g('slogan');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const CH='#3E3E40', CR='#EADBC3', MT='#B9AE9C', GD='#D9B97A';
+    const CP='Courier Prime';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:CP,weight:400},o||{})));
+    const dots=(x0,y0,n,m,sp)=>{ for(let i=0;i<n;i++) for(let j=0;j<m;j++) it.push(Ci(x0+j*sp,y0+i*sp,5,CR,{alpha:.7})); };
+    it.push(Rc(0,0,W,H,CH));
+    if(side!=='arka'){
+      dots(W*.1,H*.06,6,6,22); dots(W*.78,H*.90,6,6,22);
+      it.push(Rc(W*.12,H*.235,4,H*.1,GD));
+      tt('baslik',nm,W*.15,H*.27,W*.72,64,CR,'left',{weight:700});
+      tt('alt',sb,W*.15,H*.37,W*.72,28,MT,'left');
+      const rows=[['TARİH',L[1]],['SAAT',L[2]],['YER',L[0]]];
+      rows.forEach((r,i)=>{ const y=H*(.5+i*.065); tt('ek',r[0],W*.12,y,W*.2,22,GD,'left',{weight:700}); if(r[1]) tt('kl',r[1],W*.30,y,W*.6,28,CR,'left',{k:i===0?1:i===1?2:0}); });
+      tt('ek','Katılımınız bizi onurlandıracaktır.',W*.12,H*.72,W*.8,24,MT,'left');
+      tt('ek',kk.split(' ')[0].toLowerCase(),W*.12,H*.82,W*.5,66,CR,'left',{font:'Dancing Script',weight:700});
+      tt('slogan',kk,W*.12,H*.885,W*.6,30,CR,'left',{weight:700});
+      tt('ek','Genel Müdür',W*.12,H*.915,W*.6,22,MT,'left',{weight:700});
+    } else {
+      dots(W*.1,H*.06,6,6,22); dots(W*.78,H*.90,6,6,22);
+      tt('firma',fm.toLowerCase(),W*.5,H*.42,W*.8,72,CR,'center',{weight:700});
+      if(L[3]) tt('kl',L[3],W*.5,H*.48,W*.8,26,MT,'center',{k:3});
+      it.push(Rc(W*.46,H*.54,W*.08,3,GD));
+      tt('ek','CEVAP İÇİN',W*.5,H*.6,W*.6,20,GD,'center',{weight:700});
+      if(L[4]) tt('kl',L[4],W*.5,H*.64,W*.8,28,CR,'center',{k:4});
+    }
+    return it;
+  }
+  function davd11(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[], SM=DSAMP[10];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), kk=g('slogan');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const BK='#0C0C0E', TN='#C79F6E', WH='#F4F1EC', CP='#D9915A', GL='#FFE3B8';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:'Playfair Display',weight:400},o||{})));
+    const pp=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts.map(q=>[q[0]/W,q[1]/H]),col,o));
+    const cr=(P,n)=>{ const out=[]; const p=[P[0]].concat(P,[P[P.length-1]]); for(let i=1;i<p.length-2;i++){ for(let k=0;k<n;k++){ const t=k/n,t2=t*t,t3=t2*t; out.push([0,1].map(d=>.5*((2*p[i][d])+(-p[i-1][d]+p[i+1][d])*t+(2*p[i-1][d]-5*p[i][d]+4*p[i+1][d]-p[i+2][d])*t2+(-p[i-1][d]+3*p[i][d]-3*p[i+1][d]+p[i+2][d])*t3))); } } out.push(P[P.length-1]); return out; };
+    const wire=(P,bulbs)=>{ const Q=cr(P.map(q=>[q[0]*W,q[1]*H]),10), A=[],B=[]; Q.forEach((p,i)=>{ const a=Q[Math.min(Q.length-1,i+1)], b=Q[Math.max(0,i-1)], ang=Math.atan2(a[1]-b[1],a[0]-b[0])+Math.PI/2; A.push([p[0]+Math.cos(ang)*1.6,p[1]+Math.sin(ang)*1.6]); B.push([p[0]-Math.cos(ang)*1.6,p[1]-Math.sin(ang)*1.6]); }); pp(A.concat(B.reverse()),CP);
+      bulbs.forEach(b=>{ const x=b[0]*W, y=b[1]*H, s=b[2]; it.push(Ci(x,y,s*12,GL,{alpha:.10})); it.push(Ci(x,y,s*7,GL,{alpha:.2})); it.push(Ci(x,y,s*3,'#FFF6E6',{alpha:1}));
+        if(b[3]){ const L1=s*16, w=3; pp([[x-L1,y],[x,y-w],[x+L1,y],[x,y+w]],GL,{alpha:.8}); pp([[x,y-L1*.9],[x+w,y],[x,y+L1*.9],[x-w,y]],GL,{alpha:.8}); } }); };
+    it.push(Rc(0,0,W,H,BK));
+    [[.05,.05],[.95,.95]].forEach(c=>[1.3,1.05,.8,.55,.3].forEach(k=>it.push(Ci(W*c[0],H*c[1],W*k,'#2A2B2F',{alpha:.09}))));
+    if(side!=='arka'){
+      wire([[.58,0],[.50,.05],[.47,.10],[.45,.15],[.42,.19],[.33,.16],[.22,.13],[.10,.15],[0,.19]],[[.44,.17,6,true],[.33,.155,5,false],[.22,.135,5,false],[.53,.075,5,false]]);
+      wire([[.50,1],[.57,.965],[.65,.935],[.78,.93],[.88,.93],[.93,.88],[.96,.82],[1,.74]],[[.55,.97,6,true],[.74,.93,5,false],[.89,.93,5,false],[.94,.86,5,false]]);
+      tt('ek','12   06   26',W*.5,H*.265,W*.7,86,TN,'center',{ls:6});
+      tt('ek','DÜĞÜNÜMÜZE',W*.5,H*.322,W*.7,26,WH,'center',{ls:14});
+      tt('ek','DAVETLİSİNİZ',W*.5,H*.348,W*.7,26,WH,'center',{ls:14});
+      const a=nm.split('&'), n1=a[0].trim(), n2=(a[1]||'').trim();
+      tt('baslik',n1,W*.40,H*.48,W*.4,78,TN,'right',{ls:3});
+      tt('ek','&',W*.5,H*.485,W*.12,110,WH,'center');
+      it.push(Rc(W*.445,H*.455,2,H*.08,TN)); it.push(Rc(W*.555,H*.47,2,H*.08,TN));
+      tt('baslik',n2,W*.60,H*.48,W*.4,78,TN,'left',{ls:3});
+      if(L[0]) tt('kl',L[0],W*.5,H*.655,W*.8,38,WH,'center',{k:0});
+      if(L[1]) tt('kl',L[1],W*.5,H*.695,W*.7,30,WH,'center',{k:1});
+      if(L[2]) tt('kl',L[2],W*.5,H*.73,W*.7,30,WH,'center',{k:2});
+    } else {
+      wire([[.30,0],[.35,.05],[.45,.07],[.6,.06],[.72,.08],[.82,.07],[.9,.04],[1,.02]],[[.45,.07,6,true],[.6,.06,5,false],[.82,.07,5,false]]);
+      tt('ek','PROGRAM',W*.5,H*.20,W*.6,28,TN,'center',{ls:14});
+      tt('ek',nm,W*.5,H*.27,W*.8,64,WH,'center');
+      [['17:00','Nikah töreni'],['19:00','Akşam yemeği'],['21:00','Eğlence ve pasta']].forEach((r,i)=>{ const y=H*(.42+i*.085); tt('ek',r[0],W*.42,y,W*.2,44,TN,'right',{ls:3}); it.push(Rc(W*.435,y-24,2,48,TN)); tt('ek',r[1],W*.46,y,W*.45,36,WH,'left'); });
+      tt('slogan',kk,W*.5,H*.80,W*.7,34,TN,'center',{ls:2});
+    }
+    return it;
+  }
+  function davd12(li,Th,F,fl,side){
+    const W=F.w,H=F.h,it=[], SM=DSAMP[11];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), sb=g('alt'), fm=g('firma'), kk=g('slogan');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const NV='#0E1420', NV2='#161D2B', GD='#E0B56B', GL='#F3D9A4', WH='#F2EFE9', MT='#9AA3B5';
+    const MS='Montserrat';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:MS,weight:500},o||{})));
+    const pp=(pts,col,o)=>it.push(Po(W/2,H/2,W,H,pts.map(q=>[q[0]/W,q[1]/H]),col,o));
+    const ln=(x1,y1,x2,y2,w,col,o)=>{ const a=Math.atan2(y2-y1,x2-x1)+Math.PI/2, dx=Math.cos(a)*w/2, dy=Math.sin(a)*w/2; pp([[x1+dx,y1+dy],[x2+dx,y2+dy],[x2-dx,y2-dy],[x1-dx,y1-dy]],col,o); };
+    const star=(x,y,r,col,o)=>pp([[x,y-r],[x+r*.22,y-r*.22],[x+r,y],[x+r*.22,y+r*.22],[x,y+r],[x-r*.22,y+r*.22],[x-r,y],[x-r*.22,y-r*.22]],col,o);
+    const dust=(x0,y0,x1,y1,n,seed)=>{ let s=seed; const r=()=>{ s=(s*9301+49297)%233280; return s/233280; }; for(let i=0;i<n;i++){ const x=x0+(x1-x0)*r(), y=y0+(y1-y0)*r(), d=2+r()*5; it.push(Ci(x,y,d,GD,{alpha:.35+r()*.5})); if(r()>.85){ it.push(Ci(x,y,d*4,GL,{alpha:.12})); } } };
+    const ring=(cx,cy,d,col,lw)=>{ it.push(mk({t:'shape',kind:'ring',x:cx,y:cy,w:d,h:d,color:col,lw:lw||3,alpha:1})); };
+    const drop=(x,y0,len,kind)=>{ ln(x,y0,x,y0+len,2.5,GD);
+      const cy=y0+len;
+      if(kind===0){ ring(x,cy+22,44,GD,3); ring(x,cy+22,22,GD,2); }
+      else if(kind===1){ star(x,cy+26,30,GD); }
+      else if(kind===2){ it.push(Ci(x,cy+20,40,GD,{alpha:1})); it.push(Ci(x-6,cy+14,10,GL,{alpha:.8})); }
+      else { pp([[x,cy],[x+22,cy+34],[x,cy+68],[x-22,cy+34]],GD); pp([[x,cy+14],[x+11,cy+34],[x,cy+54],[x-11,cy+34]],NV); } };
+    it.push(Rc(0,0,W,H,NV));
+    it.push(Po(W/2,H/2,W,H,[[0,0],[1,0],[1,.38],[.0,.8]].map(q=>q),NV2,{alpha:.55}));
+    if(side!=='arka'){
+      [0,1,2].forEach(i=>ln(0,H*(.06+i*.035),W*(.10+i*.05),0,2.6,GD));
+      ln(W*.78,0,W,H*.075,2.6,GD); ln(W*.86,0,W,H*.05,2.2,GD);
+      star(W*.82,H*.20,26,GD); star(W*.11,H*.33,20,GD,{alpha:.8});
+      ring(W*.035,H*.4,90,GD,3);
+      tt('ek','YENİ YIL DAVETİ',W*.5,H*.175,W*.8,30,WH,'center',{weight:800,ls:8});
+      tt('baslik','Yeni Yıl',W*.5,H*.245,W*.9,112,GD,'center',{weight:500});
+      tt('ek','PARTİSİ',W*.5,H*.31,W*.7,56,WH,'center',{weight:500,ls:12});
+      [.30,.37,.44,.51,.58,.66,.73].forEach((x,i)=>drop(W*x,H*.355,[60,120,80,150,60,110,50][i],[0,1,2,3,1,2,0][i]));
+      tt('ek','2027',W*.5,H*.595,W*.9,230,GD,'center',{weight:500,ls:6});
+      tt('slogan',kk,W*.5,H*.675,W*.8,28,MT,'center',{ls:5});
+      tt('ek','31 ARALIK',W*.5,H*.735,W*.8,56,GL,'center',{weight:800});
+      tt('kl',L[0]||'',W*.5,H*.80,W*.8,28,WH,'center',{k:0,weight:500});
+      tt('kl',L[1]||'',W*.5,H*.835,W*.8,26,MT,'center',{k:1});
+      tt('kl',L[2]||'',W*.5,H*.87,W*.8,26,MT,'center',{k:2});
+      dust(W*.05,H*.60,W*.95,H*.97,34,11);
+    } else {
+      ln(W*.78,0,W,H*.075,2.6,GD); ln(0,H,W*.22,H*.93,2.6,GD); ln(0,H*.96,W*.14,H*.915,2.2,GD);
+      star(W*.84,H*.2,22,GD); star(W*.14,H*.82,18,GD,{alpha:.8});
+      it.push(mk({t:'logo',x:W*.5-90,y:H*.12,w:180}));
+      tt('firma',fm.toLocaleUpperCase('tr-TR'),W*.5,H*.31,W*.8,44,WH,'center',{weight:800,ls:6});
+      tt('alt',sb,W*.5,H*.36,W*.8,28,MT,'center',{ls:3});
+      it.push(Rc(W*.46,H*.41,W*.08,3,GD));
+      tt('ek','PROGRAM',W*.5,H*.47,W*.6,26,GD,'center',{weight:800,ls:10});
+      [['20:00','Karşılama ve kokteyl'],['21:00','Akşam yemeği'],['23:00','DJ performansı'],['00:00','Yeni yıl geri sayımı']].forEach((r,i)=>{ const y=H*(.53+i*.06); tt('ek',r[0],W*.43,y,W*.2,34,GD,'right',{weight:800}); ln(W*.455,y-20,W*.455,y+20,2.5,GD); tt('ek',r[1],W*.48,y,W*.45,30,WH,'left'); });
+      tt('ek','DJ ŞADOW  ★  DJ KAAN',W*.5,H*.82,W*.8,30,GL,'center',{weight:800,ls:3});
+      tt('ek','Giriş ücretsiz · Otopark mevcut',W*.5,H*.865,W*.8,24,MT,'center');
+      if(L[3]) tt('kl',L[3],W*.5,H*.91,W*.8,24,WH,'center',{k:3});
+      dust(W*.05,H*.65,W*.95,H*.97,28,23);
+    }
+    return it;
+  }
+  function davdBuild(li,Th,F,fl,side){
+    if(li===1) return davd3(li,Th,F,fl,side);
+    if(li===2) return davd4(li,Th,F,fl,side);
+    if(li===3) return davd5(li,Th,F,fl,side);
+    if(li===4) return davd6(li,Th,F,fl,side);
+    if(li===5) return davd7(li,Th,F,fl,side);
+    if(li===6) return davd8(li,Th,F,fl,side);
+    if(li===7) return davd9(li,Th,F,fl,side);
+    if(li===8) return davd10(li,Th,F,fl,side);
+    if(li===9) return davd11(li,Th,F,fl,side);
+    if(li===10) return davd12(li,Th,F,fl,side);
+    const W=F.w,H=F.h,it=[], SM=DSAMP[1];
+    const g=k=>(fl[k]||'').trim()?fl[k]:SM[k];
+    const nm=g('baslik'), kk=g('slogan');
+    const L=(g('iletisim')||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const BG='#1B1B1D', LN='#76767A', WH='#FFFFFF';
+    const ex=(e,al,w)=>al==='left'?e+w/2:al==='right'?e-w/2:e;
+    const tt=(role,text,x,y,w,sz,col,al,o)=>it.push(T(role,text,ex(x,al,w),y,sz,col,Object.assign({align:al,w,font:'Montserrat',weight:500},o||{})));
+    const SC='Great Vibes';
+    it.push(Rc(0,0,W,H,BG));
+    const rose=(cx,cy,R)=>{ for(let i=0;i<9;i++){ const r=R*(1-i*.105), a=i*1.9; it.push(mk({t:'shape',kind:'ring',x:cx+Math.cos(a)*R*.035*i,y:cy+Math.sin(a)*R*.035*i,w:r*2,h:r*2,color:LN,lw:3,alpha:.85-i*.04})); }
+      for(let k=0;k<6;k++){ const a=k*Math.PI/3+.4, d=R*.95; it.push(mk({t:'shape',kind:'ring',x:cx+Math.cos(a)*d,y:cy+Math.sin(a)*d,w:R*.9,h:R*.9,color:LN,lw:3,alpha:.5})); } };
+    const parts=(names)=>{ const n=names.split('&'); return [(n[0]||'').trim(),(n[1]||'').trim()]; };
+    const [a1,a2]=parts(nm);
+    if(side!=='arka'){
+      rose(W*.12,H*.08,W*.17); rose(W*.97,H*.03,W*.14); rose(W*.97,H*.84,W*.2);
+      tt('ek','EVLİLİK TÖRENİMİZE HOŞ GELDİNİZ',W*.5,H*.14,W*.85,30,WH,'center',{ls:2});
+      tt('baslik',a1,W*.30,H*.30,W*.7,210,WH,'left',{font:SC,weight:400});
+      tt('ek','&',W*.55,H*.45,W*.2,120,WH,'center',{font:SC,weight:400});
+      tt('baslik',a2,W*.40,H*.585,W*.7,210,WH,'left',{font:SC,weight:400});
+      tt('ek','16 - 08 - 2023',W*.5,H*.76,W*.6,40,WH,'center',{ls:4});
+      tt('slogan',kk,W*.5,H*.86,W*.8,30,WH,'center',{ls:1});
+    } else {
+      rose(W*.03,H*.04,W*.14); rose(W*.92,H*.07,W*.17); rose(W*.05,H*.92,W*.18);
+      tt('ek','DÜĞÜN PROGRAMI',W*.5,H*.14,W*.7,34,WH,'center',{ls:5,weight:700});
+      tt('ek','Zeynep & Emre',W*.5,H*.23,W*.8,120,WH,'center',{font:SC,weight:400});
+      [['17:00','Nikah töreni'],['19:00','Akşam yemeği'],['21:00','Eğlence ve pasta']].forEach((r,i)=>{ const y=H*(.37+i*.095); tt('ek',r[0],W*.30,y,W*.2,44,WH,'right',{weight:700}); it.push(Rc(W*.33-1.5,y-26,3,52,LN)); tt('ek',r[1],W*.36,y,W*.45,36,WH,'left'); });
+      if(L[0]) tt('kl',L[0],W*.5,H*.70,W*.8,40,WH,'center',{k:0,weight:700});
+      if(L[1]) tt('kl',L[1],W*.5,H*.75,W*.8,32,WH,'center',{k:1});
+      if(L[2]) tt('kl',L[2],W*.5,H*.80,W*.8,28,WH,'center',{k:2});
+      tt('ek','16 - 08 - 2023',W*.5,H*.89,W*.6,36,WH,'center',{ls:4});
+    }
+    return it;
+  }
+
   /* ---- belgeler: antetli kağıt, özgeçmiş, fatura ---- */
   function belgeBuild(li,Th,F,fl){
     const W=F.w,H=F.h,it=[]; const hd=fl.baslik||(F.belge==='fatura'?'FATURA':'Başlığını yaz'), sb=fl.alt||'', fm=fl.firma||'', tl=fl.iletisim||''; const u=W/1080;
@@ -552,7 +2299,7 @@
     const F=()=>FORMATS[S.fmt], Th=()=>THEMES[S.th], ThE=()=>Object.assign({},THEMES[S.th],S.bg.foto?{fg:'#FFFFFF'}:{});
     const $=s=>root.querySelector(s);
     const mir=li=>!F().cift&&!F().belge&&MIRROR.includes(li);
-    let cv=null,c=null,drag=null,yenile=()=>{}; S.demo=false;
+    let cv=null,c=null,drag=null,yenile=()=>{}; S.demo=false; window.__tdRedraw=()=>{ clearTimeout(window.__tdT); window.__tdT=setTimeout(()=>{ try{ yenile(); }catch(_){} },80); };
 
     /* ---- Projelerim: cihazda (IndexedDB) saklanır ---- */
     const DBAD='aipro_td_'+(P.id||'x');
@@ -577,11 +2324,11 @@
     function baslangic(){
       S.started=false; root.innerHTML='<div class="tdBas"><h1>Tasarım stüdyosu</h1><p class="muted">Ne tasarlayalım? Boyutu seç, şablonlar hazır gelir.</p><input id="tdAra" type="search" placeholder="Ara: gönderi, hikaye, kartvizit, afiş..." autocomplete="off"><div id="tdHizli"></div><div id="tdSon"></div><div id="tdK"></div></div>';
       const SAMPLE={baslik:'Başlığını yaz',alt:'Alt yazı',firma:P.firma_adi||'Firma adı',iletisim:''};
-      const KARTT={kartvizit:1,antetli:1,cv:1,fatura:1};
+      const KARTT={davetiye:1,davetiyed:1,kartvizit:1,antetli:1,cv:1,fatura:1,flyer:1,brosur:1,brosura4:1,brosur3:1};
       const onTema=(k,n)=>k==='kartvizit'?CARDTH[0]:k==='brosur'?BROTH[0]:KARTT[k]?1:[0,2,7,16,5,17,3,15,1,14][n%10];
       const boy=k=>{ const f=FORMATS[k], r=f.w/f.h; let h=150, w=Math.round(h*r); if(w>250){ w=250; h=Math.round(w/r); } return [w,h]; };
       const kart=(k,n)=>{ const f=FORMATS[k], [w,h]=boy(k); return '<button class="tdKart" data-f="'+k+'"><span class="tdOnizle"><canvas data-pv="'+k+'" data-n="'+n+'" width="'+w*2+'" height="'+h*2+'" style="width:'+w+'px;height:'+h+'px"></canvas></span><b>'+esc(f.ad)+'</b><small>'+f.w+' × '+f.h+' px · '+esc(f.not)+'</small></button>'; };
-      const pvCiz=()=>{ root.querySelectorAll('canvas[data-pv]').forEach(tc=>{ const k=tc.dataset.pv, n=+tc.dataset.n, f=FORMATS[k]; const sv={items:S.items,th:S.th,bg:S.bg,sel:S.sel,snap:S.snap,fmt:S.fmt}; try{ S.fmt=k; S.th=onTema(k,n); S.bg={foto:null,dim:.35,renk:null}; S.sel=null; S.snap=null; const fl=f.brosur?{baslik:'Broşür Başlığı',alt:'Kısa açıklama cümlesi buraya',firma:SAMPLE.firma,iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com',slogan:'Sloganınız burada'}:f.kart?{baslik:'Ad Soyad',alt:'Unvan',firma:SAMPLE.firma,iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com',slogan:'Sloganınız burada'}:f.belge==='cv'?{baslik:'Ad Soyad',alt:'Unvan',firma:'',iletisim:'0555 000 00 00 · ad@firma.com'}:SAMPLE; KSIDE='on'; S.demo=true; S.items=build(0,THEMES[S.th],f,fl); tc.getContext('2d').clearRect(0,0,tc.width,tc.height); draw(tc.getContext('2d'),f.w,f.h,tc.width/f.w,false); }catch(_){} finally{ S.demo=false; S.items=sv.items; S.th=sv.th; S.bg=sv.bg; S.sel=sv.sel; S.snap=sv.snap; S.fmt=sv.fmt; } }); };
+      const pvCiz=()=>{ root.querySelectorAll('canvas[data-pv]').forEach(tc=>{ const k=tc.dataset.pv, n=+tc.dataset.n, f=FORMATS[k]; const sv={items:S.items,th:S.th,bg:S.bg,sel:S.sel,snap:S.snap,fmt:S.fmt}; try{ S.fmt=k; S.th=onTema(k,n); S.bg={foto:null,dim:.35,renk:null}; S.sel=null; S.snap=null; const fl=(f.fly||f.dl)?{}:f.brosur?{baslik:'Broşür Başlığı',alt:'Kısa açıklama cümlesi buraya',firma:SAMPLE.firma,iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com',slogan:'Sloganınız burada'}:f.kart?{baslik:'Ad Soyad',alt:'Unvan',firma:SAMPLE.firma,iletisim:'0555 000 00 00\nad@firma.com\nwww.firma.com',slogan:'Sloganınız burada'}:f.belge==='cv'?{baslik:'Ad Soyad',alt:'Unvan',firma:'',iletisim:'0555 000 00 00 · ad@firma.com'}:SAMPLE; KSIDE='on'; S.demo=true; S.items=build(0,THEMES[S.th],f,fl); tc.getContext('2d').clearRect(0,0,tc.width,tc.height); draw(tc.getContext('2d'),f.w,f.h,tc.width/f.w,false); }catch(_){} finally{ S.demo=false; S.items=sv.items; S.th=sv.th; S.bg=sv.bg; S.sel=sv.sel; S.snap=sv.snap; S.fmt=sv.fmt; } }); };
       const ciz2=q=>{ q=(q||'').toLowerCase(); let h='',n=0; KATS.forEach((kn,ki)=>{ const ks=Object.keys(FORMATS).filter(k=>FORMATS[k].kat===ki&&(!q||(FORMATS[k].ad+' '+FORMATS[k].not+' '+kn).toLowerCase().includes(q))); if(ks.length) h+='<h2 class="tdKat">'+kn+'</h2><div class="tdSiraW"><button class="tdOk l" data-sk="-1" aria-label="Sola kaydır">‹</button><div class="tdSira">'+ks.map(k=>kart(k,n++)).join('')+'</div><button class="tdOk r" data-sk="1" aria-label="Sağa kaydır">›</button></div>'; }); $('#tdK').innerHTML=h||'<p class="muted">Bulunamadı.</p>'; pvCiz(); };
       $('#tdHizli').innerHTML='<div class="tdHiz">'+[['kartvizit','Kartvizit'],['brosur','Broşür'],['post','Gönderi'],['hikaye','Hikaye'],['logo','Logo'],['sunum','Sunum'],['afis','Afiş'],['davet','Davetiye'],['flyer','El ilanı'],['cv','Özgeçmiş'],['kapak','YouTube kapağı']].map(a=>'<button data-f="'+a[0]+'"><i>'+esc(a[1].charAt(0))+'</i><span>'+esc(a[1])+'</span></button>').join('')+'</div>';
       ciz2(''); $('#tdAra').oninput=e=>ciz2(e.target.value);
@@ -615,7 +2362,7 @@
           else if(i.kind==='ring'){ c2.lineWidth=i.lw||6; c2.beginPath(); c2.arc(i.x,i.y,i.w/2,0,7); c2.stroke(); }
           else if(i.kind==='ikon'){ const d=i.w; if(!i.plain){ c2.beginPath(); c2.arc(i.x,i.y,d/2,0,7); c2.fill(); } const g=(i.plain?1:.5)*d/24; c2.shadowColor='transparent'; c2.translate(i.x-12*g,i.y-12*g); c2.scale(g,g); c2.lineWidth=2.3; c2.lineCap='round'; c2.lineJoin='round'; c2.strokeStyle=i.plain?i.color:(i.fg||'#FFFFFF'); (GLIF[i.ic]||GLIF.pin).forEach(pp=>c2.stroke(new Path2D(pp))); }
           else{ rrect(c2,i.x-i.w/2,i.y-i.h/2,i.w,i.h,i.radius||0); c2.fill(); } }
-        else if(i.t==='slot'){ slotYol(c2,i); if(i.img){ c2.save(); c2.clip(); const im=i.img, r=Math.max(i.w/im.width,i.h/im.height), iw=im.width*r, ih=im.height*r; c2.drawImage(im,i.x-iw/2,i.y-ih/2,iw,ih); c2.restore(); } else{ c2.globalAlpha=.3; c2.fillStyle=i.color; c2.fill(); c2.globalAlpha=1; if(ui){ c2.setLineDash([14,10]); c2.lineWidth=4; c2.strokeStyle=i.color; c2.stroke(); c2.setLineDash([]); const q=Math.min(i.w,i.h)*.12; c2.beginPath(); c2.arc(i.x,i.y-q*.6,q*.6,0,7); c2.lineWidth=5; c2.stroke(); c2.fillStyle=i.color; c2.font=FONT(700,Math.max(24,Math.min(36,i.w*.08))); c2.textAlign='center'; c2.textBaseline='middle'; c2.fillText('Fotoğraf ekle',i.x,i.y+q*.9); } } }
+        else if(i.t==='slot'){ slotYol(c2,i); const im0=i.img||(i.demo?demoGet(i.demo):null); if(im0){ c2.save(); c2.clip(); const im=im0, r=Math.max(i.w/im.width,i.h/im.height), iw=im.width*r, ih=im.height*r; const fx=i.img?.5:(i.fx==null?.5:i.fx), fy=i.img?.5:(i.fy==null?.5:i.fy); c2.drawImage(im,i.x-i.w/2-(iw-i.w)*fx,i.y-i.h/2-(ih-i.h)*fy,iw,ih); c2.restore(); } else{ c2.globalAlpha=.3; c2.fillStyle=i.color; c2.fill(); c2.globalAlpha=1; if(ui){ c2.setLineDash([14,10]); c2.lineWidth=4; c2.strokeStyle=i.color; c2.stroke(); c2.setLineDash([]); c2.fillStyle=i.color; c2.font=FONT(700,Math.max(13,Math.min(36,i.w*.1))); c2.textAlign='center'; c2.textBaseline='middle'; c2.fillText('Fotoğraf ekle',i.x,i.y); } } }
         else if(i.t==='qr'){ gol(c2,i); const b=bbox(i), q=qrOf(i.text); c2.fillStyle=i.bg||'#FFFFFF'; rrect(c2,b.x,b.y,b.w,b.h,b.w*.06); c2.fill(); c2.shadowColor='transparent'; if(q){ const n=q.getModuleCount(), pad=b.w*.07, sz=(b.w-2*pad)/n; c2.fillStyle=i.color; for(let r=0;r<n;r++) for(let cc=0;cc<n;cc++) if(q.isDark(r,cc)) c2.fillRect(b.x+pad+cc*sz,b.y+pad+r*sz,sz+.6,sz+.6); } }
         else if(i.t==='text'){ const b=bbox(i); gol(c2,i); c2.fillStyle=i.color; c2.textBaseline='top'; setF(c2,i.weight,i.size,i.ls,i.font); c2.textAlign=i.align==='left'?'left':i.align==='right'?'right':'center';
           const tx=i.align==='left'?b.x:i.align==='right'?b.x+b.w:i.x; b.L.forEach((l,k)=>c2.fillText(l,tx,b.y+k*i.size*1.15+i.size*0.075)); }
@@ -631,8 +2378,18 @@
     }
     function boyutla(){ if(!cv) return; const f=F(); if(cv.width!==f.w||cv.height!==f.h){ cv.width=f.w; cv.height=f.h; } const sah=$('#tdSahne'); const mob=innerWidth<=860; const ozH=(($('#tdOz')||{}).offsetHeight||0)+(($('#tdSide')||{}).offsetHeight||0); const maxH=mob?Math.max(240,innerHeight*.46-ozH):Math.max(300,innerHeight-150-ozH); const kw=Math.max(200,(sah?sah.clientWidth:600)-28); const wMax=Math.min(kw,maxH*f.w/f.h); cv.style.width=wMax+'px'; cv.style.height=(wMax*f.h/f.w)+'px'; ciz(); }
     function ciz(){ if(!c) return; draw(c,F().w,F().h,1,true); if(S.tab==='sablon') thumbCiz(); }
-    function demoFld(){ const f=S.fld; if(F().kart) return Object.assign({},f); const n=(f.iletisim||'').split(/\n+/).filter(x=>x.trim()).length; return Object.assign({},f,{baslik:f.baslik||'Elif Demir',alt:f.alt||'Genel Müdür',firma:f.firma||'Demir Tasarım Ltd.',slogan:f.slogan||'Yaratıcı Çözümler',iletisim:n>=3?f.iletisim:'0532 555 12 34\nelif@demirtasarim.com\nwww.demirtasarim.com\nMithatpaşa Cd. No:12, Ankara'}); }
-    function thumbCiz(){ root.querySelectorAll('canvas[data-th]').forEach(tc=>{ const li=+tc.dataset.th, f=F(); const sv={items:S.items,sel:S.sel,snap:S.snap,th:S.th,bg:S.bg,side:KSIDE,demo:S.demo}; let fl=S.fld; if(f.cift){ S.th=(f.kart?CARDTH:BROTH)[li]||0; S.bg={foto:null,dim:.35,renk:null}; KSIDE=tc.dataset.side||'on'; S.demo=true; fl=demoFld(); } S.items=build(li,ThE(),f,fl); if(S.flip&&mir(li)) mirror(S.items,f.w); S.sel=null; S.snap=null; const sc=tc.width/f.w; tc.height=Math.round(f.h*sc); const tx=tc.getContext('2d'); draw(tx,f.w,f.h,sc,false); S.items=sv.items; S.sel=sv.sel; S.snap=sv.snap; S.th=sv.th; S.bg=sv.bg; KSIDE=sv.side; S.demo=sv.demo; }); }
+    function demoFld(){ const f=S.fld; if(F().kart||F().dav) return Object.assign({},f); const n=(f.iletisim||'').split(/\n+/).filter(x=>x.trim()).length; return Object.assign({},f,{baslik:f.baslik||'Elif Demir',alt:f.alt||'Genel Müdür',firma:f.firma||'Demir Tasarım Ltd.',slogan:f.slogan||'Yaratıcı Çözümler',iletisim:n>=3?f.iletisim:'0532 555 12 34\nelif@demirtasarim.com\nwww.demirtasarim.com\nMithatpaşa Cd. No:12, Ankara'}); }
+    function duoCiz(tc,li,f,fl){ /* kartvizit vitrin görseli: üstte arka, altta ön yüz, gri çapraz zemin + gölge */
+      const Wd=tc.width, Hd=Wd; tc.height=Hd; const g=tc.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,Wd,Hd);
+      g.fillStyle='#CFD0D4'; g.beginPath(); g.moveTo(0,Hd*.42); g.lineTo(Wd,Hd*.16); g.lineTo(Wd,Hd*.5); g.lineTo(0,Hd*.8); g.closePath(); g.fill();
+      const cw=Math.round(Wd*.62), ch=Math.round(cw*f.h/f.w), x0=Math.round((Wd-cw)/2), gap=Math.round(Hd*.07), y0=Math.round((Hd-(2*ch+gap))/2), r=Math.round(cw*.045);
+      [['arka',y0],['on',y0+ch+gap]].forEach(([sd,y])=>{ KSIDE=sd; S.items=build(li,ThE(),f,fl); if(S.flip&&mir(li)) mirror(S.items,f.w); S.sel=null; S.snap=null;
+        const tmp=document.createElement('canvas'); tmp.width=cw; tmp.height=ch; draw(tmp.getContext('2d'),f.w,f.h,cw/f.w,false);
+        const rr=()=>{ g.beginPath(); g.moveTo(x0+r,y); g.arcTo(x0+cw,y,x0+cw,y+ch,r); g.arcTo(x0+cw,y+ch,x0,y+ch,r); g.arcTo(x0,y+ch,x0,y,r); g.arcTo(x0,y,x0+cw,y,r); g.closePath(); };
+        g.save(); g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=Math.round(Wd*.04); g.shadowOffsetY=Math.round(Wd*.018); g.fillStyle='#fff'; rr(); g.fill(); g.restore();
+        g.save(); rr(); g.clip(); g.drawImage(tmp,x0,y); g.restore(); });
+    }
+    function thumbCiz(){ root.querySelectorAll('canvas[data-th]').forEach(tc=>{ const li=+tc.dataset.th, f=F(); const sv={items:S.items,sel:S.sel,snap:S.snap,th:S.th,bg:S.bg,side:KSIDE,demo:S.demo}; let fl=S.fld; if(f.cift){ S.th=(f.kart?CARDTH:BROTH)[li]||0; S.bg={foto:null,dim:.35,renk:null}; KSIDE=tc.dataset.side||'on'; S.demo=true; fl=demoFld(); } if(tc.dataset.side==='duo'){ duoCiz(tc,li,f,fl); } else { S.items=build(li,ThE(),f,fl); if(S.flip&&mir(li)) mirror(S.items,f.w); S.sel=null; S.snap=null; const sc=tc.width/f.w; tc.height=Math.round(f.h*sc); const tx=tc.getContext('2d'); draw(tx,f.w,f.h,sc,false); } S.items=sv.items; S.sel=sv.sel; S.snap=sv.snap; S.th=sv.th; S.bg=sv.bg; KSIDE=sv.side; S.demo=sv.demo; }); }
     function snapshot(){ S.hist.push({items:S.items.map(i=>Object.assign({},i)),th:S.th,li:S.li,fmt:S.fmt,flip:S.flip,fld:Object.assign({},S.fld),bg:Object.assign({},S.bg),side:S.side,other:S.other?S.other.map(i=>Object.assign({},i)):null}); if(S.hist.length>50) S.hist.shift(); }
     function geri(){ const h=S.hist.pop(); if(!h) return; const fk=S.fmt!==h.fmt; S.items=h.items; S.th=h.th; S.li=h.li; S.fmt=h.fmt; S.flip=h.flip; S.fld=h.fld; S.bg=h.bg; S.side=h.side||'on'; S.other=h.other||null; KSIDE=S.side; sideUi(); S.sel=null; if(fk) $('#tdBoyut').textContent=F().ad; boyutla(); panel(); oz(); ciz(); }
     function uygula(li,flip){ snapshot(); const keep=S.items.filter(i=>(i.t==='image')||(i.t==='text'&&!i.role)); S.li=li; if(flip!=null) S.flip=flip; S.other=null; S.side='on'; KSIDE='on'; if(F().cift){ S.th=(F().kart?CARDTH:BROTH)[li]||0; S.bg.renk=null; } sideUi(); const y=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(y,F().w); slotTasi(S.items,y); S.items=y.concat(keep); S.sel=null; if(S.tab==='sablon') panel(); oz(); ciz(); }
@@ -676,7 +2433,7 @@
     function panel(){
       root.querySelectorAll('#tdRail button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.tab));
       const p=$('#tdPanel'), f=S.fld;
-      if(S.tab==='sablon'){ p.innerHTML='<h3>Şablonlar</h3><div class="tdIzgara'+(F().cift?' tdB':'')+'">'+lays(F()).map((n,k)=>'<button class="tdTh'+(k===S.li?' on':'')+'" data-li="'+k+'">'+(F().cift?'<canvas data-th="'+k+'" data-side="on" width="560"></canvas><canvas data-th="'+k+'" data-side="arka" width="560"></canvas>':'<canvas data-th="'+k+'" width="140"></canvas>')+'<span>'+n+'</span></button>').join('')+'</div><p class="muted small">Şablona tıklayınca yazın ve logon otomatik yerleşir. Sonra istediğini sürükle.</p>'; thumbCiz(); }
+      if(S.tab==='sablon'){ p.innerHTML='<h3>Şablonlar</h3><div class="tdIzgara'+(F().cift?' tdB':'')+'">'+lays(F()).map((n,k)=>'<button class="tdTh'+(k===S.li?' on':'')+'" data-li="'+k+'">'+(F().cift?(F().kart?'<canvas data-th="'+k+'" data-side="duo" width="560"></canvas>':'<canvas data-th="'+k+'" data-side="on" width="560"></canvas><canvas data-th="'+k+'" data-side="arka" width="560"></canvas>'):'<canvas data-th="'+k+'" width="140"></canvas>')+'<span>'+n+'</span></button>').join('')+'</div><p class="muted small">Şablona tıklayınca yazın ve logon otomatik yerleşir. Sonra istediğini sürükle.</p>'; thumbCiz(); }
       else if(S.tab==='ogeler'){ p.innerHTML='<h3>Öğeler</h3><div class="tdOge">'+[['rect','Dikdörtgen'],['yuvar','Yuvarlatılmış'],['circle','Daire'],['cizgi','Çizgi'],['ucgen','Üçgen'],['yildiz','Yıldız'],['eskenar','Eşkenar dörtgen'],['frame','Çerçeve'],['qr','QR kod']].map(a=>'<button data-sh="'+a[0]+'"><i class="s-'+a[0]+'"></i><span>'+a[1]+'</span></button>').join('')+'</div>'; }
       else if(S.tab==='yazi'){ p.innerHTML='<h3>Yazı</h3><label for="tsKonu">Konu</label><select id="tsKonu"><option value="">Serbest metin yazacağım</option>'+days.map((d,k)=>'<option value="'+k+'">'+esc(d.ad)+'</option>').join('')+'</select>'+
         '<label for="tsB">'+(F().kart||F().belge==='cv'?'Ad soyad':'Başlık')+'</label><textarea id="tsB" rows="2" maxlength="140" placeholder="'+(F().kart||F().belge==='cv'?'Örn. Ayşe Yılmaz':'Örn. Yeni sezon başladı')+'">'+esc(f.baslik)+'</textarea><label for="tsA">'+(F().kart||F().belge==='cv'?'Unvan':'Alt yazı')+'</label><input id="tsA" maxlength="160" placeholder="'+(F().kart||F().belge==='cv'?'Örn. Satış müdürü':'Örn. Randevu için bize yazın')+'" value="'+esc(f.alt)+'">'+
