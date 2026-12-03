@@ -231,3 +231,18 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 .fkPanel,.fkDetay{min-height:0}
 .fkArac{flex:none}
 @media(max-width:860px){.fkOrta{overflow:visible}.fkOnizle{overflow:visible}}
+
+/* Tasarım: Canva gibi kayan sıralar */
+.tdSiraW{position:relative}
+.tdSira{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.tdSira .tdKart{flex:0 0 auto;scroll-snap-align:start;min-width:150px;max-width:280px}
+.tdSira .tdOnizle{height:170px;min-width:130px;padding:0 10px}
+.tdOnizle canvas{border-radius:6px;box-shadow:0 4px 14px rgba(15,31,74,.22);display:block}
+.tdOk{position:absolute;top:70px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.tdOk.l{left:-10px}.tdOk.r{right:-10px}
+.tdHiz{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 10px;margin:6px 0}
+.tdHiz button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;color:var(--ink);font-family:var(--font);font-size:13px}
+.tdHiz i{width:54px;height:54px;border-radius:14px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:22px;color:var(--blue)}
+.tdHiz button:hover i{background:var(--blue);color:#fff}
+.ozSel{max-width:130px}
+@media(max-width:860px){.tdOk{display:none}}
