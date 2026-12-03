@@ -1,0 +1,172 @@
+/* Karıştır / Değiştir penceresi (Sound Forge düzeni) */
+.pencere.sfMix{width:min(720px,100%);background:#f0f0f0;color:#1a1a1a;border:1px solid #6b7686;border-radius:3px;font:13px 'Segoe UI','Open Sans',Arial,sans-serif;overflow:auto}
+.sfMix .sfBas{display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #c6c4be;padding:.3rem .3rem .3rem .8rem;font-size:13px;font-weight:600}
+.sfMix .sfBas span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sfMix .sfKapat{background:none;border:0;width:34px;height:28px;font-size:15px;cursor:pointer;color:#333}.sfMix .sfKapat:hover{background:#d83a2c;color:#fff}
+.sfMix .sfGovde{display:grid;grid-template-columns:1fr 150px;gap:.8rem;padding:.8rem}
+.sfMix .sfOn{display:flex;align-items:center;gap:.4rem;margin-bottom:.6rem}
+.sfMix .sfOn label{white-space:nowrap}
+.sfMix input,.sfMix select{font:inherit;color:#1a1a1a;background:#fff;border:1px solid #8a8f98;border-radius:2px;padding:.2rem .4rem;min-width:0;min-height:26px}
+.sfMix .sfOn input{flex:1}
+.sfMix .sfIk{width:30px;height:28px;background:#f7f7f7;border:1px solid #9aa0a8;border-radius:2px;cursor:pointer;padding:0;font-size:14px;line-height:1}
+.sfMix .sfIk.sil{color:#c0261b;font-weight:700}
+.sfMix .sfIk:hover{background:#e6eefb;border-color:#2f6fd0}
+.sfMix .sfGrup{display:grid;grid-template-columns:1fr 1fr;border:1px solid #b6b9bf;background:#f6f6f6}
+.sfMix .sfKol{padding:.6rem .6rem .5rem;display:grid;gap:.35rem;align-content:start;min-width:0}
+.sfMix .sfKol+.sfKol{border-left:1px solid #b6b9bf}
+.sfMix .sfKB{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sfMix .sfDbSat{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.sfMix .sfDbIn{width:72px;text-align:right}
+.sfMix .sfYz{color:#444}
+.sfMix .sfOrta{display:grid;grid-template-columns:54px 1fr;gap:.5rem;align-items:start}
+.sfMix .sfFader{position:relative;height:150px;touch-action:none;cursor:pointer;outline:none;margin:6px 0}
+.sfMix .sfFader:focus-visible{outline:2px solid #2f6fd0;outline-offset:2px}
+.sfMix .sfTrk{position:absolute;left:8px;top:0;bottom:0;width:6px;background:#fff;border:1px solid #8a8f98;border-radius:3px}
+.sfMix .sfTh{position:absolute;left:0;width:22px;height:14px;margin-top:-7px;background:linear-gradient(#fdfdfd,#cfd2d8);border:1px solid #6b7480;border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.25);pointer-events:none}
+.sfMix .sfFader.kilit .sfTh{background:linear-gradient(#e9f1fb,#b9cfee);border-color:#2f6fd0}
+.sfMix .sfT{position:absolute;left:30px;font-size:10px;color:#555;transform:translateY(-50%);pointer-events:none}
+.sfMix .sfZm{display:grid;gap:.3rem;font-size:12.5px;min-width:0}
+.sfMix .sfZm label{display:grid;grid-template-columns:auto 1fr;gap:.3rem;align-items:center}
+.sfMix .sfZm label:nth-of-type(n){justify-content:space-between}
+.sfMix .sfZ{width:100%;max-width:104px;text-align:right;font-variant-numeric:tabular-nums}
+.sfMix .sfKn{color:#444}
+.sfMix .sfAl{display:flex;justify-content:space-between;align-items:center;gap:.4rem;font-size:12px;color:#333;flex-wrap:wrap}
+.sfMix .sfCk{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;color:#1a1a1a}
+.sfMix .sfCk input{width:16px;height:16px;min-height:0;padding:0}
+.sfMix .sfAlt{display:grid;grid-template-columns:1fr auto;gap:.6rem;margin-top:.7rem;align-items:end}
+.sfMix .sfFdlar{display:grid;gap:.4rem}
+.sfMix .sfFd{display:grid;grid-template-columns:118px auto 1fr;gap:.4rem;align-items:center}
+.sfMix .sfSp{display:inline-flex;align-items:stretch}
+.sfMix .sfSp .sfZ{max-width:112px;border-radius:2px 0 0 2px}
+.sfMix .sfOk{width:20px;font-size:8px;line-height:1;padding:0;background:#f3f3f3;border:1px solid #8a8f98;border-left:0;cursor:pointer}
+.sfMix .sfOk+.sfOk{border-top:0}
+.sfMix .sfSp{position:relative}
+.sfMix .sfEg{width:100%;min-width:96px;max-width:170px;justify-self:start}
+.sfMix .sfSag2{display:grid;gap:.5rem;justify-items:start;font-size:12.5px}
+.sfMix .sfTop b{font-variant-numeric:tabular-nums;margin-left:.3rem}
+.sfMix .sfBt{display:flex;flex-direction:column;gap:.45rem;align-content:start}
+.sfMix .sfB{font:inherit;padding:.35rem .6rem;min-height:30px;background:#e9e9e9;border:1px solid #8a8f98;border-radius:2px;color:#1a1a1a;cursor:pointer}
+.sfMix .sfB:hover{background:#dde8f8;border-color:#2f6fd0}
+.sfMix .sfB.ana{border:2px solid #2f6fd0;background:#fff;font-weight:600}
+.sfMix .sfBt small{color:#666;display:block;font-size:11px}
+.sfMix .sfBt .sfCk{align-items:flex-start;font-size:12.5px;margin:.2rem 0}
+.sfMix .sfDaha{margin-top:auto}
+.sfMix .sfEk{padding:.2rem .8rem .8rem;display:grid;gap:.5rem;border-top:1px solid #d0d0d0;margin:0 .8rem;padding-top:.6rem}
+.sfMix .sfEk[hidden]{display:none}
+.sfMix .sfEkS{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
+.sfMix .sfAlN{display:inline-flex;align-items:center;gap:.3rem}
+.sfMix button:focus-visible,.sfMix input:focus-visible,.sfMix select:focus-visible{outline:2px solid #2f6fd0;outline-offset:1px}
+@media(max-width:620px){
+  .pencere.sfMix{max-height:96vh}
+  .sfMix .sfGovde{grid-template-columns:1fr}
+  .sfMix .sfBt{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .sfMix .sfBt .sfB{flex:1 1 30%;min-height:44px}
+  .sfMix .sfDaha{margin-top:0}
+  .sfMix .sfGrup{grid-template-columns:1fr}
+  .sfMix .sfKol+.sfKol{border-left:0;border-top:1px solid #b6b9bf}
+  .sfMix .sfAlt{grid-template-columns:1fr}
+  .sfMix .sfFd{grid-template-columns:104px auto 1fr}
+  .sfMix input,.sfMix select{font-size:16px;min-height:36px}
+  .sfMix .sfFader{height:120px}
+}
+.pencere.sfMix{box-sizing:border-box;max-width:100%}
+.sfMix *{box-sizing:border-box}
+.sfMix .sfSol,.sfMix .sfGrup,.sfMix .sfKol,.sfMix .sfAlt,.sfMix .sfFdlar,.sfMix .sfFd,.sfMix .sfZm{min-width:0}
+@media(max-width:620px){
+  .sfMix .sfGovde{padding:.6rem}
+  .sfMix .sfOrta{grid-template-columns:48px 1fr}
+  .sfMix .sfZ{max-width:100%}
+  .sfMix .sfSp .sfZ{max-width:none;width:calc(100% - 20px)}
+  .sfMix .sfSp{width:100%}
+  .sfMix .sfFd{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b c"}
+  .sfMix .sfFd label{grid-area:a}.sfMix .sfFd .sfSp{grid-area:b}.sfMix .sfFd .sfEg{grid-area:c;max-width:none;justify-self:stretch}
+  .sfMix .sfDbIn{width:64px}
+  .sfMix .sfZm label{grid-template-columns:1fr;gap:.1rem}
+  .sfMix .sfAl{font-size:11.5px}
+}
+@media(max-width:620px){.sfMix .sfBt{position:sticky;bottom:0;background:#f0f0f0;padding:.5rem 0;border-top:1px solid #c9c9c9;z-index:2}}
+.dusBlok{position:absolute;background:rgba(30,60,255,.38);border:1px solid #1d3fd8;border-top:0;border-bottom:0;pointer-events:none;z-index:5;box-sizing:border-box;overflow:hidden}
+.dusBlok span{position:absolute;left:4px;top:3px;font:600 11px 'Segoe UI',Arial,sans-serif;color:#fff;background:rgba(10,30,150,.85);padding:1px 5px;border-radius:2px;white-space:nowrap}
+.sfMix .sfOn select{flex:1;min-width:0;font:inherit;padding:.2rem .3rem;min-height:28px}
+/* Genel efekt pencereleri (Reverb, Eko, EQ dışı vb.) — aynı Sound Forge düzeni */
+.pencere.sfGen{width:min(640px,100%)}
+.sfGen .sfPan{border:1px solid #b6b9bf;background:#f6f6f6;padding:.7rem .8rem;display:grid;gap:.55rem}
+.sfGen .sat{display:grid;grid-template-columns:minmax(120px,170px) 1fr 74px;gap:.6rem;align-items:center}
+.sfGen .sat label{margin:0;color:#1a1a1a;font-size:13px}
+.sfGen .sat output{text-align:right;font-variant-numeric:tabular-nums;color:#1a1a1a}
+.sfGen .sat input[type=range]{width:100%;min-height:0;padding:0;border:0;background:transparent;accent-color:#2f6fd0}
+.sfGen .sat select,.sfGen .sat input[type=text]{grid-column:2/4;width:100%}
+.sfGen .sfEk{margin-top:0}
+.sfGen .sfEk .not{color:#444;font-size:12.5px;line-height:1.5;margin:0}
+@media(max-width:620px){.sfGen .sat{grid-template-columns:1fr 64px;grid-template-areas:"a a" "b c"}.sfGen .sat label{grid-area:a}.sfGen .sat input[type=range]{grid-area:b;min-height:30px}.sfGen .sat output{grid-area:c}.sfGen .sat select,.sfGen .sat input[type=text]{grid-column:1/3}.sfGen .sfBt{flex-direction:row}}
+/* Dikey fader sütunları (efekt pencereleri) */
+.sfGen .sfFdSira{display:flex;gap:.2rem;justify-content:space-around;align-items:flex-start;overflow-x:auto;padding-bottom:.2rem}
+.sfGen .sfV{display:grid;justify-items:center;gap:.3rem;min-width:76px;flex:1 1 76px;max-width:130px}
+.sfGen .sfV output{font-variant-numeric:tabular-nums;font-size:12.5px;min-height:18px;text-align:center;color:#1a1a1a}
+.sfGen .sfV label{font-size:12px;text-align:center;line-height:1.25;color:#1a1a1a;margin:0}
+.sfGen .sfFv{width:34px;height:150px;margin:2px 0}
+.sfGen .sfFv .sfTrk{left:14px}
+.sfGen .sfFv .sfTh{left:6px}
+.sfGen .sfGiz{display:none}
+.pencere.sfOnay{width:min(440px,100%)}
+.sfOnay .sfOnayGv{padding:1rem 1rem .4rem}
+.sfOnay .sfOnayGv p{margin:0;font-size:14px;line-height:1.55;color:#1a1a1a}
+.sfOnay .sfOnayAlt{display:flex;gap:.5rem;justify-content:flex-end;padding:.6rem 1rem .9rem}
+.sfOnay .sfB{min-width:96px}
+@media(max-width:620px){.sfOnay .sfB{min-height:44px;flex:1}}
+
+.pen .renkN{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.25)}
+.pen.aktif .bas .renkN{border-color:rgba(255,255,255,.8)}
+
+/* Volume, Graphic Fade, Graphic EQ, Paragraphic EQ */
+.sfGen .sfFw{display:grid;justify-items:center;gap:.25rem}
+.sfGen .sfFw output{font-variant-numeric:tabular-nums;font-size:12.5px;min-height:18px;text-align:center;color:#1a1a1a;line-height:1.25}
+.sfGen .sfFw .sfFader{width:34px;height:150px}
+.sfGen .sfFw .sfTrk{left:14px}.sfGen .sfFw .sfTh{left:6px}
+.sfGen .vlKap{display:grid;grid-template-columns:1fr;justify-items:center;gap:.4rem;background:#f6f6f6;border:1px solid #b6b9bf;padding:.6rem}
+.sfGen .vlF .sfFader{height:230px}
+.sfGen .vlF output{font-size:14px}
+.sfGen .vlAd{font-size:12px;text-align:center;color:#1a1a1a;line-height:1.3}
+.sfGen .vlAlt{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;font-size:12px;color:#333}.sfGen .vlAlt span{grid-column:1/-1}.sfGen .vlAlt i{text-align:center}
+.sfGen .vlAlt i{font-style:normal;border:1px solid #9aa0a8;background:#fff;padding:.1rem .4rem;font-variant-numeric:tabular-nums}
+.sfGen .gfCv{width:100%;height:auto;display:block;border:1px solid #8a8f98;background:#fff;cursor:crosshair}
+.sfGen .gfAlt{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:12.5px}
+.sfGen .gfMx{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.sfGen .gfDl{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.sfGen .gfIp{margin:0;color:#555;font-size:12px}
+.sfGen .geUst{display:grid;grid-template-columns:1fr 96px;gap:.6rem;align-items:start}
+.sfGen .geOrta{min-width:0}
+.sfGen .geSag{display:grid;justify-items:center;gap:.3rem}
+.sfGen .geSag .sfFader{height:240px}
+.sfGen .geBant{display:flex;gap:0;justify-content:space-between;overflow-x:auto;border:1px solid #8a8f98;background:#fff;padding:.5rem .3rem;min-height:300px;align-items:flex-start}
+.sfGen .geBant[hidden],.sfGen .gfCv[hidden]{display:none}
+.sfGen .geBK{display:grid;justify-items:center;gap:.15rem;min-width:0;flex:1 1 0}
+.sfGen .geBK .sfFader{height:210px;width:28px}.sfGen .geBK .sfTrk{left:11px}.sfGen .geBK .sfTh{left:3px}.sfGen .geBK .sfFw{width:100%}
+.sfGen .geBK output{font-size:9.5px;min-height:14px;letter-spacing:-.3px}
+.sfGen .geBK small{font-size:10.5px;color:#333}
+.sfGen .geAlt{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.sfGen .geSek{display:flex;gap:2px;border-bottom:1px solid #8a8f98}
+.sfGen .geSek button{font:inherit;padding:.3rem .9rem;background:#e4e4e4;border:1px solid #9aa0a8;border-bottom:0;border-radius:3px 3px 0 0;cursor:pointer;color:#1a1a1a}
+.sfGen .geSek button.on{background:#fff;font-weight:600}
+.sfGen .peUst{display:grid;grid-template-columns:70px 70px 1fr;gap:.5rem;align-items:start}
+.sfGen .peFd{display:grid;justify-items:center;gap:.3rem}
+.sfGen .peFd .sfFader{height:120px}
+.sfGen .peGrid{display:grid;grid-template-columns:170px repeat(4,1fr);gap:.4rem;align-items:start}
+.sfGen .peEt{display:grid;gap:.5rem;font-size:12px;color:#1a1a1a;align-content:start;padding-top:1.9rem;line-height:1.25}
+.sfGen .peEt div:first-child{height:140px}
+.sfGen .peEt div:nth-child(2){height:50px}
+.sfGen .peK{display:grid;justify-items:center;gap:.25rem;align-content:start}
+.sfGen .peK .sfFader{height:120px}
+.sfGen .peK output{font-size:12px;min-height:16px}
+.sfGen .peK.pasif .peH,.sfGen .peK.pasif .peNum,.sfGen .peK.pasif>output:not(:first-child){opacity:.55}
+.sfGen .peH{width:100%;min-height:0;padding:0;border:0;background:transparent;accent-color:#2f6fd0}
+.sfGen .peNum{width:70px;text-align:right}
+.sfGen .peRaf{display:grid;grid-template-columns:minmax(180px,1.4fr) 1fr 74px 1fr 64px;gap:.5rem;align-items:center;font-size:12.5px}
+.sfGen .peRaf.pasif .peH,.sfGen .peRaf.pasif .peNum{opacity:.55}
+@media(max-width:620px){
+  .sfGen .geUst{grid-template-columns:1fr}.sfGen .geSag{grid-template-columns:auto auto;justify-content:center}
+  .sfGen .peUst{grid-template-columns:1fr 1fr}.sfGen .peUst canvas{grid-column:1/3}
+  .sfGen .peGrid{grid-template-columns:repeat(4,1fr)}.sfGen .peEt{display:none}
+  .sfGen .peRaf{grid-template-columns:1fr 1fr}.sfGen .peRaf .sfCk{grid-column:1/3}
+  .sfGen .peNum{width:60px}
+}
