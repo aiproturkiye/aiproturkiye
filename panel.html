@@ -10,7 +10,7 @@
   </aside>
   <main class="main" id="main"></main>
 </div>
-<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js"></script><script src="js/qrcode.js?v=11"></script><script src="js/tasarim.js?v=70"></script><script src="js/film.js"></script>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js"></script><script src="js/qrcode.js?v=11"></script><script src="js/tasarim.js?v=70"></script><script src="js/film.js"></script><script src="js/mega.js"></script>
 <script>
 (async()=>{
 const ses=await getSession(); if(!ses){ location.href='giris.html'; return; }
@@ -84,19 +84,20 @@ R.ana=async()=>{
   const KAT=['Hepsi','Kartvizit','El ilanı','Broşür','Davetiye']; let kat='Hepsi', ara='';
   const STOK=[['is-4','Fotoğraf'],['guzel-1','Güzellik'],['spor-hero','Spor'],['tekstil-hero','Tekstil'],['saglik-b','Sağlık'],['surucu-1','Sürücü kursu']];
   const ST=[['tasarim','Tasarım stüdyosu','Afiş, kartvizit, broşür, gönderi','#FF5A36'],['film','Film stüdyosu','Video ve reklam filmi','#7B4DFF'],['ses','Ses stüdyosu','Spot, jingle, ses efekti','#1FA97A'],['web','Web sitesi','Hazır şablon, hızlı kurulum','#2F7BFF']];
-  main.innerHTML='<div class="anaK"><div class="anaT"><h1>Ne yapmak istiyorsun? <em>Hadi başlayalım!</em></h1><div class="anaAra"><select id="anaC" aria-label="Kategori"><option>Hepsi</option><option>Kartvizit</option><option>El ilanı</option><option>Broşür</option><option>Davetiye</option></select><input id="anaQ" type="search" placeholder="Kartvizit, broşür, davetiye, video, müzik ara…" autocomplete="off"><button id="anaGo" aria-label="Ara">&#9906;</button></div><button class="anaCta" id="anaCta" type="button">Şimdi keşfet</button></div>'
+  main.innerHTML='<div class="anaK"><div id="mg" class="mgHide"></div><div class="anaT"><h1>Ne yapmak istiyorsun? <em>Hadi başlayalım!</em></h1><div class="anaAra"><select id="anaC" aria-label="Kategori"><option value="Hepsi">Tüm kategoriler</option><option>Kartvizit</option><option>El ilanı</option><option>Broşür</option><option>Davetiye</option></select><input id="anaQ" type="search" placeholder="Kartvizit, broşür, davetiye, video, müzik ara…" autocomplete="off"><button id="anaGo" aria-label="Ara">&#9906;</button></div><button class="anaCta" id="anaCta" type="button">Şimdi keşfet</button></div>'
    +'<div class="anaYol"><button class="yBos" data-y="bos"><span>+</span><b>Boş sayfada çalış</b><small>Boyutu seç, sıfırdan tasarla</small></button><button class="ySab" data-y="sab"><span>&#9638;</span><b>Şablondan başla</b><small>Hazır tasarımı kendine göre düzenle</small></button><button class="yAi" data-y="ai"><span>&#10022;</span><b>AI Pro\'ya gönder</b><small>Ne istediğini yaz, biz hazırlayalım</small></button></div>'
    +'<section id="anaSab"><div class="anaBas"><h2>Şablonlar</h2><div class="anaKat" id="anaKat"></div></div><div class="anaSira" id="anaSira"></div></section>'
    +'<section id="anaBoy"><div class="anaBas"><h2>Boş sayfada çalış</h2><span class="anaLnk">Boyutu seç, sıfırdan tasarla</span></div><div class="anaBoy">'+BOY.map(b=>'<button data-b="'+b[0]+'"><b>'+b[1]+'</b><small>'+b[2]+'</small></button>').join('')+'</div></section>'
    +'<section><div class="anaBas"><h2>Stüdyolar</h2></div><div class="anaSt">'+ST.map(s=>'<button data-g="'+s[0]+'" style="--c:'+s[3]+'"><b>'+s[1]+'</b><small>'+s[2]+'</small></button>').join('')+'</div></section>'
    +'<section><div class="anaBas"><h2>Stok</h2><a href="#kutuphane" data-g="kutuphane" class="anaLnk">Tümünü gör ›</a></div><div class="anaSira anaSt2">'+STOK.map(s=>'<button data-g="kutuphane"><img src="sablon/img/'+s[0]+'.jpg" alt="" loading="lazy"><b>'+s[1]+'</b></button>').join('')+'</div></section></div>';
-  const ciz=()=>{ if($('#anaC')) $('#anaC').value=kat; $('#anaKat').innerHTML=KAT.map(k=>'<button class="'+(k===kat?'on':'')+'" data-k="'+k+'">'+k+'</button>').join('');
+  const ciz=()=>{ if($('#anaC')) $('#anaC').value=kat; $('#anaKat').innerHTML=kat==='Hepsi'?'':'<button class="on" data-k="Hepsi">'+kat+' &times;</button>';
     const q=ara.toLocaleLowerCase('tr-TR'); const L=SAB.filter(s=>(kat==='Hepsi'||s.k===kat)&&(!q||(s.ad+' '+s.k).toLocaleLowerCase('tr-TR').includes(q)));
     $('#anaSira').innerHTML=L.length?L.map(s=>'<button class="anaSb" data-f="'+s.f+'" data-i="'+s.i+'"><img src="sablon/tt/'+s.f+'-'+s.i+'.jpg" alt="'+esc(s.ad)+'" loading="lazy"><b>'+esc(s.ad)+'</b></button>').join(''):'<p class="muted" style="padding:20px">Eşleşen şablon yok.</p>'; };
   ciz();
   const basla=(f,i)=>{ try{ sessionStorage.setItem('aipro_baslat',JSON.stringify({f:f,i:i})); }catch(_){} go('tasarim'); };
   const aiGonder=()=>talepAc({baslik:'AI Pro\'ya gönder',ipucu:'Ne istediğini yaz: ne tasarlansın, hangi boyut, kimin için, hangi tarihe lazım',alanlar:[['Ne istiyorsun?','Örn. 3 adet kartvizit, 1 afiş'],['Firma / marka','']],hak:true});
   const git=q=>{ const s=q.toLocaleLowerCase('tr-TR'); if(/video|film|reklam/.test(s)) return go('film'); if(/müzik|ses|spot|jingle|efekt/.test(s)) return go('ses'); if(/web|site/.test(s)) return go('web'); if(/foto|stok|görsel/.test(s)) return go('kutuphane'); ara=q; kat='Hepsi'; ciz(); $('#anaSab').scrollIntoView({behavior:'smooth'}); };
+  MegaMenu.mount($('#mg'),(ty,a)=>{ if(ty==='sab'){ kat=a||'Hepsi'; ciz(); $('#anaSab').scrollIntoView({behavior:'smooth'}); } else if(ty==='bos') basla(a,null); else if(ty==='go') go(a); });
   $('#anaC').onchange=e=>{ kat=e.target.value; ciz(); };
   $('#anaCta').onclick=()=>$('#anaSab').scrollIntoView({behavior:'smooth'});
   $('#anaQ').oninput=e=>{ ara=e.target.value.trim(); ciz(); };
