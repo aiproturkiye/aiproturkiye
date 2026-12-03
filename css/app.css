@@ -504,3 +504,13 @@ body.koyu .tdOz button.on,body.koyu .tdSeg button.on{background:#FF5A36;border-c
 body.koyu .tdOz button.bad{color:#ff8a7a}
 body.koyu .tdOz input,body.koyu .tdOz select{background:var(--chip);color:var(--ink);border-color:var(--line)}
 #anaGo svg{width:20px;height:20px;display:block;margin:auto}
+/* V21 kategori başlıkları */
+.tpS{margin:6px 0 30px}
+.tpSb{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 12px}
+.tpSb h2{font-size:20px;margin:0;color:var(--ink)}
+.tpSb p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.tpTum{background:none;border:0;color:var(--ink);font:700 13px var(--font);cursor:pointer;padding:6px 2px;white-space:nowrap}
+.tpTum:hover{color:#FF5A36}
+@media(min-width:861px){.tpS .tpG{grid-template-rows:auto;grid-auto-rows:0;overflow:hidden;row-gap:0}}
+@media(max-width:860px){.tpS .tpC:nth-child(n+5){display:none}.tpSb h2{font-size:17px}}
+.tpS:first-child{margin-top:26px}#tpG>.tpSb{margin-top:26px}
