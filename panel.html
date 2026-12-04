@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Poppins:wght@500;700;800&family=Playfair+Display:wght@700;900&family=Bebas+Neue&family=Pacifico&family=Oswald:wght@500;700&family=Abril+Fatface&family=Archivo+Black&family=Lora:wght@500;700&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Mrs+Saint+Delafield&family=Great+Vibes&family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@400&family=Kaushan+Script&display=swap"><link rel="stylesheet" href="css/app.css?v=36"><title>Panelim · AI Pro Türkiye</title></head>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Poppins:wght@500;700;800&family=Playfair+Display:wght@700;900&family=Bebas+Neue&family=Pacifico&family=Oswald:wght@500;700&family=Abril+Fatface&family=Archivo+Black&family=Lora:wght@500;700&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Mrs+Saint+Delafield&family=Great+Vibes&family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@400&family=Kaushan+Script&display=swap"><link rel="stylesheet" href="css/app.css?v=37"><title>Panelim · AI Pro Türkiye</title></head>
 <body class="koyu">
 <div id="yuk" class="wrap" style="padding-block:60px"><p class="muted">Yükleniyor...</p></div>
 <div class="app" id="app" hidden>
@@ -10,7 +10,7 @@
   </aside>
   <main class="main" id="mainW"><div id="tb" class="tb"><div id="mg" class="mgHide"></div><button class="nsB" type="button" aria-label="AI Pro nasıl çalışır"><i>?</i><span>Nasıl çalışır</span></button></div><div id="main"></div></main>
 </div>
-<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js?v=2"></script><script src="js/qrcode.js?v=11"></script><script src="js/tasarim.js?v=77"></script><script src="js/film.js?v=6"></script><script src="js/mega.js?v=23"></script>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js?v=2"></script><script src="js/qrcode.js?v=11"></script><script src="js/tasarim.js?v=77"></script><script src="js/film.js?v=7"></script><script src="js/mega.js?v=23"></script>
 <script>
 (async()=>{
 const ses=await getSession(); if(!ses){ location.href='giris.html'; return; }
@@ -133,7 +133,8 @@ R.projeler=async()=>{
   main.innerHTML=head('Projelerim','Yaptığın tasarımlar, AI Pro\'nun sana gönderdikleri ve yapman gerekenler tek yerde.')+'<div class="pjA"><input id="pjQ" type="search" placeholder="Tasarım ya da içerik ara…" autocomplete="off"><button class="btn pri" id="pjYeni">&#43; Yeni tasarım</button></div>'
    +'<section class="pjS"><h2 class="pjH">Yapman gerekenler</h2><div id="pjY" class="pjY"><p class="muted">Yükleniyor...</p></div></section>'
    +'<section class="pjS"><div class="pjB"><h2 class="pjH">AI Pro\'dan gelenler</h2><button class="pjL" data-go="icerik">Tümünü gör ›</button></div><div id="pjG" class="pjG"><p class="muted">Yükleniyor...</p></div></section>'
-   +'<section class="pjS"><div class="pjB"><h2 class="pjH">Tasarımlarım</h2><span class="muted small">Bu cihazda saklanır</span></div><div id="pjT" class="pjG"></div></section>';
+   +'<section class="pjS"><div class="pjB"><h2 class="pjH">Tasarımlarım</h2><span class="muted small">Bu cihazda saklanır</span></div><div id="pjT" class="pjG"></div></section>'
+   +'<section class="pjS"><div class="pjB"><h2 class="pjH">Film projelerim</h2><span class="muted small">Bu cihazda otomatik kaydedilir</span></div><div id="pjF" class="pjG"><p class="muted">Henüz film projen yok.</p></div></section>';
   let TS=[], GE=[]; const tarih=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
   const cizT=()=>{ const q=($('#pjQ').value||'').toLocaleLowerCase('tr-TR'); const L=TS.filter(r=>!q||(r.ad+' '+TasarimStudyo.fmtAd(r.fmt)).toLocaleLowerCase('tr-TR').includes(q));
     $('#pjT').innerHTML=L.length?L.map(r=>'<div class="pjK"><button class="pjKi" data-pa="'+esc(r.id)+'"><span class="pjIm"><img src="'+r.thumb+'" alt=""></span><b>'+esc(r.ad)+'</b><small>'+esc(TasarimStudyo.fmtAd(r.fmt))+' · '+tarih(r.t)+'</small></button><button class="pjX" data-ps="'+esc(r.id)+'" aria-label="Sil" title="Sil">&#10005;</button></div>').join(''):'<div class="empty">'+(TS.length?'Aramana uyan tasarım yok.':'Henüz tasarım kaydetmedin. Ana sayfadan bir şablon seçip başla, "Kaydet" dediğin tasarım burada görünür.')+'</div>'; };
@@ -143,8 +144,10 @@ R.projeler=async()=>{
   $('#pjYeni').onclick=()=>go('ana');
   main.onclick=async e=>{ const g=e.target.closest('[data-go]'); if(g){ go(g.dataset.go); return; } const pa=e.target.closest('[data-pa]'); if(pa){ const r=TS.find(x=>x.id===pa.dataset.pa); if(r){ START={proje:r}; go('tasarim'); } return; }
     const ps=e.target.closest('[data-ps]'); if(ps){ if(!confirm('Bu tasarım silinsin mi?')) return; await TasarimStudyo.sil(P.id,ps.dataset.ps); TS=TS.filter(x=>x.id!==ps.dataset.ps); cizT(); return; }
+    const fa=e.target.closest('[data-fa]'); if(fa){ FilmStudyo._ac=+fa.dataset.fa; go('film'); return; }
     const gt=e.target.closest('[data-gt]'); if(gt){ go(gt.dataset.gt); } };
   TasarimStudyo.liste(P.id).then(L=>{ TS=L; cizT(); });
+  if(window.FilmStudyo&&FilmStudyo.projeler) FilmStudyo.projeler(P.id).then(L=>{ if(!L.length) return; $('#pjF').innerHTML=L.map(r=>{ const m0=(r.media||[]).find(x=>x.thumb); return '<div class="pjK"><button class="pjKi" data-fa="'+r.id+'"><span class="pjIm">'+(m0?'<img src="'+m0.thumb+'" alt="">':'')+'</span><b>'+esc(r.ad)+'</b><small>Film · '+tarih(r.t)+'</small></button></div>'; }).join(''); });
   sb.from('icerikler').select('*').eq('user_id',P.id).order('olusturma',{ascending:false}).limit(8).then(async({data})=>{ const rows=data||[]; GE=await Promise.all(rows.map(async r=>{ let url=null; if(r.dosya_yolu){ const {data:s2}=await sb.storage.from('icerikler').createSignedUrl(r.dosya_yolu,3600); url=s2&&s2.signedUrl; } return {r,url}; })); cizG(); }).catch(()=>{ $('#pjG').innerHTML='<div class="empty">İçerikler yüklenemedi.</div>'; });
   /* Yapman gerekenler */
   const isler=[];
