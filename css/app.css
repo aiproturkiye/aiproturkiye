@@ -678,3 +678,19 @@ a.pill.refL:hover,a.pill.refL:focus-visible{border-color:#FF5A36;transform:trans
 .fkKis kbd{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
 .fkGc{color:#06222a}
 .mdlK .mdlHak{justify-content:flex-start}.mdlK .mdlHak span{color:inherit}
+
+/* ---- Film V32 ---- */
+.fkMenu{position:fixed;z-index:80;min-width:210px;background:#26282f;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.5);display:flex;flex-direction:column}
+.fkMenu button{background:none;border:0;color:#eef0f7;text-align:left;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+.fkMenu button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.fkMenu button:disabled{opacity:.35;cursor:default}
+.fkMenu hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:4px 2px;width:auto}
+.fkIns{position:absolute;top:0;bottom:0;width:3px;background:#25d3e6;z-index:9;pointer-events:none;box-shadow:0 0 8px #25d3e6}
+.fkKlip.off{opacity:.35}
+.fkKlip.kara{filter:brightness(.25)}
+.fkTg.k{background:#000;border:1px solid #fff}
+.fkCvC{width:100%;max-width:240px;aspect-ratio:1;border-radius:10px;display:block;margin:8px 0;touch-action:none;cursor:crosshair}
+.fkWhs{display:grid;gap:14px}
+.fkWh{display:flex;flex-direction:column;gap:4px}.fkWh>span{font-size:12px;font-weight:700}
+.fkWc{width:96px;height:96px;touch-action:none;cursor:crosshair}
+.fkSatir{background:rgba(255,255,255,.025);border-bottom:1px dashed rgba(255,255,255,.06)}
