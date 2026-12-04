@@ -9,13 +9,9 @@
       {h:'Diğer',a:[['Logo alanı','bos','logo'],['Menü / fiyat listesi','bos','menu'],['Antetli kağıt','bos','antetli'],['Yatay tasarım (1920 × 1080)','bos','sunum'],['Özgeçmiş','bos','cv']]}],
       promo:{img:'sablon/tt/davetiyed-10.jpg',b:'Yeni: Yılbaşı 2027 davetiyesi',s:'Hazır şablon, tek tıkla düzenle',a:['sab','Davetiye']}},
     {t:'Ses prodüksiyon',cols:[
-      {h:'Ses stüdyosu',a:[['Radyo spotu','go','ses'],['Jingle','go','ses'],['Seslendirme','go','ses'],['Santral anonsu','go','ses']]},
-      {h:'Müzik ve efekt',a:[['Müzikler','go','kutuphane'],['Ses efektleri','go','kutuphane']]}]},
+      {h:'Ses stüdyosu',a:[['Radyo spotu','go','ses'],['Jingle','go','ses'],['Seslendirme','go','ses'],['Santral anonsu','go','ses']]}]},
     {t:'Film ve kurgu',cols:[
-      {h:'Film stüdyosu',a:[['Reklam filmi','go','film'],['Hikaye ve reels videosu','go','film'],['Fotoğraflardan video','go','film'],['Kurgu ve düzenleme','go','film']]},
-      {h:'Hazır video',a:[['Stok videolar','go','kutuphane']]}]},
-    {t:'Stok',cols:[{h:'Telifsiz içerik',a:[['Fotoğraflar','go','kutuphane'],['Videolar','go','kutuphane'],['Müzikler','go','kutuphane'],['Ses efektleri','go','kutuphane'],['Grafikler','go','kutuphane']]}],
-      promo:{img:'sablon/img/is-4.jpg',b:'Telifsiz fotoğraflar',s:'İndir, tasarımına ekle',a:['go','kutuphane']}},
+      {h:'Film stüdyosu',a:[['Reklam filmi','go','film'],['Hikaye ve reels videosu','go','film'],['Fotoğraflardan video','go','film'],['Kurgu ve düzenleme','go','film']]}]},
     {t:'Web sitesi',cols:[{h:'Sektörler',a:[['Düğün','go','web'],['Eğitim','go','web'],['Emlak','go','web'],['Güzellik','go','web'],['Hukuk','go','web'],['Sağlık','go','web'],['Spor','go','web'],['Restoran','go','web']]},{h:'Daha fazlası',a:[['Tüm web şablonları','go','web'],['Sana özel tasarım','go','web']]}]},
     {t:'Paketler',go:['go','paket'],paket:true}
   ];

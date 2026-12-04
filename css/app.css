@@ -727,3 +727,27 @@ a.pill.refL:hover,a.pill.refL:focus-visible{border-color:#FF5A36;transform:trans
 .fkHc:hover .fkHx{opacity:1}.fkHx:hover{background:#e5484d}
 .fkHc b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fkHc small{opacity:.65;font-size:12px}
+.tdIndB{display:grid;gap:10px;margin-top:12px}
+.tdIndB .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;text-align:left}
+.tdIndB .btn b{font-size:16px}.tdIndB .btn small{opacity:.75;font-weight:400}
+
+/* ---- V38 stratejik aktivite planı ---- */
+.tkP{width:100%;max-width:none}
+.tkHd h1{font-size:clamp(24px,3vw,34px);margin:0 0 6px}
+.tkNot{margin:0 0 16px;opacity:.8;max-width:900px}
+.tkBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.tkBar h2{margin:0;font-size:clamp(20px,2.4vw,28px)}
+.tkMs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tkMs button{border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}
+.tkMs button.on{background:#FF5A36;border-color:#FF5A36;color:#fff;font-weight:700}
+.tkSc{overflow-x:auto;border-radius:10px;box-shadow:0 2px 18px rgba(0,0,0,.35)}
+.tkT{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:860px;background:#fff;color:#1b2330;border:1px solid #c9ced8}
+.tkT>b{background:#eef1f6;border-bottom:2px solid #b8c0cf;border-right:1px solid #d6dbe5;padding:12px 10px;font-size:14px;text-align:center;color:#2a3446}
+.tkT>b:last-of-type{border-right:0}
+.tkC{min-height:clamp(96px,15vh,150px);border-right:1px solid #d6dbe5;border-bottom:1px solid #d6dbe5;padding:6px 7px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.tkC:nth-child(7n+8){border-right:0}
+.tkC.we{background:#fafbfd}.tkC.off{background:#f3f4f7}
+.tkN{font-weight:800;font-size:16px;color:#1b2330}
+.tkE{display:block;font-size:13px;line-height:1.25;padding:3px 7px;border-radius:5px;font-weight:600;font-style:normal;overflow-wrap:anywhere}
+.tkE.r{background:#fde4e1;color:#b3261e}.tkE.d{background:#dff3e6;color:#16703a}.tkE.o{background:#dfeafd;color:#1d4fb2}.tkE.h{background:#fff1c9;color:#8a5a00}
+.tkLg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tkLg .tkE{display:inline-block}
