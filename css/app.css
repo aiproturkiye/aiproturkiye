@@ -779,3 +779,6 @@ body.film #tdYeni:hover{background:#8BE0EC}
 .tdEf button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;border:2px solid transparent;border-radius:10px;background:#f4f6fb;cursor:pointer;font:600 12px/1.2 inherit}
 .tdEf button canvas{width:100%;aspect-ratio:1;border-radius:7px;display:block}
 .tdEf button.on{border-color:#2BB3B8;background:#e8f8f8}
+/* V48 otomatik kurgu vurgusu */
+.fkIb#fkOto{color:#3FD6DB;background:rgba(63,214,219,.10)}
+.fkIb#fkOto:hover{background:rgba(63,214,219,.18)}
