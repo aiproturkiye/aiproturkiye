@@ -751,3 +751,6 @@ a.pill.refL:hover,a.pill.refL:focus-visible{border-color:#FF5A36;transform:trans
 .tkE{display:block;font-size:13px;line-height:1.25;padding:3px 7px;border-radius:5px;font-weight:600;font-style:normal;overflow-wrap:anywhere}
 .tkE.r{background:#fde4e1;color:#b3261e}.tkE.d{background:#dff3e6;color:#16703a}.tkE.o{background:#dfeafd;color:#1d4fb2}.tkE.h{background:#fff1c9;color:#8a5a00}
 .tkLg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tkLg .tkE{display:inline-block}
+
+/* ---- V40: film stüdyosu tam ekran (masaüstü): yan menü yok, zaman çizelgesi sayfaya oturur ---- */
+@media(min-width:861px){body.film .side{display:none}body.film .app{display:block}body.film .main{padding:0}body.film .fk{position:fixed;inset:0}}

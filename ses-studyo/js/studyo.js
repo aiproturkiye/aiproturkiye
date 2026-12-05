@@ -1277,6 +1277,7 @@
     });
   }
   async function kaydetYaz(p, tur, ad) {
+    if (!(await uyeKapi('Sesini kaydetmek ve indirmek'))) return false;
     var dos = ad.replace(/[^\wÇĞİÖŞÜçğıöşü\- ]+/g, '').replace(/\s+/g, '_') || 'Ses';
     if (tur === 'calisma') { p.ad = ad; $('.bas b', p.el).textContent = ad; await calismayaKaydet(p); guncelle(); return true; }
     var mp3 = tur === 'mp3', uzanti = mp3 ? '.mp3' : '.wav', tip = mp3 ? 'audio/mpeg' : 'audio/wav', handle = null;
@@ -1329,7 +1330,8 @@
     for (var j = 0; j < k; j++) { var q = j * oran, a = Math.floor(q), t = q - a; o[j] = f[a] * (1 - t) + (f[a + 1] || 0) * t; }
     return Motor.wav16([o], 8000);
   }
-  function disaDlg(kaynakId) {
+  async function disaDlg(kaynakId) {
+    if (!(await uyeKapi('Sesini indirmek'))) return;
     var secenek = S.pen.map(function (p) { return ['p' + p.id, 'Pencere: ' + p.ad]; }); if (S.sonuc) secenek.unshift(['sonuc', 'Otomatik sonuç']);
     if (!secenek.length) return toast('Dışa aktarılacak bir ses yok. Önce bir pencere açın');
     var d0 = { kay: kaynakId || (S.aktif ? 'p' + S.aktif : secenek[0][0]), bicim: 'mp3_192', seviye: 'asis', yalnizSecim: false, ad: (akt() ? akt().ad : 'Spot').replace(/[^\wÇĞİÖŞÜçğıöşü\- ]+/g, '').replace(/\s+/g, '_') || 'Spot' };
@@ -1345,6 +1347,7 @@
     });
   }
   async function disaAktar(d) {
+    if (!(await uyeKapi('Sesini indirmek'))) return;
     var L, R;
     if (d.kay === 'sonuc') { if (!S.sonuc) return toast('Sonuç yok'); L = S.sonuc.L; R = S.sonuc.R; }
     else { var p = S.pen.filter(function (z) { return 'p' + z.id === d.kay; })[0]; if (!p) return toast('Pencere bulunamadı'); var a = 0, b = p.L.length; if (d.yalnizSecim && p.sec) { a = p.sec[0]; b = p.sec[1]; } L = p.L.slice(a, b); R = p.R === p.L ? L : p.R.slice(a, b); }
@@ -1364,6 +1367,7 @@
   }
 
   async function paylas() {
+    if (!(await uyeKapi('Sesini paylaşmak'))) return;
     if (!S.sonuc) return toast('Önce “Otomatik hazırla”ya basın');
     var ad = (S.sonucAd || 'Spot').replace(/\.[a-z0-9]+$/i, '').replace(/[^\wÇĞİÖŞÜçğıöşü\- ]+/g, '').replace(/\s+/g, '_') || 'Spot';
     try {
