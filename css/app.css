@@ -754,3 +754,10 @@ a.pill.refL:hover,a.pill.refL:focus-visible{border-color:#FF5A36;transform:trans
 
 /* ---- V40: film stüdyosu tam ekran (masaüstü): yan menü yok, zaman çizelgesi sayfaya oturur ---- */
 @media(min-width:861px){body.film .side{display:none}body.film .app{display:block}body.film .main{padding:0}body.film .fk{position:fixed;inset:0}}
+/* V41: CapCut gibi yumuşak, sonsuz zaman çizelgesi */
+.fkTlIc{min-width:100%;box-sizing:border-box}
+.fkSatir{background:rgba(255,255,255,.022);border-bottom:0;border-radius:0}
+.fkRuler{border-bottom-color:rgba(255,255,255,.06)}
+.fkRuler i{border-left-color:rgba(255,255,255,.12)}
+.fkTl{background:#1A1A1D}
+.fkTlH{border-right-color:rgba(255,255,255,.06)}
