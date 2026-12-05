@@ -10,31 +10,42 @@
   </aside>
   <main class="main" id="mainW"><div id="tb" class="tb"><div id="mg" class="mgHide"></div><button class="nsB" type="button" aria-label="AI Pro nasıl çalışır"><i>?</i><span>Nasıl çalışır</span></button></div><div id="main"></div></main>
 </div>
-<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js?v=2"></script><script src="js/qrcode.js?v=11"></script><script src="js/tasarim.js?v=81"></script><script src="js/film.js?v=7"></script><script src="js/mega.js?v=24"></script>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js?v=2"></script><script src="js/qrcode.js?v=11"></script><script src="js/tasarim.js?v=82"></script><script src="js/film.js?v=8"></script><script src="js/mega.js?v=24"></script>
 <script>
 (async()=>{
-const ses=await getSession(); if(!ses){ location.href='giris.html'; return; }
+const ses=await getSession(); const MISAFIR=!ses;
 let P, AY={}, PK=[];
-try{ P=await getProfile(ses.user.id); }catch(e){ document.body.innerHTML='<div class="wrap" style="padding:40px"><div class="msg err">Profilin yüklenemedi. Çıkış yapıp tekrar giriş yap.</div><button class="btn" onclick="cikis()">Çıkış</button></div>'; return; }
+if(MISAFIR) P={id:'misafir',rol:'misafir',durum:'misafir',eposta:'',firma_adi:'',yetkili:'',paket_id:null,paket_bitis:null};
+else try{ P=await getProfile(ses.user.id); }catch(e){ document.body.innerHTML='<div class="wrap" style="padding:40px"><div class="msg err">Profilin yüklenemedi. Çıkış yapıp tekrar giriş yap.</div><button class="btn" onclick="cikis()">Çıkış</button></div>'; return; }
 AY=await ayarlar();
 {const {data}=await sb.from('paketler').select('*').order('siralama'); PK=data||[];}
 const aktif = P.rol==='admin' || (P.durum==='aktif' && (!P.paket_bitis || new Date(P.paket_bitis+'T23:59:59')>=new Date()));
 const kalan = P.paket_bitis? Math.ceil((new Date(P.paket_bitis+'T23:59:59')-new Date())/864e5):null;
 $('#yuk').hidden=true; $('#app').hidden=false;
-$('#kim').textContent=P.firma_adi||P.eposta; $('#cik').onclick=cikis; if(P.rol==='admin') $('#yonLink').hidden=false;
+const pkAkt=PK.find(p=>p.id===P.paket_id); const TEMEL=!!(pkAkt&&pkAkt.kod==='1ay'); const PREM=aktif&&!TEMEL;
+if(MISAFIR){ $('#kim').innerHTML='<b>Misafir</b> · indirmek için üye ol'; $('#cik').textContent='Giriş yap'; $('#cik').onclick=()=>location.href='giris.html'; const ub=document.createElement('a'); ub.className='btn sm pri'; ub.href='giris.html#uye'; ub.textContent='Üye ol'; $('#cik').after(' ',ub); }
+else { $('#kim').textContent=P.firma_adi||P.eposta; $('#cik').onclick=cikis; if(P.rol==='admin') $('#yonLink').hidden=false; }
+/* Üyelik duvarı: stüdyolar herkese açık, indirme/kaydetme/AI Pro'ya gönder için aktif paket gerekir */
+window.UYE_KAPI=(neden,ozel)=>{ if(aktif&&!ozel) return true; if(ozel==='prem'&&PREM) return true; if(document.querySelector('.uyeD')) return false;
+  const d=document.createElement('div'); d.className='mdl uyeD'; const pr=ozel==='prem';
+  const bas=pr?'Bu özellik Premium pakette':(MISAFIR?'Henüz üye değilsiniz':'Paketin aktif değil');
+  const ac=pr?esc(neden)+' Premium İşletme paketine dahildir. Yıllık pakette tasarımını, sesini, videonu ya da web siten için AI Pro ekibine gönderebilirsin.':'Stüdyoları istediğin gibi deneyebilirsin. '+esc(neden)+' için üye olup paket almanız gerekiyor.';
+  d.innerHTML='<div class="mdlK" role="dialog" aria-modal="true" aria-labelledby="uyH" style="max-width:440px"><h2 id="uyH">'+bas+'</h2><p class="mdlAc">'+ac+'</p><div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">'+(MISAFIR?'<a class="btn pri" href="giris.html#uye">Üye ol</a><a class="btn" href="giris.html">Giriş yap</a>':'')+'<button class="btn'+(MISAFIR?'':' pri')+'" id="uyP">Paketleri gör</button><button class="btn" id="uyK">Kapat</button></div></div>';
+  document.body.appendChild(d); const kp=()=>d.remove(); d.onclick=e=>{ if(e.target===d||e.target.id==='uyK') kp(); if(e.target.id==='uyP'){ kp(); document.body.classList.remove('edit'); go('ana'); setTimeout(()=>{ const q=document.getElementById('paketler'); if(q) q.scrollIntoView({behavior:'smooth'}); },60); } };
+  return false; };
 
 const VIEWS = aktif
- ? [['ana','Ana sayfa'],['tasarim','Tasarım stüdyosu'],['ses','Ses stüdyosu'],['film','Film stüdyosu'],['web','Web sitesi'],['projeler','Projelerim'],['takvim','Stratejik aktivite planı'],['icerik','Hazır içeriklerim'],['gelir','Gelir gider'],['strateji','Strateji kütüphanesi'],['talepler','Ekstra talepler'],['paket','Paketim']]
- : [['paket','Paket ve başvuru']];
-const NAVG = aktif ? [['Stüdyolar',['tasarim','ses','film','web']],['',['projeler','takvim']],['Daha fazla',['gelir','strateji','talepler','paket'],1]] : [['',['paket']]];
+ ? [['ana','Ana sayfa'],['tasarim','Tasarım stüdyosu'],['ses','Ses stüdyosu'],['film','Film stüdyosu'],['web','Web sitesi'],['projeler','Projelerim'],['takvim','Stratejik aktivite planı'],['icerik','Hazır içeriklerim'],['gelir','Gelir gider'],['strateji','Strateji kütüphanesi'],['talepler','Ekstra talepler'],['paket','Paketim'],['otomatik','Tek Tıkla']]
+ : [['ana','Ana sayfa'],['tasarim','Tasarım stüdyosu'],['ses','Ses stüdyosu'],['film','Film stüdyosu'],['web','Web sitesi'],['paket',MISAFIR?'Paketler':'Paket ve başvuru'],['otomatik','Tek Tıkla']];
+const NAVG = aktif ? [['Stüdyolar',['tasarim','ses','film','web']],['',['projeler','takvim']],['Daha fazla',['gelir','strateji','talepler','paket'],1],['',['otomatik']]] : [['Stüdyolar',['tasarim','ses','film','web']],['',['paket','otomatik']]];
 const nav=$('#nav'); const vAd=k=>(VIEWS.find(v=>v[0]===k)||[])[1];
 nav.innerHTML=NAVG.map(g=>{ const bt=g[1].map(k=>'<button data-v="'+k+'">'+vAd(k)+'</button>').join(''); if(g[2]) return '<button class="navMore" id="navMore" aria-expanded="false">'+g[0]+' <i>&#9662;</i></button><div class="navSub" id="navSub" hidden>'+bt+'</div>'; return (g[0]?'<div class="hotlbl">'+g[0]+'</div>':'<div class="navSep"></div>')+bt; }).join('');
-if(!aktif) $('#tb').hidden=true;
 const main=$('#main'); let START=null, FILMFMT=null;
 const R={};
 const linkle=t=>esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
 async function talepGonder(baslik,aciklama){ const {data,error}=await sb.from('talepler').insert({baslik:baslik,aciklama:aciklama||null,plan:'Tek sefer'}).select().single(); if(error) return hata(error); if(aciklama) await sb.from('talep_mesajlari').insert({talep_id:data.id,rol:'uye',mesaj:aciklama}); return null; }
 async function talepAc(o){
+  if(!UYE_KAPI('“AI Pro\'ya gönder”','prem')) return;
   const d=document.createElement('div'); d.className='mdl'; document.body.appendChild(d); let timer=null, tid=null;
   const kapat=()=>{ clearInterval(timer); d.remove(); };
   d.onclick=e=>{ if(e.target===d) kapat(); };
@@ -59,8 +70,19 @@ $('#hmb').onclick=()=>{ const a=$('#side').classList.toggle('acik'); $('#mper').
 nav.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if(b.id==='navMore'){ const sub=$('#navSub'); sub.hidden=!sub.hidden; b.setAttribute('aria-expanded',sub.hidden?'false':'true'); return; } yanK(); go(b.dataset.v); };
 const head=(t,p)=>'<div class="head"><h1>'+t+'</h1>'+(p?'<p class="muted">'+p+'</p>':'')+'</div>';
 
+/* ---------- Paket kartı + dijital sözleşme ---------- */
+const pkKart=(p,bek)=>'<div class="card pk'+(p.vurgulu?' hl':'')+'"><h3>'+esc(p.ad)+(p.etiket?' <span class="pill warn">'+esc(p.etiket)+'</span>':'')+'</h3>'+(p.eski_fiyat_metin?'<div class="old">'+esc(p.eski_fiyat_metin)+'</div>':'')+'<div class="price">'+esc(p.fiyat_metin)+'</div><p class="muted small">'+esc(p.alt_metin)+'</p><ul style="margin:4px 0 8px;padding-left:18px">'+(p.ozellikler||[]).map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul>'+(MISAFIR?'<a class="btn pri" href="giris.html#uye">Üye ol ve başla</a>':'<button class="btn pri" data-sec="'+p.id+'" '+(bek?'disabled':'')+'>'+(aktif?'Yenile':'Bu paketi seç')+'</button>')+'</div>';
+function sozlesmeDlg(pid){ const p=PK.find(x=>x.id===pid); if(!p||document.querySelector('.szD')) return;
+  const d=document.createElement('div'); d.className='mdl szD';
+  d.innerHTML='<div class="mdlK" role="dialog" aria-modal="true" aria-labelledby="szH" style="max-width:480px"><h2 id="szH">'+esc(p.ad)+' · '+esc(p.fiyat_metin)+'</h2><p class="mdlAc">'+esc(p.alt_metin)+'</p><p class="muted small">Devam etmeden sözleşmeleri oku. İstersen yazdırıp ya da PDF olarak indirebilirsin.</p><div style="display:flex;flex-direction:column;gap:6px;margin:8px 0"><a href="belgeler.html#mesafeli" target="_blank" rel="noopener">Mesafeli satış sözleşmesi</a><a href="belgeler.html#ajans" target="_blank" rel="noopener">Ajans hizmet sözleşmesi</a><a href="belgeler.html#iptal" target="_blank" rel="noopener">Üyelik iptali ve iade</a><a href="belgeler.html#gizlilik" target="_blank" rel="noopener">Gizlilik ve KVKK</a></div><label class="row" style="gap:8px;align-items:flex-start;margin:12px 0"><input type="checkbox" id="szC" style="margin-top:3px"><span>Sözleşmeleri okudum, anladım, onaylıyorum.</span></label><div id="szM"></div><div class="row" style="gap:8px"><button class="btn pri" id="szG" disabled>Onayla ve başvur</button><button class="btn" id="szK">Vazgeç</button></div></div>';
+  document.body.appendChild(d); const c=d.querySelector('#szC'), g=d.querySelector('#szG'); c.onchange=()=>{ g.disabled=!c.checked; };
+  d.onclick=e=>{ if(e.target===d||e.target.id==='szK') d.remove(); };
+  g.onclick=async()=>{ g.disabled=true; let r=await sb.from('basvurular').insert({paket_id:pid,sozlesme_surum:'2026-12'}); if(r.error&&/sozlesme/i.test(r.error.message||'')) r=await sb.from('basvurular').insert({paket_id:pid}); if(r.error){ d.querySelector('#szM').innerHTML='<div class="msg err">'+esc(hata(r.error))+'</div>'; g.disabled=false; return; } d.remove(); toast('Başvurun alındı'); go('paket'); };
+}
+
 /* ---------- Paket ---------- */
 R.paket=async()=>{
+  if(MISAFIR){ go('ana'); setTimeout(()=>{ const q=document.getElementById('paketler'); if(q) q.scrollIntoView({behavior:'smooth'}); },80); return; }
   const {data:bas}=await sb.from('basvurular').select('*').order('olusturma',{ascending:false});
   const bek=(bas||[]).find(b=>b.durum==='bekliyor');
   const pk=PK.find(p=>p.id===P.paket_id);
@@ -68,11 +90,10 @@ R.paket=async()=>{
   if(aktif){ h+='<div class="card" style="margin-bottom:16px"><h2>'+(pk?esc(pk.ad)+' paket':'Yönetici hesabı')+'</h2><p class="muted">'+(P.paket_bitis?('Bitiş: '+fmtDate(P.paket_bitis)+' ('+kalan+' gün kaldı)'):'')+'</p></div>'; }
   else if(P.durum==='pasif'||P.paket_bitis){ h+='<div class="msg info">Paket sürenin dolduysa aşağıdan yenileyebilirsin.</div>'; }
   if(bek){ const p=PK.find(x=>x.id===bek.paket_id); h+='<div class="msg ok">'+esc(p?p.ad:'Paket')+' başvurun alındı. Ödemen onaylanınca hesabın otomatik açılır. Sorun olursa WhatsApp: '+esc(AY.whatsapp||'')+'</div>'; }
-  h+='<div class="grid g3" style="margin-bottom:16px">'+PK.map(p=>'<div class="card pk'+(p.vurgulu?' hl':'')+'"><h3>'+esc(p.ad)+(p.etiket?' <span class="pill warn">'+esc(p.etiket)+'</span>':'')+'</h3>'+(p.eski_fiyat_metin?'<div class="old">'+esc(p.eski_fiyat_metin)+'</div>':'')+'<div class="price">'+esc(p.fiyat_metin)+'</div><p class="muted small">'+esc(p.alt_metin)+'</p><ul style="margin:4px 0 8px;padding-left:18px">'+(p.ozellikler||[]).map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul><button class="btn pri" data-sec="'+p.id+'" '+(bek?'disabled':'')+'>'+(aktif?'Yenile':'Bu paketi seç')+'</button></div>').join('')+'</div>';
+  h+='<div class="grid g2 pkG" style="margin-bottom:16px">'+PK.map(p=>pkKart(p,bek)).join('')+'</div>';
   h+='<div class="card"><h2 style="margin-bottom:6px">Ödeme (havale / EFT)</h2><p><b>Alıcı:</b> '+esc(AY.hesap_unvan||'')+'</p><p><b>IBAN:</b> '+esc(AY.iban||'Yakında paylaşılacak')+'</p><p class="muted">'+esc(AY.havale_notu||'')+'</p></div>';
   main.innerHTML=h;
-  main.onclick=async e=>{ const b=e.target.closest('[data-sec]'); if(!b) return; b.disabled=true;
-    const {error}=await sb.from('basvurular').insert({paket_id:b.dataset.sec}); if(error){ toast(hata(error)); b.disabled=false; return; } toast('Başvurun alındı'); R.paket(); };
+  main.onclick=e=>{ const b=e.target.closest('[data-sec]'); if(b) sozlesmeDlg(b.dataset.sec); };
 };
 
 /* ---------- Takvim ---------- */
@@ -80,6 +101,32 @@ let TV=null;
 async function takvim(){ if(!TV){ const {data}=await sb.from('takvim_gunleri').select('*').order('ay').order('bas_gun'); TV=data||[]; } return TV; }
 const evsOn=(m,d)=>TV.filter(e=>e.ay===m&&e.bas_gun<=d&&d<=e.bit_gun);
 const dstr=e=>e.bas_gun===e.bit_gun?e.bas_gun+' '+MON[e.ay]:e.bas_gun+'–'+e.bit_gun+' '+MON[e.ay];
+
+/* ---------- Ana sayfanın altı: paketler, referanslar, alt menü ---------- */
+const REF=[['Motogo Türkiye','https://www.motogo.com.tr/'],['Ses Efekti','https://sesefekti.com/'],['Evliliğe Evet','https://www.evliligeevet.com/'],['Villora Event','https://villoraevent.com/'],['Özler Sürücü Kursu','https://www.batikentozlersurucukursu.com/'],['Web Yapıyoruz','https://www.webyapiyoruz.com/'],['Prodüksiyon Türkiye'],['Bartaş Sürücü Kursu'],['Setr-i Nur Etimesgut']];
+const fa=(a,t)=>'<a href="#" data-a="'+a+'">'+t+'</a>';
+function altBolum(){
+  const pk=PK.filter(p=>p.aktif!==false);
+  return '<div class="anaK anaK2 lnK" style="padding-top:0"><section id="paketler"><div class="anaBas"><h2>Paketler</h2></div><p class="lnM">Fiyatlara KDV dahildir. Ödeme havale/EFT ile yapılır, sözleşmeyi dijital onaylarsın.</p><div class="grid g2 pkG">'+(pk.length?pk.map(p=>pkKart(p,false)).join(''):'<div class="card muted">Paket bilgisi şu an yüklenemedi.</div>')+'</div></section>'
+  +'<section id="referanslar"><div class="anaBas"><h2>Referanslarımız</h2></div><div class="row" style="gap:8px">'+REF.map(r=>r[1]?'<a class="pill refL" href="'+esc(r[1])+'" target="_blank" rel="noopener" style="font-size:13px;padding:8px 16px">'+esc(r[0])+'</a>':'<span class="pill" style="font-size:13px;padding:8px 16px">'+esc(r[0])+'</span>').join('')+'</div></section>'
+  +'<footer class="lnF"><div class="lnFB"><img src="img/logo-koyu.png" alt="AI Pro Türkiye"><p>İşletmeler için yapay zeka destekli sosyal medya ve tasarım sistemi.</p></div><div class="lnFG">'
+  +'<nav class="lnFK" aria-label="Grafik tasarım"><h4>Grafik tasarım</h4>'+fa('kat:Kartvizit','Kartvizit')+fa('kat:Broşür','Broşür')+fa('kat:El ilanı','El ilanı')+fa('kat:Davetiye','Davetiye')+fa('b:afis','Afiş ve poster')+fa('b:post','Instagram gönderisi')+fa('b:hikaye','Instagram hikayesi')+fa('b:logo','Logo')+'</nav>'
+  +'<nav class="lnFK" aria-label="Ses prodüksiyon"><h4>Ses prodüksiyon</h4>'+fa('go:ses','Radyo spotu')+fa('go:ses','Jingle')+fa('go:ses','Seslendirme')+fa('go:ses','Santral anonsu')+'</nav>'
+  +'<nav class="lnFK" aria-label="Film ve kurgu"><h4>Film ve kurgu</h4>'+fa('go:film','Reklam filmi')+fa('go:film','Reels videosu')+fa('go:film','Fotoğraflardan video')+fa('go:film','Kurgu ve düzenleme')+'</nav>'
+  +'<nav class="lnFK" aria-label="Web sitesi"><h4>Web sitesi</h4>'+fa('go:web','Web şablonları')+fa('go:web','Sana özel tasarım')+'</nav>'
+  +'<nav class="lnFK" aria-label="Kurumsal"><h4>Kurumsal</h4>'+fa('sc:paketler','Paketler')+fa('sc:referanslar','Referanslarımız')+fa('wa','Online toplantı')+(MISAFIR?'<a href="giris.html">Giriş yap</a><a href="giris.html#uye">Üye ol</a>':'')+(AY.instagram?'<a href="https://www.instagram.com/'+encodeURIComponent(AY.instagram)+'/" target="_blank" rel="noopener">Instagram</a>':'')+'</nav>'
+  +'<nav class="lnFK" aria-label="Sözleşmeler"><h4>Sözleşmeler</h4><a href="belgeler.html#mesafeli">Mesafeli satış sözleşmesi</a><a href="belgeler.html#ajans">Ajans hizmet sözleşmesi</a><a href="belgeler.html#iptal">Üyelik iptali ve iade</a><a href="belgeler.html#gizlilik">Gizlilik ve KVKK</a><a href="belgeler.html#kullanim">Kullanım şartları</a></nav></div>'
+  +'<div class="lnFA"><span>© 2026 AI Pro Türkiye. Tüm hakları saklıdır.</span></div></footer></div>'; }
+function altTik(e){
+  const sc=e.target.closest('[data-sec]'); if(sc){ sozlesmeDlg(sc.dataset.sec); return true; }
+  const a=e.target.closest('[data-a]'); if(!a) return false; e.preventDefault(); const [t,v]=[a.dataset.a.split(':')[0],a.dataset.a.slice(a.dataset.a.indexOf(':')+1)];
+  if(t==='kat'){ HS.kat=v; HS.ara=''; HS.yon=''; go('ana'); } else if(t==='b') basla(v,null); else if(t==='go') go(v);
+  else if(t==='sc'){ const q=document.getElementById(v); if(q) q.scrollIntoView({behavior:'smooth'}); }
+  else if(t==='wa'){ const n=String(AY.whatsapp||'').replace(/\D/g,''); const u=n?'https://wa.me/'+(n.length===10?'90'+n:n.replace(/^0/,'90')):'#'; if(n) window.open(u,'_blank','noopener'); }
+  return true; }
+R.otomatik=async()=>{
+  main.innerHTML=head('Tek Tıkla','Ne istediğini yaz, AI Pro ekibi tasarımı, sesi, videoyu ve içeriği senin için hazırlasın.')+'<div class="card"><ul style="margin:0 0 12px;padding-left:18px"><li>Tasarım, ses ve video işlerini sen uğraşmadan teslim alırsın</li><li>Hazırlananlar panelinde “Hazır içeriklerim” kısmında durur</li><li>Yıllık Premium İşletme paketine dahildir</li></ul><button class="btn pri" id="otG">AI Pro hazırlasın</button></div>';
+  $('#otG').onclick=()=>talepAc({baslik:'Tek Tıkla: her şeyi AI Pro hazırlasın',ipucu:'Ne istiyorsun? Anlat: ne tanıtılacak, kimlere, hangi işler gerekli',alanlar:[['Firma adı',P.firma_adi||'Örn. MotoGo Türkiye'],['Sektör',''],['Bütçen','Örn. 10.000 ₺ civarı']],hak:true}); };
 /* ---------- Ana sayfa ---------- */
 const HS={kat:'Hepsi',ara:'',yon:'',sira:'Önerilen'};
 const basla=(f,i)=>{ START={f:f,i:i}; go('tasarim'); };
@@ -111,7 +158,7 @@ R.ana=async()=>{
     if(!L.length) $('#tpG').innerHTML='<div class="tpBosM"><p>Bu seçimle eşleşen şablon yok.</p><button class="btn" data-x="hepsi">Filtreleri temizle</button></div>';
     else if(grup) $('#tpG').innerHTML=KATL.slice(1).map(k=>{ const A=L.filter(x=>x.k===k); return A.length?'<section class="tpS"><div class="tpSb"><div><h2>'+esc(KAD[k])+'</h2><p>'+esc(KALT[k])+' · '+A.length+' şablon</p></div><button class="tpTum" data-x="git" data-k="'+esc(k)+'">Tümünü gör &#8250;</button></div><div class="tpG">'+A.slice(0,8).map(kart).join('')+'</div></section>':''; }).join('');
     else $('#tpG').innerHTML=((HS.ara||HS.kat!=='Hepsi')?'<div class="tpSb"><div><h2>'+(HS.ara?'“'+esc(HS.ara)+'” için '+L.length+' sonuç':esc(KAD[HS.kat]||HS.kat))+'</h2>'+(HS.ara?'':'<p>'+esc(KALT[HS.kat]||'')+'</p>')+'</div></div>':'')+'<div class="tpG">'+L.map(kart).join('')+'</div>'; };
-  ciz();
+  ciz(); main.insertAdjacentHTML('beforeend',altBolum());
   const git=q=>{ const t=q.toLocaleLowerCase('tr-TR'); if(/video|film|reklam/.test(t)) return go('film'); if(/müzik|ses|spot|jingle|efekt/.test(t)) return go('ses'); if(/web|site/.test(t)) return go('web'); if(/foto|stok|görsel/.test(t)) return go('tasarim'); HS.ara=q; ciz(); };
   $('#anaC').onchange=e=>{ HS.kat=e.target.value; ciz(); };
   $('#anaQ').oninput=e=>{ HS.ara=e.target.value.trim(); ciz(); };
@@ -119,6 +166,7 @@ R.ana=async()=>{
   $('#anaGo').onclick=()=>git($('#anaQ').value.trim());
   { const ir=main.querySelector('.ikR'), ww=main.querySelector('.ikW'); if(ir&&ww){ const ug=()=>{ ww.classList.toggle('sol',ir.scrollLeft>4); ww.classList.toggle('sag',ir.scrollLeft+ir.clientWidth<ir.scrollWidth-4); }; ir.addEventListener('scroll',ug); ug(); if(window.ResizeObserver) new ResizeObserver(ug).observe(ir); } }
   main.onclick=e=>{
+    if(altTik(e)) return;
     const ia=e.target.closest('[data-ika]'); if(ia){ const r=main.querySelector('.ikR'); r.scrollBy({left:(ia.dataset.ika==='s'?-1:1)*Math.max(300,r.clientWidth*.7),behavior:'smooth'}); return; }
     const fp=e.target.closest('[data-fp]'); if(fp){ const id=fp.dataset.fp; ac=ac===id?null:id; main.querySelectorAll('.fpop').forEach(x=>x.hidden=x.dataset.pp!==ac); return; }
     const fv=e.target.closest('[data-fv]'); if(fv){ const id=fv.dataset.fv, v=fv.dataset.v; if(id==='kat') HS.kat=v; else if(id==='yon') HS.yon=v==='Hepsi'?'':v; else HS.sira=v; ac=null; ciz(); return; }
@@ -269,7 +317,7 @@ const nasilAc=()=>{ if($('#nsD')) return; const d=document.createElement('div');
   d.onclick=e=>{ if(e.target===d||e.target.closest('.nsX')||e.target.closest('.nsOk')){ kapat(); if(e.target.closest('.nsOk')) go('ana'); return; } const c=e.target.closest('[data-ns]'); if(c){ kapat(); go(c.dataset.ns); } };
   document.body.appendChild(d); d.querySelector('.nsX').focus(); };
 document.addEventListener('click',e=>{ if(e.target.closest('.nsB')) nasilAc(); });
-if(aktif) MegaMenu.mount($('#mg'),(ty,a)=>{ if(ty==='sab'){ HS.kat=a||'Hepsi'; HS.ara=''; go('ana'); } else if(ty==='bos') basla(a,null); else if(ty==='go') go(a); },()=>PK);
+MegaMenu.mount($('#mg'),(ty,a)=>{ if(ty==='sab'){ HS.kat=a||'Hepsi'; HS.ara=''; go('ana'); } else if(ty==='bos') basla(a,null); else if(ty==='go') go(a); },()=>PK);
 go((location.hash||'').slice(1)||VIEWS[0][0]);
 })();
 </script></body></html>
