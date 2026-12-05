@@ -782,3 +782,11 @@ body.film #tdYeni:hover{background:#8BE0EC}
 /* V48 otomatik kurgu vurgusu */
 .fkIb#fkOto{color:#3FD6DB;background:rgba(63,214,219,.10)}
 .fkIb#fkOto:hover{background:rgba(63,214,219,.18)}
+/* V49 özel ölçü */
+.tdOzM{display:inline-flex;align-items:center;gap:6px;color:var(--muted,#9aa)}
+.tdOzM input{width:84px;padding:8px 10px;border-radius:10px;background:#26272d;border:1px solid #3a3b44;color:#fff;font:inherit}
+/* V49 panelim */
+.kimB{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;background:#1F2025;border:1px solid #2E3037;border-radius:12px;padding:9px 12px;color:#F2F2F4;cursor:pointer;text-align:left;font:inherit}
+.kimB:hover{border-color:#4A4C57;background:#26272d}
+.kimB b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kimB small{color:#ED6A47;font-weight:700;font-size:12px}
