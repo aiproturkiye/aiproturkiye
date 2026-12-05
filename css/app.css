@@ -771,3 +771,6 @@ body.film .sesCerceve{height:calc(100vh - 44px);min-height:0;border-radius:0}
 #fkAna:hover,.sesBar .fkIb:hover{background:#8BE0EC}
 #fkAna svg,.sesBar .fkIb svg{stroke:#0F1B1E}
 #fkAna{margin-right:10px}
+body.film .td{padding:10px 12px;box-sizing:border-box}
+body.film #tdYeni{background:#67D3E3;color:#0F1B1E;border:0;font-weight:700}
+body.film #tdYeni:hover{background:#8BE0EC}
