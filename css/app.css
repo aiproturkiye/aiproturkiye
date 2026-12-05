@@ -795,3 +795,4 @@ body.film #tdYeni:hover{background:#8BE0EC}
 .fkOtoB{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:#14161b;border-bottom:1px solid #2a2e37;color:#f2f3f5}
 .fkOtoM iframe{flex:1;border:0;width:100%;background:#0b0c0f}
 .fkOtoSon{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:#1F2025;border:1px solid #3a3b44;border-radius:14px;padding:10px 14px;color:#f2f3f5;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.fk{-webkit-user-select:none;user-select:none}.fk input,.fk textarea,.fk select{-webkit-user-select:text;user-select:text}
