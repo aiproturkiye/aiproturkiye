@@ -761,3 +761,8 @@ a.pill.refL:hover,a.pill.refL:focus-visible{border-color:#FF5A36;transform:trans
 .fkRuler i{border-left-color:rgba(255,255,255,.12)}
 .fkTl{background:#1A1A1D}
 .fkTlH{border-right-color:rgba(255,255,255,.06)}
+/* V43: ses stüdyosu tam ekran */
+.sesBar{display:flex;align-items:center;gap:14px;height:44px;padding:0 12px;background:#16171B;color:#ECECEE;border-bottom:1px solid #26272D}
+.sesBar .fkIb{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:8px}
+.sesBar .fkIb:hover{background:#26272D}
+body.film .sesCerceve{height:calc(100vh - 44px);min-height:0;border-radius:0}
