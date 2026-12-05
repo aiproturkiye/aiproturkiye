@@ -5,8 +5,12 @@
     post:{ad:'Instagram gönderisi (4:5)',w:1080,h:1350,not:'Instagram',kat:0},
     kare:{ad:'Instagram kare (1:1)',w:1080,h:1080,not:'Instagram, Facebook',kat:0},
     hikaye:{ad:'Instagram hikayesi / Story (9:16)',w:1080,h:1920,not:'Instagram, WhatsApp durumu',kat:0},
-    fb:{ad:'Facebook gönderisi',w:1200,h:630,not:'Yatay',kat:0},
-    fbkapak:{ad:'Facebook kapağı',w:1640,h:924,not:'Sayfa kapağı',kat:0},
+    fbpost:{ad:'Facebook gönderisi (4:5)',w:1080,h:1350,not:'Dikey gönderi',kat:0},
+    fbkare:{ad:'Facebook kare (1:1)',w:1200,h:1200,not:'Kare gönderi',kat:0},
+    fbhikaye:{ad:'Facebook hikayesi / Reels (9:16)',w:1080,h:1920,not:'Hikaye, Reels',kat:0},
+    fb:{ad:'Facebook bağlantı görseli (1200 × 630)',w:1200,h:630,not:'Yatay, link önizlemesi',kat:0},
+    fbkapak:{ad:'Facebook sayfa kapağı',w:1702,h:630,not:'Sayfa kapağı (851 × 315 × 2)',kat:0},
+    fbetkinlik:{ad:'Facebook etkinlik kapağı',w:1920,h:1005,not:'Etkinlik kapağı',kat:0},
     x:{ad:'X (Twitter) gönderisi',w:1600,h:900,not:'16:9 yatay',kat:0},
     linkedin:{ad:'LinkedIn gönderisi',w:1200,h:627,not:'Yatay',kat:0},
     pinterest:{ad:'Pinterest pini',w:1000,h:1500,not:'2:3 dikey',kat:0},
@@ -240,6 +244,7 @@
     default:{ rc(0,0,W,H,'#111827'); ci(W*.85,H*.12,Math.max(W,H)*.6,'#1F2A44'); ci(W*.1,H*.9,Math.max(W,H)*.4,'#1F2A44'); const cx=wide?W*.27:W/2, cy=wide?H*.5:H*.33, d=Math.min(W*.4,H*.3)*(wide?1.5:1.1); ci(cx,cy,d,'#E1306C',{shadow:'cevre',sc:'#E1306C',gp:55}); it.push(mk({t:'shape',kind:'ikon',ic:'ig',x:cx,y:cy,w:d*.58,h:d*.58,color:'#FFFFFF',plain:true,alpha:1}));
       const x0=wide?W*.5:m, w0=wide?W*.42:W-2*m, al=wide?'left':'center', yy=wide?H*.34:cy+d/2+n(50); const r=hx(x0,yy,wide?'c':'t',w0,H*.2,'#FFFFFF',al,n(130),{weight:800}); const pw=Math.min(w0,mw(sb,n(40),700,0)+n(90)); const px=wide?x0:W/2-pw/2; rc(px,r.bot+n(26),pw,n(74),'#E1306C',{radius:999}); tx('alt',sb,px+pw/2,r.bot+n(63),n(40),'#FFFFFF',{w:pw,weight:700}); mid(H-bS-m-n(30),'#FFFFFF'); it.push(mk({t:'logo',x:W/2,y:H-bS-m-n(130),w:n(150)})); }
     }
+    it.forEach(o=>{ if(o.t==='logo'){ const hh=o.w/2, lo=H-Math.round(m*.4)-hh*.75, hi=Math.round(m*.4)+hh*.75; if(o.y>lo) o.y=Math.max(hi,lo); if(o.y<hi) o.y=Math.min(hi,lo); } });
     return it;
   }
   const LAYS=SOSN;

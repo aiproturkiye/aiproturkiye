@@ -790,3 +790,7 @@ body.film #tdYeni:hover{background:#8BE0EC}
 .kimB:hover{border-color:#4A4C57;background:#26272d}
 .kimB b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kimB small{color:#ED6A47;font-weight:700;font-size:12px}
+/* V49 otomatik jenerik / kurgu */
+.fkOtoM{position:fixed;inset:0;z-index:9999;background:#0b0c0f;display:flex;flex-direction:column}
+.fkOtoB{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:#14161b;border-bottom:1px solid #2a2e37;color:#f2f3f5}
+.fkOtoM iframe{flex:1;border:0;width:100%;background:#0b0c0f}
