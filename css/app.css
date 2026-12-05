@@ -766,3 +766,8 @@ a.pill.refL:hover,a.pill.refL:focus-visible{border-color:#FF5A36;transform:trans
 .sesBar .fkIb{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:8px}
 .sesBar .fkIb:hover{background:#26272D}
 body.film .sesCerceve{height:calc(100vh - 44px);min-height:0;border-radius:0}
+/* V44: "Panele dön" turkuaz, göze çarpsın */
+#fkAna,.sesBar .fkIb{background:#67D3E3;color:#0F1B1E;border:0;border-radius:10px;padding:7px 14px 7px 10px;font-weight:700}
+#fkAna:hover,.sesBar .fkIb:hover{background:#8BE0EC}
+#fkAna svg,.sesBar .fkIb svg{stroke:#0F1B1E}
+#fkAna{margin-right:10px}
