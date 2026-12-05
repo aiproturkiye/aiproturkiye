@@ -38,7 +38,7 @@ window.UYE_KAPI=(neden,ozel)=>{ if(aktif&&!ozel) return true; if(ozel==='prem'&&
 const VIEWS = aktif
  ? [['ana','Ana sayfa'],['tasarim','Tasarım stüdyosu'],['ses','Ses stüdyosu'],['film','Film stüdyosu'],['web','Web sitesi'],['projeler','Panelim'],['takvim','Stratejik aktivite planı'],['icerik','Hazır içeriklerim'],['gelir','Gelir gider'],['strateji','Strateji kütüphanesi'],['talepler','Ekstra talepler'],['paket','Paketim'],['otomatik','Tek Tıkla']]
  : [['ana','Ana sayfa'],['tasarim','Tasarım stüdyosu'],['ses','Ses stüdyosu'],['film','Film stüdyosu'],['web','Web sitesi'],['paket',MISAFIR?'Paketler':'Paket ve başvuru'],['otomatik','Tek Tıkla']];
-const NAVG = aktif ? [['Stüdyolar',['tasarim','ses','film','web']],['',['projeler','takvim']],['Daha fazla',['gelir','strateji','talepler','paket'],1],['',['otomatik']]] : [['Stüdyolar',['tasarim','ses','film','web']],['',['paket','otomatik']]];
+const NAVG = aktif ? [['Stüdyolar',['tasarim','ses','film','web']],['',['takvim']],['Daha fazla',['gelir','strateji','talepler','paket'],1],['',['otomatik']]] : [['Stüdyolar',['tasarim','ses','film','web']],['',['paket','otomatik']]];
 const nav=$('#nav'); const vAd=k=>(VIEWS.find(v=>v[0]===k)||[])[1];
 nav.innerHTML=NAVG.map(g=>{ const bt=g[1].map(k=>'<button data-v="'+k+'">'+vAd(k)+'</button>').join(''); if(g[2]) return '<button class="navMore" id="navMore" aria-expanded="false">'+g[0]+' <i>&#9662;</i></button><div class="navSub" id="navSub" hidden>'+bt+'</div>'; return (g[0]?'<div class="hotlbl">'+g[0]+'</div>':'<div class="navSep"></div>')+bt; }).join('');
 const main=$('#main'); let START=null, FILMFMT=null;
