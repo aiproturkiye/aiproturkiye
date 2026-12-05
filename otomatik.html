@@ -62,6 +62,7 @@ input[type=range]{width:100%;accent-color:var(--red);}
 .chk input{width:20px;height:20px;accent-color:var(--red);}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto !important;}}
 [data-mod=jenerik] [data-m=k]{display:none}
+body.gizli .wrap{opacity:0;pointer-events:none}
 .wrap{max-width:560px}
 </style>
 <title>AI Pro Otomatik Kurgu</title>
@@ -113,13 +114,13 @@ input[type=range]{width:100%;accent-color:var(--red);}
 <select class="sel" id="musicVol"><option value="kisik">Kısık</option><option value="orta" selected>Orta</option><option value="yuksek">Yüksek</option></select>
 <p class="note" id="musicNote">Telif hakkı sende olan ya da serbest bir müzik kullan.</p>
 
-    <label class="lab" for="origLevel">Videoların kendi sesi (motor sesi)</label>
+    <label class="lab" for="origLevel">Videoların kendi sesi (kendi sesi)</label>
     <select class="sel" id="origLevel">
       <option value="kapali">Kapalı (sadece müzik)</option>
       <option value="cok">Çok düşük</option>
       <option value="dusuk">Düşük</option>
     </select>
-    <p class="note">Müzik her zaman baskın gelir, motor sesi arkada kalır.</p>
+    <p class="note">Müzik her zaman baskın gelir, videonun sesi arkada kalır.</p>
   </div>
   
 <div class="card">
@@ -130,8 +131,6 @@ input[type=range]{width:100%;accent-color:var(--red);}
   <select class="sel" id="introLen"><option value="5">5 saniye</option><option value="8">8 saniye</option><option value="10" selected>10 saniye</option></select>
   <label class="lab" for="introFx">Efekt yoğunluğu</label>
   <select class="sel" id="introFx"><option value="yogun" selected>Yoğun</option><option value="orta">Orta</option><option value="sade">Sade</option></select>
-  <p class="note" id="wmMember" hidden>Üyesin, bu yüzden videona MotoGo logosu eklenmez. Ücretsiz kullanıcıların göreceği hâli denemek için: <a href="kurgu.html?uye=1&amp;filigran=1" style="color:#F9EB22">filigranlı önizle</a>.</p>
-  <p class="note" id="wmNote" hidden>Ücretsiz sürümde videonun altına saydam, soft bir MotoGo logosu eklenir. Videoyu paylaşabilirsin. Üyelikte logo kalkar.</p>
 </div>
 <div class="card">
   <h2>3. Efekt</h2>
@@ -175,9 +174,9 @@ input[type=range]{width:100%;accent-color:var(--red);}
 <div class="card">
   <h2>4. Yazı</h2>
   <label class="lab" for="title">Başlık</label>
-  <input class="inp" id="title" type="text" value="Hafta sonu sürüşü" maxlength="40">
+  <input class="inp" id="title" type="text" value="" placeholder="Örn: Yeni sezon başladı" maxlength="40">
   <label class="lab" for="subtitle">Alt başlık (isteğe bağlı)</label>
-  <input class="inp" id="subtitle" type="text" placeholder="Örn: Ankara, Polatlı, 134 km" maxlength="48">
+  <input class="inp" id="subtitle" type="text" placeholder="Örn: Ankara, her gün 09.00–19.00" maxlength="48">
   <label class="lab" for="fontSel">Yazı tipi</label>
   <select class="sel" id="fontSel">
     <option value="kalin">Kalın</option>
@@ -231,7 +230,7 @@ input[type=range]{width:100%;accent-color:var(--red);}
   <h2>5. Kendi imzan</h2>
   <p class="note" style="margin-top:0">Logon varsa videoda jenerik sonunda ve köşede görünür. Marka sekmesine yüklediğin logo otomatik gelir.</p>
   <label class="lab" for="brandName">Adın ya da hesabın (köşede küçük görünür)</label>
-  <input class="inp" id="brandName" type="text" placeholder="Örn: @motorcu_ahmet" maxlength="30">
+  <input class="inp" id="brandName" type="text" placeholder="Örn: @firmaadi" maxlength="30">
   <div id="logoOnW" hidden><span class="lab">Logolu mu yapayım?</span><div class="seg" id="logoSeg" role="group" aria-label="Logo"><button type="button" data-l="1" aria-pressed="true">Logolu</button><button type="button" data-l="0" aria-pressed="false">Logosuz</button></div><p class="note" id="logoAd" style="margin-top:4px"></p><input type="checkbox" id="logoOn" checked hidden></div><p class="note" id="logoYok">Henüz logon yok. Aşağıdan seçebilir ya da Marka sekmesinden bir kez yükleyebilirsin; sonra hep otomatik gelir.</p>
   <label class="lab" for="logoBtn">Kendi logon (isteğe bağlı)</label>
   <button class="btn g" id="logoBtn" type="button">Logo seç</button>
@@ -289,7 +288,7 @@ function loadFonts(){
   var ps=Object.keys(FONTS).map(function(k){ return document.fonts.load(fstr(k,40),'Abc ĞÜŞİÖÇ').catch(function(){}); });
   return Promise.race([Promise.all(ps),new Promise(function(r){ setTimeout(r,3500); })]);
 }
-function status(t,err){ var s=$('#status'); s.textContent=t||''; s.classList.toggle('err',!!err); }
+function status(t,err){ var s=$('#status'); s.textContent=t||''; s.classList.toggle('err',!!err); try{ if(window.parent!==window) window.parent.postMessage({aiproOtoDurum:{t:t||'',err:!!err}},'*'); }catch(e){} }
 function ease(u){ u=Math.max(0,Math.min(1,u)); return u*u*(3-2*u); }
 function cover(ctx,src,sw,sh,cw,ch,scale,alpha){
   var r=Math.max(cw/sw,ch/sh)*scale,w=sw*r,h=sh*r;
@@ -1050,7 +1049,8 @@ $('#go').addEventListener('click',async function(){
     if(window.__sonuc&&!$('#result').hidden&&$('#out').src) sonucEkle(list[q],q); else break;
     window.__sonuc=null;
   }
-  target=tgSet; $('#result').hidden=!SONUC.length; if(SONUC.length) status('Hazır: '+SONUC.length+' video.');
+  target=tgSet; if(window.__gizliBitti){ var gb=window.__gizliBitti; window.__gizliBitti=null; gb(); }
+  $('#result').hidden=!SONUC.length; if(SONUC.length) status('Hazır: '+SONUC.length+' video.');
 });
 (function(){
   var B=document.body; B.setAttribute('data-mod',MOD);
@@ -1059,7 +1059,21 @@ $('#go').addEventListener('click',async function(){
   $('#introOn').checked=(MOD!=='kurgu');
   if(MOD==='kurgu'){ var jc=document.getElementById('introFx'); if(jc){ var cd=jc.closest('.card'); if(cd) cd.hidden=true; } }
   if(MOD==='jenerik'){ [].forEach.call(document.querySelectorAll('[data-m="k"]'),function(e){ e.hidden=true; }); }
-  window.addEventListener('message',function(e){ var d=e.data; if(!d||!d.aiproLogo) return; var im=new Image(); im.onload=function(){ logoImg=im; logoHazir(); $('#logoAd').textContent='Marka sekmesindeki logon kullanılıyor. Seçimini hatırlarım.'; drawPreview(); }; im.src=d.aiproLogo; });
+  var GIZLI=/[?&]gizli=1/.test(location.search); if(GIZLI) document.body.classList.add('gizli');
+  window.addEventListener('message',async function(e){ var d=e.data; if(d&&d.aiproDur){ cancelled=true; return; } if(!d||!d.aiproCalistir) return; var c=d.aiproCalistir;
+    try{
+      items=[]; for(var i=0;i<c.files.length&&i<MAXITEM;i++){ items.push(await loadFile(c.files[i])); }
+      $('#fm916').checked=c.fmt==='9:16'; $('#fm169').checked=c.fmt==='16:9'; $('#fm11').checked=c.fmt==='1:1';
+      if(c.title){ $('#title').value=c.title; } if(c.firma){ $('#brandName').value=c.firma; }
+      if(c.logo){ var im=new Image(); await new Promise(function(r){ im.onload=r; im.onerror=r; im.src=c.logo; }); logoImg=im; }
+      $('#logoOn').checked=!!c.logoOn; if(!c.logoOn) logoImg=logoImg; 
+      if(c.introLen) $('#introLen').value=String(c.introLen);
+      target=0; setFmt(c.fmt); render(); await refreshBase();
+      window.__gizliBitti=function(){ var r=SONUC[0]; if(!r){ window.parent.postMessage({aiproOtoHata:'Video hazırlanamadı. Başka bir video dene.'},'*'); return; } fetch(r.url).then(function(x){ return x.blob(); }).then(function(bl){ window.parent.postMessage({aiproOtoBitti:{blob:bl,name:r.name,mod:MOD,fmt:c.fmt}},'*'); }); };
+      $('#go').click();
+    }catch(err){ window.parent.postMessage({aiproOtoHata:String(err&&err.message||err)},'*'); }
+  });
+  window.addEventListener('message',function(e){ var d=e.data; if(d&&d.aiproFirma){ if(!$('#title').value) $('#title').value=d.aiproFirma; if(!$('#brandName').value) $('#brandName').value=d.aiproFirma; drawPreview(); } if(!d||!d.aiproLogo) return; var im=new Image(); im.onload=function(){ logoImg=im; logoHazir(); $('#logoAd').textContent='Marka sekmesindeki logon kullanılıyor. Seçimini hatırlarım.'; drawPreview(); }; im.src=d.aiproLogo; });
   [].forEach.call(document.querySelectorAll('#logoSeg button'),function(b){ b.addEventListener('click',function(){ var on=b.dataset.l==='1'; $('#logoOn').checked=on; [].forEach.call(document.querySelectorAll('#logoSeg button'),function(x){ x.setAttribute('aria-pressed',String(x===b)); }); try{ localStorage.setItem('aipro_oto_logo',on?'1':'0'); }catch(_){} drawPreview(); }); });
   window.__logoHazir=function(){ logoHazir(); };
   function logoHazir(){ $('#logoOnW').hidden=false; $('#logoYok').hidden=true; var on=true; try{ on=localStorage.getItem('aipro_oto_logo')!=='0'; }catch(_){} $('#logoOn').checked=on; [].forEach.call(document.querySelectorAll('#logoSeg button'),function(x){ x.setAttribute('aria-pressed',String((x.dataset.l==='1')===on)); }); }

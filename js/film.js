@@ -266,15 +266,40 @@
       if(o.baslik){ S.ov.push({id:nid(),k:'text',text:o.baslik,start:0,dur:Math.min(3.5,S.total),x:.5,y:fm().w<fm().h?.8:.82,w:.84,size:96,color:'#FFFFFF',weight:800,align:'center',gol:true,bg:false,anim:'pop'}); }
       if(o.muzik){ const mm=M(+o.muzik); if(mm) S.music.push({id:nid(),mid:mm.id,start:0,in:0,out:Math.min(mm.dur,S.total),vol:.8,fi:.8,fo:Math.min(2,S.total/3)}); }
       S.sel=null; S.t=0; all(); }
-    /* ---------- otomatik jenerik / kurgu sayfası (iframe) ---------- */
-    function otoSayfa(mod){
-      if(document.querySelector('.fkOtoM')) return;
-      const d=document.createElement('div'); d.className='fkOtoM'; d.innerHTML='<div class="fkOtoB"><b>'+({jenerik:'Otomatik jenerik',kurgu:'Otomatik kurgu',ikisi:'Jenerik + kurgu'})[mod]+'</b><button class="btn sm" id="fkOtoK">Kapat</button></div><iframe src="otomatik.html?mod='+mod+'&v=1" title="Otomatik"></iframe>'; document.body.appendChild(d);
-      const fr=d.querySelector('iframe'); const kapat=()=>{ window.removeEventListener('message',ms); d.remove(); }; d.querySelector('#fkOtoK').onclick=kapat;
-      const logoGonder=()=>{ try{ if(!S.logo) return; const c=document.createElement('canvas'); c.width=S.logo.naturalWidth||S.logo.width; c.height=S.logo.naturalHeight||S.logo.height; c.getContext('2d').drawImage(S.logo,0,0); fr.contentWindow.postMessage({aiproLogo:c.toDataURL('image/png')},'*'); }catch(_){} };
-      const ms=async e=>{ if(e.source!==fr.contentWindow) return; const m=e.data||{}; if(m.aiproOtomatikHazir) logoGonder();
-        if(m.aiproOtomatik){ const o=m.aiproOtomatik; const f=new File([o.blob],o.name,{type:o.blob.type||'video/webm'}); const ek=await dosyalar([f]); ek.forEach(x=>{ if(x.kind==='audio') return; klibeEkle(x); if(o.mod==='jenerik'){ const c=S.clips.pop(); S.clips.unshift(c); layout(); all(); } }); toast('Videoya eklendi: '+(o.mod==='jenerik'?'başa':'sona')); } };
-      window.addEventListener('message',ms); };
+    /* ---------- otomatik jenerik / kurgu: zaman çizelgesindeki videolarla çalışır ---------- */
+    const OTOF={dikey:'9:16',k34:'9:16',post:'9:16',yatay:'16:9',k43:'16:9',s185:'16:9',k21:'16:9',sin:'16:9',kare:'1:1'};
+    const OTOAD={jenerik:'Otomatik jenerik',kurgu:'Otomatik kurgu',ikisi:'Jenerik + kurgu'};
+    function otoKaynak(){ const ids=[]; S.clips.forEach(c=>{ if(!ids.includes(c.mid)) ids.push(c.mid); }); return ids.map(id=>S.media.find(m=>m.id===id)).filter(m=>m&&m.file&&(m.kind==='video'||m.kind==='image')); }
+    function otoBaslat(mod){
+      const src=otoKaynak(); if(!src.length) return alert('Önce videonu zaman çizelgesine at, sonra bu düğmeye bas.');
+      if(document.querySelector('.fkOtoP')) return;
+      if(mod==='kurgu'){ otoCalistir(mod,src,{}); return; }
+      const fa=(ctx.P&&ctx.P.firma_adi)||''; let on=true; try{ on=localStorage.getItem('aipro_oto_logo')!=='0'; }catch(_){}
+      const d=dlg('<h2>'+OTOAD[mod]+'</h2><label>Jenerikte görünecek yazı</label><input id="oJb" maxlength="40" style="width:100%" value="'+esc(fa)+'" placeholder="Örn: Firma adı">'+(S.logo?'<label>Logolu mu yapayım?</label><select id="oJl"><option value="1"'+(on?' selected':'')+'>Logolu</option><option value="0"'+(on?'':' selected')+'>Logosuz</option></select>':'<p class="muted small">Logon yüklü değil. Marka sekmesinden bir kez yüklersen jenerikte görünür.</p>')+'<div class="row" style="margin-top:12px"><button class="btn pri" id="oJok">Başla</button><button class="btn" id="oJip">Vazgeç</button></div>',460);
+      d.querySelector('#oJip').onclick=()=>d.remove();
+      d.querySelector('#oJok').onclick=()=>{ const o={title:d.querySelector('#oJb').value.trim(),logoOn:S.logo?d.querySelector('#oJl').value==='1':false}; try{ if(S.logo) localStorage.setItem('aipro_oto_logo',o.logoOn?'1':'0'); }catch(_){} d.remove(); otoCalistir(mod,src,o); }; }
+    function otoCalistir(mod,src,o){
+      if(document.querySelector('.fkOtoP')) return; const eski=document.querySelector('.fkOtoSon'); if(eski) eski.remove();
+      const ov=document.createElement('div'); ov.className='mdl fkOtoP'; ov.innerHTML='<div class="mdlK" style="width:min(440px,100%);text-align:center"><h2>'+OTOAD[mod]+'</h2><p class="muted small" id="oPt">Hazırlanıyor…</p><div class="fkBar"><i id="oPb"></i></div><p class="muted small">Sekmeyi açık tut. Video, süresi kadar zamanda hazırlanır.</p><button class="btn" id="oPi">Vazgeç</button></div>'; document.body.appendChild(ov);
+      const fr=document.createElement('iframe'); fr.src='otomatik.html?mod='+mod+'&gizli=1&v=3'; fr.title='Otomatik'; fr.style.cssText='position:fixed;left:0;top:0;width:360px;height:640px;opacity:0;pointer-events:none;border:0;z-index:-1'; document.body.appendChild(fr);
+      let ms; const bit=()=>{ window.removeEventListener('message',ms); fr.remove(); ov.remove(); };
+      ov.querySelector('#oPi').onclick=()=>{ try{ fr.contentWindow.postMessage({aiproDur:1},'*'); }catch(_){} bit(); };
+      ms=async e=>{ if(e.source!==fr.contentWindow) return; const m=e.data||{};
+        if(m.aiproOtomatikHazir){ let logo=null; try{ if(S.logo){ const c=document.createElement('canvas'); c.width=S.logo.naturalWidth||S.logo.width; c.height=S.logo.naturalHeight||S.logo.height; c.getContext('2d').drawImage(S.logo,0,0); logo=c.toDataURL('image/png'); } }catch(_){}
+          fr.contentWindow.postMessage({aiproCalistir:{files:src.map(x=>x.file),fmt:OTOF[S.fmt]||'9:16',title:o.title||'',firma:(ctx.P&&ctx.P.firma_adi)||'',logo,logoOn:!!o.logoOn}},'*'); }
+        else if(m.aiproOtoDurum){ const t=m.aiproOtoDurum.t||''; ov.querySelector('#oPt').textContent=t||'Hazırlanıyor…'; const r=/(\d+) \/ (\d+) sn/.exec(t); if(r) ov.querySelector('#oPb').style.width=Math.min(100,+r[1]/+r[2]*100)+'%'; }
+        else if(m.aiproOtoHata){ bit(); alert(m.aiproOtoHata); }
+        else if(m.aiproOtoBitti){ const b=m.aiproOtoBitti; bit(); await otoUygula(mod,b,src,o); } };
+      window.addEventListener('message',ms); }
+    async function otoUygula(mod,b,src,o){
+      const f=new File([b.blob],b.name,{type:b.blob.type||'video/webm'}); const ek=await dosyalar([f]); const m=ek[0]; if(!m) return;
+      snap(); const onceki=S.clips.map(c=>Object.assign({},c));
+      const yeni={id:nid(),mid:m.id,in:0,out:m.dur,sp:1,vol:1,fit:'doldur',fl:[],gec:'yok',gs:.5};
+      if(mod==='jenerik') S.clips.unshift(yeni); else S.clips=[yeni];
+      layout(); sel('clip',yeni.id); S.t=0; all();
+      const bar=document.createElement('div'); bar.className='fkOtoSon'; bar.innerHTML='<span>Hazır. Beğendin mi?</span><button class="btn sm pri" id="oSok">Beğendim</button><button class="btn sm" id="oSyn">Başka tasarım yap</button>'; document.body.appendChild(bar);
+      bar.querySelector('#oSok').onclick=()=>bar.remove();
+      bar.querySelector('#oSyn').onclick=()=>{ bar.remove(); S.clips=onceki; layout(); S.sel=null; all(); otoCalistir(mod,src,o); }; }
     function otoDlg(){
       const d=document.createElement('div'); d.className='mdl'; const ses=S.media.filter(m=>m.kind==='audio');
       d.innerHTML='<div class="mdlK" role="dialog" aria-modal="true" style="width:min(520px,100%)"><h2>Otomatik kurgu</h2><p class="muted small">Eklediğin video ve fotoğraflardan hızlıca bir kurgu çıkarır. Sonra istediğin yeri elle düzeltebilirsin.</p><div class="tdIki"><div><label>Format</label><select id="oF">'+Object.keys(FMT).map(k=>'<option value="'+k+'"'+(k===S.fmt?' selected':'')+'>'+FMT[k].ad+'</option>').join('')+'</select></div><div><label>Süre</label><select id="oS"><option value="15">15 saniye</option><option value="30" selected>30 saniye</option><option value="45">45 saniye</option><option value="60">60 saniye</option></select></div><div><label>Tempo</label><select id="oT"><option value="hizli">Hızlı</option><option value="orta" selected>Orta</option><option value="sakin">Sakin</option></select></div><div><label>Filtre</label><select id="oR">'+Object.keys(FILT).map(k=>'<option value="'+k+'">'+FILT[k][0]+'</option>').join('')+'</select></div></div><label>Başlık yazısı (isteğe bağlı)</label><input id="oB" maxlength="80" placeholder="Örn. Yeni sezon başladı" style="width:100%"><label>Müzik</label><select id="oM"><option value="">Müziksiz</option>'+ses.map(m=>'<option value="'+m.id+'">'+esc(m.name)+'</option>').join('')+'</select>'+(ses.length?'':'<p class="muted small">Müzik için Ses sekmesinden bir müzik ekle, sonra buradan seç.</p>')+'<div class="row" style="margin-top:14px"><button class="btn pri" id="oOk">Kurgula</button><button class="btn" id="oIp">Vazgeç</button></div></div>';
@@ -503,7 +528,7 @@
       if(b.dataset.zm){ S.fit=false; S.zoom=Math.max(2,Math.min(240,S.zoom*(+b.dataset.zm>0?1.4:1/1.4))); const z=$('#fkZm'); if(z) z.value=vFromZ(S.zoom); tl(); render(); return; }
       if(b.id==='fkPlay'){ S.playing?pause():play(); return; }
       if(b.id==='fkBas2'){ pause(); seek(0); return; }
-      if(b.id==='fkOto'){ otoSayfa('kurgu'); return; } if(b.id==='fkJen'){ otoSayfa('jenerik'); return; } if(b.id==='fkOJ'){ otoSayfa('ikisi'); return; }
+      if(b.id==='fkOto'){ otoBaslat('kurgu'); return; } if(b.id==='fkJen'){ otoBaslat('jenerik'); return; } if(b.id==='fkOJ'){ otoBaslat('ikisi'); return; }
       if(b.id==='fkGeri'){ geri(); return; } if(b.id==='fkIleri'){ ileri(); return; }
       if(b.id==='fkDisa'){ disaDlg(); return; }
       if(b.id==='fkKis'){ kisayolDlg(); return; } if(b.id==='fkPrj'){ projeDlg(); return; } if(b.id==='fkCog'){ cogalt(); return; } if(b.id==='fkKl'){ kirp('sol'); return; } if(b.id==='fkKr'){ kirp('sag'); return; } if(b.id==='fkAyn'){ aynala(); return; }
