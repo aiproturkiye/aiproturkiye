@@ -1,1 +1,338 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=panel.html"><link rel="icon" href="img/logo.png"><title>AI Pro Türkiye</title></head><body style="background:#16171B"><script>location.replace('panel.html'+location.hash);</script><noscript><a href="panel.html">AI Pro Türkiye</a></noscript></body></html>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Poppins:wght@500;700;800&family=Playfair+Display:wght@700;900&family=Bebas+Neue&family=Pacifico&family=Oswald:wght@500;700&family=Abril+Fatface&family=Archivo+Black&family=Lora:wght@500;700&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Mrs+Saint+Delafield&family=Great+Vibes&family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@400&family=Kaushan+Script&display=swap"><link rel="stylesheet" href="css/app.css?v=56"><title>Panelim · AI Pro Türkiye</title><link rel="stylesheet" href="fonts/fonts.css"></head>
+<body class="koyu">
+<div id="yuk" class="wrap" style="padding-block:60px"><p class="muted">Yükleniyor...</p></div>
+<div class="app" id="app" hidden>
+  <div class="mbar"><img src="img/logo-koyu.png" alt="AI Pro Türkiye"><button class="nsB nsM" type="button" aria-label="AI Pro nasıl çalışır"><i>?</i></button><button id="hmb" aria-label="Menü" aria-expanded="false">&#9776;</button></div><div class="mper" id="mper"></div>
+  <aside class="side" id="side">
+    <img src="img/logo-koyu.png" alt="AI Pro Türkiye">
+    <nav class="nav" id="nav" aria-label="Menü"></nav>
+    <div class="bot"><div id="kim" class="muted" style="margin-bottom:8px"></div><a id="yonLink" class="btn sm dark" href="yonetim.html" hidden>Yönetim paneli</a> <button class="btn sm" id="cik">Çıkış</button></div>
+  </aside>
+  <main class="main" id="mainW"><div id="tb" class="tb"><div id="mg" class="mgHide"></div><button class="nsB" type="button" aria-label="AI Pro nasıl çalışır"><i>?</i><span>Nasıl çalışır</span></button></div><div id="main"></div></main>
+</div>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script><script src="js/sablonlar.js?v=2"></script><script src="js/qrcode.js?v=11"></script><script src="js/tasarim.js?v=105"></script><script src="js/film.js?v=24"></script><script src="js/mega.js?v=25"></script>
+<script>
+(async()=>{
+const ses=await getSession(); const MISAFIR=!ses;
+let P, AY={}, PK=[];
+window.indirKayit=function(o){ try{ if(!P||P.id==='misafir') return; const k='aipro_indirme_'+P.id; let L=JSON.parse(localStorage.getItem(k)||'[]'); L.unshift(Object.assign({t:Date.now()},o)); localStorage.setItem(k,JSON.stringify(L.slice(0,40))); }catch(_){} };
+if(MISAFIR) P={id:'misafir',rol:'misafir',durum:'misafir',eposta:'',firma_adi:'',yetkili:'',paket_id:null,paket_bitis:null};
+else try{ P=await getProfile(ses.user.id); }catch(e){ document.body.innerHTML='<div class="wrap" style="padding:40px"><div class="msg err">Profilin yüklenemedi. Çıkış yapıp tekrar giriş yap.</div><button class="btn" onclick="cikis()">Çıkış</button></div>'; return; }
+AY=await ayarlar();
+{const {data}=await sb.from('paketler').select('*').order('siralama'); PK=data||[];}
+const aktif = P.rol==='admin' || (P.durum==='aktif' && (!P.paket_bitis || new Date(P.paket_bitis+'T23:59:59')>=new Date()));
+const kalan = P.paket_bitis? Math.ceil((new Date(P.paket_bitis+'T23:59:59')-new Date())/864e5):null;
+$('#yuk').hidden=true; $('#app').hidden=false;
+const pkAkt=PK.find(p=>p.id===P.paket_id); const TEMEL=!!(pkAkt&&(pkAkt.kod==='1ay'||pkAkt.kod==='temel12')); const PREM=aktif&&!TEMEL;
+if(MISAFIR){ $('#kim').innerHTML='<b>Misafir</b> · indirmek için üye ol'; $('#cik').textContent='Giriş yap'; $('#cik').onclick=()=>location.href='giris.html'; const ub=document.createElement('a'); ub.className='btn sm pri'; ub.href='giris.html#uye'; ub.textContent='Üye ol'; $('#cik').after(' ',ub); }
+else { $('#kim').innerHTML='<button class="kimB" id="kimB" title="Panelim"><b>'+esc(P.firma_adi||P.eposta)+'</b><small>Panelim ›</small></button>'; $('#kimB').onclick=()=>go('projeler'); $('#cik').onclick=cikis; if(P.rol==='admin') $('#yonLink').hidden=false; }
+/* Üyelik duvarı: stüdyolar herkese açık, indirme/kaydetme/AI Pro'ya gönder için aktif paket gerekir */
+window.UYE_KAPI=(neden,ozel)=>{ if(aktif&&!ozel) return true; if(ozel==='prem'&&PREM) return true; if(document.querySelector('.uyeD')) return false;
+  const d=document.createElement('div'); d.className='mdl uyeD'; const pr=ozel==='prem';
+  const bas=pr?'Bu özellik Premium pakette':(MISAFIR?'Henüz üye değilsiniz':'Paketin aktif değil');
+  const ac=pr?esc(neden)+' Premium İşletme paketine dahildir. Yıllık pakette tasarımını, sesini, videonu ya da web siten için AI Pro ekibine gönderebilirsin.':'Stüdyoları istediğin gibi deneyebilirsin. '+esc(neden)+' için üye olup paket almanız gerekiyor.';
+  d.innerHTML='<div class="mdlK" role="dialog" aria-modal="true" aria-labelledby="uyH" style="max-width:440px"><h2 id="uyH">'+bas+'</h2><p class="mdlAc">'+ac+'</p><div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">'+(MISAFIR?'<a class="btn pri" href="giris.html#uye">Üye ol</a><a class="btn" href="giris.html">Giriş yap</a>':'')+'<button class="btn'+(MISAFIR?'':' pri')+'" id="uyP">Paketleri gör</button><button class="btn" id="uyK">Kapat</button></div></div>';
+  document.body.appendChild(d); const kp=()=>d.remove(); d.onclick=e=>{ if(e.target===d||e.target.id==='uyK') kp(); if(e.target.id==='uyP'){ kp(); document.body.classList.remove('edit'); go('ana'); setTimeout(()=>{ const q=document.getElementById('paketler'); if(q) q.scrollIntoView({behavior:'smooth'}); },60); } };
+  return false; };
+
+const VIEWS = aktif
+ ? [['ana','Ana sayfa'],['tasarim','Tasarım stüdyosu'],['ses','Ses stüdyosu'],['film','Film stüdyosu'],['web','Web sitesi'],['projeler','Panelim'],['takvim','Stratejik aktivite planı'],['icerik','Hazır içeriklerim'],['gelir','Gelir gider'],['strateji','Strateji kütüphanesi'],['talepler','Ekstra talepler'],['paket','Paketim'],['otomatik','Tek Tıkla']]
+ : [['ana','Ana sayfa'],['tasarim','Tasarım stüdyosu'],['ses','Ses stüdyosu'],['film','Film stüdyosu'],['web','Web sitesi'],['paket',MISAFIR?'Paketler':'Paket ve başvuru'],['otomatik','Tek Tıkla']];
+const NAVG = aktif ? [['Stüdyolar',['tasarim','ses','film','web']],['',['takvim']],['Daha fazla',['gelir','strateji','talepler','paket'],1],['',['otomatik']]] : [['Stüdyolar',['tasarim','ses','film','web']],['',['paket','otomatik']]];
+const nav=$('#nav'); const vAd=k=>(VIEWS.find(v=>v[0]===k)||[])[1];
+nav.innerHTML=NAVG.map(g=>{ const bt=g[1].map(k=>'<button data-v="'+k+'">'+vAd(k)+'</button>').join(''); if(g[2]) return '<button class="navMore" id="navMore" aria-expanded="false">'+g[0]+' <i>&#9662;</i></button><div class="navSub" id="navSub" hidden>'+bt+'</div>'; return (g[0]?'<div class="hotlbl">'+g[0]+'</div>':'<div class="navSep"></div>')+bt; }).join('');
+const main=$('#main'); let START=null, FILMFMT=null;
+const R={};
+const linkle=t=>esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+async function talepGonder(baslik,aciklama){ const {data,error}=await sb.from('talepler').insert({baslik:baslik,aciklama:aciklama||null,plan:'Tek sefer'}).select().single(); if(error) return hata(error); if(aciklama) await sb.from('talep_mesajlari').insert({talep_id:data.id,rol:'uye',mesaj:aciklama}); return null; }
+async function talepAc(o){
+  if(!UYE_KAPI('“AI Pro\'ya gönder”','prem')) return;
+  const d=document.createElement('div'); d.className='mdl'; document.body.appendChild(d); let timer=null, tid=null;
+  const kapat=()=>{ clearInterval(timer); d.remove(); };
+  d.onclick=e=>{ if(e.target===d) kapat(); };
+  const form=()=>{ d.innerHTML='<div class="mdlK" role="dialog" aria-modal="true"><h2>'+esc(o.baslik)+'</h2>'+(o.aciklama?'<p class="mdlAc">'+esc(o.aciklama)+'</p>':'')+(o.ozet?'<div class="mdlOz">'+esc(o.ozet).replace(/\n/g,'<br>')+'</div>':'')+''+(o.alanlar||[]).map((a,k)=>'<label for="mdA'+k+'">'+esc(a[0])+'</label><input id="mdA'+k+'" class="mdlAlan" maxlength="200" placeholder="'+esc(a[1]||'')+'" value="'+esc(a[2]||'')+'">').join('')+'<label for="mdN">'+esc(o.ipucu||'Notun')+'</label><textarea id="mdN" class="mdlBuyuk" rows="9" maxlength="4000" placeholder="Notunu buraya yaz. Ne kadar ayrıntı verirsen ekip o kadar doğru sonuç çıkarır."></textarea>'+(o.hak?'<label class="mdlHak"><input type="checkbox" id="mdH"><span>Paket hakkımı kullanmak istiyorum</span></label>':'')+(o.wa?'<a class="btn" style="margin-top:10px;display:inline-block" target="_blank" rel="noopener" href="'+esc(o.wa)+'">Fotoğraflarını WhatsApp\'tan gönder</a>':'')+'<div id="mdM"></div><div class="row" style="margin-top:14px"><button class="btn pri" id="mdG">Gönder</button><button class="btn" id="mdI">Vazgeç</button></div></div>';
+    d.querySelector('#mdI').onclick=kapat; const n=d.querySelector('#mdN'); n.focus();
+    d.querySelector('#mdG').onclick=async e=>{ const b=e.target; const not=n.value.trim(); const hak=d.querySelector('#mdH')&&d.querySelector('#mdH').checked; if(!not&&!hak&&!o.ozet&&!(o.alanlar||[]).some((a,k)=>(d.querySelector('#mdA'+k)||{}).value)){ n.focus(); return; } b.disabled=true;
+      const ek=(o.alanlar||[]).map((a,k)=>{ const v=(d.querySelector('#mdA'+k)||{}).value; return v&&v.trim()?a[0]+': '+v.trim():''; }).filter(Boolean).join('\n'); const ilk=(o.ozet?o.ozet+'\n\n':'')+(ek?ek+'\n\n':'')+(hak?'Paket hakkımı kullanmak istiyorum.\n':'')+(not?'Notum: '+not:'');
+      const {data,error}=await sb.from('talepler').insert({baslik:o.baslik,aciklama:ilk||null,plan:'Tek sefer'}).select().single();
+      if(error){ d.querySelector('#mdM').innerHTML='<div class="msg err">'+esc(hata(error))+'</div>'; b.disabled=false; return; }
+      tid=data.id; await sb.from('talep_mesajlari').insert({talep_id:tid,rol:'uye',mesaj:ilk}); sohbet(); }; };
+  const yukle=async()=>{ const {data}=await sb.from('talep_mesajlari').select('*').eq('talep_id',tid).order('olusturma'); const ms=d.querySelector('#cMs'); if(!ms) return; const alta=ms.scrollHeight-ms.scrollTop-ms.clientHeight<80; ms.innerHTML=(data||[]).map(m=>'<div class="bub'+(m.rol==='uye'?' me':'')+'">'+esc(m.mesaj).replace(/\n/g,'<br>')+'</div>').join('')||'<p class="muted">Henüz mesaj yok.</p>'; if(alta) ms.scrollTop=ms.scrollHeight; };
+  const sohbet=()=>{ d.innerHTML='<div class="mdlK mdlSohbet" role="dialog" aria-modal="true"><div class="mdlBas"><div><h2>'+esc(o.baslik)+'</h2><span class="muted small">AI Pro ekibiyle yazışma · cevaplar burada görünür</span></div><button class="btn sm" id="cK">Kapat</button></div><div class="th mdlMs" id="cMs"></div><div class="mdlYaz"><textarea id="cT" rows="3" maxlength="4000" placeholder="Mesajını yaz"></textarea><button class="btn pri" id="cG">Gönder</button></div></div>';
+    d.querySelector('#cK').onclick=kapat; const t=d.querySelector('#cT');
+    const gonder=async()=>{ const m=t.value.trim(); if(!m) return; d.querySelector('#cG').disabled=true; const {error}=await sb.from('talep_mesajlari').insert({talep_id:tid,rol:'uye',mesaj:m}); d.querySelector('#cG').disabled=false; if(error) return toast(hata(error)); t.value=''; await yukle(); const ms=d.querySelector('#cMs'); ms.scrollTop=ms.scrollHeight; t.focus(); };
+    d.querySelector('#cG').onclick=gonder; t.onkeydown=e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)) gonder(); };
+    yukle().then(()=>{ const ms=d.querySelector('#cMs'); ms.scrollTop=ms.scrollHeight; t.focus(); }); clearInterval(timer); timer=setInterval(yukle,6000); };
+  form(); }
+function go(v){ if(!VIEWS.find(x=>x[0]===v)) v=VIEWS[0][0]; document.body.classList.remove('edit','film'); $$('button',nav).forEach(b=>b.removeAttribute('aria-current')); const nb=$('[data-v="'+v+'"]',nav); if(nb) nb.setAttribute('aria-current','page'); const sub=$('#navSub'); if(nb&&sub&&sub.contains(nb)){ sub.hidden=false; $('#navMore').setAttribute('aria-expanded','true'); } history.replaceState(null,'',(v===VIEWS[0][0]?location.pathname.replace(/panel\.html$/,'')+location.search:'#'+v)); main.innerHTML=''; main.onclick=null; R[v](); window.scrollTo(0,0); }
+$$('.side>img,.mbar img').forEach(i=>{ i.style.cursor='pointer'; i.setAttribute('role','link'); i.setAttribute('tabindex','0'); i.setAttribute('title','Ana sayfa'); const g=()=>{ yanK(); go('ana'); }; i.onclick=g; i.onkeydown=e=>{ if(e.key==='Enter') g(); }; });
+const yanK=()=>{ $('#side').classList.remove('acik'); $('#mper').classList.remove('acik'); $('#hmb').setAttribute('aria-expanded','false'); };
+$('#hmb').onclick=()=>{ const a=$('#side').classList.toggle('acik'); $('#mper').classList.toggle('acik',a); $('#hmb').setAttribute('aria-expanded',a?'true':'false'); }; $('#mper').onclick=yanK;
+nav.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if(b.id==='navMore'){ const sub=$('#navSub'); sub.hidden=!sub.hidden; b.setAttribute('aria-expanded',sub.hidden?'false':'true'); return; } yanK(); go(b.dataset.v); };
+const head=(t,p)=>'<div class="head"><h1>'+t+'</h1>'+(p?'<p class="muted">'+p+'</p>':'')+'</div>';
+
+/* ---------- Paket kartı + dijital sözleşme ---------- */
+const pkKart=(p,bek)=>'<div class="card pk'+(p.vurgulu?' hl':'')+'"><h3>'+esc(p.ad)+(p.etiket?' <span class="pill warn">'+esc(p.etiket)+'</span>':'')+'</h3>'+(p.eski_fiyat_metin?'<div class="old">'+esc(p.eski_fiyat_metin)+'</div>':'')+'<div class="price">'+esc(p.fiyat_metin)+'</div><p class="muted small">'+esc(p.alt_metin)+'</p><ul style="margin:4px 0 8px;padding-left:18px">'+(p.ozellikler||[]).map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul>'+(MISAFIR?'<a class="btn pri" href="giris.html#uye">Üye ol ve başla</a>':'<button class="btn pri" data-sec="'+p.id+'" '+(bek?'disabled':'')+'>'+(aktif?'Yenile':'Bu paketi seç')+'</button>')+'</div>';
+function sozlesmeDlg(pid){ const p=PK.find(x=>x.id===pid); if(!p||document.querySelector('.szD')) return;
+  const d=document.createElement('div'); d.className='mdl szD';
+  d.innerHTML='<div class="mdlK" role="dialog" aria-modal="true" aria-labelledby="szH" style="max-width:480px"><h2 id="szH">'+esc(p.ad)+' · '+esc(p.fiyat_metin)+'</h2><p class="mdlAc">'+esc(p.alt_metin)+'</p><p class="muted small">Devam etmeden sözleşmeleri oku. İstersen yazdırıp ya da PDF olarak indirebilirsin.</p><div style="display:flex;flex-direction:column;gap:6px;margin:8px 0"><a href="belgeler.html#mesafeli" target="_blank" rel="noopener">Mesafeli satış sözleşmesi</a><a href="belgeler.html#ajans" target="_blank" rel="noopener">Ajans hizmet sözleşmesi</a><a href="belgeler.html#iptal" target="_blank" rel="noopener">Üyelik iptali ve iade</a><a href="belgeler.html#gizlilik" target="_blank" rel="noopener">Gizlilik ve KVKK</a></div><label class="row" style="gap:8px;align-items:flex-start;margin:12px 0"><input type="checkbox" id="szC" style="margin-top:3px"><span>Sözleşmeleri okudum, anladım, onaylıyorum.</span></label><div id="szM"></div><div class="row" style="gap:8px"><button class="btn pri" id="szG" disabled>Onayla ve başvur</button><button class="btn" id="szK">Vazgeç</button></div></div>';
+  document.body.appendChild(d); const c=d.querySelector('#szC'), g=d.querySelector('#szG'); c.onchange=()=>{ g.disabled=!c.checked; };
+  d.onclick=e=>{ if(e.target===d||e.target.id==='szK') d.remove(); };
+  g.onclick=async()=>{ g.disabled=true; let r=await sb.from('basvurular').insert({paket_id:pid,sozlesme_surum:'2026-12'}); if(r.error&&/sozlesme/i.test(r.error.message||'')) r=await sb.from('basvurular').insert({paket_id:pid}); if(r.error){ d.querySelector('#szM').innerHTML='<div class="msg err">'+esc(hata(r.error))+'</div>'; g.disabled=false; return; } d.remove(); toast('Başvurun alındı'); go('paket'); };
+}
+
+/* ---------- Paket ---------- */
+R.paket=async()=>{
+  if(MISAFIR){ go('ana'); setTimeout(()=>{ const q=document.getElementById('paketler'); if(q) q.scrollIntoView({behavior:'smooth'}); },80); return; }
+  const {data:bas}=await sb.from('basvurular').select('*').order('olusturma',{ascending:false});
+  const bek=(bas||[]).find(b=>b.durum==='bekliyor');
+  const pk=PK.find(p=>p.id===P.paket_id);
+  let h=head(aktif?'Paketim':'Hoş geldin, '+esc(P.yetkili||P.firma_adi||''), aktif?'':'Sistemi kullanmak için bir paket seç. Havale/EFT ile ödemeyi yaptıktan sonra hesabın açılır.');
+  if(aktif){ h+='<div class="card" style="margin-bottom:16px"><h2>'+(pk?esc(pk.ad)+' paket':'Yönetici hesabı')+'</h2><p class="muted">'+(P.paket_bitis?('Bitiş: '+fmtDate(P.paket_bitis)+' ('+kalan+' gün kaldı)'):'')+'</p></div>'; }
+  else if(P.durum==='pasif'||P.paket_bitis){ h+='<div class="msg info">Paket sürenin dolduysa aşağıdan yenileyebilirsin.</div>'; }
+  if(bek){ const p=PK.find(x=>x.id===bek.paket_id); h+='<div class="msg ok">'+esc(p?p.ad:'Paket')+' başvurun alındı. Ödemen onaylanınca hesabın otomatik açılır. Sorun olursa WhatsApp: '+esc(AY.whatsapp||'')+'</div>'; }
+  h+='<div class="grid '+(PK.length>=3?'g3':'g2')+' pkG" style="margin-bottom:16px">'+PK.map(p=>pkKart(p,bek)).join('')+'</div>';
+  h+='<div class="card"><h2 style="margin-bottom:6px">Ödeme (havale / EFT)</h2><p><b>Alıcı:</b> '+esc(AY.hesap_unvan||'')+'</p><p><b>IBAN:</b> '+esc(AY.iban||'Yakında paylaşılacak')+'</p><p class="muted">'+esc(AY.havale_notu||'')+'</p></div>';
+  main.innerHTML=h;
+  main.onclick=e=>{ const b=e.target.closest('[data-sec]'); if(b) sozlesmeDlg(b.dataset.sec); };
+};
+
+/* ---------- Takvim ---------- */
+let TV=null;
+async function takvim(){ if(!TV){ const {data}=await sb.from('takvim_gunleri').select('*').order('ay').order('bas_gun'); TV=data||[]; } return TV; }
+const evsOn=(m,d)=>TV.filter(e=>e.ay===m&&e.bas_gun<=d&&d<=e.bit_gun);
+const dstr=e=>e.bas_gun===e.bit_gun?e.bas_gun+' '+MON[e.ay]:e.bas_gun+'–'+e.bit_gun+' '+MON[e.ay];
+
+/* ---------- Ana sayfanın altı: paketler, referanslar, alt menü ---------- */
+const REF=[['Motogo Türkiye','https://www.motogo.com.tr/'],['Ses Efekti','https://sesefekti.com/'],['Evliliğe Evet','https://www.evliligeevet.com/'],['Villora Event','https://villoraevent.com/'],['Özler Sürücü Kursu','https://www.batikentozlersurucukursu.com/'],['Web Yapıyoruz','https://www.webyapiyoruz.com/'],['Prodüksiyon Türkiye'],['Bartaş Sürücü Kursu'],['Setr-i Nur Etimesgut']];
+const fa=(a,t)=>'<a href="#" data-a="'+a+'">'+t+'</a>';
+function altBolum(){
+  const pk=PK.filter(p=>p.aktif!==false);
+  return '<div class="anaK anaK2 lnK" style="padding-top:0"><section id="paketler"><div class="anaBas"><h2>Paketler</h2></div><p class="lnM">Fiyatlara KDV dahildir. Ödeme havale/EFT ile yapılır, sözleşmeyi dijital onaylarsın.</p><div class="grid '+(pk.length>=3?'g3':'g2')+' pkG">'+(pk.length?pk.map(p=>pkKart(p,false)).join(''):'<div class="card muted">Paket bilgisi şu an yüklenemedi.</div>')+'</div></section>'
+  +'<section id="referanslar"><div class="anaBas"><h2>Referanslarımız</h2></div><div class="row" style="gap:8px">'+REF.map(r=>r[1]?'<a class="pill refL" href="'+esc(r[1])+'" target="_blank" rel="noopener" style="font-size:13px;padding:8px 16px">'+esc(r[0])+'</a>':'<span class="pill" style="font-size:13px;padding:8px 16px">'+esc(r[0])+'</span>').join('')+'</div></section>'
+  +'<footer class="lnF"><div class="lnFB"><img src="img/logo-koyu.png" alt="AI Pro Türkiye"><p>İşletmeler için yapay zeka destekli sosyal medya ve tasarım sistemi.</p></div><div class="lnFG">'
+  +'<nav class="lnFK" aria-label="Grafik tasarım"><h4>Grafik tasarım</h4>'+fa('kat:Kartvizit','Kartvizit')+fa('kat:Broşür','Broşür')+fa('kat:El ilanı','El ilanı')+fa('kat:Davetiye','Davetiye')+fa('b:afis','Afiş ve poster')+fa('b:post','Instagram gönderisi')+fa('b:hikaye','Instagram hikayesi')+fa('b:logo','Logo')+'</nav>'
+  +'<nav class="lnFK" aria-label="Ses prodüksiyon"><h4>Ses prodüksiyon</h4>'+fa('go:ses','Radyo spotu')+fa('go:ses','Jingle')+fa('go:ses','Seslendirme')+fa('go:ses','Santral anonsu')+'</nav>'
+  +'<nav class="lnFK" aria-label="Film ve kurgu"><h4>Film ve kurgu</h4>'+fa('go:film','Reklam filmi')+fa('go:film','Reels videosu')+fa('go:film','Fotoğraflardan video')+fa('go:film','Kurgu ve düzenleme')+'</nav>'
+  +'<nav class="lnFK" aria-label="Web sitesi"><h4>Web sitesi</h4>'+fa('go:web','Web şablonları')+fa('go:web','Sana özel tasarım')+'</nav>'
+  +'<nav class="lnFK" aria-label="Kurumsal"><h4>Kurumsal</h4>'+fa('sc:paketler','Paketler')+fa('sc:referanslar','Referanslarımız')+fa('wa','Online toplantı')+(MISAFIR?'<a href="giris.html">Giriş yap</a><a href="giris.html#uye">Üye ol</a>':'')+(AY.instagram?'<a href="https://www.instagram.com/'+encodeURIComponent(AY.instagram)+'/" target="_blank" rel="noopener">Instagram</a>':'')+'</nav>'
+  +'<nav class="lnFK" aria-label="Sözleşmeler"><h4>Sözleşmeler</h4><a href="belgeler.html#mesafeli">Mesafeli satış sözleşmesi</a><a href="belgeler.html#ajans">Ajans hizmet sözleşmesi</a><a href="belgeler.html#iptal">Üyelik iptali ve iade</a><a href="belgeler.html#gizlilik">Gizlilik ve KVKK</a><a href="belgeler.html#kullanim">Kullanım şartları</a></nav></div>'
+  +'<div class="lnFA"><span>© 2026 AI Pro Türkiye. Tüm hakları saklıdır.</span></div></footer></div>'; }
+function altTik(e){
+  const sc=e.target.closest('[data-sec]'); if(sc){ sozlesmeDlg(sc.dataset.sec); return true; }
+  const a=e.target.closest('[data-a]'); if(!a) return false; e.preventDefault(); const [t,v]=[a.dataset.a.split(':')[0],a.dataset.a.slice(a.dataset.a.indexOf(':')+1)];
+  if(t==='kat'){ HS.kat=v; HS.ara=''; HS.yon=''; go('ana'); } else if(t==='b') basla(v,null); else if(t==='go') go(v);
+  else if(t==='sc'){ const q=document.getElementById(v); if(q) q.scrollIntoView({behavior:'smooth'}); }
+  else if(t==='wa'){ const n=String(AY.whatsapp||'').replace(/\D/g,''); const u=n?'https://wa.me/'+(n.length===10?'90'+n:n.replace(/^0/,'90')):'#'; if(n) window.open(u,'_blank','noopener'); }
+  return true; }
+R.otomatik=async()=>{
+  main.innerHTML=head('Tek Tıkla','Ne istediğini yaz, AI Pro ekibi tasarımı, sesi, videoyu ve içeriği senin için hazırlasın.')+'<div class="card"><ul style="margin:0 0 12px;padding-left:18px"><li>Tasarım, ses ve video işlerini sen uğraşmadan teslim alırsın</li><li>Hazırlananlar panelinde “Hazır içeriklerim” kısmında durur</li><li>Yıllık Premium İşletme paketine dahildir</li></ul><button class="btn pri" id="otG">AI Pro hazırlasın</button></div>';
+  $('#otG').onclick=()=>talepAc({baslik:'Tek Tıkla: her şeyi AI Pro hazırlasın',ipucu:'Ne istiyorsun? Anlat: ne tanıtılacak, kimlere, hangi işler gerekli',alanlar:[['Firma adı',P.firma_adi||'Örn. MotoGo Türkiye'],['Sektör',''],['Bütçen','Örn. 10.000 ₺ civarı']],hak:true}); };
+/* ---------- Ana sayfa ---------- */
+const HS={kat:'Hepsi',ara:'',yon:'',sira:'Önerilen'};
+const basla=(f,i)=>{ START={f:f,i:i}; go('tasarim'); };
+const webKod=k=>'WEB-'+String(k).toUpperCase();
+const SB=[['kartvizit','Kartvizit',12,'Kartvizit','Yatay','8,5 × 5 cm'],['flyer','El ilanı',12,'El ilanı','Dikey','A4'],['brosura4','Broşür',4,'Broşür (2 katlı)','Yatay','A4 · 2 katlı'],['brosur3','Broşür',6,'Broşür (3 katlı)','Yatay','A4 · 3 katlı'],['brosur','Broşür',2,'Broşür DL','Dikey','DL · 2 katlı'],['davetiyed','Davetiye',11,'Davetiye','Dikey','10,5 × 14,7 cm'],['davetiye','Davetiye',1,'Davetiye (kare)','Kare','15 × 15 cm'],['post','Sosyal medya',26,'Sosyal medya tasarımı','Dikey','Post · Story · Kare · Facebook']];
+const SBK={kartvizit:'KRT',flyer:'ELN',brosura4:'BR2',brosur3:'BR3',brosur:'BRD',davetiyed:'DVT',davetiye:'DVK',post:'SOS'};
+const SAB=[]; SB.forEach((s0,si)=>{ for(let i=0;i<s0[2];i++) SAB.push({f:s0[0],i:i,k:s0[1],ad:s0[3]+' '+(i+1),kod:SBK[s0[0]]+'-'+String(i+1).padStart(2,'0'),yon:s0[4],bo:s0[5],o:i*10+si,n:SAB.length}); });
+const BOY=[['Sosyal medya',[['post','Instagram gönderisi','4:5 · 1080 × 1350'],['kare','Instagram kare','1:1 · 1080 × 1080'],['hikaye','Instagram hikayesi (Story)','9:16 · 1080 × 1920'],['fbpost','Facebook gönderisi (dikey)','4:5 · 1080 × 1350'],['fbkare','Facebook kare','1:1 · 1200 × 1200'],['fbhikaye','Facebook hikayesi / Reels','9:16 · 1080 × 1920'],['fb','Facebook bağlantı görseli','Yatay · 1200 × 630'],['fbkapak','Facebook sayfa kapağı','1702 × 630'],['fbetkinlik','Facebook etkinlik kapağı','1920 × 1005'],['x','X (Twitter)','1600 × 900'],['linkedin','LinkedIn','1200 × 627'],['pinterest','Pinterest pini','1000 × 1500'],['kapak','YouTube kapağı','16:9']]],['Baskı',[['afis','Afiş A4','1240 × 1754'],['a3','Afiş A3','1748 × 2480'],['poster','Poster','50 × 70 cm'],['kartpostal','Kartpostal','A6 yatay'],['sertifika','Sertifika','A4 yatay']]],['Diğer',[['logo','Logo alanı','Kare'],['menu','Menü / fiyat','A4'],['antetli','Antetli kağıt','A4'],['sunum','Yatay tasarım','16:9'],['cv','Özgeçmiş','A4']]]];
+const SYN={'Sosyal medya':'sosyal medya instagram post story hikaye reels facebook paylaşım gönderi bayram kampanya indirim menü kahve düğün motor','Kartvizit':'kartvizit card business visiting kart','El ilanı':'el ilanı el ilani flyer afiş afis ilan broşür reklam','Broşür':'broşür brosur brochure katlamalı katlama','Davetiye':'davetiye invitation invite düğün dugun nişan nisan doğum gün'};
+const KAD={'Sosyal medya':'Sosyal medya (Instagram, Facebook, Story)','Kartvizit':'Kartvizit','El ilanı':'El ilanı (Flyer)','Broşür':'Broşür','Davetiye':'Davetiye'};
+const KALT={'Sosyal medya':'Fotoğraflı ve yazılı şablonlar; aynı tasarım post, kare, story ve Facebook boyutunda','Kartvizit':'Kendini ya da işini tanıt','El ilanı':'Tek sayfalık duyuru ve kampanyalar','Broşür':'Katlamalı tanıtım broşürleri','Davetiye':'Düğün, nişan, doğum günü ve özel günler'};
+const IK=[['post','Instagram gönderisi',1080,1350,'#E1306C','ig'],['hikaye','Instagram hikayesi',1080,1920,'#8A3FFC','ig'],['kare','Instagram kare',1080,1080,'#F58529','ig'],['>film:dikey','Instagram Reels',1080,1920,'#E1306C','vid'],['fbpost','Facebook gönderisi',1080,1350,'#1877F2','fb'],['fb','Facebook bağlantı görseli',1200,630,'#1877F2','fb'],['>film:dikey','Facebook Reels',1080,1920,'#1877F2','vid'],['kapak','YouTube kapağı',1280,720,'#FF0033','yt'],['kartvizit','Kartvizit',1004,591,'#4F8EF7','kart'],['flyer','El ilanı',1240,1754,'#8B5CF6','fly'],['brosur','Broşür',1170,1240,'#14B8A6','bro'],['davetiyed','Davetiye',1050,1470,'#D4A63A','dav'],['a4','A4 broşür',1240,1754,'#64748B','a4'],['ozel','Özel ölçü',1080,1080,'#14B8A6','a4'],['sunum','Yatay tasarım (1920 × 1080)',1920,1080,'#F97316','sun'],['afis','Afiş',1240,1754,'#EC4899','afis'],['>ses','Radyo spotu',1,1,'#0EA5E9','spot'],['>web','Web sitesi',1,1,'#6366F1','web'],['>film:yatay','Yatay video',1920,1080,'#EF4444','vid'],['>film:dikey','TikTok videosu',1080,1920,'#0F0F12','vid'],['>film:dikey','YouTube Shorts',1080,1920,'#EF4444','vid'],['>film:dikey','Dikey video',1080,1920,'#A855F7','vid']];
+const IKG={ig:'<rect x="-6" y="-6" width="12" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle r="2.7" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="3.6" cy="-3.6" r=".9" fill="#fff"/>',fb:'<path d="M2.5 7V0.8h2.4l.4-2.6H2.5V-3.4c0-.8.4-1.3 1.4-1.3h1.5V-7C5 -7.1 4.2-7.2 3.4-7.2 1.2-7.2-.2-5.9-.2-3.6v1.8h-2.5v2.6h2.5V7z" fill="#fff"/>',yt:'<path d="M-3.5-4.5l8 4.5-8 4.5z" fill="#fff"/>',kart:'<rect x="-7" y="-4.5" width="14" height="9" rx="1.5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M-4.5-1h5M-4.5 1.8h8" stroke="#fff" stroke-width="1.3"/>',fly:'<path d="M-4-6h8v12h-8zM-2-2.5h4M-2 0h4M-2 2.5h2.5" fill="none" stroke="#fff" stroke-width="1.4"/>',bro:'<path d="M-7-5l4.7 1.5v9L-7 4zM-2.3-3.5L2.3-5v9l-4.6 1.5zM2.3-5L7-3.5v9L2.3 4z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>',dav:'<path d="M0 5.5C-7 .5-6-5 0-2.5 6-5 7 .5 0 5.5z" fill="#fff"/>',logo:'<circle r="6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M-2.6 2.4V-2.6l5.2 5.2V-2.4" fill="none" stroke="#fff" stroke-width="1.4"/>',sun:'<rect x="-7" y="-5" width="14" height="10" rx="1.5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M-3.5-1.5h4M-3.5 1.5h7" stroke="#fff" stroke-width="1.3"/>',afis:'<rect x="-5" y="-7" width="10" height="14" rx="1" fill="none" stroke="#fff" stroke-width="1.5"/><circle cy="-1.5" r="2.2" fill="#fff"/><path d="M-3 4h6" stroke="#fff" stroke-width="1.4"/>',a4:'<path d="M-5-7h7l3 3v11h-10zM2-7v3h3M-3 0h6M-3 2.5h6M-3 5h3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>',spot:'<path d="M-6-2h3l4-4v12l-4-4h-3zM4-3.5q2.5 3.5 0 7" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>',web:'<circle r="6" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M-6 0h12M0-6q-4 6 0 12M0-6q4 6 0 12" fill="none" stroke="#fff" stroke-width="1.2"/>',vid:'<rect x="-7" y="-5" width="10" height="10" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M3-1.5l4-2.5v8l-4-2.5z" fill="#fff"/>',ozel:'<path d="M0-5v10M-5 0h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+const ikSekil=(w,h,c,g)=>{ const m=Math.max(w,h), bw=Math.max(34,Math.round(52*w/m)), bh=Math.max(34,Math.round(52*h/m)); return '<span class="ikS" style="width:'+bw+'px;height:'+bh+'px;background:'+c+'"><svg viewBox="-9 -9 18 18" width="22" height="22">'+IKG[g]+'</svg></span>'; };
+const KATL=['Hepsi','Sosyal medya','Kartvizit','El ilanı','Broşür','Davetiye'], YONL=['Hepsi','Dikey','Yatay','Kare'], SIRAL=['Önerilen','En yeni','A–Z'];
+R.ana=async()=>{
+  let ac=null;
+  const boyPop='<div class="fpop fboy" data-pp="boy" '+(ac==='boy'?'':'hidden')+'>'+BOY.map(g=>'<div class="fbg"><h4>'+g[0]+'</h4>'+g[1].map(b=>'<button data-b="'+b[0]+'"><b>'+b[1]+'</b><small>'+b[2]+'</small></button>').join('')+'<button data-b="ozel"><b>Özel ölçü</b><small>Kendi ölçün (px)</small></button></div>').join('')+'</div>';
+  main.innerHTML='<div class="anaK anaK2"><div class="anaT"><h1>Ne yapmak istiyorsun? <em>Hadi başlayalım!</em></h1><div class="anaAra"><select id="anaC" aria-label="Kategori">'+KATL.map(k=>'<option value="'+k+'">'+(k==='Hepsi'?'Tüm kategoriler':k)+'</option>').join('')+'</select><input id="anaQ" type="search" placeholder="Kartvizit, broşür, davetiye, video, müzik ara…" autocomplete="off" value="'+esc(HS.ara)+'"><button id="anaGo" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button></div></div><div class="ikW"><div class="ikR">'+IK.map(x=>'<button class="ikB" data-ik="'+x[0]+'"><span class="ikSw">'+ikSekil(x[2],x[3],x[4],x[5])+'</span><b>'+x[1]+'</b></button>').join('')+'<button class="ikB" data-fp="boy"><span class="ikSw"><span class="ikS ikOz"><svg viewBox="-9 -9 18 18" width="22" height="22">'+IKG.ozel+'</svg></span></span><b>Özel boyut</b></button></div><button class="ikA ikAL" data-ika="s" aria-label="Sola kaydır">&#8249;</button><button class="ikA ikAR" data-ika="g" aria-label="Sağa kaydır">&#8250;</button>'+boyPop+'</div><div class="tpFil" id="tpFil"></div><div id="tpG"></div></div>';
+  const pop=(id,list,cur)=>'<div class="fpop" data-pp="'+id+'" '+(ac===id?'':'hidden')+'>'+list.map(v=>'<button data-fv="'+id+'" data-v="'+esc(v)+'" class="'+(v===cur?'on':'')+'">'+esc(v==='Hepsi'?(id==='kat'?'Tüm kategoriler':'Hepsi'):v)+'</button>').join('')+'</div>';
+  const fc=(id,ad,cur,def)=>'<div class="fw"><button class="fc'+(cur!==def?' on':'')+'" data-fp="'+id+'">'+ad+(cur!==def?': '+esc(cur):'')+' <i>&#9662;</i></button>'+pop(id,id==='kat'?KATL:id==='yon'?YONL:SIRAL,cur)+'</div>';
+  const liste=()=>{ const q=HS.ara.toLocaleLowerCase('tr-TR'); let L=SAB.filter(x=>(HS.kat==='Hepsi'||x.k===HS.kat)&&(HS.yon==='Hepsi'||!HS.yon||x.yon===HS.yon)&&(!q||q.split(/\s+/).every(w=>(x.ad+' '+x.kod+' '+x.k+' '+x.yon+' '+(SYN[x.k]||'')).toLocaleLowerCase('tr-TR').includes(w))));
+    if(HS.sira==='En yeni') L=L.slice().sort((a,b)=>b.n-a.n); else if(HS.sira==='A–Z') L=L.slice().sort((a,b)=>a.ad.localeCompare(b.ad,'tr')); else L=L.slice().sort((a,b)=>a.o-b.o); return L; };
+  const ciz=()=>{ const L=liste(); if($('#anaC')) $('#anaC').value=HS.kat; const yon=HS.yon||'Hepsi';
+    $('#tpFil').innerHTML='<div class="tpFb">'+fc('kat','Kategori',HS.kat,'Hepsi')+fc('yon','Yön',yon,'Hepsi')+fc('sira','Sırala',HS.sira,'Önerilen')+'<span class="tpN">'+L.length+' şablon</span></div>'
+      +((HS.kat!=='Hepsi'||yon!=='Hepsi'||HS.ara)?'<div class="tpAk">'+(HS.kat!=='Hepsi'?'<button data-x="kat">'+esc(HS.kat)+' &times;</button>':'')+(yon!=='Hepsi'?'<button data-x="yon">'+esc(yon)+' &times;</button>':'')+(HS.ara?'<button data-x="ara">“'+esc(HS.ara)+'” &times;</button>':'')+'<button class="tpTem" data-x="hepsi">Tümünü temizle</button></div>':'');
+    const kart=x=>'<button class="tpC" data-f="'+x.f+'" data-i="'+x.i+'"><span class="tpIm"><img src="sablon/tt/'+x.f+'-'+x.i+'.jpg" alt="'+esc(x.ad)+'" loading="lazy"></span><span class="tpAd"><b>'+esc(x.ad)+'</b><small>No: '+x.kod+'</small><small>'+x.yon+' · '+x.bo+'</small></span><span class="tpKul">Tasarımda kullan</span></button>';
+    const grup=(HS.kat==='Hepsi'&&yon==='Hepsi'&&!HS.ara&&HS.sira==='Önerilen');
+    if(!L.length) $('#tpG').innerHTML='<div class="tpBosM"><p>Bu seçimle eşleşen şablon yok.</p><button class="btn" data-x="hepsi">Filtreleri temizle</button></div>';
+    else if(grup) $('#tpG').innerHTML=KATL.slice(1).map(k=>{ const A=L.filter(x=>x.k===k); return A.length?'<section class="tpS"><div class="tpSb"><div><h2>'+esc(KAD[k])+'</h2><p>'+esc(KALT[k])+' · '+A.length+' şablon</p></div><button class="tpTum" data-x="git" data-k="'+esc(k)+'">Tümünü gör &#8250;</button></div><div class="tpG">'+A.slice(0,8).map(kart).join('')+'</div></section>':''; }).join('');
+    else $('#tpG').innerHTML=((HS.ara||HS.kat!=='Hepsi')?'<div class="tpSb"><div><h2>'+(HS.ara?'“'+esc(HS.ara)+'” için '+L.length+' sonuç':esc(KAD[HS.kat]||HS.kat))+'</h2>'+(HS.ara?'':'<p>'+esc(KALT[HS.kat]||'')+'</p>')+'</div></div>':'')+'<div class="tpG">'+L.map(kart).join('')+'</div>'; };
+  ciz(); main.insertAdjacentHTML('beforeend',altBolum());
+  const git=q=>{ const t=q.toLocaleLowerCase('tr-TR'); if(/video|film|reklam/.test(t)) return go('film'); if(/müzik|ses|spot|jingle|efekt/.test(t)) return go('ses'); if(/web|site/.test(t)) return go('web'); if(/foto|stok|görsel/.test(t)) return go('tasarim'); HS.ara=q; ciz(); };
+  $('#anaC').onchange=e=>{ HS.kat=e.target.value; ciz(); };
+  $('#anaQ').oninput=e=>{ HS.ara=e.target.value.trim(); ciz(); };
+  $('#anaQ').onkeydown=e=>{ if(e.key==='Enter') git(e.target.value.trim()); };
+  $('#anaGo').onclick=()=>git($('#anaQ').value.trim());
+  { const ir=main.querySelector('.ikR'), ww=main.querySelector('.ikW'); if(ir&&ww){ const ug=()=>{ ww.classList.toggle('sol',ir.scrollLeft>4); ww.classList.toggle('sag',ir.scrollLeft+ir.clientWidth<ir.scrollWidth-4); }; ir.addEventListener('scroll',ug); ug(); if(window.ResizeObserver) new ResizeObserver(ug).observe(ir); } }
+  main.onclick=e=>{
+    if(altTik(e)) return;
+    const ia=e.target.closest('[data-ika]'); if(ia){ const r=main.querySelector('.ikR'); r.scrollBy({left:(ia.dataset.ika==='s'?-1:1)*Math.max(300,r.clientWidth*.7),behavior:'smooth'}); return; }
+    const fp=e.target.closest('[data-fp]'); if(fp){ const id=fp.dataset.fp; ac=ac===id?null:id; main.querySelectorAll('.fpop').forEach(x=>x.hidden=x.dataset.pp!==ac); return; }
+    const fv=e.target.closest('[data-fv]'); if(fv){ const id=fv.dataset.fv, v=fv.dataset.v; if(id==='kat') HS.kat=v; else if(id==='yon') HS.yon=v==='Hepsi'?'':v; else HS.sira=v; ac=null; ciz(); return; }
+    const x=e.target.closest('[data-x]'); if(x&&x.dataset.x==='git'){ HS.kat=x.dataset.k; ciz(); window.scrollTo(0,0); return; } if(x){ const k=x.dataset.x; if(k==='kat'||k==='hepsi') HS.kat='Hepsi'; if(k==='yon'||k==='hepsi') HS.yon=''; if(k==='ara'||k==='hepsi'){ HS.ara=''; $('#anaQ').value=''; } ciz(); return; }
+    const ik=e.target.closest('[data-ik]'); if(ik){ const k=ik.dataset.ik; if(k[0]==='>'){ const q=k.slice(1).split(':'); if(q[0]==='film') FILMFMT=q[1]||'dikey'; go(q[0]); } else basla(k,null); return; }
+    const bb=e.target.closest('[data-b]'); if(bb){ basla(bb.dataset.b,null); return; }
+    const c=e.target.closest('.tpC'); if(c){ basla(c.dataset.f,+c.dataset.i); return; }
+    if(ac&&!e.target.closest('.fw')){ ac=null; main.querySelectorAll('.fpop').forEach(x=>x.hidden=true); } };
+};
+/* ---------- Projelerim (müşteri ekranı) ---------- */
+R.projeler=async()=>{
+  main.innerHTML=head('Panelim','Son işlerin, indirdiklerin, projelerin ve AI Pro\'nun sana gönderdikleri tek yerde.')+'<div class="pjA"><input id="pjQ" type="search" placeholder="Tasarım ya da içerik ara…" autocomplete="off"><button class="btn pri" id="pjYeni">&#43; Yeni tasarım</button></div>'
+   +'<section class="pjS" id="lgS"><div class="pjB"><h2 class="pjH">Logom</h2></div><div class="lgK"><div class="lgP" id="lgP"><span class="muted small">Yükleniyor…</span></div><div class="lgT"><p><b>Tasarımlarında ve videolarında logonun görünmesini istiyorsan logonu mutlaka yükle.</b></p><p class="muted small">Yüklediğin logo tüm stüdyolarda otomatik gelir: altta, ortada, orta boyda. İstersen her tasarımda silebilir ya da yerini değiştirebilirsin. Şeffaf arka planlı PNG en iyi sonucu verir.</p><div class="row" style="gap:8px;margin-top:10px"><label class="btn pri" style="cursor:pointer" id="lgYB">Logo yükle<input type="file" id="lgF" accept="image/*" hidden></label><button class="btn" id="lgSil" hidden>Logoyu kaldır</button></div><p class="muted small" id="lgM" style="margin-top:6px"></p></div></div></section>'
+   +'<section class="pjS"><div class="pjB"><h2 class="pjH">İndirdiklerim</h2><span class="muted small">Bu cihazda saklanır</span></div><div id="pjD" class="pjG"></div></section>'
+   +'<section class="pjS"><h2 class="pjH">Yapman gerekenler</h2><div id="pjY" class="pjY"><p class="muted">Yükleniyor...</p></div></section>'
+   +'<section class="pjS"><div class="pjB"><h2 class="pjH">AI Pro\'dan gelenler</h2><button class="pjL" data-go="icerik">Tümünü gör ›</button></div><div id="pjG" class="pjG"><p class="muted">Yükleniyor...</p></div></section>'
+   +'<section class="pjS"><div class="pjB"><h2 class="pjH">Tasarımlarım</h2><span class="muted small">Bu cihazda saklanır</span></div><div id="pjT" class="pjG"></div></section>'
+   +'<section class="pjS"><div class="pjB"><h2 class="pjH">Film projelerim</h2><span class="muted small">Bu cihazda otomatik kaydedilir</span></div><div id="pjF" class="pjG"><p class="muted">Henüz film projen yok.</p></div></section>';
+  let TS=[], GE=[]; const tarih=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+  const cizT=()=>{ const q=($('#pjQ').value||'').toLocaleLowerCase('tr-TR'); const L=TS.filter(r=>!q||(r.ad+' '+TasarimStudyo.fmtAd(r.fmt)).toLocaleLowerCase('tr-TR').includes(q));
+    $('#pjT').innerHTML=L.length?L.map(r=>'<div class="pjK"><button class="pjKi" data-pa="'+esc(r.id)+'"><span class="pjIm"><img src="'+r.thumb+'" alt=""></span><b>'+esc(r.ad)+'</b><small>'+esc(TasarimStudyo.fmtAd(r.fmt))+' · '+tarih(r.t)+'</small></button><button class="pjX" data-ps="'+esc(r.id)+'" aria-label="Sil" title="Sil">&#10005;</button></div>').join(''):'<div class="empty">'+(TS.length?'Aramana uyan tasarım yok.':'Henüz tasarım kaydetmedin. Ana sayfadan bir şablon seçip başla, "Kaydet" dediğin tasarım burada görünür.')+'</div>'; };
+  const cizG=()=>{ const q=($('#pjQ').value||'').toLocaleLowerCase('tr-TR'); const L=GE.filter(x=>!q||(x.r.baslik||'').toLocaleLowerCase('tr-TR').includes(q));
+    $('#pjG').innerHTML=L.length?L.map(({r,url})=>{ const im=url&&/\.(png|jpe?g|webp|gif)(\?|$)/i.test(r.dosya_yolu||''); return '<a class="pjK pjKa" '+(url?'href="'+esc(url)+'" target="_blank" rel="noopener"':'')+'><span class="pjIm">'+(im?'<img src="'+esc(url)+'" alt="" loading="lazy">':'<span class="pjDos">'+(/\.(mp4|mov|webm)$/i.test(r.dosya_yolu||'')?'&#9654;':'&#9776;')+'</span>')+'</span><b>'+esc(r.baslik)+'</b><small>'+tarih(r.tarih||r.olusturma)+'</small></a>'; }).join(''):'<div class="empty">Henüz sana özel içerik yüklenmedi. Hazır oldukça burada görünür.</div>'; };
+  $('#pjQ').oninput=()=>{ cizT(); cizG(); };
+  $('#pjYeni').onclick=()=>go('ana');
+  (()=>{ const lp=$('#lgP'), lf=$('#lgF'), ls=$('#lgSil'), lm=$('#lgM'), yb=$('#lgYB');
+    const goster=async()=>{ let u=null; try{ const {data}=await sb.storage.from('icerikler').createSignedUrl(P.id+'/logo.png',3600); u=data&&data.signedUrl; }catch(_){}
+      if(u){ try{ const r=await fetch(u,{method:'HEAD'}); if(!r.ok) u=null; }catch(_){ u=null; } }
+      lp.innerHTML=u?'<img src="'+esc(u)+'?t='+Date.now()+'" alt="Logom">':'<span class="muted small">Henüz logo yüklemedin.</span>'; ls.hidden=!u; yb.firstChild.nodeValue=u?'Logoyu değiştir':'Logo yükle'; };
+    lf.onchange=async()=>{ const f=lf.files[0]; if(!f) return; if(f.size>5*1024*1024){ lm.textContent='Logo 5 MB üstünde. Daha küçük bir dosya seç.'; return; } if(!/^image\//.test(f.type)){ lm.textContent='Lütfen bir resim dosyası seç (PNG ya da JPG).'; return; }
+      lm.textContent='Yükleniyor…'; const {error}=await sb.storage.from('icerikler').upload(P.id+'/logo.png',f,{upsert:true,contentType:f.type||'image/png'});
+      if(error){ lm.textContent='Yüklenemedi. Tekrar dene.'; return; }
+      try{ const rd=new FileReader(); rd.onload=()=>{ try{ localStorage.setItem('aipro_logo',rd.result); }catch(_){} }; rd.readAsDataURL(f); }catch(_){}
+      lm.textContent='Logon kaydedildi. Artık tasarım ve videolarında otomatik gelecek.'; lf.value=''; goster(); };
+    ls.onclick=async()=>{ if(!confirm('Logon kaldırılsın mı? Tasarım ve videolarda otomatik gelmeyecek.')) return; try{ await sb.storage.from('icerikler').remove([P.id+'/logo.png']); }catch(_){} try{ localStorage.removeItem('aipro_logo'); }catch(_){} lm.textContent='Logon kaldırıldı.'; goster(); };
+    goster(); })();
+  (()=>{ let D=[]; try{ D=JSON.parse(localStorage.getItem('aipro_indirme_'+P.id)||'[]'); }catch(_){} $('#pjD').innerHTML=D.length?D.slice(0,12).map(r=>'<div class="pjK"><span class="pjIm">'+(r.thumb?'<img src="'+r.thumb+'" alt="">':'<span class="pjDos">&#9654;</span>')+'</span><b>'+esc(r.ad||'İsimsiz')+'</b><small>'+esc(r.tur||'')+' · '+tarih(r.t)+'</small></div>').join(''):'<div class="empty">Henüz indirme yok. Bir tasarımı ya da videoyu indirdiğinde burada görünür.</div>'; })();
+  main.onclick=async e=>{ const g=e.target.closest('[data-go]'); if(g){ go(g.dataset.go); return; } const pa=e.target.closest('[data-pa]'); if(pa){ const r=TS.find(x=>x.id===pa.dataset.pa); if(r){ START={proje:r}; go('tasarim'); } return; }
+    const ps=e.target.closest('[data-ps]'); if(ps){ if(!confirm('Bu tasarım silinsin mi?')) return; await TasarimStudyo.sil(P.id,ps.dataset.ps); TS=TS.filter(x=>x.id!==ps.dataset.ps); cizT(); return; }
+    const fa=e.target.closest('[data-fa]'); if(fa){ FilmStudyo._ac=+fa.dataset.fa; go('film'); return; }
+    const gt=e.target.closest('[data-gt]'); if(gt){ go(gt.dataset.gt); } };
+  TasarimStudyo.liste(P.id).then(L=>{ TS=L; cizT(); });
+  if(window.FilmStudyo&&FilmStudyo.projeler) FilmStudyo.projeler(P.id).then(L=>{ if(!L.length) return; $('#pjF').innerHTML=L.map(r=>{ const m0=(r.media||[]).find(x=>x.thumb); return '<div class="pjK"><button class="pjKi" data-fa="'+r.id+'"><span class="pjIm">'+(m0?'<img src="'+m0.thumb+'" alt="">':'')+'</span><b>'+esc(r.ad)+'</b><small>Film · '+tarih(r.t)+'</small></button></div>'; }).join(''); });
+  sb.from('icerikler').select('*').eq('user_id',P.id).order('olusturma',{ascending:false}).limit(8).then(async({data})=>{ const rows=data||[]; GE=await Promise.all(rows.map(async r=>{ let url=null; if(r.dosya_yolu){ const {data:s2}=await sb.storage.from('icerikler').createSignedUrl(r.dosya_yolu,3600); url=s2&&s2.signedUrl; } return {r,url}; })); cizG(); }).catch(()=>{ $('#pjG').innerHTML='<div class="empty">İçerikler yüklenemedi.</div>'; });
+  /* Yapman gerekenler */
+  const isler=[];
+  try{ const [t,m]=await Promise.all([sb.from('talepler').select('*').order('olusturma',{ascending:false}),sb.from('talep_mesajlari').select('talep_id,rol,olusturma').order('olusturma',{ascending:false}).limit(400)]);
+    const son={}; (m.data||[]).forEach(x=>{ if(!(x.talep_id in son)) son[x.talep_id]=x.rol; });
+    (t.data||[]).filter(x=>x.durum!=='teslim'&&x.durum!=='iptal'&&son[x.id]&&son[x.id]!=='uye').forEach(x=>isler.push({b:'AI Pro yanıt yazdı: '+x.baslik,s:'Yazışmayı açıp cevap ver',g:'talepler',d:'Yanıtla'})); }catch(_){}
+  if(kalan!=null&&kalan<=7) isler.push({b:'Paketinin bitmesine '+Math.max(0,kalan)+' gün kaldı',s:'Kesinti olmaması için yenile',g:'paket',d:'Paketim'});
+  $('#pjY').innerHTML=isler.length?isler.map(x=>'<div class="pjI"><span><b>'+esc(x.b)+'</b><small>'+esc(x.s)+'</small></span><button class="btn sm pri" data-gt="'+x.g+'">'+esc(x.d)+'</button></div>').join(''):'<div class="pjOk"><b>Şu an yapman gereken bir şey yok.</b><small>Bir işe ihtiyacın olursa ana sayfadan başla ya da AI Pro\'ya gönder.</small></div>';
+};
+R.bugun=async()=>{
+  await takvim(); const n=new Date(); const ref=n.getFullYear()>=2027?n:new Date(2027,0,1);
+  const m=ref.getMonth()+1,d=ref.getDate();
+  const up=TV.filter(e=>e.ay>m||(e.ay===m&&e.bit_gun>=d)).slice(0,8);
+  const bug=evsOn(m,d);
+  main.innerHTML=head('Merhaba, '+esc(P.firma_adi||''), n.getFullYear()<2027?'Stratejik aktivite planın hazır. Aşağıda yılın ilk günleri görünüyor.':n.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+
+  '<div class="card" style="margin-bottom:16px"><h2 style="margin-bottom:6px">'+(bug.length?'Bugün':'Bugün özel bir gün yok')+'</h2>'+bug.map(e=>'<p><b>'+esc(e.ad)+'</b> <span class="pill">'+esc(e.tur)+'</span></p>').join('')+'</div>'+
+  '<div class="card"><h2 style="margin-bottom:6px">Yaklaşan günler</h2><div class="list">'+up.map(e=>'<div><span><b>'+esc(e.ad)+'</b><br><span class="muted small">'+dstr(e)+'</span></span><span class="pill">'+esc(e.tur)+'</span></div>').join('')+'</div></div>'+
+  (P.paket_bitis&&kalan<=7?'<div class="msg info" style="margin-top:16px">Paketinin bitmesine '+kalan+' gün kaldı. "Paketim" sayfasından yenileyebilirsin.</div>':'');
+};
+let CM=1;
+R.takvim=async()=>{
+  await takvim();
+  const hafta=e=>/hafta/i.test(e.tur||''), resmi=e=>/resm/i.test(e.tur||'');
+  const cls=e=>hafta(e)?'h':resmi(e)?'r':/dini/i.test(e.tur||'')?'d':'o';
+  const gunEv=(m,d)=>TV.filter(e=>e.ay===m&&(hafta(e)||(e.bit_gun-e.bas_gun)>3?e.bas_gun===d:(e.bas_gun<=d&&d<=e.bit_gun)));
+  const draw=()=>{
+    const first=(new Date(2027,CM-1,1).getDay()+6)%7, dim=new Date(2027,CM,0).getDate(), rows=Math.ceil((first+dim)/7);
+    let h='<div class="tkT"><b>Pazartesi</b><b>Salı</b><b>Çarşamba</b><b>Perşembe</b><b>Cuma</b><b>Cumartesi</b><b>Pazar</b>';
+    for(let i=0;i<rows*7;i++){ const d=i-first+1; if(d<1||d>dim){ h+='<div class="tkC off"></div>'; continue; } const ev=gunEv(CM,d), we=((i%7)>=5);
+      h+='<div class="tkC'+(we?' we':'')+'"><span class="tkN">'+d+'</span>'+ev.map(e=>'<span class="tkE '+cls(e)+'" title="'+esc(e.ad+' · '+e.tur+' · '+dstr(e))+'">'+esc(e.ad)+'</span>').join('')+'</div>'; }
+    h+='</div>';
+    $('#tkG').innerHTML=h; $$('#tkM button').forEach(b=>b.classList.toggle('on',+b.dataset.m===CM)); $('#tkY').textContent=MON[CM]+' 2027';
+  };
+  main.innerHTML='<div class="tkP"><div class="tkHd"><div><h1>Stratejik aktivite planı</h1><p class="tkNot"><b>Özel gün ve haftalar.</b> Bu günlere özel tasarımlarınız şablonunuza ve panelinize yüklenecektir. Burası size ait.</p></div></div>'
+   +'<div class="tkBar"><button class="btn sm" id="pm">‹ Önceki</button><h2 id="tkY"></h2><button class="btn sm" id="nm">Sonraki ›</button></div>'
+   +'<div class="tkMs" id="tkM">'+MON.slice(1).map((n,i)=>'<button data-m="'+(i+1)+'">'+esc(n)+'</button>').join('')+'</div>'
+   +'<div class="tkSc"><div id="tkG"></div></div>'
+   +'<p class="tkLg"><i class="tkE r">Resmî tatil</i><i class="tkE d">Dini gün</i><i class="tkE o">Özel gün</i><i class="tkE h">Hafta (başlangıç gününde)</i></p></div>';
+  draw();
+  $('#pm').onclick=()=>{CM=CM===1?12:CM-1;draw();}; $('#nm').onclick=()=>{CM=CM===12?1:CM+1;draw();};
+  $('#tkM').onclick=e=>{ const b=e.target.closest('[data-m]'); if(b){ CM=+b.dataset.m; draw(); } };
+};
+
+/* ---------- İçerikler ---------- */
+R.icerik=async()=>{
+  main.innerHTML=head('Hazır içeriklerim','AI Pro ekibinin senin için hazırladığı tasarımlar ve metinler.')+'<div id="ic"><p class="muted">Yükleniyor...</p></div>';
+  const {data,error}=await sb.from('icerikler').select('*').eq('user_id',P.id).order('olusturma',{ascending:false});
+  if(error) return $('#ic').innerHTML='<div class="msg err">'+esc(hata(error))+'</div>';
+  if(!data.length) return $('#ic').innerHTML='<div class="empty">Henüz sana özel içerik yüklenmedi. Hazır oldukça burada görünür.</div>';
+  const items=await Promise.all(data.map(async r=>{ let url=null; if(r.dosya_yolu){ const {data:s}=await sb.storage.from('icerikler').createSignedUrl(r.dosya_yolu,3600); url=s&&s.signedUrl; } return {r,url}; }));
+  $('#ic').innerHTML='<div class="cont">'+items.map(({r,url})=>'<div class="card" style="padding:12px">'+(url&&/\.(png|jpe?g|webp|gif)(\?|$)/i.test(r.dosya_yolu)?'<img src="'+esc(url)+'" alt="'+esc(r.baslik)+'" loading="lazy">':'')+(url&&/\.(mp4|mov|webm)$/i.test(r.dosya_yolu)?'<video src="'+esc(url)+'" controls style="width:100%;border-radius:12px"></video>':'')+'<h3 style="margin:8px 0 2px">'+esc(r.baslik)+'</h3><p class="muted small">'+fmtDate(r.tarih||r.olusturma)+'</p>'+(r.metin?'<p style="white-space:pre-wrap;margin-top:6px;word-break:break-word">'+linkle(r.metin)+'</p>':'')+(url?'<a class="btn sm" style="margin-top:8px" href="'+esc(url)+'" target="_blank" rel="noopener">İndir / aç</a>':'')+'</div>').join('')+'</div>';
+};
+
+/* ---------- Gelir gider ---------- */
+R.gelir=async()=>{
+  main.innerHTML=head('Gelir gider','Kayıtların sadece sana görünür. AI Pro ekibi de göremez.')+'<div class="grid g3" style="margin-bottom:16px" id="ozet"></div><div class="grid g2"><div class="card"><h2 style="margin-bottom:10px">Yeni kayıt</h2><form id="gf" class="stack"><div class="row"><label style="font-weight:500"><input type="radio" name="t" value="gelir" checked style="width:auto"> Gelir</label><label style="font-weight:500"><input type="radio" name="t" value="gider" style="width:auto"> Gider</label></div><div><label for="gt">Tutar (₺)</label><input id="gt" type="number" min="0.01" step="0.01" required inputmode="decimal"></div><div><label for="gk">Kategori</label><input id="gk" maxlength="60" placeholder="Örn. satış, kira, reklam"></div><div><label for="ga">Açıklama</label><input id="ga" maxlength="200"></div><div><label for="gd">Tarih</label><input id="gd" type="date" required></div><button class="btn pri" type="submit">Kaydet</button></form></div><div class="card"><div class="row between"><h2>Kayıtlar</h2><select id="ay" style="width:auto"></select></div><div class="tw"><table><thead><tr><th>Tarih</th><th>Tür</th><th>Kategori</th><th>Tutar</th><th></th></tr></thead><tbody id="gb"></tbody></table></div></div></div>';
+  const ay=$('#ay'), now=new Date(); let opts=''; for(let i=0;i<12;i++){ const d=new Date(now.getFullYear(),now.getMonth()-i,1); const v=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); opts+='<option value="'+v+'">'+MON[d.getMonth()+1]+' '+d.getFullYear()+'</option>'; } ay.innerHTML=opts;
+  $('#gd').value=now.toISOString().slice(0,10);
+  const load=async()=>{ const [y,m]=ay.value.split('-').map(Number); const bas=ay.value+'-01', son=new Date(y,m,0).toISOString().slice(0,10);
+    const {data,error}=await sb.from('gelir_gider').select('*').gte('tarih',bas).lte('tarih',son).order('tarih',{ascending:false}); if(error){ toast(hata(error)); return; }
+    let g=0,k=0; data.forEach(r=>{ if(r.tur==='gelir') g+=+r.tutar; else k+=+r.tutar; });
+    $('#ozet').innerHTML='<div class="card"><h3>Gelir</h3><div class="big" style="color:var(--good)">'+fmtTL(g)+'</div></div><div class="card"><h3>Gider</h3><div class="big" style="color:var(--bad)">'+fmtTL(k)+'</div></div><div class="card"><h3>Kalan</h3><div class="big">'+fmtTL(g-k)+'</div></div>';
+    $('#gb').innerHTML=data.length?data.map(r=>'<tr><td>'+fmtDate(r.tarih)+'</td><td><span class="pill '+(r.tur==='gelir'?'good':'bad')+'">'+(r.tur==='gelir'?'Gelir':'Gider')+'</span></td><td>'+esc(r.kategori||'')+'<br><span class="muted small">'+esc(r.aciklama||'')+'</span></td><td>'+fmtTL(r.tutar)+'</td><td><button class="btn sm bad" data-del="'+r.id+'">Sil</button></td></tr>').join(''):'<tr><td colspan="5" class="muted">Bu ay kayıt yok.</td></tr>'; };
+  ay.onchange=load; load();
+  $('#gf').onsubmit=async e=>{ e.preventDefault(); const t=$('input[name=t]:checked').value; const {error}=await sb.from('gelir_gider').insert({tur:t,tutar:+$('#gt').value,kategori:$('#gk').value.trim()||null,aciklama:$('#ga').value.trim()||null,tarih:$('#gd').value}); if(error) return toast(hata(error)); $('#gt').value='';$('#ga').value=''; toast('Kaydedildi'); load(); };
+  $('#gb').onclick=async e=>{ const b=e.target.closest('[data-del]'); if(!b) return; if(!confirm('Bu kayıt silinsin mi?')) return; const {error}=await sb.from('gelir_gider').delete().eq('id',b.dataset.del); if(error) return toast(hata(error)); load(); };
+};
+
+/* ---------- Strateji ---------- */
+R.strateji=async()=>{
+  main.innerHTML=head('Strateji kütüphanesi','Sadece üyelere açık rehberler.')+'<div id="sg"><p class="muted">Yükleniyor...</p></div>';
+  const {data,error}=await sb.from('strateji').select('*').eq('aktif',true).order('siralama');
+  if(error) return $('#sg').innerHTML='<div class="msg err">'+esc(hata(error))+'</div>';
+  if(!data.length) return $('#sg').innerHTML='<div class="empty">Rehberler çok yakında burada olacak.</div>';
+  $('#sg').innerHTML='<div class="stack">'+data.map(s=>'<details class="card"><summary style="cursor:pointer;font-weight:800">'+esc(s.baslik)+' <span class="pill">'+esc(s.sektor)+'</span></summary><p class="muted" style="margin:8px 0">'+esc(s.ozet||'')+'</p><div style="white-space:pre-wrap">'+esc(s.icerik||'')+'</div></details>').join('')+'</div>';
+};
+
+/* ---------- Talepler ---------- */
+R.talepler=async()=>{
+  main.innerHTML=head('Ekstra talepler','Paketine dahil olmayan işleri AI Pro ekibine gönder, buradan yazışarak ilerle.')+'<div class="grid g2"><div class="card"><h2 style="margin-bottom:10px">Yeni talep</h2><form id="tf" class="stack"><div><label for="tb">Ne istiyorsun?</label><input id="tb" required maxlength="140" placeholder="Örn. Web sitesi kurulumu, reklam yönetimi"></div><div><label for="ta">Detay</label><textarea id="ta" maxlength="3000"></textarea></div><div><label for="tp">Plan</label><select id="tp"><option>Tek sefer</option><option>Aylık</option><option>Yıllık</option></select></div><button class="btn pri" type="submit">AI Pro\'ya gönder</button></form></div><div class="card"><h2 style="margin-bottom:6px">Taleplerim</h2><div class="list" id="tl"></div></div></div><div class="card" id="th" style="margin-top:16px" hidden></div>';
+  const ST={alindi:['Alındı','warn'],hazirlaniyor:['Hazırlanıyor',''],teslim:['Teslim edildi','good'],iptal:['İptal','bad']};
+  const load=async()=>{ const {data}=await sb.from('talepler').select('*').order('olusturma',{ascending:false}); $('#tl').innerHTML=(data&&data.length)?data.map(t=>'<div><span><b>'+esc(t.baslik)+'</b><br><span class="muted small">'+fmtDate(t.olusturma)+' · '+esc(t.plan)+'</span></span><span class="row"><span class="pill '+ST[t.durum][1]+'">'+ST[t.durum][0]+'</span><button class="btn sm" data-t="'+t.id+'" data-b="'+esc(t.baslik)+'">Yazışma</button></span></div>').join(''):'<div class="empty">Henüz talebin yok.</div>'; };
+  load();
+  $('#tf').onsubmit=async e=>{ e.preventDefault(); const {data,error}=await sb.from('talepler').insert({baslik:$('#tb').value.trim(),aciklama:$('#ta').value.trim()||null,plan:$('#tp').value}).select().single(); if(error) return toast(hata(error));
+    if($('#ta').value.trim()) await sb.from('talep_mesajlari').insert({talep_id:data.id,rol:'uye',mesaj:$('#ta').value.trim()});
+    $('#tb').value='';$('#ta').value=''; toast('Talebin ekibe iletildi'); load(); };
+  $('#tl').onclick=async e=>{ const b=e.target.closest('[data-t]'); if(!b) return; const id=b.dataset.t;
+    const box=$('#th'); box.hidden=false; box.innerHTML='<h2 style="margin-bottom:8px">'+esc(b.dataset.b)+'</h2><div class="th" id="ms"></div><form id="mf" class="row" style="flex-wrap:nowrap"><input id="mt" required maxlength="4000" placeholder="Mesajını yaz"><button class="btn pri" type="submit">Gönder</button></form>';
+    const lm=async()=>{ const {data}=await sb.from('talep_mesajlari').select('*').eq('talep_id',id).order('olusturma'); $('#ms').innerHTML=(data||[]).map(m=>'<div class="bub'+(m.rol==='uye'?' me':'')+'">'+esc(m.mesaj)+'</div>').join('')||'<p class="muted">Henüz mesaj yok.</p>'; const t=$('#ms'); t.scrollTop=t.scrollHeight; };
+    lm(); box.scrollIntoView({behavior:'smooth'});
+    $('#mf').onsubmit=async ev=>{ ev.preventDefault(); const {error}=await sb.from('talep_mesajlari').insert({talep_id:id,rol:'uye',mesaj:$('#mt').value.trim()}); if(error) return toast(hata(error)); $('#mt').value=''; lm(); }; };
+};
+
+/* ---------- Tasarım stüdyosu ---------- */
+R.tasarim=async()=>{ if(!START) return R.ana(); const st=START; START=null; await takvim(); TasarimStudyo.render(main,{P:P,start:st,logoUrl:async()=>{ const {data}=await sb.storage.from('icerikler').createSignedUrl(P.id+'/logo.png',3600); return data&&data.signedUrl; },logoKaydet:async f=>{ try{ await sb.storage.from('icerikler').upload(P.id+'/logo.png',f,{upsert:true,contentType:f.type||'image/png'}); }catch(_){} },logoSil:async()=>{ try{ await sb.storage.from('icerikler').remove([P.id+'/logo.png']); }catch(_){} },wa:(typeof AY!=='undefined'&&AY&&AY.whatsapp)||'',ana:()=>go('ana'),days:TV,talepAc:talepAc,kutuphane:async(tur)=>{ const {data}=await sb.from('kutuphane').select('*').eq('tur',tur||'gorsel').order('olusturma',{ascending:false}).limit(500); const rows=data||[]; if(!rows.length) return []; const yol=[...new Set(rows.flatMap(r=>[r.kucuk_yolu,r.dosya_yolu]).filter(Boolean))]; const {data:u}=await sb.storage.from('kutuphane').createSignedUrls(yol,3600); const m={}; (u||[]).forEach(x=>{ if(x.signedUrl) m[x.path]=x.signedUrl; }); return rows.map(r=>({ad:r.ad,etiket:r.etiketler,thumb:m[r.kucuk_yolu||r.dosya_yolu],url:m[r.dosya_yolu]})).filter(x=>x.url); },logoUrl:async()=>{ const {data}=await sb.storage.from('icerikler').createSignedUrl(P.id+'/logo.png',3600); return data&&data.signedUrl; }}); document.body.classList.add('edit','film'); };
+R.film=async()=>{ document.body.classList.add('edit','film'); const ff=FILMFMT; FILMFMT=null; FilmStudyo.render(main,{fmt:ff,ana:()=>go('ana'),P:P,logoKaydet:async f=>{ try{ await sb.storage.from('icerikler').upload(P.id+'/logo.png',f,{upsert:true,contentType:f.type||'image/png'}); }catch(_){} },logoSil:async()=>{ try{ await sb.storage.from('icerikler').remove([P.id+'/logo.png']); }catch(_){} },logoUrl:async()=>{ const {data}=await sb.storage.from('icerikler').createSignedUrl(P.id+'/logo.png',3600); return data&&data.signedUrl; },kutuphane:async(tur)=>{ const {data}=await sb.from('kutuphane').select('*').eq('tur',tur).order('olusturma',{ascending:false}).limit(200); const rows=data||[]; const yol=rows.map(r=>r.dosya_yolu).filter(Boolean); if(!yol.length) return []; const {data:u}=await sb.storage.from('kutuphane').createSignedUrls(yol,3600); const m={}; (u||[]).forEach(x=>{ if(x.signedUrl) m[x.path]=x.signedUrl; }); return rows.map(r=>({ad:r.ad,etiket:r.etiketler,url:m[r.dosya_yolu]})).filter(x=>x.url); }}); };
+R.ses=async()=>{ document.body.classList.add('edit','film'); main.innerHTML='<div class="sesBar"><button class="fkIb" id="sesAna" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Panele dön</span></button><b>Ses stüdyosu</b></div><iframe class="sesCerceve" src="ses-studyo/studyo.html?v=3" title="Ses stüdyosu" allow="microphone; autoplay"></iframe>'; $('#sesAna').onclick=()=>go('ana'); };
+/* ---------- Web sitesi şablonları ---------- */
+R.web=async()=>{
+  const L=window.SABLONLAR||[]; const sek=['Hepsi',...new Set(L.map(x=>x.s))]; let f='Hepsi';
+  main.innerHTML=head('Web sitesi','Hazır şablonlardan birini seç, kurulumunu AI Pro yapsın. Şablon istemezsen sana özel tasarlarız.')+'<div class="row" id="ws" style="margin-bottom:14px"></div><div class="cont" id="wg" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div><div class="card row between" style="margin-top:16px"><div><h2>Şablon dışında bir şey mi istiyorsun?</h2><p class="muted">Sana özel tasarım isteğini yaz, AI Pro ekibi teklifle dönsün.</p></div><button class="btn pri" id="wCus">AI Pro\'ya gönder</button></div><div id="wMsg" style="margin-top:12px"></div>';
+  const ciz=()=>{ $('#ws').innerHTML=sek.map(x=>'<button class="btn sm'+(x===f?' dark':'')+'" data-s="'+esc(x)+'">'+esc(x)+'</button>').join('');
+    $('#wg').innerHTML=L.filter(x=>f==='Hepsi'||x.s===f).map(x=>'<div class="card" style="padding:12px"><img src="sablon/th/'+esc(x.k)+'.jpg" alt="'+esc(x.s)+' şablonu '+x.n+'" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"><h3 style="margin:8px 0 2px">'+esc(x.s)+' '+x.n+'</h3><p class="muted small" style="margin:0 0 6px">No: '+webKod(x.k)+'</p><div class="row">'+(x.canli?'<a class="btn sm" href="sablon/demo/'+esc(x.k)+'.html" target="_blank" rel="noopener">Önizle</a>':'')+'<button class="btn sm pri" data-k="'+esc(x.k)+'" data-t="'+esc(x.s+' '+x.n+' (No: '+webKod(x.k)+')')+'">AI Pro\'ya gönder</button></div></div>').join(''); };
+  ciz();
+  main.onclick=async e=>{ const b=e.target.closest('[data-s]'); if(b){ f=b.dataset.s; ciz(); return; }
+    const g=e.target.closest('[data-k]'); if(g){ talepAc({baslik:'Web sitesi şablonu: '+g.dataset.t,ozet:'Şablon no: '+webKod(g.dataset.k),ipucu:'Ekibe notun (istediğin değişiklikler, eklemek istediklerin)',alanlar:[['Firma adı','Örn. MotoGo Türkiye'],['Sektör','Örn. motosiklet yol yardım'],['Bütçen','Örn. 10.000 ₺ civarı'],['İstediğin renkler / stil','Örn. lacivert ve sarı, sade'],['Beğendiğin örnek site','Link yazabilirsin'],['Sitede olacak sayfalar','Örn. Anasayfa, hizmetler, iletişim']],hak:true}); return; }
+    if(e.target.id==='wCus'){ talepAc({baslik:'Web sitesi: özel tasarım',ipucu:'Nasıl bir site istiyorsun? Anlat: ne satıyorsun, kimlere, neler olsun',alanlar:[['Firma adı','Örn. MotoGo Türkiye'],['Sektör',''],['Bütçen','Örn. 10.000 ₺ civarı'],['İstediğin renkler / stil',''],['Beğendiğin örnek site','Link yazabilirsin']],hak:true}); } };
+};
+
+const nasilAc=()=>{ if($('#nsD')) return; const d=document.createElement('div'); d.className='mdl'; d.id='nsD';
+  const K=[['Tasarım stüdyosu','Kartvizit, broşür, el ilanı, davetiye, Instagram gönderisi ve hikayesi, afiş. Şablonu seç, yazını ve fotoğrafını değiştir, indir.','tasarim'],['Ses stüdyosu','Radyo spotu, jingle, seslendirme, müzik ve ses efektleri. Metnini yaz, sesi hazırla, indir.','ses'],['Film stüdyosu','Videolarını yükle, kes, birleştir. Müzik ve yazı ekle, hazır videoyu indir.','film'],['Web sitesi','Sektörüne uygun siteyi seç, bilgilerini yaz, sitene kavuş.','web']];
+  d.innerHTML='<div class="mdlK nsK" role="dialog" aria-modal="true" aria-labelledby="nsH"><button class="nsX" type="button" aria-label="Kapat">&times;</button><h2 id="nsH">AI Pro nasıl çalışır?</h2><p class="nsL">İşletmen için gereken tasarım, ses, video ve web sitesi tek yerde. İstediğini kendin yaparsın, istersen AI Pro ekibine gönderirsin.</p>'
+  +'<h3>Neler yapabilirsin?</h3><div class="nsG">'+K.map(k=>'<button type="button" class="nsC" data-ns="'+k[2]+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></button>').join('')+'</div>'
+  +'<h3>3 adımda nasıl yaparsın?</h3><ol class="nsS"><li><b>Seç</b><span>Ana sayfadaki ikonlardan birini ya da bir şablonu seç.</span></li><li><b>Düzenle</b><span>Metnini ve fotoğrafını yaz. Beğenmezsen "Farklı bir tasarım yap" de, aynı içerikle yeni bir yerleşim gelsin.</span></li><li><b>İndir</b><span>Tasarımını indir. Projelerim sayfasında kayıtlı kalır, istediğin zaman geri dönersin.</span></li></ol>'
+  +'<h3>Kendin yapmak istemezsen</h3><p class="nsP">Şablonun altındaki <b>"Bu şablonu AI Pro\'ya gönder, bana yapsın"</b> butonuna bas. Yaptırmak istediğin şablonun numarasını yaz, fotoğraflarını ve metinlerini bize ilet. AI Pro danışmanları tasarımını en kısa sürede panelinde yükler. Bu hizmet, anlaşmana göre sunulur.</p>'
+  +'<div class="nsA"><button type="button" class="btn pri nsOk">Anladım, başlayalım</button></div></div>';
+  const kapat=()=>{ d.remove(); document.removeEventListener('keydown',esk); };
+  const esk=e=>{ if(e.key==='Escape') kapat(); }; document.addEventListener('keydown',esk);
+  d.onclick=e=>{ if(e.target===d||e.target.closest('.nsX')||e.target.closest('.nsOk')){ kapat(); if(e.target.closest('.nsOk')) go('ana'); return; } const c=e.target.closest('[data-ns]'); if(c){ kapat(); go(c.dataset.ns); } };
+  document.body.appendChild(d); d.querySelector('.nsX').focus(); };
+document.addEventListener('click',e=>{ if(e.target.closest('.nsB')) nasilAc(); });
+MegaMenu.mount($('#mg'),(ty,a)=>{ if(ty==='sab'){ HS.kat=a||'Hepsi'; HS.ara=''; go('ana'); } else if(ty==='bos') basla(a,null); else if(ty==='go') go(a); },()=>PK);
+go((location.hash||'').slice(1)||VIEWS[0][0]);
+})();
+</script></body></html>
