@@ -23,7 +23,7 @@ AY=await ayarlar();
 const aktif = P.rol==='admin' || (P.durum==='aktif' && (!P.paket_bitis || new Date(P.paket_bitis+'T23:59:59')>=new Date()));
 const kalan = P.paket_bitis? Math.ceil((new Date(P.paket_bitis+'T23:59:59')-new Date())/864e5):null;
 $('#yuk').hidden=true; $('#app').hidden=false;
-const pkAkt=PK.find(p=>p.id===P.paket_id); const TEMEL=!!(pkAkt&&pkAkt.kod==='1ay'); const PREM=aktif&&!TEMEL;
+const pkAkt=PK.find(p=>p.id===P.paket_id); const TEMEL=!!(pkAkt&&(pkAkt.kod==='1ay'||pkAkt.kod==='temel12')); const PREM=aktif&&!TEMEL;
 if(MISAFIR){ $('#kim').innerHTML='<b>Misafir</b> · indirmek için üye ol'; $('#cik').textContent='Giriş yap'; $('#cik').onclick=()=>location.href='giris.html'; const ub=document.createElement('a'); ub.className='btn sm pri'; ub.href='giris.html#uye'; ub.textContent='Üye ol'; $('#cik').after(' ',ub); }
 else { $('#kim').innerHTML='<button class="kimB" id="kimB" title="Panelim"><b>'+esc(P.firma_adi||P.eposta)+'</b><small>Panelim ›</small></button>'; $('#kimB').onclick=()=>go('projeler'); $('#cik').onclick=cikis; if(P.rol==='admin') $('#yonLink').hidden=false; }
 /* Üyelik duvarı: stüdyolar herkese açık, indirme/kaydetme/AI Pro'ya gönder için aktif paket gerekir */
@@ -91,7 +91,7 @@ R.paket=async()=>{
   if(aktif){ h+='<div class="card" style="margin-bottom:16px"><h2>'+(pk?esc(pk.ad)+' paket':'Yönetici hesabı')+'</h2><p class="muted">'+(P.paket_bitis?('Bitiş: '+fmtDate(P.paket_bitis)+' ('+kalan+' gün kaldı)'):'')+'</p></div>'; }
   else if(P.durum==='pasif'||P.paket_bitis){ h+='<div class="msg info">Paket sürenin dolduysa aşağıdan yenileyebilirsin.</div>'; }
   if(bek){ const p=PK.find(x=>x.id===bek.paket_id); h+='<div class="msg ok">'+esc(p?p.ad:'Paket')+' başvurun alındı. Ödemen onaylanınca hesabın otomatik açılır. Sorun olursa WhatsApp: '+esc(AY.whatsapp||'')+'</div>'; }
-  h+='<div class="grid g2 pkG" style="margin-bottom:16px">'+PK.map(p=>pkKart(p,bek)).join('')+'</div>';
+  h+='<div class="grid '+(PK.length>=3?'g3':'g2')+' pkG" style="margin-bottom:16px">'+PK.map(p=>pkKart(p,bek)).join('')+'</div>';
   h+='<div class="card"><h2 style="margin-bottom:6px">Ödeme (havale / EFT)</h2><p><b>Alıcı:</b> '+esc(AY.hesap_unvan||'')+'</p><p><b>IBAN:</b> '+esc(AY.iban||'Yakında paylaşılacak')+'</p><p class="muted">'+esc(AY.havale_notu||'')+'</p></div>';
   main.innerHTML=h;
   main.onclick=e=>{ const b=e.target.closest('[data-sec]'); if(b) sozlesmeDlg(b.dataset.sec); };
@@ -108,7 +108,7 @@ const REF=[['Motogo Türkiye','https://www.motogo.com.tr/'],['Ses Efekti','https
 const fa=(a,t)=>'<a href="#" data-a="'+a+'">'+t+'</a>';
 function altBolum(){
   const pk=PK.filter(p=>p.aktif!==false);
-  return '<div class="anaK anaK2 lnK" style="padding-top:0"><section id="paketler"><div class="anaBas"><h2>Paketler</h2></div><p class="lnM">Fiyatlara KDV dahildir. Ödeme havale/EFT ile yapılır, sözleşmeyi dijital onaylarsın.</p><div class="grid g2 pkG">'+(pk.length?pk.map(p=>pkKart(p,false)).join(''):'<div class="card muted">Paket bilgisi şu an yüklenemedi.</div>')+'</div></section>'
+  return '<div class="anaK anaK2 lnK" style="padding-top:0"><section id="paketler"><div class="anaBas"><h2>Paketler</h2></div><p class="lnM">Fiyatlara KDV dahildir. Ödeme havale/EFT ile yapılır, sözleşmeyi dijital onaylarsın.</p><div class="grid '+(pk.length>=3?'g3':'g2')+' pkG">'+(pk.length?pk.map(p=>pkKart(p,false)).join(''):'<div class="card muted">Paket bilgisi şu an yüklenemedi.</div>')+'</div></section>'
   +'<section id="referanslar"><div class="anaBas"><h2>Referanslarımız</h2></div><div class="row" style="gap:8px">'+REF.map(r=>r[1]?'<a class="pill refL" href="'+esc(r[1])+'" target="_blank" rel="noopener" style="font-size:13px;padding:8px 16px">'+esc(r[0])+'</a>':'<span class="pill" style="font-size:13px;padding:8px 16px">'+esc(r[0])+'</span>').join('')+'</div></section>'
   +'<footer class="lnF"><div class="lnFB"><img src="img/logo-koyu.png" alt="AI Pro Türkiye"><p>İşletmeler için yapay zeka destekli sosyal medya ve tasarım sistemi.</p></div><div class="lnFG">'
   +'<nav class="lnFK" aria-label="Grafik tasarım"><h4>Grafik tasarım</h4>'+fa('kat:Kartvizit','Kartvizit')+fa('kat:Broşür','Broşür')+fa('kat:El ilanı','El ilanı')+fa('kat:Davetiye','Davetiye')+fa('b:afis','Afiş ve poster')+fa('b:post','Instagram gönderisi')+fa('b:hikaye','Instagram hikayesi')+fa('b:logo','Logo')+'</nav>'
