@@ -275,9 +275,9 @@
     function otoBaslat(mod){
       const src=otoKaynak(); if(!src.length) return alert('Önce videonu zaman çizelgesine at, sonra bu düğmeye bas.');
       if(document.querySelector('.fkOtoP')) return;
-      let ay={}; try{ ay=JSON.parse(localStorage.getItem('aipro_oto_ayar')||'{}')||{}; }catch(_){}
+      let ay={}; try{ ay=JSON.parse(localStorage.getItem('aipro_oto_ayar')||'{}')||{}; }catch(_){} if(ay._v!==2){ delete ay.lx; delete ay.ly; delete ay.lpos; delete ay.lsz; }
       const fa=(ctx.P&&ctx.P.firma_adi)||''; const opt=(arr,v)=>arr.map(a=>'<option value="'+a[0]+'"'+(a[0]===v?' selected':'')+'>'+a[1]+'</option>').join('');
-      const YER=[['basta','Başta'],['ortada','Ortada'],['sonda','Sonda']], BOY=[['kucuk','Küçük'],['orta','Orta'],['buyuk','Büyük']];
+      const YER=[['basta','Başta'],['ortada','Ortada'],['sonda','Sonda']], YERL=[['hep','Tüm video']].concat(YER), BOY=[['kucuk','Küçük'],['orta','Orta'],['buyuk','Büyük']];
       const logoOn=ay.logoOn!==false;
       let h='<h2>'+OTOAD[mod]+'</h2>';
       if(mod==='jenerik'){
@@ -290,14 +290,14 @@
           +'<label>Önizleme: yazıyı ve logoyu sürükleyip yerleştir</label><div id="oPv" style="position:relative;width:'+pw+'px;height:'+ph+'px;max-width:100%;margin:6px auto;border-radius:8px;overflow:hidden;background:#000 '+(bg?'url('+bg+') center/cover':'')+';touch-action:none;user-select:none"><div id="oPt" style="position:absolute;transform:translate(-50%,-50%);text-align:center;max-width:88%;line-height:1.18;cursor:move;text-shadow:0 2px 8px rgba(0,0,0,.85);white-space:normal"></div>'+(S.logo?'<img id="oPl" alt="" src="'+S.logo.src+'" style="position:absolute;transform:translate(-50%,-50%);cursor:move;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));-webkit-user-drag:none">':'')+'</div>'
           +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="oFt" style="flex:1;min-width:120px">'+Object.keys(OFONT).map(k=>'<option value="'+k+'"'+(k===(ay.font||'kalin')?' selected':'')+'>'+OFONT[k][0]+'</option>').join('')+'</select><input type="color" id="oCl" value="'+(ay.color||'#ffffff')+'" title="Yazı rengi" style="width:44px;height:34px;padding:0;border:0;background:none"></div>'
           +'<label>Yazı boyutu</label><input type="range" id="oTs" min="3" max="18" step=".5" value="'+(ay.tsz||(dikey?9:5.5))+'" style="width:100%"><div style="display:flex;gap:8px"><select id="oTy" style="flex:1"><option value="basta"'+((ay.tpos||'basta')==='basta'?' selected':'')+'>Yazı videonun başında</option><option value="ortada"'+(ay.tpos==='ortada'?' selected':'')+'>Yazı ortasında</option><option value="sonda"'+(ay.tpos==='sonda'?' selected':'')+'>Yazı sonunda</option></select></div>'
-          +(S.logo?'<label>Logo eklemek ister misin?</label><div style="display:flex;gap:8px"><select id="oJl" style="flex:1"><option value="1"'+(logoOn?' selected':'')+'>Logo olsun</option><option value="0"'+(logoOn?'':' selected')+'>Logo olmasın</option></select><select id="oLy" style="flex:1">'+opt(YER,ay.lpos||'sonda')+'</select></div><label>Logo boyutu</label><input type="range" id="oLs" min="8" max="70" value="'+(ay.lsz||(dikey?38:24))+'" style="width:100%">':'<label>Logo eklemek ister misin?</label><p class="muted small">Logon yüklü değil. Buradan bir kez yükle, bir daha sormaz.</p><label class="btn" style="display:inline-block;cursor:pointer;margin-top:6px">+ Logo yükle<input type="file" id="oLf" accept="image/*" hidden></label>')
+          +(S.logo?'<label>Logo eklemek ister misin?</label><div style="display:flex;gap:8px"><select id="oJl" style="flex:1"><option value="1"'+(logoOn?' selected':'')+'>Logo olsun</option><option value="0"'+(logoOn?'':' selected')+'>Logo olmasın</option></select><select id="oLy" style="flex:1">'+opt(YERL,ay.lpos||'hep')+'</select></div><label>Logo boyutu</label><input type="range" id="oLs" min="8" max="70" value="'+(ay.lsz||(dikey?30:20))+'" style="width:100%">':'<label>Logo eklemek ister misin?</label><p class="muted small">Logon yüklü değil. Buradan bir kez yükle, bir daha sormaz.</p><label class="btn" style="display:inline-block;cursor:pointer;margin-top:6px">+ Logo yükle<input type="file" id="oLf" accept="image/*" hidden></label>')
           +(mod==='ikisi'?'<p class="muted small">Başta seçersen yazı ve logo jenerikte, jeneriğin kendi tasarımıyla görünür.</p>':'');
         ay._dikey=dikey;
       }
       h+='<div class="row" style="margin-top:12px"><button class="btn pri" id="oJok">Başla</button><button class="btn" id="oJip">Vazgeç</button></div>';
       const d=dlg(h,460);
       d.querySelectorAll('#oSt button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
-      const PV={tx:ay.tx!=null?ay.tx:.5,ty:ay.ty!=null?ay.ty:(ay._dikey===false?.8:.74),lx:ay.lx!=null?ay.lx:.5,ly:ay.ly!=null?ay.ly:.25};
+      const PV={tx:ay.tx!=null?ay.tx:.5,ty:ay.ty!=null?ay.ty:(ay._dikey===false?.8:.74),lx:ay.lx!=null?ay.lx:.5,ly:ay.ly!=null?ay.ly:.9};
       if(mod!=='jenerik'){ const box=d.querySelector('#oPv'), tt=d.querySelector('#oPt'), lg=d.querySelector('#oPl');
         const paint=()=>{ const w=box.clientWidth, f=OFONT[d.querySelector('#oFt').value][1].split(' '); tt.style.fontWeight=f[0]; tt.style.fontFamily=f.slice(1).join(' '); tt.style.fontSize=(+d.querySelector('#oTs').value/100*w)+'px'; tt.style.color=d.querySelector('#oCl').value; tt.textContent=d.querySelector('#oJb').value||'Yazın burada'; tt.style.opacity=d.querySelector('#oJb').value?1:.45; tt.style.left=PV.tx*100+'%'; tt.style.top=PV.ty*100+'%';
           if(lg){ lg.style.width=(+d.querySelector('#oLs').value/100*w)+'px'; lg.style.left=PV.lx*100+'%'; lg.style.top=PV.ly*100+'%'; lg.style.display=d.querySelector('#oJl').value==='1'?'':'none'; } };
@@ -307,8 +307,8 @@
       d.querySelector('#oJip').onclick=()=>d.remove();
       d.querySelector('#oJok').onclick=()=>{ const g=id=>d.querySelector(id);
         const o={title:g('#oJb').value.trim(),logoOn:S.logo&&g('#oJl')?g('#oJl').value==='1':false};
-        if(mod!=='jenerik'){ o.stil=[...d.querySelectorAll('#oSt button.on')].map(b=>b.dataset.s); o.cumle=''; o.tpos=g('#oTy').value; o.font=g('#oFt').value; o.color=g('#oCl').value; o.tsz=+g('#oTs').value; o.tx=PV.tx; o.ty=PV.ty; o.lx=PV.lx; o.ly=PV.ly; o.lpos=g('#oLy')?g('#oLy').value:'sonda'; o.lsz=g('#oLs')?+g('#oLs').value:30; }
-        try{ localStorage.setItem('aipro_oto_ayar',JSON.stringify({logoOn:o.logoOn,stil:o.stil||ay.stil||[],tpos:o.tpos,font:o.font,color:o.color,tsz:o.tsz,tx:o.tx,ty:o.ty,lx:o.lx,ly:o.ly,lpos:o.lpos,lsz:o.lsz})); }catch(_){}
+        if(mod!=='jenerik'){ o.stil=[...d.querySelectorAll('#oSt button.on')].map(b=>b.dataset.s); o.cumle=''; o.tpos=g('#oTy').value; o.font=g('#oFt').value; o.color=g('#oCl').value; o.tsz=+g('#oTs').value; o.tx=PV.tx; o.ty=PV.ty; o.lx=PV.lx; o.ly=PV.ly; o.lpos=g('#oLy')?g('#oLy').value:'hep'; o.lsz=g('#oLs')?+g('#oLs').value:30; }
+        try{ localStorage.setItem('aipro_oto_ayar',JSON.stringify({_v:2,logoOn:o.logoOn,stil:o.stil||ay.stil||[],tpos:o.tpos,font:o.font,color:o.color,tsz:o.tsz,tx:o.tx,ty:o.ty,lx:o.lx,ly:o.ly,lpos:o.lpos,lsz:o.lsz})); }catch(_){}
         d.remove(); otoCalistir(mod,src,o); }; }
     function otoCalistir(mod,src,o){
       if(document.querySelector('.fkOtoP')) return; const eski=document.querySelector('.fkOtoSon'); if(eski) eski.remove();

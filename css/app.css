@@ -797,3 +797,8 @@ body.film #tdYeni:hover{background:#8BE0EC}
 .fkOtoM iframe{flex:1;border:0;width:100%;background:#0b0c0f}
 .fkOtoSon{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:#1F2025;border:1px solid #3a3b44;border-radius:14px;padding:10px 14px;color:#f2f3f5;box-shadow:0 8px 30px rgba(0,0,0,.45)}
 .fk{-webkit-user-select:none;user-select:none}.fk input,.fk textarea,.fk select{-webkit-user-select:text;user-select:text}
+
+.lgK{display:flex;gap:18px;align-items:center;background:var(--card,#fff);border:1px solid #e3e6ee;border-radius:14px;padding:16px;flex-wrap:wrap}
+.lgP{width:150px;height:100px;border-radius:10px;background:#f4f6fb;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.lgP img{max-width:100%;max-height:100%;object-fit:contain}
+.lgT{flex:1;min-width:220px;color:#1b2230}.lgT p{margin:0 0 6px}

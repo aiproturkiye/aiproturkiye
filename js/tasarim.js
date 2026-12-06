@@ -2589,7 +2589,8 @@
     function sablonKod(){ return (!S.bos&&SBK[S.fmt])?SBK[S.fmt]+'-'+String(S.li+1).padStart(2,'0'):''; }
     function sablonNo(){ if(S.bos) return 'Boş tuval · '+F().ad; if(SBN[S.fmt]) return SBN[S.fmt]+' '+(S.li+1)+' (No: '+sablonKod()+')'; return F().ad+' · '+(lays(F())[S.li]||''); }
     function noGuncelle(){ const e=$('#tdNo'); if(!e) return; const t=(!S.bos&&SBN[S.fmt])?sablonNo():''; e.hidden=!t; e.textContent=t?('Şablon: '+t):''; }
-    function bosYap(){ snapshot(); S.bos=true; S.items=[]; S.other=F().cift?[]:null; S.side='on'; KSIDE='on'; S.bg={foto:null,dim:.35,renk:'#FFFFFF'}; S.sel=null; varKapat(); sideUi(); if(S.tab==='sablon') panel(); oz(); ciz(); }
+    function bosYap(){ snapshot(); S.bos=true; S.items=[]; { const lg=otoLogo(); if(lg&&!F().cift) S.items.push(lg); } S.other=F().cift?[]:null; S.side='on'; KSIDE='on'; S.bg={foto:null,dim:.35,renk:'#FFFFFF'}; S.sel=null; varKapat(); sideUi(); if(S.tab==='sablon') panel(); oz(); ciz(); }
+    function otoLogo(){ if(!S.logo) return null; const W=F().w,H=F().h, w=Math.round(Math.max(60,Math.min(W*.3,H*.11*S.logo.width/S.logo.height))), h=w*S.logo.height/S.logo.width; return mk({t:'logo',x:W/2,y:H-H*.05-h/2,w}); }
     function nSlot(){ return S.items.filter(i=>i.t==='slot').length; }
     function bununla(){ varKapat(); const prev=root.querySelector('.mdl.bnM'); if(prev) prev.remove();
       const n=S.bos?3:nSlot(); const d=document.createElement('div'); d.className='mdl bnM';
@@ -2736,7 +2737,7 @@
       root.innerHTML='<div class="td"><div class="tdTop"><button class="btn sm" id="tdYeni">← '+(ctx.ana?'Panele dön':'Boyutlar')+'</button><select id="tdFmt" aria-label="Boyut">'+KATS.map((kn,ki)=>'<optgroup label="'+kn+'">'+Object.keys(FORMATS).filter(k=>FORMATS[k].kat===ki&&(!FORMATS[k].gizli||k===S.fmt)).map(k=>'<option value="'+k+'"'+(k===S.fmt?' selected':'')+'>'+FORMATS[k].ad+'</option>').join('')+'<option value="ozel"'+(S.fmt==='ozel'&&ki===0?' selected':'')+'>Özel ölçü…</option></optgroup>').join('')+'</select><span id="tdOzM" class="tdOzM" hidden><input id="tdOW" type="number" min="100" max="6000" aria-label="Genişlik (px)"> × <input id="tdOH" type="number" min="100" max="6000" aria-label="Yükseklik (px)"> px</span><input id="tdAd" placeholder="Tasarım adı" maxlength="60" value="'+esc(S.ad)+'" aria-label="Tasarım adı"><span class="tdNo" id="tdNo" hidden></span><b id="tdBoyut" hidden>'+F().ad+'</b><span class="sp"></span><button class="btn sm" id="tsGeri">Geri al</button><button class="btn sm" id="tdKaydet">Kaydet</button><button class="btn sm pri" id="tsInd">İndir</button></div>'+
       '<div class="tdBody"><nav class="tdRail" id="tdRail">'+RAIL.map(r=>'<button data-k="'+r[0]+'" aria-label="'+r[1]+'">'+ic(r[0])+'<span>'+r[1]+'</span></button>').join('')+'</nav><section class="tdPanel" id="tdPanel"></section><section class="tdSahne" id="tdSahne"><div class="tdYol" id="tdYol"><button data-yol="var" class="pri">&#10022; Bununla tasarla</button><button id="tsFark" data-yol="fark">Farklı bir tasarım yap</button><button id="tsGon" data-yol="gon">AI Pro\'ya gönder</button><button data-yol="kendin">Kendin tasarla</button></div><div class="tdVar" id="tdVar" hidden></div><div class="tdOz" id="tdOz"></div><div class="tdSeg" id="tdSide" hidden></div><div class="tdTuval"><canvas id="tdC"></canvas></div></section></div></div>';
       cv=$('#tdC'); c=cv.getContext('2d'); baglaTuval();
-      if(!keep){ S.items=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(S.items,F().w); if(S.bos) S.items=[]; } S.sel=null; S.hist=[]; S.tab='sablon'; S.vlist=null;
+      if(!keep){ S.items=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(S.items,F().w); if(S.bos){ S.items=[]; const lg=otoLogo(); if(lg&&!F().cift) S.items.push(lg); } } S.sel=null; S.hist=[]; S.tab='sablon'; S.vlist=null;
       boyutla(); panel(); sideUi(); oz(); ciz();
       yenile=()=>{ oz(); ciz(); }; FONTYUK.then(()=>{ if(root.isConnected&&S.started) yenile(); });
     }
@@ -2780,7 +2781,7 @@
       if(b.id==='tsFotoSil'){ snapshot(); S.bg.foto=null; yaziRengi(); panel(); ciz(); return; }
       if(b.id==='bRs'){ snapshot(); S.bg.renk=null; panel(); ciz(); return; }
       if(b.id==='tsLogoEkle'){ if(!S.items.some(i=>i.t==='logo')) ekle(mk({t:'logo',x:F().w/2,y:F().h*.12,w:logoW(S.logo)})); return; }
-      if(b.id==='tsLogoSil'){ S.logo=null; try{ localStorage.removeItem('aipro_logo'); }catch(_){} panel(); ciz(); return; }
+      if(b.id==='tsLogoSil'){ S.logo=null; S.items=S.items.filter(x=>x.t!=='logo'||false); try{ localStorage.removeItem('aipro_logo'); }catch(_){} try{ ctx.logoSil&&ctx.logoSil(); }catch(_){} panel(); oz(); ciz(); return; }
       if(b.id==='tsAyna'){ uygula(S.li,!S.flip); return; }
       if(b.dataset.yol==='var'){ bununla(); return; }
       if(b.id==='bnInd'){ const t=$('#tsInd'); if(t) t.click(); return; }
@@ -2847,6 +2848,7 @@
     (async()=>{
       try{ const u=ctx.logoUrl?await ctx.logoUrl():null; if(u) S.logo=await loadImg(u); }catch(_){}
       if(!S.logo){ try{ const d=localStorage.getItem('aipro_logo'); if(d) S.logo=await loadImg(d); }catch(_){} }
+      try{ if(S.logo&&S.started&&S.bos&&!S.items.length&&!S.hist.length&&!F().cift){ const lg=otoLogo(); if(lg){ S.items.push(lg); oz(); ciz(); } } }catch(_){}
     })();
     const st=ctx.start;
     if(st&&st.proje){ projeAc(st.proje); }
