@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var Q = { hd: [1280, 720, 'HD 720p', 6e6], fhd: [1920, 1080, 'Full HD 1080p', 12e6], k2: [2560, 1440, '2K 1440p', 20e6], k4: [3840, 2160, '4K 2160p', 45e6] };
-  var $ = function (s, k) { return (k || document).querySelector(s); };
+  var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   function yukle(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
   function tarih() { var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()); }
@@ -30,41 +30,113 @@
       })();
     }
     function durdurAkis() { cancelAnimationFrame(S.rafId); if (S.stream) { S.stream.getTracks().forEach(function (t) { t.stop(); }); S.stream = null; } }
+    function durdurAkis() { cancelAnimationFrame(S.rafId); if (S.stream) { S.stream.getTracks().forEach(function (t) { t.stop(); }); S.stream = null; } }
     async function akisAc() {
-      durdurAkis(); var q = Q[S.q], v = $('#kmV', root), msg = $('#kmDurum', root); if (!v) return;
+      durdurAkis(); var q = Q[S.q], v = $('#kmV'), pv = $('#kmPv'), msg = $('#kmDurum'); if (!v) return;
       var ses = S.mod === 'video';
       var sesAyar = ses ? { noiseSuppression: true, echoCancellation: true, autoGainControl: false, channelCount: 1 } : false; var dene = [{ video: { facingMode: { ideal: S.yuz }, width: { ideal: q[0] }, height: { ideal: q[1] }, frameRate: { ideal: 30 } }, audio: sesAyar }, { video: { facingMode: { ideal: S.yuz } }, audio: ses }, { video: true, audio: false }];
       var hata = null;
       for (var i = 0; i < dene.length; i++) { try { S.stream = await navigator.mediaDevices.getUserMedia(dene[i]); hata = null; break; } catch (e) { hata = e; } }
       if (!S.stream) { msg.innerHTML = '<span class="kmHata">' + esc(hata && hata.name === 'NotAllowedError' ? 'Kamera izni verilmedi. Tarayıcı ayarlarından bu site için kamerayı aç.' : 'Kamera açılamadı. Başka bir uygulama kullanıyor olabilir.') + '</span>'; return; }
       v.srcObject = S.stream; v.muted = true; try { await v.play(); } catch (e) {}
-      v.classList.toggle('on', S.yuz === 'user');
+      var ayna = S.yuz === 'user'; v.classList.toggle('on', ayna); if (pv) pv.classList.toggle('on', ayna);
+      var por = S.mod === 'portre'; v.classList.toggle('gizli', por); if (pv) pv.hidden = !por;
       var tr = S.stream.getVideoTracks()[0], st = tr && tr.getSettings ? tr.getSettings() : {}; var w = st.width || v.videoWidth, h = st.height || v.videoHeight;
       var kisa = Math.min(w || 0, h || 0), ist = Math.min(q[0], q[1]);
-      msg.textContent = (w && h ? 'Çekim: ' + w + ' × ' + h : '') + (kisa && kisa < ist * 0.95 ? ' · Bu cihaz ' + q[2] + ' vermedi, en yüksek desteklenen çözünürlük kullanılıyor.' : '');
+      msg.textContent = por ? 'Portre: arka plan flulaşır. Nesne çekiyorsan ekrana dokunup netlenecek yeri seç.' : (w && h ? w + ' × ' + h : '') + (kisa && kisa < ist * 0.95 ? ' · Bu cihaz ' + q[2] + ' vermedi, en yüksek desteklenen kalite kullanılıyor.' : '');
+      if (por) portreDongu();
     }
 
-    function cekimEkrani() {
-      kart.innerHTML = '<div class="kmSahne"><video id="kmV" playsinline autoplay muted></video><div class="kmKayit" id="kmKayit" hidden><i></i><b id="kmSure">0:00</b></div></div>' +
-        '<div class="kmDurum" id="kmDurum"></div>' +
-        '<div class="kmAraclar"><div class="kmSeg" id="kmMod"><button data-m="foto" class="on" type="button">Fotoğraf</button><button data-m="video" type="button">Video</button></div>' +
-        '<label class="kmSel">Kalite<select id="kmQ">' + Object.keys(Q).map(function (k) { return '<option value="' + k + '"' + (k === S.q ? ' selected' : '') + '>' + Q[k][2] + '</option>'; }).join('') + '</select></label>' +
-        '<button class="btn sm" id="kmCevir" type="button">Kamerayı çevir</button></div>' +
-        '<div class="kmDeklansor"><button class="kmCek" id="kmCek" type="button" aria-label="Çek"><i></i></button></div>';
-      sekmeMod();
-      akisAc();
+    /* ---- Portre: arka planı flulaştırır (alan derinliği). Kişi bulunursa kişi net kalır, bulunmazsa dokunulan yer net kalır ---- */
+    function segYukle() {
+      if (S.segSoz) return S.segSoz;
+      S.segSoz = new Promise(function (ok) {
+        var done = function (v) { ok(v); };
+        var kur = function () { try { var sg = new window.SelfieSegmentation({ locateFile: function (f) { return 'js/mp/' + f; } }); sg.setOptions({ modelSelection: 1 }); sg.onResults(maskeAl); sg.initialize().then(function () { done(sg); }).catch(function () { done(null); }); } catch (e) { done(null); } };
+        if (window.SelfieSegmentation) return kur();
+        var s = document.createElement('script'); s.src = 'js/mp/selfie_segmentation.js'; s.onload = kur; s.onerror = function () { done(null); }; document.head.appendChild(s);
+      });
+      return S.segSoz;
     }
-    function sekmeMod() { var d = $('#kmCek', root); if (d) d.className = 'kmCek' + (S.mod === 'video' ? ' vid' : '') + (S.kayit ? ' kayit' : ''); }
+    function maskeAl(r) {
+      try {
+        var m = r.segmentationMask, c = S.maske || (S.maske = document.createElement('canvas')); c.width = 160; c.height = Math.max(8, Math.round(160 * m.height / m.width));
+        var x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.drawImage(m, 0, 0, c.width, c.height);
+        var k = S.maskeK || (S.maskeK = document.createElement('canvas')); k.width = 16; k.height = 16; var kx = k.getContext('2d', { willReadFrequently: true }); kx.clearRect(0, 0, 16, 16); kx.drawImage(c, 0, 0, 16, 16);
+        var d = kx.getImageData(0, 0, 16, 16).data, top = 0; for (var i = 3; i < d.length; i += 4) top += d[i];
+        var oran = top / (255 * 256); S.kisi = oran > 0.025 && oran < 0.97;
+      } catch (e) { S.kisi = false; }
+    }
+    function elipsMaske(W, H) {
+      var e = S.elipK; if (!e) { e = S.elipK = document.createElement('canvas'); e.width = e.height = 128; var x = e.getContext('2d'), g = x.createRadialGradient(64, 64, 6, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.55, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }
+      var o = S.odak || { x: 0.5, y: 0.5 }, w = W * 0.78, h = H * 0.62; return { c: e, x: o.x * W - w / 2, y: o.y * H - h / 2, w: w, h: h };
+    }
+    /* Bir kareyi flulaştırıp net konuyu üstüne koyar. Dönüş: kisi bulundu mu */
+    function portreKare(x, kaynak, W, H) {
+      var a = S.pvA || (S.pvA = document.createElement('canvas')), b = S.pvB || (S.pvB = document.createElement('canvas')), f = S.pvF || (S.pvF = document.createElement('canvas'));
+      var aw = Math.max(8, Math.round(W / 22)), ah = Math.max(8, Math.round(H / 22)), bw = Math.max(16, Math.round(W / 7)), bh = Math.max(16, Math.round(H / 7));
+      a.width = aw; a.height = ah; var ax = a.getContext('2d'); ax.imageSmoothingQuality = 'high'; ax.drawImage(kaynak, 0, 0, aw, ah);
+      b.width = bw; b.height = bh; var bx = b.getContext('2d'); bx.imageSmoothingQuality = 'high'; bx.drawImage(a, 0, 0, bw, bh);
+      x.globalCompositeOperation = 'source-over'; x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, W, H);
+      f.width = W; f.height = H; var fx = f.getContext('2d'); fx.globalCompositeOperation = 'source-over'; fx.clearRect(0, 0, W, H); fx.drawImage(kaynak, 0, 0, W, H);
+      fx.globalCompositeOperation = 'destination-in';
+      if (S.kisi && S.maske) fx.drawImage(S.maske, 0, 0, W, H); else { var el = elipsMaske(W, H); fx.drawImage(el.c, el.x, el.y, el.w, el.h); }
+      x.drawImage(f, 0, 0);
+    }
+    function portreDongu() {
+      cancelAnimationFrame(S.rafId); var v = $('#kmV'), pv = $('#kmPv'); if (!v || !pv) return; S.kisi = false;
+      segYukle().then(function (sg) { S.seg = sg; }); var son = 0, mes = false;
+      var ciz = function (t) {
+        S.rafId = requestAnimationFrame(ciz); if (!v.videoWidth) return;
+        var W = Math.min(960, v.videoWidth), H = Math.round(W * v.videoHeight / v.videoWidth); if (pv.width !== W || pv.height !== H) { pv.width = W; pv.height = H; }
+        portreKare(pv.getContext('2d'), v, W, H);
+        if (S.seg && !mes && t - son > 120) { son = t; mes = true; S.seg.send({ image: v }).then(function () { mes = false; }, function () { mes = false; S.seg = null; }); }
+      };
+      S.rafId = requestAnimationFrame(ciz);
+    }
+    function odakSec(e) {
+      var pv = $('#kmPv'); if (!pv || pv.hidden) return; var r = pv.getBoundingClientRect(), s = Math.max(r.width / pv.width, r.height / pv.height), ox = (pv.width * s - r.width) / 2, oy = (pv.height * s - r.height) / 2;
+      var px = (e.clientX - r.left + ox) / s / pv.width, py = (e.clientY - r.top + oy) / s / pv.height; if (S.yuz === 'user') px = 1 - px;
+      S.odak = { x: Math.max(0, Math.min(1, px)), y: Math.max(0, Math.min(1, py)) };
+      var o = $('#kmOdak'); if (o) { o.style.left = (e.clientX - r.left) + 'px'; o.style.top = (e.clientY - r.top) + 'px'; o.hidden = false; o.classList.remove('git'); void o.offsetWidth; o.classList.add('git'); }
+    }
+
+    function tamKapat() { var t = document.getElementById('kmTam'); if (t) t.remove(); document.documentElement.classList.remove('kmAcik'); try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {} }
+    function kapaliEkran() { durdurAkis(); clearInterval(S.zamanci); S.kayit = null; tamKapat(); kart.innerHTML = '<div class="kmKr"><p class="muted">Kamera kapalı.</p><button class="btn pri" id="kmAc" type="button">Kamerayı aç</button></div>'; var b = $('#kmAc'); if (b) b.onclick = cekimEkrani; }
+    function cekimEkrani() {
+      tamKapat(); kart.innerHTML = '<div class="kmKr"><p class="muted">Kamera açık.</p><button class="btn" id="kmAc" type="button">Kamerayı kapat</button></div>'; $('#kmAc').onclick = kapaliEkran;
+      var d = document.createElement('div'); d.id = 'kmTam'; d.className = 'kmTam';
+      d.innerHTML = '<div class="kmGor"><video id="kmV" playsinline autoplay muted></video><canvas id="kmPv" hidden></canvas><div class="kmOdak" id="kmOdak" hidden></div></div>' +
+        '<div class="kmUst"><button class="kmIc" id="kmKapat" type="button" aria-label="Kapat">&#10005;</button><div class="kmKayit" id="kmKayit" hidden><i></i><b id="kmSure">0:00</b></div>' +
+        '<select id="kmQ" aria-label="Kalite">' + Object.keys(Q).map(function (k) { return '<option value="' + k + '"' + (k === S.q ? ' selected' : '') + '>' + Q[k][2] + '</option>'; }).join('') + '</select></div>' +
+        '<div class="kmAlt2"><div class="kmDurum" id="kmDurum"></div><div class="kmModlar" id="kmMod"><button data-m="foto" type="button">Fotoğraf</button><button data-m="video" type="button">Video</button><button data-m="portre" type="button">Portre</button></div>' +
+        '<div class="kmSira"><span></span><button class="kmCek" id="kmCek" type="button" aria-label="Çek"><i></i></button><button class="kmIc" id="kmCevir" type="button" aria-label="Kamerayı çevir"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button></div></div>';
+      document.body.appendChild(d); document.documentElement.classList.add('kmAcik');
+      try { if (window.matchMedia('(pointer:coarse)').matches && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(function () {}); } catch (e) {}
+      d.addEventListener('click', function (e) {
+        var t = e.target.closest('button,canvas'); if (!t) return;
+        if (t.id === 'kmKapat') { if (S.kayit) { S.kayit.onstop = null; try { S.kayit.stop(); } catch (x) {} S.kayit = null; clearInterval(S.zamanci); } kapaliEkran(); return; }
+        if (t.dataset.m && t.parentNode.id === 'kmMod') { if (S.kayit) return; S.mod = t.dataset.m; sekmeMod(); akisAc(); return; }
+        if (t.id === 'kmCevir') { if (S.kayit) return; S.yuz = S.yuz === 'user' ? 'environment' : 'user'; akisAc(); return; }
+        if (t.id === 'kmCek') { if (S.mod === 'video') { if (S.kayit) kayitBitir(); else kayitBasla(); } else fotoCek(); return; }
+        if (t.id === 'kmPv') odakSec(e);
+      });
+      $('#kmQ').addEventListener('change', function (e) { S.q = e.target.value; try { localStorage.setItem('aipro_kam_q', S.q); } catch (x) {} akisAc(); });
+      sekmeMod(); akisAc();
+    }
+    function sekmeMod() { var d = $('#kmCek'); if (d) d.className = 'kmCek' + (S.mod === 'video' ? ' vid' : '') + (S.kayit ? ' kayit' : ''); document.querySelectorAll('#kmMod button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === S.mod); }); }
 
     async function fotoCek() {
-      var v = $('#kmV', root); if (!v || !v.videoWidth) return;
-      var c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      var v = $('#kmV'); if (!v || !v.videoWidth) return;
+      var c = document.createElement('canvas'), W = v.videoWidth, H = v.videoHeight; c.width = W; c.height = H;
+      if (S.mod === 'portre') portreKare(c.getContext('2d'), v, W, H); else c.getContext('2d').drawImage(v, 0, 0, W, H);
       var orig = await new Promise(function (ok) { c.toBlob(ok, 'image/jpeg', 0.93); });
-      S.sonuc = { tur: 'foto', orig: orig, w: c.width, h: c.height, logoOn: false }; durdurAkis(); sonucEkrani();
+      S.sonuc = { tur: 'foto', orig: orig, w: c.width, h: c.height, logoOn: false, portre: S.mod === 'portre' }; durdurAkis(); sonucEkrani();
     }
-    function sureYaz() { var e = $('#kmSure', root); if (e) e.textContent = Math.floor(S.sure / 60) + ':' + String(S.sure % 60).padStart(2, '0'); }
+    function sureYaz() { var e = $('#kmSure'); if (e) e.textContent = Math.floor(S.sure / 60) + ':' + String(S.sure % 60).padStart(2, '0'); }
+
     function kayitBasla() {
-      var v = $('#kmV', root); if (!v || !v.videoWidth || !window.MediaRecorder) return alert('Bu tarayıcı video kaydını desteklemiyor. Telefonunda güncel Chrome ya da Safari kullan.');
+      var v = $('#kmV'); if (!v || !v.videoWidth || !window.MediaRecorder) return alert('Bu tarayıcı video kaydını desteklemiyor. Telefonunda güncel Chrome ya da Safari kullan.');
       var mime = mimeSec(), q = Q[S.q], akis = S.stream, logoOn = false;
       if (logoOn) {
         var c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; var x = c.getContext('2d');
@@ -75,10 +147,11 @@
       try { S.kayit = new MediaRecorder(akis, o); } catch (e) { try { S.kayit = new MediaRecorder(akis); } catch (e2) { return alert('Video kaydı başlatılamadı.'); } }
       S.kayit.ondataavailable = function (e) { if (e.data && e.data.size) S.parcalar.push(e.data); };
       S.kayit.onstop = function () { cancelAnimationFrame(S.rafId); var tip = (S.kayit && S.kayit.mimeType) || mime || 'video/webm'; var b = new Blob(S.parcalar, { type: tip.split(';')[0] }); S.sonuc = { tur: 'video', orig: b, w: v.videoWidth, h: v.videoHeight, logoOn: false, sure: S.sure }; clearInterval(S.zamanci); S.kayit = null; durdurAkis(); sonucEkrani(); };
-      S.kayit.start(1000); S.sure = 0; sureYaz(); $('#kmKayit', root).hidden = false; S.zamanci = setInterval(function () { S.sure++; sureYaz(); }, 1000); sekmeMod();
-      ['kmMod', 'kmQ', 'kmCevir'].forEach(function (id) { var e = $('#' + id, root); if (e) { e.style.pointerEvents = 'none'; e.style.opacity = '.45'; } });
+      S.kayit.start(1000); S.sure = 0; sureYaz(); $('#kmKayit').hidden = false; S.zamanci = setInterval(function () { S.sure++; sureYaz(); }, 1000); sekmeMod();
+      ['kmMod', 'kmQ', 'kmCevir'].forEach(function (id) { var e = $('#' + id); if (e) { e.style.pointerEvents = 'none'; e.style.opacity = '.45'; } });
     }
     function kayitBitir() { if (S.kayit && S.kayit.state !== 'inactive') S.kayit.stop(); }
+
 
     /* ---- Otomatik kurgu: renk, hız, hareket, geçiş, logo. Hepsi bu ekranda, kurgu stüdyosuna gitmeden ---- */
     var RENK = [['dogal', 'Doğal'], ['sinematik', 'Sinematik'], ['sicak', 'Sıcak'], ['soguk', 'Soğuk'], ['sb', 'Siyah-beyaz'], ['canli', 'Canlı']];
@@ -155,7 +228,7 @@
     }
     function chip(k, v, ad, on) { return '<button type="button" class="kmCh' + (on ? ' on' : '') + '" data-k="' + k + '" data-v="' + v + '">' + ad + '</button>'; }
     async function sonucEkrani() {
-      var r = S.sonuc, foto = r.tur === 'foto';
+      tamKapat(); var r = S.sonuc, foto = r.tur === 'foto';
       var meşgul = false;
       r.ayar = r.ayar || { renk: 'dogal', hiz: 1, zoom: false, gecis: false };
       var efektli = function () { var a = r.ayar; return a.renk !== 'dogal' || a.hiz !== 1 || a.zoom || a.gecis; };
@@ -174,26 +247,30 @@
           }
         }
         r.cikti = b; r.cikTur = tur; if (r.url) URL.revokeObjectURL(r.url); r.url = URL.createObjectURL(b);
-        var pv = $('#kmOn', root); if (pv) pv.innerHTML = tur === 'foto' ? '<img src="' + r.url + '" alt="Çekilen fotoğraf">' : '<video src="' + r.url + '" controls playsinline autoplay loop></video>';
+        var pv = $('#kmOn', root); if (pv) pv.innerHTML = tur === 'foto' ? '<img src="' + r.url + '" alt="Çekilen fotoğraf">' : '<video src="' + r.url + '" controls playsinline autoplay></video>';
         var ek = $('#kmLogoEkle', root), yk = $('#kmLogoYok', root), lb = $('#kmLogoBilgi', root); if (ek) ek.hidden = !!r.logoOn; if (yk) yk.hidden = !r.logoOn; if (lb) lb.textContent = (r.logoOn ? ' · logolu' : '') + (efektli() ? ' · kurgulu' : '');
       };
       var uzun = function () { var t = (r.cikti && r.cikti.type) || r.orig.type || ''; return t.indexOf('mp4') >= 0 ? 'mp4' : t.indexOf('webm') >= 0 ? 'webm' : 'jpg'; };
       var boyut = r.orig.size < 1048576 ? Math.max(1, Math.round(r.orig.size / 1024)) + ' KB' : (r.orig.size / 1048576).toFixed(1) + ' MB';
       var A = r.ayar;
-      kart.innerHTML = '<div class="kmSonuc"><div class="kmOn" id="kmOn"></div><div class="kmDurum">' + (foto ? 'Fotoğraf' : 'Video · ' + Math.floor(r.sure / 60) + ':' + String(r.sure % 60).padStart(2, '0')) + ' · ' + r.w + ' × ' + r.h + ' · ' + boyut + '<span id="kmLogoBilgi"></span></div>' +
-        '<div class="kmLogoK"><b>Logonu ekleyelim mi?</b>' + (S.logo ?
-          '<div class="kmAraclar"><label class="kmSel">Yeri<select id="kmPoz"><option value="sd">Sağ alt</option><option value="sl">Sol alt</option><option value="ud">Sağ üst</option><option value="ul">Sol üst</option></select></label><button class="btn pri" id="kmLogoEkle" type="button">Evet, logomu ekle</button><button class="btn" id="kmLogoYok" type="button" hidden>Logoyu kaldır</button></div>' :
-          '<div class="kmAraclar"><label class="btn pri" style="cursor:pointer">Logo yükle ve ekle<input type="file" id="kmLogoF" accept="image/*" hidden></label><span class="muted small">Logo yüklemezsen olduğu gibi kalır.</span></div>') + '</div>' +
-        '<div class="kmAlt"><h3>Otomatik kurgu</h3><p class="muted small">Seçimini yap, ben hazırlayayım. Beğenmezsen "Başka bir kurgu yap" de. Kurgu istemezsen aşağıdan direkt paylaş.</p>' +
-        (foto ? '' : '<div class="kmSor"><b>Hız</b>' + HIZ.map(function (h) { return chip('hiz', h[0], h[1], A.hiz === h[0]); }).join('') + '</div>') +
-        '<div class="kmSor"><b>Renk</b>' + RENK.map(function (h) { return chip('renk', h[0], h[1], A.renk === h[0]); }).join('') + '</div>' +
-        '<div class="kmSor"><b>Hareket</b>' + chip('zoom', 'false', foto ? 'Sabit fotoğraf' : 'Sabit', !A.zoom) + chip('zoom', 'true', foto ? 'Hareketli video yap' : 'Yavaş yaklaşma', A.zoom) + '</div>' +
-        '<div class="kmSor"><b>Geçiş</b>' + chip('gecis', 'false', 'Yok', !A.gecis) + chip('gecis', 'true', 'Yumuşak geçişli' + (foto ? ' (videoda)' : ''), A.gecis) + '</div>' +
-        '<div class="kmEylem"><button class="btn pri" id="kmOto" type="button">Otomatik kurgu yap</button><button class="btn" id="kmBaska" type="button">Başka bir kurgu yap</button><button class="btn" id="kmUygula" type="button">Seçtiklerimi uygula</button><button class="btn" id="kmOrj" type="button">Orijinale dön</button></div>' +
-        '<div class="kmDurum" id="kmIs"></div></div>' +
-        '<div class="kmEylem"><button class="btn pri" id="kmPaylas" type="button">Paylaş</button><button class="btn" id="kmIndir" type="button">Telefona indir</button><button class="btn" id="kmYeni" type="button">Yeniden çek</button></div>' +
-        (foto ? '<div class="kmAlt"><h3>Şablona koy</h3><p class="muted small">Fotoğrafın otomatik yerleşir. Yazını girip Tasarımı hazırla de, 3 farklı tasarım çıkar.</p><div class="kmEylem"><button class="btn" data-t="post" type="button">Instagram gönderisi</button><button class="btn" data-t="hikaye" type="button">Hikaye</button><button class="btn" data-t="kare" type="button">Kare gönderi</button><button class="btn" data-t="fbpost" type="button">Facebook gönderisi</button></div></div>' : '') +
-        '<div class="kmPaylasNot muted small" id="kmNot">Paylaş\'a basınca telefonundaki uygulamalar açılır: Instagram, WhatsApp, Facebook, TikTok, e-posta… Hangisini seçersen orada paylaşırsın.</div></div>';
+      var logoK = '<div class="kmKr"><h3>Logonu ekleyelim mi?</h3>' + (S.logo ?
+          '<div class="kmGrid"><label class="kmSel">Yeri<select id="kmPoz"><option value="sd">Sağ alt</option><option value="sl">Sol alt</option><option value="ud">Sağ üst</option><option value="ul">Sol üst</option></select></label><button class="btn pri" id="kmLogoEkle" type="button">Evet, ekle</button><button class="btn kmGenis" id="kmLogoYok" type="button" hidden>Logoyu kaldır</button></div>' :
+          '<div class="kmGrid"><label class="btn pri kmGenis" style="cursor:pointer">Logo yükle ve ekle<input type="file" id="kmLogoF" accept="image/*" hidden></label></div><p class="muted small">Logo yüklemezsen olduğu gibi kalır.</p>') + '</div>';
+      var kurguK = '<div class="kmKr"><h3>Otomatik kurgu</h3><p class="muted small">Tek dokunuşla ben hazırlayayım. Beğenmezsen başka bir kurgu dene.</p>' +
+        '<button class="btn pri kmGenis kmBuyuk" id="kmOto" type="button">Otomatik kurgu yap</button>' +
+        '<div class="kmGrid"><button class="btn" id="kmBaska" type="button">Başka bir kurgu yap</button><button class="btn" id="kmOrj" type="button">Orijinale dön</button></div>' +
+        '<details class="kmDet"><summary>Kendim seçeyim</summary>' +
+        (foto ? '' : '<div class="kmGrp"><b>Hız</b><div class="kmChs">' + HIZ.map(function (h) { return chip('hiz', h[0], h[1], A.hiz === h[0]); }).join('') + '</div></div>') +
+        '<div class="kmGrp"><b>Renk</b><div class="kmChs">' + RENK.map(function (h) { return chip('renk', h[0], h[1], A.renk === h[0]); }).join('') + '</div></div>' +
+        '<div class="kmGrp"><b>Hareket</b><div class="kmChs">' + chip('zoom', 'false', foto ? 'Sabit fotoğraf' : 'Sabit', !A.zoom) + chip('zoom', 'true', foto ? 'Hareketli video yap' : 'Yavaş yaklaşma', A.zoom) + '</div></div>' +
+        '<div class="kmGrp"><b>Geçiş</b><div class="kmChs">' + chip('gecis', 'false', 'Yok', !A.gecis) + chip('gecis', 'true', 'Yumuşak geçişli' + (foto ? ' (videoda)' : ''), A.gecis) + '</div></div>' +
+        '<button class="btn kmGenis" id="kmUygula" type="button">Seçtiklerimi uygula</button></details>' +
+        '<div class="kmDurum" id="kmIs"></div></div>';
+      var sablonK = foto ? '<div class="kmKr"><h3>Şablona koy</h3><p class="muted small">Fotoğrafın otomatik yerleşir. Yazını girip Tasarımı hazırla de, 3 farklı tasarım çıkar.</p><div class="kmGrid"><button class="btn" data-t="post" type="button">Instagram gönderisi</button><button class="btn" data-t="hikaye" type="button">Hikaye</button><button class="btn" data-t="kare" type="button">Kare gönderi</button><button class="btn" data-t="fbpost" type="button">Facebook gönderisi</button></div></div>' : '';
+      kart.innerHTML = '<div class="kmSonuc"><div class="kmOn" id="kmOn"></div><div class="kmDurum">' + (foto ? (r.portre ? 'Portre' : 'Fotoğraf') : 'Video · ' + Math.floor(r.sure / 60) + ':' + String(r.sure % 60).padStart(2, '0')) + ' · ' + r.w + ' × ' + r.h + ' · ' + boyut + '<span id="kmLogoBilgi"></span></div>' +
+        '<div class="kmGrid"><button class="btn pri kmGenis kmBuyuk" id="kmPaylas" type="button">Paylaş</button><button class="btn" id="kmIndir" type="button">Telefona indir</button><button class="btn" id="kmYeni" type="button">Yeniden çek</button></div>' +
+        '<div class="kmPaylasNot muted small" id="kmNot">Paylaş\'a basınca telefonundaki uygulamalar açılır: Instagram, WhatsApp, Facebook, TikTok…</div>' +
+        logoK + kurguK + sablonK + '</div>';
       var pz = $('#kmPoz', root); if (pz) pz.value = S.poz;
       await goster();
       var dosya = function () { return blobDosya(r.cikti, 'AIPro-' + tarih() + '.' + uzun()); };
@@ -218,18 +295,8 @@
       root.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { if (ctx.tasarla) ctx.tasarla(blobDosya(r.orig, 'AIPro-' + tarih() + '.jpg'), b.dataset.t); }; });
     }
 
-    root.addEventListener('click', function (e) {
-      var t = e.target.closest('button,input'); if (!t) return;
-      if (t.dataset.m && t.parentNode.id === 'kmMod') { S.mod = t.dataset.m; root.querySelectorAll('#kmMod button').forEach(function (b) { b.classList.toggle('on', b === t); }); sekmeMod(); akisAc(); return; }
-      if (t.id === 'kmCevir') { S.yuz = S.yuz === 'user' ? 'environment' : 'user'; akisAc(); return; }
-      if (t.id === 'kmCek') { if (S.mod === 'foto') fotoCek(); else if (S.kayit) kayitBitir(); else kayitBasla(); return; }
-    });
-    root.addEventListener('change', function (e) {
-      var t = e.target;
-      if (t.id === 'kmQ') { S.q = t.value; try { localStorage.setItem('aipro_kam_q', S.q); } catch (x) {} akisAc(); }
-        });
     logoYukle().then(cekimEkrani);
-    window.KAMERA_KAPAT = function () { durdurAkis(); clearInterval(S.zamanci); window.KAMERA_KAPAT = null; };
+    window.KAMERA_KAPAT = function () { durdurAkis(); clearInterval(S.zamanci); tamKapat(); window.KAMERA_KAPAT = null; };
     return { kapat: window.KAMERA_KAPAT };
   } };
 })();
