@@ -950,7 +950,7 @@ html.kmAcik,html.kmAcik body{overflow:hidden}
 .kmOdak.git{animation:kmOd 1.4s forwards}
 @keyframes kmOd{0%{transform:translate(-50%,-50%) scale(1.6);opacity:1}25%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 /* sonuç ekranı */
-.kmHost{--kmA:#FAE81C;--kmT:#111}body.koyu .kmHost{--kmA:#FF5A36;--kmT:#fff}
+.kmHost{--kmA:#2F5BD3;--kmT:#fff}body.koyu .kmHost{--kmA:#4C7DF0;--kmT:#fff}
 .kmHost .kmKr{border:1px solid rgba(127,127,127,.28);border-radius:16px;padding:14px;margin-top:14px}
 .kmHost .kmKr h3{margin:0 0 4px;font-size:16px}.kmHost .kmKr p{margin:0 0 10px}
 .kmHost .kmGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
@@ -970,3 +970,5 @@ html body .kmHost .kmCh{border:0;background:rgba(127,127,127,.18);color:inherit;
 html body .kmHost .kmCh.on{background:var(--kmA);color:var(--kmT)}
 .kmHost .kmDurum{font-size:13px;margin:10px 2px 0}
 .kmHost .kmPaylasNot{margin:0 2px 4px}
+
+.kmHost .kmChs2{margin:10px 0 2px}
