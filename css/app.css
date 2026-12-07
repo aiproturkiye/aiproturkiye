@@ -972,3 +972,25 @@ html body .kmHost .kmCh.on{background:var(--kmA);color:var(--kmT)}
 .kmHost .kmPaylasNot{margin:0 2px 4px}
 
 .kmHost .kmChs2{margin:10px 0 2px}
+.kmOn{position:relative}
+.kmPrg{position:absolute;inset:0;background:rgba(0,0,0,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:2}
+.kmPrg b{font-size:15px}.kmPrg span{font-size:44px;font-weight:800;letter-spacing:.02em}.kmPrg small{font-size:12px;opacity:.8;padding:0 20px;text-align:center}
+/* V76 kamera: tüm seçenek düğmeleri aynı boyda */
+.kmHost .kmChs,.kmHost .kmChs2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body .kmHost .kmCh{width:100%;min-height:50px;border-radius:12px;padding:10px 8px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;font-size:14px}
+html body .kmHost .btn{min-height:50px;padding:10px 8px}
+html body .kmHost .kmBuyuk{padding:10px 8px;font-size:14px}
+.kmHost .kmSel select{min-height:50px}
+
+/* V76 yükleniyor iskeleti + eğitim videoları */
+.yukIs{padding:18px 16px;max-width:900px;margin:0 auto}.yukB{display:flex;justify-content:space-between;align-items:center}.yukB img{height:34px}.yukB i{width:120px;height:36px;border-radius:99px}
+.yukIs i{background:linear-gradient(90deg,#222329,#2c2e36,#222329);background-size:200% 100%;animation:yukA 1.2s linear infinite}.yukG i{display:block;height:84px;border-radius:14px;margin-top:14px}
+@keyframes yukA{to{background-position:-200% 0}}
+.vdG{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:900px){.vdG{grid-template-columns:repeat(4,1fr)}}
+.vdK{border:1px solid rgba(127,127,127,.28);border-radius:16px;overflow:hidden;background:rgba(127,127,127,.08)}
+.vdP{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden}.vdP img{width:100%;height:100%;object-fit:cover;display:block}
+.vdV{object-fit:contain;cursor:default}
+.vdO{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
+.vdP em{position:absolute;right:8px;bottom:8px;font-style:normal;font-size:12px;font-weight:700;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:2px 7px}
+.vdY .vdP{cursor:default;background:rgba(127,127,127,.14);display:grid;place-items:center}.vdSoon{font-weight:700;font-size:13px;opacity:.7}
+.vdB{padding:12px 12px 14px;display:flex;flex-direction:column;gap:3px}.vdB b{font-size:14px}.vdB span{font-size:12.5px}

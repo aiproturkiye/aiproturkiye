@@ -62,10 +62,10 @@
       try {
         var m = r.segmentationMask, w = 160, h = Math.max(8, Math.round(160 * m.height / m.width));
         var t = S.maskeT || (S.maskeT = document.createElement('canvas')); t.width = w; t.height = h; var tx = t.getContext('2d', { willReadFrequently: true }); tx.clearRect(0, 0, w, h); tx.drawImage(m, 0, 0, w, h);
-        var d = tx.getImageData(0, 0, w, h).data, n = w * h, ilk = !S.mf || S.mf.length !== n; if (ilk) S.mf = new Float32Array(n);
+        var d = tx.getImageData(0, 0, w, h).data, n = w * h, ilk = S.tekKare || !S.mf || S.mf.length !== n; if (ilk) S.mf = new Float32Array(n);
         var top = 0; for (var i = 0; i < n; i++) { var a = d[i * 4 + 3] / 255; S.mf[i] = ilk ? a : S.mf[i] * 0.55 + a * 0.45; top += S.mf[i]; }
-        var oran = top / n; S.kisiSay = oran > 0.03 && oran < 0.97 ? Math.min(6, (S.kisiSay || 0) + 1) : Math.max(-6, (S.kisiSay || 0) - 1);
-        if (S.kisiSay >= 2) S.kisi = true; else if (S.kisiSay <= -3) S.kisi = false;
+        var oran = top / n; if (S.tekKare) S.kisi = oran > 0.02 && oran < 0.97; else { S.kisiSay = oran > 0.03 && oran < 0.97 ? Math.min(6, (S.kisiSay || 0) + 1) : Math.max(-6, (S.kisiSay || 0) - 1);
+        if (S.kisiSay >= 2) S.kisi = true; else if (S.kisiSay <= -3) S.kisi = false; }
         var c = S.maske || (S.maske = document.createElement('canvas')); c.width = w; c.height = h; var cx = c.getContext('2d'), im = cx.createImageData(w, h), o = im.data;
         for (var j = 0; j < n; j++) { var v = S.mf[j], k = v < 0.25 ? 0 : v > 0.75 ? 1 : (v - 0.25) / 0.5; k = k * k * (3 - 2 * k); o[j * 4] = o[j * 4 + 1] = o[j * 4 + 2] = 255; o[j * 4 + 3] = Math.round(k * 255); }
         cx.putImageData(im, 0, 0);
@@ -118,6 +118,10 @@
       var o = $('#kmOdak'); if (o) { o.style.left = (e.clientX - r.left) + 'px'; o.style.top = (e.clientY - r.top) + 'px'; o.hidden = false; o.classList.remove('git'); void o.offsetWidth; o.classList.add('git'); }
     }
 
+    function bip(f1, f2) {
+      try { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; var ac = S.ac || (S.ac = new AC()); if (ac.state === 'suspended') ac.resume();
+        var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.setValueAtTime(f2, t + 0.11); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.26); } catch (e) {}
+    }
     function deklansorSesi() {
       try {
         var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; var ac = S.ac || (S.ac = new AC()); if (ac.state === 'suspended') ac.resume();
@@ -135,7 +139,7 @@
       d.innerHTML = '<div class="kmGor"><video id="kmV" playsinline autoplay muted></video><canvas id="kmPv" hidden></canvas><div class="kmOdak" id="kmOdak" hidden></div></div>' +
         '<div class="kmUst"><button class="kmIc" id="kmKapat" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="kmKayit" id="kmKayit" hidden><i></i><b id="kmSure">0:00</b></div>' +
         '<select id="kmQ" aria-label="Kalite">' + Object.keys(Q).map(function (k) { return '<option value="' + k + '"' + (k === S.q ? ' selected' : '') + '>' + Q[k][2] + '</option>'; }).join('') + '</select></div>' +
-        '<div class="kmAlt2"><div class="kmDurum" id="kmDurum"></div><div class="kmModlar" id="kmMod"><button data-m="portre" type="button">Portre</button><button data-m="foto" type="button">Fotoğraf</button><button data-m="video" type="button">Video</button></div>' +
+        '<div class="kmAlt2"><div class="kmDurum" id="kmDurum"></div><div class="kmModlar" id="kmMod"><button data-m="foto" type="button">Fotoğraf</button><button data-m="video" type="button">Video</button></div>' +
         '<div class="kmSira"><span></span><button class="kmCek" id="kmCek" type="button" aria-label="Çek"><i></i></button><button class="kmIc" id="kmCevir" type="button" aria-label="Kamerayı çevir"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button></div></div>';
       document.body.appendChild(d); document.documentElement.classList.add('kmAcik');
       try { if (window.matchMedia('(pointer:coarse)').matches && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(function () {}); } catch (e) {}
@@ -144,7 +148,7 @@
         if (t.id === 'kmKapat') { geri(); return; }
         if (t.dataset.m && t.parentNode.id === 'kmMod') { if (S.kayit) return; S.mod = t.dataset.m; sekmeMod(); akisAc(); return; }
         if (t.id === 'kmCevir') { if (S.kayit) return; S.yuz = S.yuz === 'user' ? 'environment' : 'user'; akisAc(); return; }
-        if (t.id === 'kmCek') { if (S.mod === 'video') { if (S.kayit) kayitBitir(); else kayitBasla(); } else { deklansorSesi(); fotoCek(); } return; }
+        if (t.id === 'kmCek') { if (S.mod === 'video') { if (S.kayit) { kayitBitir(); bip(1100, 700); } else { bip(700, 1100); setTimeout(kayitBasla, 300); } } else { deklansorSesi(); fotoCek(); } return; }
         if (t.id === 'kmPv') odakSec(e);
       });
       $('#kmQ').addEventListener('change', function (e) { S.q = e.target.value; try { localStorage.setItem('aipro_kam_q', S.q); } catch (x) {} akisAc(); });
@@ -154,6 +158,7 @@
 
     async function fotoCek() {
       var v = $('#kmV'); if (!v || !v.videoWidth) return;
+      S.odak = null; S.blurKisi = false;
       var c = document.createElement('canvas'), W = v.videoWidth, H = v.videoHeight; c.width = W; c.height = H;
       if (S.mod === 'portre') portreKare(c.getContext('2d'), v, W, H); else c.getContext('2d').drawImage(v, 0, 0, W, H);
       var orig = await new Promise(function (ok) { c.toBlob(ok, 'image/jpeg', 0.93); });
@@ -215,9 +220,15 @@
       var f = 1; if (ay.gecis) { f = Math.max(0, Math.min(1, t / 0.7, (dur - t) / 0.7)); if (f < 1) { x.fillStyle = 'rgba(0,0,0,' + (1 - f) + ')'; x.fillRect(0, 0, W, H); } }
       return f;
     }
+    async function segTek(im) {
+      S.tekKare = true; S.kisi = false;
+      try { var sg = await segYukle(); if (sg) { S.seg = sg; var sc = document.createElement('canvas'), k = 256 / Math.max(im.width, im.height); sc.width = Math.max(8, Math.round(im.width * k)); sc.height = Math.max(8, Math.round(im.height * k)); sc.getContext('2d').drawImage(im, 0, 0, sc.width, sc.height); await sg.send({ image: sc }); } } catch (e) { S.kisi = false; S.seg = null; }
+      S.tekKare = false;
+    }
     async function fotoIsle(orig, ay, logoOn) {
-      var im = await yukle(URL.createObjectURL(orig)), c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
-      kareCiz(c.getContext('2d'), im, c.width, c.height, 0, 1, { renk: ay.renk, zoom: false, gecis: false }, logoOn);
+      var im = await yukle(URL.createObjectURL(orig)), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; var kaynak = im;
+      if (ay.blur) { await segTek(im); var bc = document.createElement('canvas'); bc.width = im.width; bc.height = im.height; portreKare(bc.getContext('2d'), im, bc.width, bc.height, false); kaynak = bc; S.blurKisi = S.kisi; }
+      kareCiz(c.getContext('2d'), kaynak, c.width, c.height, 0, 1, { renk: ay.renk, zoom: false, gecis: false }, logoOn);
       return new Promise(function (ok) { c.toBlob(ok, 'image/jpeg', 0.93); });
     }
     async function fotoVideo(orig, ay, logoOn, ilerle) {
@@ -258,22 +269,24 @@
     async function sonucEkrani() {
       tamKapat(); if (S.ekran !== 'sonuc') { try { history.pushState({ kam: 2 }, ''); } catch (e) {} } S.ekran = 'sonuc'; var r = S.sonuc, foto = r.tur === 'foto';
       var meşgul = false;
-      r.ayar = r.ayar || { renk: 'dogal', hiz: 1, zoom: false, gecis: false };
-      var efektli = function () { var a = r.ayar; return a.renk !== 'dogal' || a.hiz !== 1 || a.zoom || a.gecis; };
+      r.ayar = r.ayar || { renk: 'dogal', hiz: 1, zoom: false, gecis: false, blur: false };
+      var efektli = function () { var a = r.ayar; return a.renk !== 'dogal' || a.hiz !== 1 || a.zoom || a.gecis || a.blur; };
       var goster = async function () {
         var b = r.orig, tur = r.tur, logo = !!(r.logoOn && S.logo), is = $('#kmIs', root);
         if (efektli() || logo) {
-          var key = JSON.stringify([r.ayar, logo, S.poz]);
+          var key = JSON.stringify([r.ayar, logo, S.poz, S.odak]);
           if (r.onbellek && r.onbellekKey === key) { b = r.onbellek; tur = r.onbellekTur; }
           else {
-            var ilerle = function (n) { if (is) is.textContent = 'Hazırlanıyor… %' + n + (foto && !r.ayar.zoom ? '' : ' (videonun süresi kadar sürer, sayfadan ayrılma)'); };
+            var pv0 = $('#kmOn'), ov = null; if (pv0) { ov = document.createElement('div'); ov.className = 'kmPrg'; ov.innerHTML = '<b>Hazırlanıyor…</b><span id="kmPrgN">%0</span><small>' + (foto && !r.ayar.zoom ? 'Birkaç saniye sürer' : 'Videonun süresi kadar sürer, sayfadan ayrılma') + '</small>'; pv0.appendChild(ov); }
+            var ilerle = function (n) { if (is) is.textContent = 'Hazırlanıyor… %' + n; var e = $('#kmPrgN'); if (e) e.textContent = '%' + n; };
             try {
               if (foto) { if (r.ayar.zoom) { b = await fotoVideo(r.orig, r.ayar, logo, ilerle); tur = 'video'; } else { b = await fotoIsle(r.orig, r.ayar, logo); tur = 'foto'; } }
               else { b = await videoIsle(r.orig, r.sure, r.ayar, logo, ilerle); tur = 'video'; }
-              r.onbellek = b; r.onbellekKey = key; r.onbellekTur = tur; if (is) is.textContent = '';
-            } catch (e) { b = r.orig; tur = r.tur; if (is) is.textContent = 'Bu cihazda uygulanamadı. Orijinal duruyor.'; }
+              r.onbellek = b; r.onbellekKey = key; r.onbellekTur = tur; r.blurKisi = S.blurKisi; if (is) is.textContent = ''; if (ov) ov.remove();
+            } catch (e) { b = r.orig; tur = r.tur; if (ov) ov.remove(); if (is) is.textContent = 'Bu cihazda uygulanamadı. Orijinal duruyor.'; }
           }
         }
+        if (is && foto && r.ayar.blur) is.textContent = r.blurKisi ? 'Kişi net, arka plan flu.' : 'Kişi bulunamadı, ortadaki alan net bırakıldı. Netlenecek yere fotoğrafa dokun.';
         r.cikti = b; r.cikTur = tur; if (r.url) URL.revokeObjectURL(r.url); r.url = URL.createObjectURL(b);
         var pv = $('#kmOn', root); if (pv) pv.innerHTML = tur === 'foto' ? '<img src="' + r.url + '" alt="Çekilen fotoğraf">' : '<video src="' + r.url + '" controls playsinline autoplay></video>';
         var ek = $('#kmLogoEkle', root), yk = $('#kmLogoYok', root), lb = $('#kmLogoBilgi', root); if (ek) ek.hidden = !!r.logoOn; if (yk) yk.hidden = !r.logoOn; if (lb) lb.textContent = (r.logoOn ? ' · logolu' : '') + (efektli() ? ' · kurgulu' : '');
@@ -296,10 +309,11 @@
         '<div class="kmDurum" id="kmIs"></div></div>';
       var sablonK = foto ? '<div class="kmKr"><h3>Şablona koy</h3><p class="muted small">Fotoğrafın otomatik yerleşir. Yazını girip Tasarımı hazırla de, 3 farklı tasarım çıkar.</p><div class="kmGrid"><button class="btn" data-t="post" type="button">Instagram gönderisi</button><button class="btn" data-t="hikaye" type="button">Hikaye</button><button class="btn" data-t="kare" type="button">Kare gönderi</button><button class="btn" data-t="fbpost" type="button">Facebook gönderisi</button></div></div>' : '';
       if (foto) {
-        kurguK = '<div class="kmKr"><h3>Renk</h3><div class="kmChs kmChs2">' + RENKF.map(function (h) { return chip('renk', h[0], h[1], A.renk === h[0]); }).join('') + '</div><div class="kmDurum" id="kmIs"></div></div>'; sablonK = '';
+        kurguK = '<div class="kmKr"><h3>Renk</h3><div class="kmChs kmChs2">' + RENKF.map(function (h) { return chip('renk', h[0], h[1], A.renk === h[0]); }).join('') + '</div></div>' +
+          '<div class="kmKr"><h3>Arka plan</h3><p class="muted small">Öndeki kişiyi ya da nesneyi net bırakır, arkasını flulaştırır.</p><div class="kmChs kmChs2">' + chip('blur', 'false', 'Net', !A.blur) + chip('blur', 'true', 'Arkayı flulaştır', !!A.blur) + '</div><div class="kmDurum" id="kmIs"></div></div>'; sablonK = '';
       }
       kart.innerHTML = '<div class="kmSonuc"><div class="kmOn" id="kmOn"></div><div class="kmDurum">' + (foto ? (r.portre ? 'Portre' : 'Fotoğraf') : 'Video · ' + Math.floor(r.sure / 60) + ':' + String(r.sure % 60).padStart(2, '0')) + ' · ' + r.w + ' × ' + r.h + ' · ' + boyut + '<span id="kmLogoBilgi"></span></div>' +
-        '<div class="kmGrid"><button class="btn pri kmGenis kmBuyuk" id="kmPaylas" type="button">Paylaş</button><button class="btn" id="kmIndir" type="button">Telefona indir</button><button class="btn" id="kmYeni" type="button">Yeniden çek</button>' + (foto ? '<button class="btn kmGenis" id="kmOrjPaylas" type="button">Orijinalini paylaş</button>' : '') + '</div>' +
+        '<div class="kmGrid"><button class="btn pri kmGenis kmBuyuk" id="kmPaylas" type="button">Paylaş</button><button class="btn" id="kmIndir" type="button">Telefona indir</button><button class="btn" id="kmYeni" type="button">Yeniden çek</button>' + '<button class="btn kmGenis" id="kmOrjPaylas" type="button">Orijinalini paylaş</button>' + '</div>' +
         '<div class="kmPaylasNot muted small" id="kmNot">Paylaş\'a basınca telefonundaki uygulamalar açılır: Instagram, WhatsApp, Facebook, TikTok…</div>' +
         logoK + kurguK + sablonK + '</div>';
       var pz = $('#kmPoz', root); if (pz) pz.value = S.poz;
@@ -307,12 +321,12 @@
       var dosya = function () { return blobDosya(r.cikti, 'AIPro-' + tarih() + '.' + uzun()); };
       var yap = async function (fn) { if (meşgul) return; meşgul = true; root.querySelectorAll('.kmSonuc button').forEach(function (b) { b.disabled = true; }); try { await fn(); } finally { meşgul = false; root.querySelectorAll('.kmSonuc button').forEach(function (b) { b.disabled = false; }); } };
       var chipYaz = function () { root.querySelectorAll('.kmCh').forEach(function (b) { var k = b.dataset.k, v = b.dataset.v, a = r.ayar[k]; b.classList.toggle('on', String(a) === String(v)); }); };
-      var onayla = function (pr) { r.ayar = { renk: pr.renk, hiz: foto ? 1 : pr.hiz, zoom: foto ? false : pr.zoom, gecis: foto ? false : pr.gecis }; chipYaz(); var is = $('#kmIs', root); if (is) is.textContent = 'Uygulanıyor: ' + pr.ad; };
+      var onayla = function (pr) { r.ayar = { blur: false, renk: pr.renk, hiz: foto ? 1 : pr.hiz, zoom: foto ? false : pr.zoom, gecis: foto ? false : pr.gecis }; chipYaz(); var is = $('#kmIs', root); if (is) is.textContent = 'Uygulanıyor: ' + pr.ad; };
       root.querySelectorAll('.kmCh').forEach(function (b) { b.onclick = function () { var k = b.dataset.k, v = b.dataset.v; r.ayar[k] = k === 'renk' ? v : k === 'hiz' ? parseFloat(v) : v === 'true'; chipYaz(); if (foto) yap(goster); }; });
       if ($('#kmOto')) $('#kmOto').onclick = function () { r.preI = 0; onayla(PRE[0]); yap(goster); };
       if ($('#kmBaska')) $('#kmBaska').onclick = function () { r.preI = r.preI == null ? 0 : (r.preI + 1) % PRE.length; onayla(PRE[r.preI]); yap(goster); };
       if ($('#kmUygula')) $('#kmUygula').onclick = function () { yap(goster); };
-      if ($('#kmOrj')) $('#kmOrj').onclick = function () { r.ayar = { renk: 'dogal', hiz: 1, zoom: false, gecis: false }; r.preI = null; chipYaz(); yap(goster); };
+      if ($('#kmOrj')) $('#kmOrj').onclick = function () { r.ayar = { renk: 'dogal', hiz: 1, zoom: false, gecis: false, blur: false }; r.preI = null; chipYaz(); yap(goster); };
       var le = $('#kmLogoEkle', root); if (le) le.onclick = function () { r.logoOn = true; yap(goster); };
       var ly = $('#kmLogoYok', root); if (ly) ly.onclick = function () { r.logoOn = false; yap(goster); };
       if (pz) pz.onchange = function () { S.poz = pz.value; if (r.logoOn) yap(goster); };
@@ -320,13 +334,14 @@
       $('#kmYeni', root).onclick = function () { S.sonuc = null; geri(); };
       $('#kmIndir', root).onclick = function () { var f = dosya(), a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); };
       var op = $('#kmOrjPaylas'); if (op) op.onclick = async function () {
-        var f = blobDosya(r.orig, 'AIPro-' + tarih() + '.jpg'); try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'AI Pro Türkiye' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+        var ot = r.orig.type || '', ox = ot.indexOf('mp4') >= 0 ? 'mp4' : ot.indexOf('webm') >= 0 ? 'webm' : 'jpg'; var f = blobDosya(r.orig, 'AIPro-' + tarih() + '.' + ox); try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'AI Pro Türkiye' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
         var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); $('#kmNot', root).textContent = 'Bu cihaz doğrudan paylaşmayı desteklemiyor, orijinal dosya indirildi.';
       };
       $('#kmPaylas', root).onclick = async function () {
         var f = dosya(); try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'AI Pro Türkiye' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
         $('#kmIndir', root).click(); $('#kmNot', root).textContent = 'Bu cihaz doğrudan paylaşmayı desteklemiyor, dosya indirildi. İndirilen dosyayı paylaşmak istediğin uygulamadan seçebilirsin.';
       };
+      var onm = $('#kmOn'); if (onm && foto) onm.onclick = function (e) { var im = e.target.closest('img'); if (!im || !r.ayar.blur || r.blurKisi) return; var rc = im.getBoundingClientRect(); S.odak = { x: (e.clientX - rc.left) / rc.width, y: (e.clientY - rc.top) / rc.height }; yap(goster); };
       root.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { if (ctx.tasarla) ctx.tasarla(blobDosya(r.orig, 'AIPro-' + tarih() + '.jpg'), b.dataset.t); }; });
     }
 
