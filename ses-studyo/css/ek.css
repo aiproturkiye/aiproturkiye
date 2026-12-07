@@ -142,3 +142,14 @@ body.st .sekmeler{margin-top:.15rem;padding-top:.5rem}
 @media (min-width:821px){.yzOneri{padding:0 2rem 1.3rem!important}.yzGiris{padding-bottom:.8rem!important}.yzTurler{padding-left:2rem;padding-right:2rem}}
 .yzOneri .chip[data-yz=jingleYapSon]{background:#fff!important;color:#e03a2c!important;border:2px solid #e03a2c!important}
 .kartOde{margin-top:.7rem;padding-top:.6rem;border-top:1px dashed #cfd6de}.kartOde .btn{width:100%;font-size:16px;padding:.7rem}.kartOde .sol{text-align:center;margin-top:.3rem}
+
+/* AI Pro metin yazarı formu */
+#p-yz{overflow:auto}.yzSohbet{height:auto!important;min-height:0!important;overflow:visible!important}.yzMesajlar{max-height:none!important;overflow:visible!important;min-height:120px}
+.yzForm{display:flex;flex-direction:column;gap:.7rem;padding:1rem 1.2rem;background:#fff;border-bottom:1px solid #e3e6ea}
+.yzSatir{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.yzEt{font-size:13px;color:#5d6673;font-weight:600}
+.yzTurSec button,.yzChip button{border:1px solid #cfd4da;background:#fff;border-radius:999px;padding:.4rem .95rem;cursor:pointer;font-size:14px;color:#1d2430}
+.yzTurSec button.acik,.yzChip button.acik{background:#111827;border-color:#111827;color:#fff}.yzChip{display:inline-flex;gap:.4rem;flex-wrap:wrap}
+.yzIzg{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.yzIzg label{display:flex;flex-direction:column;gap:.25rem;font-size:13px;color:#5d6673;font-weight:600;min-width:0}.yzIzg label small{font-weight:400}.yzIzg .yzGen{grid-column:auto}
+.yzIzg input{border:1px solid #bcc3cc;border-radius:8px;padding:.55rem .7rem;font-size:15px;color:#1d2430;background:#fff;min-width:0;font-weight:400}
+.yzForm [hidden]{display:none!important}.yzBalon{white-space:normal}
+@media (max-width:640px){.yzIzg{grid-template-columns:1fr}.yzForm{padding:.8rem}}

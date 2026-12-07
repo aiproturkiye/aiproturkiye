@@ -618,6 +618,7 @@
     shell(); baglaTuval(); baglaTl(); kutuTab('medya'); detay(); tl(); render();
     setTimeout(()=>{ const ac=window.FilmStudyo._ac; if(ac){ window.FilmStudyo._ac=null; projeAc(ac); } else projeListe(true); },300);
     (async()=>{ try{ const u=ctx.logoUrl?await ctx.logoUrl():null; if(u) S.logo=await loadImg(u); }catch(_){} if(!S.logo){ try{ const d=localStorage.getItem('aipro_logo'); if(d) S.logo=await loadImg(d); }catch(_){} } })();
+    if(window.KAMERA_DOSYA){ const kf=window.KAMERA_DOSYA; window.KAMERA_DOSYA=null; (async()=>{ try{ const ek=await dosyalar([kf]); ek.forEach(m=>{ if(m.kind!=='audio') klibeEkle(m); }); }catch(_){} })(); }
     window.__film=S; S._seek=seek; S._kaydet=kaydet; S._proj=projeListe; S._yeni=yeniProje; S._frz=frzC; S._prep=prepFrz;
   }};
   window.FilmStudyo.projeler=async uid=>{ try{ const L=(await IDB.tx('proje','readonly',t=>t.objectStore('proje').getAll()))||[]; return L.filter(r=>r.uid===String(uid||'yerel')).sort((a,b)=>b.t-a.t); }catch(_){ return []; } };

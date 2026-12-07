@@ -1501,6 +1501,7 @@
   });
 
   /* ---------- Sekmeler ---------- */
+  function panelimeGit() { try { if (window.parent && window.parent !== window && window.parent.PANELE_GIT) { window.parent.PANELE_GIT('projeler'); return; } } catch (e) {} location.href = '../panel.html'; }
   function sekme(t) {
     if (S.tab !== t) { try { durdur(); } catch (ed) {} } /* sekme değişince çalan ses kesilir */
     S.eskiSes = null; S.tab = t; document.body.classList.toggle('tManuel', t === 'manuel'); $$('#sekmeler button').forEach(function (b) { b.classList.toggle('acik', b.dataset.t === t); }); $$('.panel').forEach(function (pn) { pn.classList.toggle('acik', pn.id === 'p-' + t); });
@@ -1511,9 +1512,10 @@
   $$('#sekmeler button').forEach(function (b) { b.onclick = function () { sekme(b.dataset.t); }; });
   (function () {
     var b = document.createElement('nav'); b.id = 'altSekme'; b.setAttribute('aria-label', 'Ana menü');
-    b.innerHTML = '<button data-t="oto"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8v8M17 7v10M3 11v2M21 11v2"/></svg>Otomatik</button><button data-t="manuel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Manuel</button><button data-t="yz"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>Yapay zeka</button><a href="panel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Panelim</a>';
+    b.innerHTML = '<button data-t="oto"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8v8M17 7v10M3 11v2M21 11v2"/></svg>Otomatik</button><button data-t="manuel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Manuel</button><button data-t="yz"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>Yapay zeka</button><a href="#" id="altPanelim"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Panelim</a>';
     document.body.appendChild(b);
     $$('#altSekme [data-t]').forEach(function (x) { x.onclick = function () { sekme(x.dataset.t); }; });
+    var ap = $('#altPanelim'); if (ap) ap.onclick = function (e) { e.preventDefault(); panelimeGit(); };
   })();
 
   /* ---------- Menüler ---------- */
@@ -1599,7 +1601,7 @@
       '-',
       ['Dışa aktar…', 'Ctrl+E', I.disa, 'MP3, WAV ya da santral dosyası olarak hazırlar (MP3 ve santral indirme hakkından düşer)'],
       '-',
-      ['Panelime dön', '', function () { var a = document.querySelector('header a[href="panel"]'); if (a) a.click(); else location.href = 'panel'; }, '']]],
+      ['Panelime dön', '', function () { panelimeGit(); }, '']]],
     ['Düzen', [
       ['Geri al', 'Ctrl+Z', I.geri, 'Pencerede son işlemi geri al'],
       ['Yinele', 'Ctrl+Y', I.yinele, 'Geri alınanı tekrar yap'],
@@ -1953,13 +1955,13 @@
 
   async function yzDurum() {
     var o = null; try { o = await Veri.oturum(); } catch (e) {}
-    var acik = !!o && (o.role === 'admin' || Veri.isPro(o.plan));
+    var acik = true;
     $('#yzKilit').style.display = acik ? 'none' : 'flex'; $('#yzSohbet').style.display = acik ? 'flex' : 'none';
   }
   function yzCiz() {
     $('#yzGirdi').placeholder = 'Hangi konuda metin yazdırmak istiyorsunuz? Reklam metni, jingle sözü ya da santral anonsu olabilir. Firma adınızı, süreyi ve ne istediğinizi buraya yazın.';
     var yo = $('#yzOneri'); if (yo) { yo.innerHTML = ''; yo.style.display = 'none'; }
-    var k = $('#yzMesajlar'); if (!YZ.mesajlar.length) { k.innerHTML = '<div class="yzBos"><b>Hangi konuda metin yazdıralım?</b><span>Reklam metni, jingle sözü ya da santral anonsu. Aşağıya yazın, Gönder’e basın.</span></div>'; return; }
+    var k = $('#yzMesajlar'); if (!YZ.mesajlar.length) { k.innerHTML = '<div class="yzBos"><b>Hangi konuda metin yazdıralım?</b><span>Yukarıdaki bilgileri doldurup Metni yaz’a basın.</span></div>'; return; }
     k.innerHTML = YZ.mesajlar.map(function (m, i) {
       var ek = '';
       if (m.ses) ek = '<audio controls src="' + m.ses + '" style="width:100%;max-width:420px"></audio><div class="yzEylem"><a class="btn kucuk" download="jingle.mp3" href="' + m.ses + '">İndir</a><button class="btn kucuk" data-yz="jingleYapSon" data-i="' + i + '">Beğenmedim, siz yapın</button></div>';
@@ -1988,6 +1990,65 @@
 
   });
   yzCiz();
+
+  /* ---------- AI Pro: Metin yazarı (hazır kalıplarla, internet/API gerekmez) ---------- */
+  (function () {
+    var TR = function (s) { return String(s || '').toLocaleUpperCase('tr').charAt(0) + String(s || '').slice(1); };
+    var BUT = { 15: 34, 20: 46, 30: 70 };
+    var F = { tur: 'reklam', sure: 20, ton: 'samimi', santral: 'karsilama', v: 0 };
+    function say(s) { var m = String(s || '').trim().match(/\S+/g); return m ? m.length : 0; }
+    function nokta(s) { s = String(s || '').trim(); return !s ? '' : (/[.!?…]$/.test(s) ? s : s + '.'); }
+    function reklam(d) {
+      var f = d.firma, i = d.is, t = d.ton, v = d.v % 3;
+      var HOOK = { samimi: ['Merhaba! ' + TR(i) + ' için doğru yerdesiniz.', 'Sizi aramızda görmek istiyoruz!', 'Kapımız size her zaman açık!'], ciddi: [TR(i) + ' denince akla gelen isim: ' + f + '.', 'Güvenilir hizmetin adresi: ' + f + '.', 'Kalite ve güven bir arada: ' + f + '.'], enerjik: ['Dikkat dikkat! ' + f + ' ile tanışmaya hazır mısınız?', 'Beklenen haber geldi!', 'Kaçırmayın, fırsat burada!'] }[t][v];
+      var INTRO = f + ', ' + i + ' konusunda yanınızda.';
+      var FAYDA = { samimi: 'Güler yüzlü hizmet, uygun fiyat, bir telefon kadar yakın.', ciddi: 'Deneyimli kadro, kaliteli hizmet, güvenilir çözüm.', enerjik: 'Hızlı, kaliteli ve tam size göre!' }[t];
+      var FAYDA2 = { samimi: 'Hem ekonomik hem kaliteli. Bir kez deneyin, farkı hemen görürsünüz.', ciddi: 'Yılların tecrübesiyle, her işte titizlikle çalışıyoruz.', enerjik: 'Sıkıcı işlere elveda, tam gaz devam!' }[t];
+      var CTA = d.tel ? 'Hemen arayın: ' + d.tel + '.' : 'Hemen bize ulaşın.';
+      var KAPAN = f + ', sizin için burada.';
+      var ops = [['hook', HOOK], ['mesaj', nokta(d.mesaj)], ['intro', INTRO], ['fayda', FAYDA], ['fayda2', FAYDA2]].filter(function (x) { return x[1]; });
+      var sabit = say(CTA) + say(KAPAN), bud = BUT[d.sure] || 46, kal = bud - sabit, secili = {};
+      ops.forEach(function (x) { var n = say(x[1]); if (x[0] === 'mesaj' || n <= kal) { secili[x[0]] = 1; kal -= n; } });
+      var sira = ['hook', 'intro', 'mesaj', 'fayda', 'fayda2'], dz = {}; ops.forEach(function (x) { dz[x[0]] = x[1]; });
+      var par = sira.filter(function (k) { return secili[k]; }).map(function (k) { return dz[k]; }); par.push(CTA, KAPAN); return par.join(' ');
+    }
+    function jingle(d) {
+      var f = d.firma, i = TR(d.is), v = d.v % 3;
+      return [[f + ', ' + f + ', ' + d.is + ' denince akla gelen!', 'Her gün yanınızda, her gün güler yüz,', f + ', ' + f + ', hep sizin için!'], ['La la la, ' + f + '!', i + ' işinin neşesi burada.', f + ', ' + f + ', bir kez dene, vazgeçemezsin!'], ['Hey hey, ' + f + '!', 'Hızlı, güvenilir, hep yanında.', f + ' ile hayat daha kolay!']][v].join('\n');
+    }
+    function santral(d) {
+      var f = d.firma, v = d.v % 2, k = d.santral;
+      if (k === 'mesai') return f + ' hattına ulaştınız. Şu anda mesai saatleri dışındayız. ' + (d.saat ? 'Mesai saatlerimiz ' + nokta(d.saat) + ' ' : '') + 'Mesajınızı bırakabilir ya da mesai saatlerinde tekrar arayabilirsiniz. İlginiz için teşekkür ederiz.';
+      if (k === 'bekleme') return v ? 'Aradığınız için teşekkür ederiz. Tüm temsilcilerimiz şu anda görüşmede. Lütfen hattan ayrılmayın, ' + f + ' ekibi en kısa sürede sizinle ilgilenecek.' : 'Tüm temsilcilerimiz şu anda başka bir görüşmede. Lütfen hattan ayrılmayın, sıranız geldiğinde sizi ' + f + ' ekibine bağlayacağız. Beklediğiniz için teşekkür ederiz.';
+      return f + ' hattına hoş geldiniz. ' + (v ? 'Bugün size nasıl yardımcı olabiliriz? ' : '') + 'Satış için bir, destek için iki, yetkili ile görüşmek için üçü tuşlayın.';
+    }
+    function yaz(d) { return d.tur === 'jingle' ? jingle(d) : d.tur === 'santral' ? santral(d) : reklam(d); }
+    var kap = $('#yzSohbet'), eski = kap.querySelector('.yzGiris'), eskiO = $('#yzOneri'); if (eski) eski.style.display = 'none'; if (eskiO) eskiO.style.display = 'none';
+    var fm = document.createElement('div'); fm.id = 'yzForm'; fm.className = 'yzForm';
+    fm.innerHTML = '<div class="yzSatir yzTurSec" id="yzTur"><button type="button" data-tur="reklam" class="acik">Reklam spotu</button><button type="button" data-tur="jingle">Jingle sözü</button><button type="button" data-tur="santral">Santral anonsu</button></div>' +
+      '<div class="yzIzg"><label>Firma / marka adı<input id="yfFirma" maxlength="60" placeholder="Örn: Güzel Saç Kuaför" autocomplete="off"></label><label id="yfIsK">Ne iş yapıyorsunuz?<input id="yfIs" maxlength="60" placeholder="Örn: kuaför" autocomplete="off"></label></div>' +
+      '<div class="yzIzg" id="yfMesajK"><label class="yzGen">Kampanya ya da vermek istediğiniz mesaj <small>(boş bırakabilirsiniz)</small><input id="yfMesaj" maxlength="160" placeholder="Örn: Bu hafta tüm saç boyalarında yüzde yirmi indirim" autocomplete="off"></label><label>Telefon <small>(isteğe bağlı)</small><input id="yfTel" maxlength="30" inputmode="tel" placeholder="Örn: 0312 000 00 00" autocomplete="off"></label></div>' +
+      '<div class="yzSatir" id="yfSureK"><span class="yzEt">Süre</span><span class="yzChip" id="yfSure"><button type="button" data-s="15">15 sn</button><button type="button" data-s="20" class="acik">20 sn</button><button type="button" data-s="30">30 sn</button></span><span class="yzEt">Ton</span><span class="yzChip" id="yfTon"><button type="button" data-t="samimi" class="acik">Samimi</button><button type="button" data-t="ciddi">Ciddi</button><button type="button" data-t="enerjik">Enerjik</button></span></div>' +
+      '<div class="yzSatir" id="yfSanK" hidden><span class="yzEt">Anons türü</span><span class="yzChip" id="yfSan"><button type="button" data-k="karsilama" class="acik">Karşılama</button><button type="button" data-k="mesai">Mesai dışı</button><button type="button" data-k="bekleme">Bekleme</button></span></div>' +
+      '<div class="yzSatir"><button type="button" class="btn ana" id="yfYaz">Metni yaz</button></div>';
+    kap.insertBefore(fm, $('#yzMesajlar'));
+    function grup(id, anah, fn) { $(id).onclick = function (e) { var b = e.target.closest('button'); if (!b) return; $$('button', $(id)).forEach(function (x) { x.classList.toggle('acik', x === b); }); fn(b.dataset[anah]); }; }
+    function gorunum() { var s = F.tur === 'santral', j = F.tur === 'jingle'; $('#yfSanK').hidden = !s; $('#yfSureK').style.display = s ? 'none' : ''; $('#yfMesajK').style.display = s ? 'none' : ''; $('#yfIsK').style.display = s ? 'none' : ''; $('#yfSure').style.display = j ? 'none' : ''; var el = $('#yfSure').previousElementSibling; if (el) el.style.display = j ? 'none' : ''; }
+    grup('#yzTur', 'tur', function (v) { F.tur = v; F.v = 0; gorunum(); });
+    grup('#yfSure', 's', function (v) { F.sure = +v; });
+    grup('#yfTon', 't', function (v) { F.ton = v; });
+    grup('#yfSan', 'k', function (v) { F.santral = v; });
+    function topla() { return { tur: F.tur, sure: F.sure, ton: F.ton, santral: F.santral, v: F.v, firma: $('#yfFirma').value.trim(), is: $('#yfIs').value.trim(), mesaj: $('#yfMesaj').value.trim(), tel: $('#yfTel').value.trim() }; }
+    function uret(farkli) {
+      var d = topla(); if (!d.firma) { $('#yfFirma').focus(); return toast('Önce firma ya da marka adını yazın'); }
+      if (d.tur !== 'santral' && !d.is) { $('#yfIs').focus(); return toast('Ne iş yaptığınızı kısaca yazın. Örn: kuaför'); }
+      if (farkli) F.v++; d.v = F.v; var t = yaz(d), n = say(t);
+      YZ.mesajlar.push({ r: 'ben', t: YZ_AD[d.tur] + ': ' + d.firma, tur: d.tur }); YZ.mesajlar.push({ r: 'ai', t: t + '\n\n(' + n + ' kelime' + (d.tur === 'santral' || d.tur === 'jingle' ? '' : ', yaklaşık ' + Math.round(n / 2.3) + ' saniye') + ')', tur: d.tur, kopya: t }); yzCiz();
+    }
+    $('#yfYaz').onclick = function () { F.v = 0; uret(false); };
+    var ykz = yzCiz; yzCiz = function () { ykz(); $$('#yzMesajlar .yzM.ai').forEach(function (el, k) { var m = YZ.mesajlar.filter(function (x) { return x.r === 'ai' && x.kopya; })[k]; if (!m || el.querySelector('.yzEylem')) return; var a = document.createElement('div'); a.className = 'yzEylem'; a.innerHTML = '<button type="button" class="btn kucuk" data-kopya="1">Kopyala</button><button type="button" class="btn kucuk" data-farkli="1">Farklı yaz</button>'; a.querySelector('[data-kopya]').onclick = function () { var t = m.kopya; try { navigator.clipboard.writeText(t).then(function () { toast('Kopyalandı'); }, function () { toast('Metni seçip kopyalayın'); }); } catch (e) { toast('Metni seçip kopyalayın'); } }; a.querySelector('[data-farkli]').onclick = function () { uret(true); }; el.appendChild(a); }); };
+    yzCiz(); gorunum();
+  })();
 
   /* Üst çubuktaki Dışa aktar */
   document.addEventListener('click', function (e) {

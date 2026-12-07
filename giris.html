@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap"><link rel="stylesheet" href="css/app.css"><title>Giriş · AI Pro Türkiye</title></head>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap"><link rel="stylesheet" href="css/app.css?v=63"><title>Giriş · AI Pro Türkiye</title></head>
 <body>
 <div class="wrap" style="max-width:460px;padding-block:40px">
   <a href="index.html"><img src="img/logo.png" alt="AI Pro Türkiye" style="width:190px;margin-bottom:22px"></a>
@@ -12,9 +12,11 @@
       <button class="btn sm" type="button" id="unuttum">Şifremi unuttum</button>
     </form>
     <form id="fKayit" class="stack" hidden autocomplete="on">
-      <div><label for="kF">Firma adı</label><input id="kF" required maxlength="160"></div>
-      <div><label for="kY">Yetkili adı soyadı</label><input id="kY" required maxlength="120" autocomplete="name"></div>
-      <div><label for="kS">Sektör</label><input id="kS" placeholder="Örn. güzellik merkezi, sürücü kursu" maxlength="80"></div>
+      <div class="hsTur" id="hsTur" role="group" aria-label="Hesap türü"><button type="button" data-h="bireysel">Bireysel</button><button type="button" data-h="firma" class="on">Firma</button></div>
+      <p class="muted small" id="hsNot">Şirketin, işletmen ya da markan için üye oluyorsun.</p>
+      <div><label for="kF" id="kFl">Firma adı</label><input id="kF" required maxlength="160"></div>
+      <div><label for="kY" id="kYl">Yetkili adı soyadı</label><input id="kY" required maxlength="120" autocomplete="name"></div>
+      <div><label for="kS" id="kSl">Sektör</label><input id="kS" placeholder="Örn. güzellik merkezi, sürücü kursu" maxlength="80"></div>
       <div><label for="kT">Telefon</label><input id="kT" type="tel" maxlength="40" autocomplete="tel"></div>
       <div><label for="kE">E-posta</label><input id="kE" type="email" required autocomplete="email"></div>
       <div><label for="kP">Şifre (en az 8 karakter)</label><div class="pw"><input id="kP" type="password" required minlength="8" autocomplete="new-password"><button type="button">Göster</button></div></div>
@@ -33,7 +35,11 @@
   const base=location.origin+location.pathname.replace('giris.html','');
   const sw=k=>{ $('#fGiris').hidden=k!=='g'; $('#fKayit').hidden=k!=='k'; $('#tGiris').className='btn sm'+(k==='g'?' dark':''); $('#tKayit').className='btn sm'+(k==='k'?' dark':''); msg(''); };
   $('#tGiris').onclick=()=>sw('g'); $('#tKayit').onclick=()=>sw('k');
-  if(location.hash==='#uye') sw('k');
+  let hs='firma';
+  const hsAyar=k=>{ hs=k; const b=k==='bireysel'; document.querySelectorAll('#hsTur button').forEach(x=>x.classList.toggle('on',x.dataset.h===k)); $('#kFl').textContent=b?'Marka / sayfa adı (isteğe bağlı)':'Firma adı'; $('#kF').required=!b; $('#kF').placeholder=b?'Yoksa boş bırak':''; $('#kYl').textContent=b?'Ad soyad':'Yetkili adı soyadı'; $('#kSl').textContent=b?'Ne iş yapıyorsun?':'Sektör'; $('#kS').placeholder=b?'Örn. esnaf, içerik üreticisi, emlak danışmanı':'Örn. güzellik merkezi, sürücü kursu'; $('#hsNot').textContent=b?'Firman olmadan, kendi adına kullanırsın. Firma adı sormayız.':'Şirketin, işletmen ya da markan için üye oluyorsun.'; };
+  $('#hsTur').onclick=e=>{ const b=e.target.closest('[data-h]'); if(b) hsAyar(b.dataset.h); };
+  if(/bireysel/.test(location.hash)) hsAyar('bireysel');
+  if(/uye/.test(location.hash)) sw('k');
   $('#fGiris').onsubmit=async e=>{ e.preventDefault(); const b=e.submitter; b.disabled=true;
     const {error}=await sb.auth.signInWithPassword({email:$('#gE').value.trim(),password:$('#gP').value});
     b.disabled=false; if(error) return msg(hata(error)); location.href=await hedef(); };
@@ -42,7 +48,7 @@
     msg(error?hata(error):'Şifre yenileme bağlantısı e-postana gönderildi.',error?'err':'ok'); };
   $('#fKayit').onsubmit=async e=>{ e.preventDefault(); const b=e.submitter; b.disabled=true;
     const pw=$('#kP').value; if(pw.length<8){ b.disabled=false; return msg('Şifre en az 8 karakter olmalı.'); }
-    const {data,error}=await sb.auth.signUp({email:$('#kE').value.trim(),password:pw,options:{data:{firma_adi:$('#kF').value.trim(),yetkili:$('#kY').value.trim(),sektor:$('#kS').value.trim(),telefon:$('#kT').value.trim()},emailRedirectTo:base+'panel.html'}});
+    const {data,error}=await sb.auth.signUp({email:$('#kE').value.trim(),password:pw,options:{data:{firma_adi:$('#kF').value.trim()||(hs==='bireysel'?$('#kY').value.trim():''),yetkili:$('#kY').value.trim(),sektor:(hs==='bireysel'?'Bireysel'+($('#kS').value.trim()?' · '+$('#kS').value.trim():''):$('#kS').value.trim()),telefon:$('#kT').value.trim(),hesap_turu:hs},emailRedirectTo:base+'panel.html'}});
     b.disabled=false; if(error) return msg(hata(error));
     if(data.session){ location.href=await hedef(); } else { msg('Kaydın alındı. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.','ok'); } };
 })();
