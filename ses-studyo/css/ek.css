@@ -153,3 +153,7 @@ body.st .sekmeler{margin-top:.15rem;padding-top:.5rem}
 .yzIzg input{border:1px solid #bcc3cc;border-radius:8px;padding:.55rem .7rem;font-size:15px;color:#1d2430;background:#fff;min-width:0;font-weight:400}
 .yzForm [hidden]{display:none!important}.yzBalon{white-space:normal}
 @media (max-width:640px){.yzIzg{grid-template-columns:1fr}.yzForm{padding:.8rem}}
+
+/* V81 Dışa aktar turuncu (sekme kuralını ezer) */
+.sekmeler button.ustDisa{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(180deg,#ff7a2e,#e0452f);border:1px solid #b9301d;color:#fff;font-weight:700;font-size:14px;line-height:1;padding:.32rem 1rem;border-radius:7px;cursor:pointer;box-shadow:0 2px 0 #9c2616,0 3px 8px rgba(224,69,47,.3)}.ustDisa svg{width:16px;height:16px;border-radius:7px;margin-bottom:0}
+.sekmeler button.ustDisa:hover{filter:brightness(1.08);background:linear-gradient(180deg,#ff7a2e,#e0452f)}

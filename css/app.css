@@ -1013,3 +1013,8 @@ html body .kmHost .kmBuyuk{padding:10px 8px;font-size:14px}
 /* V78 Bununla tasarla: şablon yazıları */
 .bnM .bnDt{margin-top:10px}.bnM .bnDt summary{cursor:pointer;font-weight:800;padding:8px 0}
 .bnM textarea.mdlAlan{width:100%;min-height:54px;resize:vertical;font:inherit}
+
+/* V80 üst video katmanı */
+.fkSatir.fkVo{background:rgba(127,178,255,.07);border-bottom:1px dashed rgba(127,178,255,.25);min-height:46px}
+.fkSatir.fkVo.drop{outline:2px dashed #7FB2FF;outline-offset:-2px;background:rgba(127,178,255,.18)}
+.fkKlip.fkVoK{box-shadow:inset 0 0 0 1px rgba(127,178,255,.7)}
