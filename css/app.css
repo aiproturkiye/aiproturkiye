@@ -1033,3 +1033,17 @@ html body .kmHost .kmBuyuk{padding:10px 8px;font-size:14px}
 .bnPvI img{max-height:210px;max-width:100%;display:block}
 .bnPvI .bnHx{position:absolute;border:3px solid #ff7a2e;background:rgba(255,122,46,.22);border-radius:4px;box-shadow:0 0 0 2px rgba(0,0,0,.35);pointer-events:none}
 .bnPv p{margin:0}
+/* V85 yönetim: talepler, firma dosyası, kütüphane, strateji */
+.bub small{display:block;opacity:.65;font-size:11px;margin-top:4px;font-weight:500}
+.nYeni{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:99px;background:#ff5a36;color:#fff;font-size:11px;font-weight:800;line-height:1}
+.kTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.kTile{text-align:left;background:var(--surface,#fff);border:2px solid var(--line,#e3e6ee);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit;color:inherit}
+.kTile.on{border-color:#1b2a52;box-shadow:0 4px 14px rgba(27,42,82,.14)}
+.kTile .kTa{font-weight:800;font-size:16px}.kTile .kTn{font-weight:800;font-size:28px;line-height:1.1}.kTile .kTy{font-size:12px;opacity:.7;line-height:1.35}
+.kYer{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fff7d6;color:#5a4a00;font-size:14px;font-weight:600}
+.kDrop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:26px 14px;border:2px dashed #aab2c8;border-radius:14px;background:#f7f8fc;cursor:pointer;font-weight:500}
+.kDrop b{font-size:16px}.kDrop.ov{border-color:#1b2a52;background:#eef1fb}.kFn{font-weight:800;color:#1b2a52}
+.kDropIn{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.sfL{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;max-height:240px;overflow:auto;padding:10px;border:1px solid var(--line,#e3e6ee);border-radius:12px}
+.sfO{display:flex;gap:8px;align-items:center;font-weight:500;margin:0}.sfO input{width:auto}
+.kPl{display:block}
