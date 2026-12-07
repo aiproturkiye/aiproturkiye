@@ -1005,9 +1005,11 @@ html body .kmHost .kmBuyuk{padding:10px 8px;font-size:14px}
 #nav button#navKam{padding-top:6px;padding-bottom:6px}
 #nav button[aria-current="page"] .ni{opacity:1}
 /* V77 sektörel tasarımlar */
-.tdTf button[data-sk0]{border-color:#FF5A36;color:#FF5A36;background:transparent}
-.tdTf button[data-sk0].on{background:#FF5A36;color:#fff}
 .tdSekS{width:100%;margin:4px 0 10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font:700 13px var(--font)}
 .tdSekB{margin:14px 0 6px;font:800 12.5px var(--font)}
 .tdTh .tdSekF{font-weight:600;opacity:.65;font-size:10.5px}
 #nav button.kilitli{gap:10px}
+
+/* V78 Bununla tasarla: şablon yazıları */
+.bnM .bnDt{margin-top:10px}.bnM .bnDt summary{cursor:pointer;font-weight:800;padding:8px 0}
+.bnM textarea.mdlAlan{width:100%;min-height:54px;resize:vertical;font:inherit}
