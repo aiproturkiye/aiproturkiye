@@ -1002,7 +1002,7 @@ html body .kmHost .kmBuyuk{padding:10px 8px;font-size:14px}
 #nav button .klSvg{margin-left:auto}
 #nav button.kilitli{justify-content:flex-start}
 #nav button#navKam .ni.kam{opacity:1}
-#nav button#navKam{padding-top:6px;padding-bottom:6px}
+
 #nav button[aria-current="page"] .ni{opacity:1}
 /* V77 sektörel tasarımlar */
 .tdSekS{width:100%;margin:4px 0 10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font:700 13px var(--font)}
@@ -1073,3 +1073,4 @@ html body .kmHost .kmBuyuk{padding:10px 8px;font-size:14px}
 .pnSt{border:1px solid var(--line);border-radius:12px;padding:12px 16px}.pnSt summary{cursor:pointer}
 @media(max-width:900px){.pnK{grid-template-columns:repeat(2,minmax(0,1fr))}.pnG2{grid-template-columns:1fr}}
 @media(max-width:720px){.pnT thead{display:none}.pnT table,.pnT tbody,.pnT tr,.pnT td{display:block}.pnT tr{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}.pnT td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:12px;text-align:right;align-items:center}.pnT td::before{content:attr(data-l);font-weight:700;color:var(--muted);font-size:12px;text-align:left;flex:none}.pnT td[data-l=""]::before{display:none}.pnT td[data-l=""]{justify-content:flex-end}.pnYz{flex-direction:column;align-items:stretch}.pnTb button{padding:10px 12px}}
+#nav button#navKam .nl{font-size:12.5px;white-space:nowrap;letter-spacing:-.2px}
