@@ -12,7 +12,6 @@
       {h:'Ses stüdyosu',a:[['Radyo spotu','go','ses'],['Jingle','go','ses'],['Seslendirme','go','ses'],['Santral anonsu','go','ses']]}]},
     {t:'Film ve kurgu',cols:[
       {h:'Film stüdyosu',a:[['Reklam filmi','go','film'],['Hikaye ve reels videosu','go','film'],['Fotoğraflardan video','go','film'],['Kurgu ve düzenleme','go','film']]}]},
-    {t:'Web sitesi',cols:[{h:'Sektörler',a:[['Düğün','go','web'],['Eğitim','go','web'],['Emlak','go','web'],['Güzellik','go','web'],['Hukuk','go','web'],['Sağlık','go','web'],['Spor','go','web'],['Restoran','go','web']]},{h:'Daha fazlası',a:[['Tüm web şablonları','go','web'],['Sana özel tasarım','go','web']]}]},
     {t:'Paketler',go:['go','paket'],paket:true}
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
