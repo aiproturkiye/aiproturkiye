@@ -3483,7 +3483,7 @@ case 124:{ const BG='#F1EAE0',DK='#2B221B',AC='#B5651D'; rc(0,0,W,H,BG);
           if(cl.contains('pOpen')){ cl.remove('pOpen'); keep(); boyutla(); return; }
           if(cur()||S.bgSel){ S.sel=null; S.bgSel=false; keep(); sideUi(); oz(); ciz(); boyutla(); return; }
           if(S.hist&&S.hist.length>(S._ks||0)&&!confirm('Kaydetmediğin değişiklikler kaybolacak. Tasarımdan çıkılsın mı?')){ keep(); return; }
-          window.removeEventListener('popstate',ph); S._hp=0; S._ks=0; if(ctx.ana) ctx.ana(); }); }
+          window.removeEventListener('popstate',ph); S._hp=0; S._ks=0; if(window.APPBACK) window.APPBACK(ctx.ana); else if(ctx.ana) ctx.ana(); }); }
       cv=$('#tdC'); c=cv.getContext('2d'); baglaTuval(); { const tvl=root.querySelector('.tdTuval'); if(tvl) tvl.addEventListener('pointerdown',()=>{ if(innerWidth<=860&&document.body.classList.contains('pOpen')){ document.body.classList.remove('pOpen'); setTimeout(boyutla,0); } }); }
       if(!keep){ S.items=build(S.li,ThE(),F(),S.fld); if(S.flip&&mir(S.li)) mirror(S.items,F().w); if(S.bos){ S.items=[]; const lg=otoLogo(); if(lg&&!F().cift) S.items.push(lg); } } S.sel=null; S.hist=[]; S.tab='sablon'; S.vlist=null;
       boyutla(); panel(); sideUi(); oz(); ciz();
