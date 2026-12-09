@@ -1208,3 +1208,24 @@ body.koyu .kYer{background:#2B2410;color:#F2D98A}
 .yH{font-size:15px;font-weight:700;margin:0 0 12px}.yKh{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:900px){.yKg{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.yKg{grid-template-columns:1fr}.yKn{font-size:28px}}
+/* V147: ana sayfa ve paket bölümü geniş ekranda tam genişlik (sağda boşluk kalmasın) */
+body.koyu .lnK{max-width:none;width:auto}
+body.koyu .lnK #paketler,body.koyu .lnK .pkS,body.koyu .lnK .lnF{max-width:none;width:100%;box-sizing:border-box}
+
+/* V148: Panelim tek sayfa: gelenler büyük kartlar, mesaj kutusu, talepler */
+.pnTb.bk{border:0;display:flex;align-items:center;gap:12px;margin-bottom:14px;overflow:visible}
+.pnTb.bk[hidden]{display:none}
+.pnBT{font-size:17px;font-weight:700}
+.pnDosya .hrL{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.pnDosya .hrI{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+.pnDosya .hrTh{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.pnDosya .hrI .btn{width:100%;justify-content:center;text-align:center;padding:12px 14px;font-size:15px}
+.pnDosya .hrB{min-width:0}
+.pnLn{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 20px}
+.pnYaz textarea{width:100%;box-sizing:border-box}
+@media(max-width:700px){.pnDosya .hrL{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pnDosya .hrI{padding:8px}.pnDosya .hrI .btn{font-size:14px;padding:11px 8px}}
+.pnDosya .hrI{flex-wrap:nowrap}.pnDosya .hrB{flex:none;width:100%}.pnDosya .hrI .btn{margin-top:auto}
+@media(max-width:700px){.pnDosya .hrI{flex-wrap:nowrap}.pnDosya .hrTh{width:100%;height:auto}.pnDosya .hrB{flex:none;width:100%}.pnDosya .hrB b{font-size:13px}.pnDosya .hrB .pill{font-size:10px}}
+
+@media(max-width:720px){.yT thead{display:none}.yT table,.yT tbody,.yT tr,.yT td{display:block;width:auto}.yT tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}.yT td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:12px;text-align:right;align-items:center}.yT td::before{content:attr(data-l);font-weight:700;color:var(--muted);font-size:12px;text-align:left;flex:none}.yT td[data-l=""]::before{display:none}.yT td:first-child{display:block;text-align:left}.yT td:first-child::before{display:none}.yT td:last-child{justify-content:flex-end}}
+body.koyu .lgK{border-color:#2E3037}body.koyu .lgT{color:#F2F2F4}

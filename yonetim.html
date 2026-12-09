@@ -1,1 +1,15 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Yönetim · AI Pro Türkiye</title><script>location.replace("panel.html#y_ozet");</script></head><body></body></html>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Yönetim · AI Pro Türkiye</title></head>
+<body style="background:#16171B;color:#C9CAD3;font-family:sans-serif;padding:40px"><p id="m">Yönetim paneli açılıyor...</p>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js?v=2"></script>
+<script>
+(async()=>{
+ try{
+  const ses=await getSession();
+  if(!ses){ location.replace('giris.html'); return; }
+  const P=await getProfile(ses.user.id);
+  if(P.rol==='admin'){ location.replace('panel.html#y_ozet'); return; }
+  document.getElementById('m').innerHTML='Bu hesap yönetici değil ('+(P.eposta||'')+'). Yönetici hesabıyla girmek için önce <a href="#" style="color:#FF5A36" id="c">çıkış yap</a>.';
+  document.getElementById('c').onclick=async e=>{ e.preventDefault(); await cikis(); };
+ }catch(e){ location.replace('giris.html'); }
+})();
+</script></body></html>
