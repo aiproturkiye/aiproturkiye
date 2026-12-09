@@ -1409,3 +1409,7 @@ body.pnl .tb .nsB{top:12px;transform:none}
  .fkWB .btn{min-height:50px;font-size:15px;border-radius:14px}
 }
 @media(min-width:861px){.fkWB{display:none}.fkW{display:none}}
+/* V159: kolay kurgu sihirbazı açıkken arkadaki çizelge görünmesin, kaydırma sihirbazda kalsın */
+.fkHost:has(>.fkW)>.fk{visibility:hidden!important}
+.fkW{height:100vh;height:100dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#141519}
+.fkWB{overscroll-behavior:contain}
