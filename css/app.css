@@ -1284,3 +1284,89 @@ body.pnl .tb .nsB{top:12px;transform:none}
  body.edit .tdRail{top:auto;height:auto;flex-direction:row;overflow-x:auto;justify-content:flex-start;gap:2px}
  body.edit .tdRail button{flex:0 0 auto;min-width:66px;white-space:nowrap}
 }
+
+/* V152: Panelim > Tasarım ve projelerim: her bölüm kart + tablo */
+.pjS{background:#1B1C21;border:1px solid #2C2E37;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.pjH{font-size:16px;font-weight:700;margin:0 0 12px}.pjB{margin-bottom:12px}
+.pjW{min-width:0}.pjW .pnT{margin:0}
+.pjDk{display:flex;align-items:center;gap:12px;min-width:0}.pjDk b{font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.pjTh{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:#26272D}
+.pjThI{display:flex;align-items:center;justify-content:center;color:#8B8D99;font-size:15px}
+.pjBos{text-align:center;color:#8B8D99;padding:22px 12px!important;font-size:13.5px}
+.pjAk{display:flex;gap:8px;flex-wrap:wrap}
+.pjA{margin-bottom:16px}
+
+/* V153: telefonda tasarım = Canva gibi tam ekran tuval, araçlar alttan açılır */
+@media(max-width:860px){
+ body.edit .main{padding:58px 8px calc(72px + env(safe-area-inset-bottom,0px))!important}
+ body.edit .tdTop{position:fixed;top:0;left:0;right:0;z-index:50;background:#16171B;border-bottom:1px solid #26272D;padding:8px 10px;margin:0;gap:8px}
+ body.edit .tdAdim{display:none}
+ body.edit .tdBody{display:block}
+ body.edit .tdSahne{position:static;padding:0;gap:6px}
+ body.edit .tdYol{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+ body.edit .tdYol button{flex:0 0 auto;padding:9px 14px;font-size:12.5px;border-radius:99px;white-space:nowrap}
+ body.edit .tdTuval{padding:6px;border-radius:12px}
+ body.edit .tdPanel{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:40vh;z-index:44;border-radius:18px 18px 0 0;border-width:1px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.5);transform:translateY(115%);visibility:hidden;transition:transform .2s,visibility .2s;order:unset;overflow:auto;padding:14px}
+ body.edit.pOpen .tdPanel{transform:none;visibility:visible}
+ body.edit .tdSahne #tdOz{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:43;flex-wrap:nowrap;overflow-x:auto;border-radius:0;border-width:1px 0 0;padding:8px 10px;background:#1B1C21;scrollbar-width:none;gap:8px}
+ body.edit .tdSahne #tdOz:empty,body.edit.pOpen .tdSahne #tdOz{display:none}
+ body.edit .tdSahne #tdOz>*,body.edit .tdSahne #tdOz .ozG{flex:none;flex-wrap:nowrap;white-space:nowrap}
+ body.edit .tdSahne #tdOz .ozG{display:flex;gap:6px}
+ body.edit .tdRail{height:64px;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+ body.edit .tdRail button{min-width:74px;font-size:11px}
+ body.edit .tdRail button[data-k="sablon"]{order:1}body.edit .tdRail button[data-k="yazi"]{order:2}body.edit .tdRail button[data-k="ogeler"]{order:3}body.edit .tdRail button[data-k="foto"]{order:4}body.edit .tdRail button[data-k="marka"]{order:5}body.edit .tdRail button[data-k="yukle"]{order:6}body.edit .tdRail button[data-k="arka"]{order:7}body.edit .tdRail button[data-k="efekt"]{order:8}body.edit .tdRail button[data-k="bokeh"]{order:9}body.edit .tdRail button[data-k="proje"]{order:10}
+}
+
+/* V154: Canva düzeni — üst çubukta simgeler, altta 5 ana araç + Daha */
+.tdMore{display:none}
+.tdDaha{grid-template-columns:repeat(2,1fr)!important}
+@media(max-width:860px){
+ body.edit .tdTop .sp{display:block;flex:1}
+ body.edit #tdYeni{font-size:0;width:44px;height:44px;padding:0;background:#26272D;color:#fff;border:1px solid #3A3C45;flex:none}
+ body.edit #tdYeni::before{content:"\2715";font-size:18px;line-height:1}
+ body.edit #tsGeri{font-size:0;width:44px;height:44px;padding:0;flex:none}
+ body.edit #tsGeri::before{content:"\21B6";font-size:22px;line-height:1}
+ body.edit .tdTop .btn.sm{min-height:44px}
+ body.edit .tdRail{justify-content:space-around;overflow:visible}
+ body.edit .tdRail button[data-k="efekt"],body.edit .tdRail button[data-k="bokeh"],body.edit .tdRail button[data-k="yukle"],body.edit .tdRail button[data-k="arka"],body.edit .tdRail button[data-k="proje"]{display:none}
+ body.edit .tdRail button.tdMore{display:flex;order:6}
+ body.edit .tdRail button{flex:1 1 0;min-width:0}
+ body.edit .tdOge button,body.edit .tdPanel button{min-height:44px}
+}
+
+/* V155: Canva gibi seçim — öğe seçilince alt çubuk değişir, ✓ ile biter, öğenin üstünde kopyala/sil */
+.tdFl,.tdDone{display:none}
+@media(max-width:860px){
+ body.edit .tdTuval{position:relative}
+ body.edit .tdFl{position:absolute;z-index:6;display:flex;gap:2px;background:#fff;border-radius:99px;padding:4px 6px;box-shadow:0 3px 14px rgba(0,0,0,.35)}
+ body.edit .tdFl[hidden]{display:none}
+ body.edit .tdFl button{width:40px;height:40px;border:0;background:none;color:#1B1C21;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+ body.edit.tdSel .tdRail{display:none}
+ body.edit.tdSel .tdSahne #tdOz{bottom:0;padding:10px 64px calc(10px + env(safe-area-inset-bottom,0px)) 10px;min-height:64px;align-items:center}
+ body.edit.tdSel .tdPanel{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ body.edit.tdSel .tdDone{display:flex;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:47;width:46px;height:46px;border-radius:50%;border:0;background:#FF5A36;color:#fff;font-size:22px;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(255,90,54,.45)}
+ body.edit .tdOz input[type=number],body.edit .tdOz select,body.edit .tdOz input:not([type=range]):not([type=color]){min-height:44px}
+ body.edit .tdOz button{min-height:44px;min-width:44px}
+}
+@media(max-width:860px){ body.edit .tdOz .ozGen{width:150px;min-width:0;flex:none} }
+
+/* V156: sonraki / önceki tasarım */
+.tdNav{display:none}
+@media(max-width:860px){
+ body.edit .tdNav{display:flex;align-items:center;gap:8px;width:100%;margin-top:2px}
+ body.edit.tdSel .tdNav,body.edit.pOpen .tdNav{display:none}
+ body.edit .tdNav button{min-height:50px;border-radius:14px;border:1px solid #3A3C45;background:#26272D;color:#fff;font:700 15px var(--font);cursor:pointer}
+ body.edit .tdNav #tdPrev{flex:0 0 56px;font-size:26px;line-height:1}
+ body.edit .tdNav #tdNext{flex:1;background:#FF5A36;border-color:#FF5A36}
+ body.edit .tdNav #tdNo2{flex:0 0 auto;min-width:48px;text-align:center;color:#9A9CA8;font:700 12px var(--font)}
+}
+@media(max-width:860px){ body.edit .tdNav{order:2} body.edit .tdSahne #tdSide{order:3} body.edit .tdSahne #tdOz{order:4} }
+
+/* V157: telefonda panel = uygulama (alt çubuk panel bölümlerine döner, kartlar 2x2, büyük dokunma alanı) */
+@media(max-width:860px){
+ .yKg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;margin-bottom:16px}
+ .yK{padding:14px 14px}.yKn{font-size:26px!important}.yKt{font-size:12px}.yKa{font-size:11px}
+ body.pnl .main .btn{min-height:44px}
+ body.pnl .main .btn.sm{min-height:40px}
+ body.pnl .head h1{font-size:22px}
+}
