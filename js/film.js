@@ -636,8 +636,64 @@
     addEventListener('beforeunload',e=>{ if(host.isConnected&&(S.clips.length||S.media.length)&&sigOf()!==lastSig){ kaydet(); e.preventDefault(); e.returnValue=''; } });
     addEventListener('pagehide',()=>{ if(host.isConnected) kaydet(); }); document.addEventListener('visibilitychange',()=>{ if(document.hidden&&host.isConnected) kaydet(); });
 
+    /* ---------- Kolay kurgu sihirbazı (telefon): medya seç → format → yazı → müzik → otomatik kurgu → indir ---------- */
+    const MOBF=()=>innerWidth<=860;
+    const KW={adim:0,fmt:'dikey',sure:30,tempo:'orta',baslik:'',muzik:null,mlib:null,onizle:null,sentetik:false};
+    function kwKapat(){ const w=host.querySelector('.fkW'); if(w) w.remove(); if(KW.onizle){ try{ KW.onizle.pause(); }catch(_){} KW.onizle=null; } }
+    function kwBar(){ let b=host.querySelector('.fkWB'); if(b) b.remove(); host.classList.remove('fkKolay'); }
+    function kwGit(a,geri){ KW.adim=a; if(!geri){ try{ history.pushState({ed:1},''); }catch(_){} } kwCiz(); }
+    function kwMedya(){ return S.media.filter(m=>m.kind!=='audio'); }
+    async function kwMuzikListe(){ if(KW.mlib===null){ KW.mlib=[]; try{ KW.mlib=(ctx.kutuphane?await ctx.kutuphane('muzik'):[])||[]; }catch(_){ KW.mlib=[]; } if(host.querySelector('.fkW')&&KW.adim===4) kwCiz(); } }
+    function kwCiz(){
+      let w=host.querySelector('.fkW'); if(!w){ w=document.createElement('div'); w.className='fkW'; host.appendChild(w); w.addEventListener('click',kwTik); w.addEventListener('change',kwDegis); w.addEventListener('input',e=>{ if(e.target.id==='kwB') KW.baslik=e.target.value; }); }
+      const a=KW.adim, T=['','Videolarını ve fotoğraflarını seç','Nasıl bir film olsun?','Filmin üstüne ne yazalım?','Müzik seç'];
+      const bas=a>0?'<div class="fkWh"><button class="fkWx" data-w="geri" aria-label="Geri">&#8592;</button><div class="fkWp"><i style="width:'+(a*25)+'%"></i></div><span>'+a+'/4</span></div><h2>'+T[a]+'</h2>':'<div class="fkWh"><button class="fkWx" data-w="cik" aria-label="Kapat">&times;</button><span></span></div>';
+      let ic='';
+      if(a===0){ ic='<h2>Film stüdyosu</h2><p class="fkWs">Zaman çizelgesiyle uğraşma. Videolarını seç, gerisini AI Pro senin için kursun.</p><button class="fkWc pri" data-w="yeni"><b>Yeni film yap</b><span>Videolarını ve fotoğraflarını seç, otomatik kurulsun</span></button><button class="fkWc" data-w="prj"><b>Kayıtlı projelerim</b><span>Kaldığın yerden devam et</span></button><button class="fkWc" data-w="ger"><b>Gelişmiş düzenleyici</b><span>Zaman çizelgesiyle kendin kur</span></button>'; }
+      if(a===1){ const L=kwMedya(); ic='<label class="fkWc pri fkWf"><b>+ Video / fotoğraf seç</b><span>Birden fazla seçebilirsin. Dosyalar cihazında kalır.</span><input type="file" id="kwF" multiple accept="video/*,image/*" hidden></label>'
+        +'<div class="fkWl">'+(L.length?L.map((m,i)=>'<div class="fkWm"><img src="'+esc(m.thumb||'')+'" alt=""><span><b>'+esc(m.name)+'</b><small>'+(m.kind==='image'?'Fotoğraf':fmtT(m.dur))+'</small></span><button data-w="yuk" data-i="'+i+'" aria-label="Yukarı"'+(i?'':' disabled')+'>&uarr;</button><button data-w="asa" data-i="'+i+'" aria-label="Aşağı"'+(i<L.length-1?'':' disabled')+'>&darr;</button><button data-w="sil" data-i="'+i+'" aria-label="Kaldır">&times;</button></div>').join(''):'<p class="fkWs">Henüz bir şey seçmedin.</p>')+'</div>'
+        +'<div class="fkWa"><button class="btn pri fkWn" data-w="ileri"'+(L.length?'':' disabled')+'>Devam</button></div>'; }
+      if(a===2){ const F=[['dikey','Dikey','Reels, TikTok, Story'],['kare','Kare','Gönderi'],['yatay','Yatay','YouTube, reklam']], Sx=[15,30,45,60], Tm=[['hizli','Hızlı'],['orta','Normal'],['sakin','Sakin']];
+        ic='<h3>Şekil</h3><div class="fkWg">'+F.map(f=>'<button class="fkWo'+(KW.fmt===f[0]?' on':'')+'" data-w="fmt" data-v="'+f[0]+'"><b>'+f[1]+'</b><small>'+f[2]+'</small></button>').join('')+'</div>'
+          +'<h3>Süre</h3><div class="fkWg">'+Sx.map(s=>'<button class="fkWo'+(KW.sure===s?' on':'')+'" data-w="sure" data-v="'+s+'"><b>'+s+' sn</b></button>').join('')+'</div>'
+          +'<h3>Hız</h3><div class="fkWg">'+Tm.map(s=>'<button class="fkWo'+(KW.tempo===s[0]?' on':'')+'" data-w="tempo" data-v="'+s[0]+'"><b>'+s[1]+'</b></button>').join('')+'</div>'
+          +'<div class="fkWa"><button class="btn pri fkWn" data-w="ileri">Devam</button></div>'; }
+      if(a===3){ ic='<input id="kwB" class="fkWi" maxlength="60" placeholder="Örn. Yaz kampanyası başladı" value="'+esc(KW.baslik)+'" aria-label="Başlık"><p class="fkWs">Boş bırakırsan yazı eklenmez. Yazı ilk saniyelerde görünür.</p><div class="fkWa"><button class="btn pri fkWn" data-w="ileri">Devam</button></div>'; }
+      if(a===4){ const L=KW.mlib; ic='<button class="fkWc'+(KW.muzik===null?' on':'')+'" data-w="muz" data-v="yok"><b>Müziksiz</b><span>Videonun kendi sesi kalsın</span></button>'
+        +(L===null?'<p class="fkWs">Müzikler yükleniyor…</p>':L.map((x,i)=>'<div class="fkWm fkWmz'+(KW.muzik&&KW.muzik.t==='lib'&&KW.muzik.i===i?' on':'')+'"><span><b>'+esc(x.ad)+'</b><small>'+esc(x.etiket||'')+'</small></span><button data-w="din" data-i="'+i+'">Dinle</button><button data-w="muz" data-v="lib" data-i="'+i+'" class="sec">Seç</button></div>').join(''))
+        +'<label class="fkWc fkWf'+(KW.muzik&&KW.muzik.t==='dos'?' on':'')+'"><b>Telefonumdan müzik seç</b><span>'+(KW.muzik&&KW.muzik.t==='dos'?esc(KW.muzik.f.name):'Kendi müzik dosyanı kullan')+'</span><input type="file" id="kwM" accept="audio/*" hidden></label>'
+        +'<div class="fkWa"><button class="btn pri fkWn" data-w="kur">Filmimi hazırla</button></div>'; }
+      w.innerHTML=bas+ic; if(a===4&&KW.mlib===null) kwMuzikListe(); }
+    async function kwDegis(e){ const t=e.target;
+      if(t.id==='kwF'){ const fs=[...t.files]; t.value=''; if(!fs.length) return; const w=host.querySelector('.fkW'); w.classList.add('mesgul'); await dosyalar(fs); w.classList.remove('mesgul'); kwCiz(); }
+      if(t.id==='kwM'){ const f=t.files[0]; t.value=''; if(f){ KW.muzik={t:'dos',f}; kwCiz(); } } }
+    async function kwTik(e){ const b=e.target.closest('[data-w]'); if(!b) return; const k=b.dataset.w, i=+b.dataset.i;
+      if(k==='cik'){ kwKapat(); if(ctx.ana) ctx.ana(); return; }
+      if(k==='geri'){ history.back(); return; }
+      if(k==='yeni'){ kwGit(1); return; }
+      if(k==='prj'){ kwKapat(); projeListe(false,true); return; }
+      if(k==='ger'){ kwKapat(); return; }
+      if(k==='ileri'){ kwGit(KW.adim+1); return; }
+      if(k==='fmt'){ KW.fmt=b.dataset.v; kwCiz(); return; } if(k==='sure'){ KW.sure=+b.dataset.v; kwCiz(); return; } if(k==='tempo'){ KW.tempo=b.dataset.v; kwCiz(); return; }
+      if(k==='sil'){ const m=kwMedya()[i]; if(m){ S.media=S.media.filter(x=>x!==m); } kwCiz(); return; }
+      if(k==='yuk'||k==='asa'){ const L=kwMedya(), j=k==='yuk'?i-1:i+1; if(j<0||j>=L.length) return; const A=L[i], B=L[j]; const ia=S.media.indexOf(A), ib=S.media.indexOf(B); S.media[ia]=B; S.media[ib]=A; kwCiz(); return; }
+      if(k==='muz'){ KW.muzik=b.dataset.v==='lib'?{t:'lib',i}:null; if(KW.onizle){ KW.onizle.pause(); KW.onizle=null; } kwCiz(); return; }
+      if(k==='din'){ const x=KW.mlib[i]; if(!x) return; if(KW.onizle){ KW.onizle.pause(); KW.onizle=null; } try{ KW.onizle=new Audio(x.url); KW.onizle.play(); }catch(_){} return; }
+      if(k==='kur'){ await kwKur(); return; }
+      if(k==='oyna'){ const p=$('#fkPlay'); if(p) p.click(); return; }
+      if(k==='indir'){ if(window.UYE_KAPI&&!UYE_KAPI('Videoyu indirmek')) return; disaAktar({q:'1080',fps:30,fmt:'mp4',bit:'onr',ses:true}); return; }
+      if(k==='degis'){ kwBar(); KW.adim=2; kwCiz(); return; }
+      if(k==='ileri2'){ kwBar(); return; } }
+    async function kwKur(){ const w=host.querySelector('.fkW'); if(!w) return; if(KW.onizle){ KW.onizle.pause(); KW.onizle=null; }
+      w.innerHTML='<div class="fkWbek"><div class="fkWsp"></div><h2>Filmin kuruluyor…</h2><p class="fkWs">Bir dakika sürebilir. Bu ekranı kapatma.</p></div>';
+      let mid=null; try{ const M0=KW.muzik; if(M0&&M0.t==='lib'){ const x=KW.mlib[M0.i]; const bl=await (await fetch(x.url)).blob(); const m=await ekleDosya(new File([bl],x.ad+'.mp3',{type:bl.type||'audio/mpeg'})); if(m) mid=m.id; } else if(M0&&M0.t==='dos'){ const m=await ekleDosya(M0.f); if(m) mid=m.id; } }catch(_){ toast('Müzik eklenemedi, müziksiz kuruluyor'); }
+      try{ otoKurgu({fmt:KW.fmt,sure:KW.sure,tempo:KW.tempo,filtre:'yok',baslik:(KW.baslik||'').trim(),muzik:mid}); }catch(err){ w.innerHTML='<div class="fkWbek"><h2>Kurulamadı</h2><p class="fkWs">Videolarını kontrol edip tekrar dene.</p><button class="btn pri" data-w="degis">Geri dön</button></div>'; return; }
+      kwKapat(); host.classList.add('fkKolay'); const bar=document.createElement('div'); bar.className='fkWB'; bar.innerHTML='<button class="btn" data-w="oyna">&#9654; Oynat</button><button class="btn pri" data-w="indir">Videoyu indir</button><button class="btn" data-w="degis">Değiştir</button><button class="btn" data-w="ileri2">Gelişmiş</button>'; bar.addEventListener('click',kwTik); host.appendChild(bar); setTimeout(()=>{ boyut(); render(); },60); }
+    function kwBaslat(){ if(host.querySelector('.fkW')) return; KW.adim=0; kwCiz(); }
+    window.addEventListener('popstate',function kwPop(){ if(!host.isConnected){ window.removeEventListener('popstate',kwPop); return; } if(window.__kwSyn) return; const w=host.querySelector('.fkW'); if(!w) return; if(KW.adim>0){ KW.adim--; kwCiz(); return; } kwKapat(); window.__kwSyn=true; try{ window.dispatchEvent(new PopStateEvent('popstate',{state:history.state})); }catch(_){} window.__kwSyn=false; });
     shell(); baglaTuval(); baglaTl(); kutuTab('medya'); detay(); tl(); render();
-    setTimeout(()=>{ const ac=window.FilmStudyo._ac; if(ac){ window.FilmStudyo._ac=null; projeAc(ac); } else projeListe(true); },300);
+    { const tl0=host.querySelector('.fkTL'); if(tl0){ const kb=document.createElement('button'); kb.className='fkIb fkKb'; kb.id='fkKolayB'; kb.type='button'; kb.textContent='Kolay kurgu'; kb.onclick=()=>{ kwBar(); KW.adim=0; kwBaslat(); }; tl0.appendChild(kb); } }
+    setTimeout(()=>{ const ac=window.FilmStudyo._ac; if(ac){ window.FilmStudyo._ac=null; projeAc(ac); } else if(MOBF()&&!window.KAMERA_DOSYA) kwBaslat(); else projeListe(true); },300);
     (async()=>{ try{ const u=ctx.logoUrl?await ctx.logoUrl():null; if(u) S.logo=await loadImg(u); }catch(_){} if(!S.logo){ try{ const d=localStorage.getItem('aipro_logo'); if(d) S.logo=await loadImg(d); }catch(_){} } })();
     if(window.KAMERA_DOSYA){ const kf=window.KAMERA_DOSYA; window.KAMERA_DOSYA=null; (async()=>{ try{ const ek=await dosyalar([kf]); ek.forEach(m=>{ if(m.kind!=='audio') klibeEkle(m); }); }catch(_){} })(); }
     window.__film=S; S._seek=seek; S._kaydet=kaydet; S._proj=projeListe; S._yeni=yeniProje; S._frz=frzC; S._prep=prepFrz;

@@ -1370,3 +1370,42 @@ body.pnl .tb .nsB{top:12px;transform:none}
  body.pnl .main .btn.sm{min-height:40px}
  body.pnl .head h1{font-size:22px}
 }
+
+/* V158: film kolay kurgu sihirbazı (telefon) */
+.fkW{position:fixed;inset:0;z-index:500;background:#141519;color:#fff;overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.fkW.mesgul{opacity:.55;pointer-events:none}
+.fkW h2{font-size:26px;line-height:1.2;margin:6px 0 0}
+.fkW h3{font-size:16px;margin:10px 0 0;color:#C9CFE0}
+.fkWh{display:flex;align-items:center;gap:12px;min-height:44px}
+.fkWx{width:44px;height:44px;border-radius:14px;border:1px solid #33363F;background:#1E2027;color:#fff;font-size:22px;flex:none}
+.fkWp{flex:1;height:6px;border-radius:6px;background:#2A2D36;overflow:hidden}.fkWp i{display:block;height:100%;background:#FF5A2C;border-radius:6px}
+.fkWh span{color:#9AA3BD;font-size:14px;font-weight:600}
+.fkWs{color:#9AA3BD;font-size:15px;line-height:1.5;margin:0}
+.fkWc{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;padding:18px;border-radius:18px;border:1px solid #33363F;background:#1E2027;color:#fff;font:inherit;cursor:pointer}
+.fkWc b{font-size:18px}.fkWc span{font-size:14px;color:#9AA3BD}
+.fkWc.pri{background:#FF5A2C;border-color:#FF5A2C}.fkWc.pri span{color:#fff;opacity:.9}
+.fkWc.on{border-color:#FF5A2C;box-shadow:0 0 0 2px #FF5A2C inset}
+.fkWl{display:flex;flex-direction:column;gap:8px}
+.fkWm{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;border:1px solid #33363F;background:#1E2027}
+.fkWm img{width:52px;height:52px;object-fit:cover;border-radius:10px;background:#000;flex:none}
+.fkWm>span{flex:1;min-width:0;display:flex;flex-direction:column}.fkWm b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fkWm small{color:#9AA3BD;font-size:12px}
+.fkWm button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid #33363F;background:#262932;color:#fff;font-size:16px}
+.fkWm button:disabled{opacity:.3}
+.fkWm.on{border-color:#FF5A2C}.fkWm button.sec{background:#FF5A2C;border-color:#FF5A2C;font-size:14px;font-weight:700}
+.fkWmz button{font-size:14px;padding:0 12px}
+.fkWg{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.fkWo{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;min-height:64px;border-radius:14px;border:1px solid #33363F;background:#1E2027;color:#fff;font:inherit;padding:8px}
+.fkWo b{font-size:16px}.fkWo small{font-size:11px;color:#9AA3BD}.fkWo.on{background:#FF5A2C;border-color:#FF5A2C}.fkWo.on small{color:#fff}
+.fkWi{width:100%;min-height:56px;border-radius:14px;border:1px solid #33363F;background:#1E2027;color:#fff;font:inherit;font-size:18px;padding:0 16px}
+.fkWa{margin-top:auto;padding-top:12px}.fkWn{width:100%;min-height:56px;font-size:18px;border-radius:16px}
+.fkWbek{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.fkWsp{width:56px;height:56px;border-radius:50%;border:5px solid #2A2D36;border-top-color:#FF5A2C;animation:fkWsp 1s linear infinite}@keyframes fkWsp{to{transform:rotate(360deg)}}
+.fkKb{display:none}
+@media(max-width:860px){
+ .fkKb{display:inline-flex}
+ .fkKolay .fkSol,.fkKolay .fkDetay,.fkKolay .fkAlt,.fkKolay .fkTR,.fkKolay .fkAd,.fkKolay .fkKb{display:none!important}
+ .fkKolay .fkOrta{padding-bottom:84px}
+ .fkWB{position:fixed;left:0;right:0;bottom:0;z-index:300;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#141519;border-top:1px solid #2A2D36}
+ .fkWB .btn{min-height:50px;font-size:15px;border-radius:14px}
+}
+@media(min-width:861px){.fkWB{display:none}.fkW{display:none}}
