@@ -1166,3 +1166,45 @@ html body .kmHost .kmBuyuk{padding:10px 8px;font-size:14px}
 
 .pnWk{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:20px 0 8px}.pnWk h3{margin:0;font-size:16px}
 #hfP:empty{display:none}#hfP .hkS{margin:0 0 14px}
+.hrL{display:flex;flex-direction:column;gap:10px}.hrI{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.hrI.yeni{border-color:#FF5A36}
+.hrTh{width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none;background:var(--chip)}.hrIc{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);text-align:center}
+.hrB{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.hrB b{word-break:break-word}.hrMt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hrI .btn{flex:none;padding:12px 24px;font-size:15px}
+@media(max-width:700px){.hrI{flex-wrap:wrap}.hrTh{width:64px;height:64px}.hrB{flex:1 1 calc(100% - 90px)}.hrI .btn{width:100%;text-align:center}}
+@media(max-width:700px){.pnKi{padding:10px 12px!important;min-height:0!important}.pnKi small{display:none!important}.pnKi b{font-size:22px!important}.pnKi span{font-size:12px!important}}
+.pkS{max-width:none!important;width:100%}
+
+/* ===== V146: sade sol menü (küçük, ince yazı) + yönetim renkleri ===== */
+body.koyu .nav button{font-weight:500;font-size:12.5px;letter-spacing:.01em;padding:7px 12px;gap:10px;border-radius:8px;color:#A3A5B1;align-items:center;justify-content:flex-start}
+body.koyu .nav button .nl{flex:1;min-width:0;text-align:left;line-height:1.25}
+body.koyu .nav button .ni{width:15px;height:15px;flex:none;stroke-width:1.55;opacity:.72}
+body.koyu .nav button:hover{background:rgba(255,255,255,.05);color:#F1F2F6}
+body.koyu .nav button:hover .ni{opacity:1}
+body.koyu .nav [aria-current="page"]{background:rgba(255,255,255,.075);color:#fff;font-weight:600;box-shadow:inset 2px 0 0 #FFD21F}
+body.koyu .nav [aria-current="page"] .ni{opacity:1}
+body.koyu .nav .hotlbl{font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#5D5F6B;padding:14px 12px 5px}
+body.koyu .nav .navSep{margin:8px 12px;background:#202127}
+body.koyu .nav .navMore{font-size:11.5px!important;font-weight:500!important;color:#767885!important;padding:7px 12px!important}
+body.koyu .nav .klSvg{width:11px;height:11px;opacity:.55}
+body.koyu .nav #navKam .ni.kam{width:15px;height:15px;opacity:1}
+body.koyu .nav button[data-v^="y_"]:nth-of-type(n) .ni{opacity:.9}
+body.koyu .nav button[data-v="y_ozet"] .ni{color:#6EA8FF}
+body.koyu .nav button[data-v="y_basvuru"] .ni{color:#FFB547}
+body.koyu .nav button[data-v="y_uyeler"] .ni{color:#4FD1A5}
+body.koyu .nav button[data-v="y_talepler"] .ni{color:#B79CFF}
+body.koyu .nav button[data-v="y_kutuphane"] .ni{color:#FF8FB1}
+body.koyu .nav button[data-v^="y_"] .n{background:#FFB547;color:#1A1405;font-size:10px;font-weight:700;padding:0 6px;border-radius:99px;margin-left:auto}
+body.koyu .nav .hotlbl.yonL{color:#C9892F}
+/* Yönetim sayfaları koyu temada okunaklı */
+body.koyu #main .head h1{font-size:22px;font-weight:700}
+
+body.koyu .kDrop{background:#1B1C21;border-color:#3A3C46;color:#E5E6EC}body.koyu .kDrop:hover,body.koyu .kDrop.ov{border-color:#FFD21F;background:#202128}body.koyu .kFn{color:#FFD21F}
+body.koyu .kTile{background:#1B1C21;border-color:#2C2E37;color:#E5E6EC}body.koyu .kTile.on{border-color:#FFD21F;box-shadow:none}
+body.koyu .kYer{background:#2B2410;color:#F2D98A}
+.yKg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 24px}
+.yK{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:14px;background:#1B1C21;border:1px solid #2C2E37;border-top:3px solid var(--yc);transition:transform .12s,border-color .12s}
+.yK:hover{transform:translateY(-2px);border-color:var(--yc)}
+.yKt{font-size:13px;font-weight:600;color:#B9BBC6}.yKn{font-size:34px;font-weight:800;color:#fff;line-height:1.1}.yKa{font-size:12px;font-weight:600;color:var(--yc)}
+.yH{font-size:15px;font-weight:700;margin:0 0 12px}.yKh{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.yKg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.yKg{grid-template-columns:1fr}.yKn{font-size:28px}}
