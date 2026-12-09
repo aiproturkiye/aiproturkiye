@@ -1120,3 +1120,18 @@ html body .kmHost .kmBuyuk{padding:10px 8px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.anaK2 .tpIm,.anaK2 .tpKul,.anaK2 .tpIm::after{transition:none}}
 .anaK2 .tpG{align-items:start}
+
+/* V93 web sitesi şablon kartları */
+.wbG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;align-items:start}
+.wbK{padding:0;overflow:hidden;border-radius:14px}
+.wbIm{position:relative;aspect-ratio:16/11;background:var(--line,#e6e6ea);overflow:hidden}
+.wbIm a,.wbIm span{display:block;width:100%;height:100%}
+.wbIm img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.wbK:hover .wbIm img{transform:scale(1.04)}
+.wbOn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%) translateY(8px);opacity:0;background:#fff;color:#111;font-style:normal;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;transition:.2s}
+.wbK:hover .wbOn,.wbIm a:focus-visible .wbOn{opacity:1;transform:translateX(-50%)}
+.wbB{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 16px}
+.wbB h3{margin:0;font-size:17px}
+.wbB p{margin:2px 0 0}
+@media(max-width:1100px){.wbG{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wbG{grid-template-columns:1fr}.wbOn{display:none}}
