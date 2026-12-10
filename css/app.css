@@ -1413,3 +1413,12 @@ body.pnl .tb .nsB{top:12px;transform:none}
 .fkHost:has(>.fkW)>.fk{visibility:hidden!important}
 .fkW{height:100vh;height:100dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#141519}
 .fkWB{overscroll-behavior:contain}
+/* V160: telefonda yazı düzenleme alt menüsü (Canva gibi) */
+body.edit.tdSel .tdSahne #tdOz .mbB{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:70px;height:56px;border:0;background:none;color:#fff;font:600 11px/1.1 Montserrat,system-ui,sans-serif;padding:0 6px;border-radius:12px;cursor:pointer}
+body.edit.tdSel .tdSahne #tdOz .mbB b{font:700 22px/1 Montserrat,system-ui,sans-serif;color:#fff}
+body.edit.tdSel .tdSahne #tdOz .mbBk{min-width:44px;font-size:30px;font-weight:400}
+body.edit.tdSel .tdSahne #tdOz .mbF{flex:none;height:44px;padding:0 16px;border:1px solid #3a3d46;background:#262830;color:#fff;border-radius:22px;font-size:15px;cursor:pointer}
+body.edit.tdSel .tdSahne #tdOz .mbF.on{background:#8B3DFF;border-color:#8B3DFF}
+body.edit.tdSel .tdSahne #tdOz .mbC{display:flex;align-items:center;gap:8px;color:#fff;font-size:14px}
+body.edit.tdSel .tdSahne #tdOz .mbC input{width:44px;height:36px;padding:0;border:0;background:none}
+#mbEd{-webkit-user-select:text;user-select:text;touch-action:manipulation}
