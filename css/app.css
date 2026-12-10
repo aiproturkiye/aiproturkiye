@@ -1440,3 +1440,16 @@ body.edit.tdSel .tdSahne #tdOz .mbC input{width:44px;height:36px;padding:0;borde
 @media(min-width:1480px){.pkS.pkGr{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 
 .pkG .pkEt{font-size:.72rem;font-weight:700;letter-spacing:.02em;opacity:.65}
+
+/* V117: aylık / yıllık vurgusu */
+.mgRs{display:flex;flex-direction:column;gap:6px;margin:2px 0 4px}
+.mgRw{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:8px 10px;border-radius:10px;border:1px solid #3A3C45;background:rgba(255,255,255,.03)}
+.mgRw.y{border-color:#FF5A36;background:rgba(255,90,54,.10)}
+.mgRe{font-size:11.5px;font-weight:800;color:#A9ABB6;min-width:44px}
+.mgRw.y .mgRe{color:#FF8A6B}
+.mgRf{color:#fff;font-size:19px;font-weight:800;line-height:1.1}
+.mgRn{font-size:11px;font-weight:800;color:#1b1b1f;background:#FFD23F;border-radius:999px;padding:2px 8px;margin-left:auto}
+.pkG .pkR.pkY{border:2px solid #FF5A36;background:rgba(255,90,54,.08)}
+.pkG .pkR.pkY .pkEt{opacity:1;color:#FF8A6B}
+.pkG .pkR.pkA .pkEt{opacity:.8}
+.pkHd{display:inline-block;margin-left:6px;font-size:.68rem;font-weight:800;color:#1b1b1f;background:#FFD23F;border-radius:999px;padding:1px 8px;vertical-align:middle}
