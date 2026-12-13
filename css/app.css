@@ -1529,3 +1529,50 @@ body.tamAdm .head h1{font-size:1.7rem}
 .ajAg label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}.ajAg .ajCk{flex-direction:row;align-items:center;gap:8px;font-weight:500}.ajAg .ajCk input{width:auto}
 .ajGr{display:flex;flex-direction:column;gap:8px}
 .pkQa{min-height:3.4em;align-content:flex-start}
+
+/* V131: beyaz tarih/saat simgesi, renk dengesi, gelir gider düzeni */
+body.koyu input[type=date]::-webkit-calendar-picker-indicator,body.koyu input[type=time]::-webkit-calendar-picker-indicator,body.koyu input[type=month]::-webkit-calendar-picker-indicator,body.koyu input[type=datetime-local]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.95;cursor:pointer}
+body.koyu .ajForm .btn.pri,body.koyu .ajAy .btn.pri,body.koyu .geF .btn.pri,body.koyu .ajHt .btn.pri,body.koyu .ajR .btn.pri{background:linear-gradient(135deg,#2fc48d,#179b6c);border-color:transparent;color:#fff}
+body.koyu .ajTur button.on,body.koyu .ajGn.on{background:#3d7bf0;border-color:#3d7bf0;color:#fff}
+body.koyu .ajGn.on small{color:#fff}
+body.koyu .ajNb.ajBg{background:#3d7bf0;border-color:#3d7bf0}
+body.koyu .ajSw button.on{background:#1fa971}
+body.koyu .ajSw button.on[data-ay="0"]{background:#6b6f7a}
+.geTur{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(128,128,128,.35);border-radius:12px;overflow:hidden;width:100%}
+.geTur button{border:0;background:none;color:inherit;font:inherit;font-weight:800;padding:14px 10px;cursor:pointer}
+.geTur button.on[data-t=gelir]{background:linear-gradient(135deg,#2fc48d,#179b6c);color:#fff}
+.geTur button.on[data-t=gider]{background:linear-gradient(135deg,#ff7a59,#ec4a3c);color:#fff}
+.geG{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;border-bottom:1px solid rgba(128,128,128,.25)}
+.geG button{border:0;border-bottom:3px solid transparent;background:none;color:inherit;opacity:.7;font:inherit;font-weight:700;padding:8px 12px;cursor:pointer;margin-bottom:-1px}
+.geG button.on{opacity:1}
+#gf[data-t=gelir] .geG button.on{border-bottom-color:#2fc48d;color:#3ddba0}
+#gf[data-t=gider] .geG button.on{border-bottom-color:#ec6446;color:#ff8a6e}
+#gf[data-t=gelir] .geK button.on{background:#1fa971;border-color:#1fa971;color:#fff}
+#gf[data-t=gider] .geK button.on{background:#ec6446;border-color:#ec6446;color:#fff}
+.geIn{color:#3ddba0;font-weight:800;white-space:nowrap}.geOut{color:#ff8a6e;font-weight:800;white-space:nowrap}
+.geSon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.geTl{border-top:4px solid rgba(128,128,128,.5)}
+.geTl span{font-weight:700;font-size:14px;opacity:.85}.geTl b{display:block;font-size:30px;margin-top:4px}
+.geTl.in{border-top-color:#22b07d}.geTl.in b{color:#3ddba0}
+.geTl.out{border-top-color:#ec6446}.geTl.out b{color:#ff8a6e}
+.geTl.kal.eksi b{color:#ff8a6e}
+.geBal{margin-top:16px}.geBal h2{margin:0 0 4px}
+.geBg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.geBc{border:1px solid rgba(128,128,128,.3);border-top-width:4px;border-radius:14px;padding:14px}
+.geBc.in{border-top-color:#22b07d}.geBc.out{border-top-color:#ec6446}
+.geBc h3{margin:0 0 6px}
+.geBr{position:relative;display:flex;justify-content:space-between;gap:10px;padding:9px 0 11px;border-bottom:1px solid rgba(128,128,128,.18)}
+.geBr i{position:absolute;left:0;bottom:-1px;height:3px;border-radius:2px}
+.geBc.in .geBr i{background:#22b07d}.geBc.out .geBr i{background:#ec6446}
+.geBn{overflow-wrap:anywhere}
+.geBt{display:flex;justify-content:space-between;gap:10px;padding-top:12px;font-weight:800;font-size:16px}
+.geBc.in .geBt b{color:#3ddba0}.geBc.out .geBt b{color:#ff8a6e}
+.geEq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:16px;padding-top:14px;border-top:1px solid rgba(128,128,128,.25);font-weight:700}
+.geEq b{color:#3ddba0}.geEq b.eksi{color:#ff8a6e}
+.stH{margin:18px 0 8px;font-size:1rem}
+@media(max-width:720px){.geSon,.geBg{grid-template-columns:1fr}}
+.geT select{width:auto;min-width:190px;flex:0 1 220px}
+body.koyu .ajGn.bugun{border-color:#3d7bf0;box-shadow:0 0 0 2px rgba(61,123,240,.25)}
+body.koyu .ajGn i.var{background:#3d7bf0}
+body.koyu .pnLgB .btn.pri{background:#3d7bf0;border-color:#3d7bf0}
+body.koyu .pnCh .btn.pri{background:linear-gradient(135deg,#2fc48d,#179b6c);border-color:transparent}
