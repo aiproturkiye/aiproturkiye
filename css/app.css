@@ -1458,3 +1458,12 @@ body.edit.tdSel .tdSahne #tdOz .mbC input{width:44px;height:36px;padding:0;borde
 
 .pkG .pkRf{align-items:baseline;gap:8px}
 .pkG .pkRf .pkAy{font-size:.95rem;font-weight:700;opacity:.75}
+
+/* V129: tam sayfa menü sayfaları */
+body.tamSf .side,body.tamSf .mbar,body.tamSf #tb,body.tamSf .bnav{display:none!important}
+body.tamSf .app{display:block}
+body.tamSf .main{padding-top:76px!important;padding-bottom:40px;max-width:1200px;margin:0 auto}
+#tamBar{position:fixed;top:0;left:0;right:0;height:54px;z-index:40;background:#1c1d1f;border-bottom:1px solid #2c2e33;display:flex;align-items:center;gap:14px;padding:0 max(16px,env(safe-area-inset-left,0px));color:#fff}
+#tamBar button{background:none;border:1px solid #ec6446;color:#ff8a6e;border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+#tamBar button:hover{background:#ec6446;color:#fff}
+#tamBar b{font-size:16px}

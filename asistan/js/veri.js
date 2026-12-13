@@ -66,7 +66,7 @@
       return { img: sb.storage.from("sorbi").getPublicUrl(x.yol).data.publicUrl, ad: x.baslik || "" };
     });
     F.paketler = (v.paket || []).map(function (p) {
-      return { id: p.id, ad: p.ad, fiyat: p.fiyat == null ? null : Number(p.fiyat), birim: p.birim || "kişi başı", ozet: p.ozet || "", icerik: satirlar(p.icerik) };
+      return { id: p.id, ad: p.ad, fiyat: p.fiyat == null ? null : Number(p.fiyat), birim: p.birim || "kişi başı", ozet: p.ozet || "", icerik: satirlar(p.icerik), img: p.foto_yol ? sb.storage.from("sorbi").getPublicUrl(p.foto_yol).data.publicUrl : "" };
     });
     F.sss = (v.sss || []).map(function (s, i) {
       var k = satirlar(String(s.anahtar || "").replace(/,/g, "\n"));
@@ -129,7 +129,7 @@
     manifestEkle(window.FIRMA);
     try {
       await betik("js/sektor.js?v=6");
-      await betik("js/motor.js");
+      await betik("js/motor.js?v=2");
       await betik("js/app.js?v=5");
     } catch (e) { mesaj("Asistan açılamadı", "Sayfa dosyaları yüklenemedi. Lütfen sayfayı yenileyin."); return; }
     var y = document.getElementById("asYukle"); if (y) y.remove();

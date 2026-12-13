@@ -60,7 +60,7 @@
     if (!q) return { text: "Sorunuzu yazabilirsiniz." };
 
     if (icerir(q, ["tesekkur", "sagol", "eyvallah"])) return { text: "Rica ederim, başka sormak istediğiniz bir şey olursa buradayım." };
-    if (/^(merhaba|selam|iyi gunler|gunaydin|iyi aksamlar)\b/.test(q) && q.split(" ").length < 4) return { text: F.karsilama };
+    if (/^(merhaba|selam|iyi gunler|gunaydin|iyi aksamlar)\b/.test(q) && q.split(" ").length < 4) return { text: "Buyurun, size nasıl yardımcı olabilirim? Aşağıdan seçebilir ya da yazabilirsiniz." };
 
     var t = tarihBul(q, bugun);
     if (t && F.tarihSorgu && !icerir(q, ["fiyat", "ucret", "menu"])) return tarihCevap(t, F, bugun);
