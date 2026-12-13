@@ -276,6 +276,28 @@ R.ayar=async()=>{
   $('#af').onsubmit=async e=>{ e.preventDefault(); for(const i of $$('[data-k]')){ const {error}=await sb.from('ayarlar').update({deger:i.value.trim()}).eq('anahtar',i.dataset.k); if(error) return toast(hata(error)); } toast('Kaydedildi'); };
 };
 
+R.bulten=async()=>{
+  const AYL=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const VARS=['Bu haftanın stratejileri','Bu haftanın reklam ve pazarlama stratejileri',"AI Pro'dan sizin için tavsiyeler"];
+  const ayAd=a=>{ const [y,m]=String(a||'').split('-'); return (AYL[Number(m)-1]||a)+' '+y; };
+  main.innerHTML=head('Aylık bülten','Her ay tek bülten yaz. Müşteri panelinde "AI Stratejiler" sayfasının en üstünde, "Sayın [firma adı] yetkilisi" hitabıyla görünür. Ticari Tam Paket ve Premium üyeler görür.')
+  +'<div class="card" style="margin-bottom:16px"><h2 id="bh" style="margin-bottom:10px">Yeni bülten</h2><form id="bf" class="stack"><div class="grid g2"><div><label for="b1">Ay</label><input id="b1" type="month" required></div><div><label for="b2">Bülten başlığı</label><input id="b2" required maxlength="140" placeholder="Örn. Aralık ayı strateji bülteni"></div></div><div id="bS" class="stack"></div><div class="row"><button class="btn" type="button" id="bEk">+ Bölüm ekle</button></div><label class="row" style="gap:8px;font-weight:500"><input type="checkbox" id="b3" checked style="width:auto"> Yayında (müşteriler görsün)</label><div class="row"><button class="btn pri" type="submit">Bülteni kaydet</button><button class="btn" type="button" id="bVz" hidden>Vazgeç</button></div></form></div><div class="card"><h2 style="margin-bottom:10px">Yazılan bültenler</h2><div class="list" id="bL"></div></div>';
+  let edit=null, B=[];
+  const bolumCiz=L=>{ $('#bS').innerHTML=L.map((x,i)=>'<div class="card" style="background:rgba(128,128,128,.06)"><label>Bölüm başlığı</label><input data-bt="'+i+'" maxlength="100" value="'+esc(x.baslik||'')+'"><label style="margin-top:8px">Yazı</label><textarea data-bi="'+i+'" style="min-height:130px" maxlength="6000">'+esc(x.icerik||'')+'</textarea>'+(L.length>1?'<button type="button" class="btn sm bad" data-bs="'+i+'" style="margin-top:8px">Bu bölümü kaldır</button>':'')+'</div>').join(''); };
+  const oku=()=>{ const o=[]; $$('[data-bt]',main).forEach(t=>{ const i=t.dataset.bt, ic=main.querySelector('[data-bi="'+i+'"]'); o.push({baslik:t.value.trim(),icerik:ic?ic.value.trim():''}); }); return o; };
+  const sifir=()=>{ edit=null; $('#bf').reset(); $('#b1').value=new Date().toISOString().slice(0,7); $('#b3').checked=true; bolumCiz(VARS.map(b=>({baslik:b,icerik:''}))); $('#bh').textContent='Yeni bülten'; $('#bVz').hidden=true; };
+  const lst=async()=>{ const {data,error}=await sb.from('bulten').select('*').order('ay',{ascending:false}); if(error){ $('#bL').innerHTML='<div class="msg err">Bülten tablosu yok. V130 SQL dosyasını Supabase\'de çalıştır.</div>'; return; } B=data||[]; $('#bL').innerHTML=B.length?B.map(b=>'<div><span><b>'+esc(b.baslik)+'</b> <span class="pill">'+esc(ayAd(b.ay))+'</span> '+(b.aktif?'<span class="pill good">Yayında</span>':'<span class="pill warn">Taslak</span>')+'</span><span class="row"><button class="btn sm" data-be="'+b.id+'">Düzenle</button><button class="btn sm bad" data-bd="'+b.id+'">Sil</button></span></div>').join(''):'<p class="muted">Henüz bülten yazılmadı.</p>'; };
+  $('#bEk').onclick=()=>{ const L=oku(); L.push({baslik:'',icerik:''}); bolumCiz(L); };
+  $('#bVz').onclick=sifir;
+  $('#bf').onsubmit=async e=>{ e.preventDefault(); const bl=oku().filter(x=>x.baslik||x.icerik); if(!bl.length) return toast('En az bir bölüm yaz');
+    const o={ay:$('#b1').value,baslik:$('#b2').value.trim(),bolumler:bl,aktif:$('#b3').checked};
+    const {error}=edit?await sb.from('bulten').update(o).eq('id',edit):await sb.from('bulten').insert(o); if(error) return toast(hata(error)); toast(edit?'Güncellendi':'Bülten kaydedildi'); sifir(); lst(); };
+  main.onclick=async e=>{ const r=e.target.closest('[data-bs]'); if(r){ const L=oku(); L.splice(Number(r.dataset.bs),1); bolumCiz(L); return; }
+    const x=e.target.closest('[data-be]'); if(x){ const b=B.find(y=>String(y.id)===x.dataset.be); if(!b) return; edit=b.id; $('#b1').value=b.ay; $('#b2').value=b.baslik; $('#b3').checked=!!b.aktif; bolumCiz(b.bolumler||[]); $('#bh').textContent='Bülteni düzenle'; $('#bVz').hidden=false; $('#bh').scrollIntoView({behavior:'smooth'}); return; }
+    const d=e.target.closest('[data-bd]'); if(d){ if(!confirm('Bülten silinsin mi?')) return; const {error}=await sb.from('bulten').delete().eq('id',d.dataset.bd); if(error) return toast(hata(error)); lst(); } };
+  sifir(); lst();
+};
+
 window.__yonSayac=sayac;
 return R;
 };

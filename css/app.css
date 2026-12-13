@@ -1459,11 +1459,73 @@ body.edit.tdSel .tdSahne #tdOz .mbC input{width:44px;height:36px;padding:0;borde
 .pkG .pkRf{align-items:baseline;gap:8px}
 .pkG .pkRf .pkAy{font-size:.95rem;font-weight:700;opacity:.75}
 
-/* V129: tam sayfa menü sayfaları */
+/* V129-130: tam sayfa menü sayfaları */
 body.tamSf .side,body.tamSf .mbar,body.tamSf #tb,body.tamSf .bnav{display:none!important}
 body.tamSf .app{display:block}
 body.tamSf .main{padding-top:76px!important;padding-bottom:40px;max-width:1200px;margin:0 auto}
-#tamBar{position:fixed;top:0;left:0;right:0;height:54px;z-index:40;background:#1c1d1f;border-bottom:1px solid #2c2e33;display:flex;align-items:center;gap:14px;padding:0 max(16px,env(safe-area-inset-left,0px));color:#fff}
+body.tamAdm .main{padding-top:128px!important;max-width:1280px}
+#tamBar{position:fixed;top:0;left:0;right:0;z-index:40;background:#1c1d1f;border-bottom:1px solid #2c2e33;display:flex;flex-direction:column;color:#fff}
+#tamBar .tamUst{height:54px;display:flex;align-items:center;gap:14px;padding:0 max(16px,env(safe-area-inset-left,0px))}
 #tamBar button{background:none;border:1px solid #ec6446;color:#ff8a6e;border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
 #tamBar button:hover{background:#ec6446;color:#fff}
 #tamBar b{font-size:16px}
+#tamBar .tamTab{display:flex;gap:8px;overflow-x:auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 12px;scrollbar-width:thin}
+#tamBar .tamTab button{flex:none;border:1px solid #3a3d44;color:#e8e9ec;background:#25272c;padding:8px 14px;font-size:14px;font-weight:600}
+#tamBar .tamTab button:hover{border-color:#ec6446;background:#2f2a2a;color:#fff}
+#tamBar .tamTab button[aria-current]{background:linear-gradient(135deg,#ff7a59,#ec4a3c);border-color:transparent;color:#fff}
+body.tamAdm .card{border-radius:16px}
+body.tamAdm .btn{border-radius:12px;padding:10px 18px;font-weight:700}
+body.tamAdm .btn.pri{background:linear-gradient(135deg,#ff7a59,#ec4a3c);border-color:transparent;color:#fff}
+body.tamAdm .head h1{font-size:1.7rem}
+/* V130: Paketim — 4 seçenek tek sırada */
+.pkS.pkRow{display:grid;grid-template-rows:none;grid-auto-flow:row;grid-template-columns:1fr;gap:16px;max-width:none;width:100%;align-items:stretch}
+@media(min-width:720px){.pkS.pkRow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.pkS.pkRow{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}}
+.pkQ{display:flex;flex-direction:column;gap:8px;min-width:0;padding:20px}
+.pkQ.mv{box-shadow:0 0 0 2px var(--good,#2e9e6b)}
+.pkQa{font-size:1.15rem;font-weight:800;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pkQt{font-weight:700;opacity:.75;font-size:.9rem}
+.pkQf{display:flex;align-items:baseline;gap:6px}.pkQf .price{font-size:1.9rem;line-height:1.1}
+.pkQn{min-height:2.6em}
+.pkQ .btn{width:100%}
+.pkQ ul{margin:6px 0 0;padding-left:18px;columns:1}
+
+/* V130: aylık bülten */
+.blt{margin-bottom:16px;border-left:4px solid #ec6446}
+.bltAy{font-size:.8rem;font-weight:800;color:#ff8a6e;margin-bottom:4px}
+.blt h2{margin:0 0 8px}
+.bltHit{font-weight:700;margin:0 0 14px}
+.bltB{padding:12px 0;border-top:1px solid rgba(128,128,128,.25)}
+.bltB h3{margin:0 0 6px;font-size:1.05rem}
+.bltSon{margin:12px 0 0}
+.bltEs{margin-bottom:16px}.bltEs summary{cursor:pointer}.bltEs .blt{margin-top:12px}
+
+/* V130: gelir gider */
+.geT{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.geSw{display:inline-flex;border:1px solid rgba(128,128,128,.35);border-radius:12px;overflow:hidden}
+.geSw button{border:0;background:none;color:inherit;font:inherit;font-weight:700;padding:10px 18px;cursor:pointer}
+.geSw button.on{background:linear-gradient(135deg,#ff7a59,#ec4a3c);color:#fff}
+.geTur{display:flex;width:100%}.geTur button{flex:1}
+.geK{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.geK button{border:1px solid rgba(128,128,128,.4);background:none;color:inherit;font:inherit;padding:8px 14px;border-radius:99px;cursor:pointer}
+.geK button.on{background:#ec6446;border-color:#ec6446;color:#fff}
+.geK button.geP{border-style:dashed}
+.geTb{overflow-x:auto}.geTb table{min-width:640px;width:100%}
+@media(max-width:720px){.geTb table{min-width:0}.geTb thead{display:none}.geTb tr{display:block;border-bottom:1px solid rgba(128,128,128,.25);padding:8px 0}.geTb td{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border:0}.geTb td::before{content:attr(data-l);font-weight:700;opacity:.7}.geTb td:last-child::before{content:none}.geT .btn{width:100%}}
+
+/* V130: ajanda gezinme + bildirim ayarı */
+.ajNav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ajNav>b{flex:1;min-width:140px;text-align:center;font-size:15px}
+.ajNb{border:1px solid rgba(128,128,128,.4);background:none;color:inherit;font:inherit;font-weight:800;font-size:18px;min-width:44px;height:40px;border-radius:12px;cursor:pointer}
+.ajNb.ajBg{font-size:14px;padding:0 14px;background:#ec6446;border-color:#ec6446;color:#fff}
+.ajGit{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;width:100%}.ajGit input{flex:1;min-width:0}
+.ajSec{font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ajAy{margin-top:16px}.ajAy h2{margin:0 0 10px}
+.ajSw{display:inline-flex;border:1px solid rgba(128,128,128,.4);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.ajSw button{border:0;background:none;color:inherit;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer}
+.ajSw button.on{background:#ec6446;color:#fff}
+.ajAg{display:grid;gap:12px;grid-template-columns:1fr;margin-bottom:10px}
+@media(min-width:720px){.ajAg{grid-template-columns:1fr 1fr}}
+.ajAg label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}.ajAg .ajCk{flex-direction:row;align-items:center;gap:8px;font-weight:500}.ajAg .ajCk input{width:auto}
+.ajGr{display:flex;flex-direction:column;gap:8px}
+.pkQa{min-height:3.4em;align-content:flex-start}
