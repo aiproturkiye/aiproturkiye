@@ -1576,3 +1576,4 @@ body.koyu .ajGn.bugun{border-color:#3d7bf0;box-shadow:0 0 0 2px rgba(61,123,240,
 body.koyu .ajGn i.var{background:#3d7bf0}
 body.koyu .pnLgB .btn.pri{background:#3d7bf0;border-color:#3d7bf0}
 body.koyu .pnCh .btn.pri{background:linear-gradient(135deg,#2fc48d,#179b6c);border-color:transparent}
+.pkQf{flex-wrap:nowrap}.pkQf .price{white-space:nowrap;font-size:clamp(1.35rem,2.1vw,2rem)}
