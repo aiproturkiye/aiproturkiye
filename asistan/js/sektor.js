@@ -9,6 +9,13 @@ window.SEKTORLER = {
     butonlar: ["randevu", "gorusme", "goruntulu", "gez", "goster", "teklif", "talep", "paket", "tarih", "kampanya", "sss", "hakkinda"],
     sssSablon: ["Otopark var mı?", "Kapasite kaç kişi?", "Alkol servisi var mı?", "Nikâh yapılır mı?", "Kapora ve ödeme nasıl?", "İptal ve iade koşulları neler?", "Menü seçenekleri neler?", "Süsleme dahil mi?", "Gelin odası var mı?", "Ses ve ışık sistemi dahil mi?", "Dış catering getirilebilir mi?", "Düğün saati ne kadar sürer?"]
   },
+  "guzellik": {
+    gez: "Salonu Gez (Video)",
+    goster: "Çalışmalarımızı Göster",
+    paket: "Fiyatları Göster",
+    butonlar: ["randevu", "gorusme", "goruntulu", "gez", "goster", "teklif", "talep", "paket", "kampanya", "sss", "hakkinda"],
+    sssSablon: ["Ücretsiz prova var mı?", "Evde hizmet veriyor musunuz?", "Ne kadar önce randevu almalıyım?", "Kapora ve ödeme nasıl?", "İptal ve iade koşulları neler?"]
+  },
   "gelinlikci": {
     gez: "Mağazayı Gez (Video)",
     goster: "Gelinlik Modellerini Göster",
