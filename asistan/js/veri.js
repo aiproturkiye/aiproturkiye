@@ -48,7 +48,7 @@
     var F = {
       slug: f.slug, sektor: f.sektor, ad: f.ad || "Firma", slogan: f.slogan || "", asistan: "Sorbi",
       hakkimizda: f.hakkimizda || "",
-      tel: tel, randevuTel: f.randevu_tel || "", adres: f.adres || "", saatler: f.saatler || "",
+      tel: tel, randevuTel: f.randevu_tel || "", isTel: f.is_tel || "", eposta: f.eposta || "", web: f.web || "", adres: f.adres || "", saatler: f.saatler || "",
       waHref: wa ? "https://wa.me/" + wa : "", haritaLink: /^https?:\/\//i.test(f.harita_link || "") ? f.harita_link : "",
       video: f.video_url || "",
       tarihSorgu: dugun && (v.dolu || []).length > 0, kisiSor: dugun,

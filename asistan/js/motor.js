@@ -99,11 +99,14 @@
       if (F.haritaLink) ac.push({ label: "Haritada aç", href: F.haritaLink });
       return { text: "Adresimiz: " + F.adres + "." + (F.haritaLink ? "" : " Yol tarifi için yetkilimiz size konum gönderebilir."), actions: ac.length ? ac : null };
     }
-    if ((F.tel || F.saatler || F.waHref) && icerir(q, ["telefon", "numara", "iletisim", "whatsapp", "saat", "acik mi", "calisma"])) {
+    if ((F.tel || F.saatler || F.waHref || F.eposta || F.web) && icerir(q, ["telefon", "numara", "iletisim", "whatsapp", "saat", "acik mi", "calisma", "mail", "posta", "web", "site"])) {
       var parca = [], ak = [];
       if (F.saatler) parca.push("Çalışma saatlerimiz: " + F.saatler + ".");
       if (F.tel) parca.push("Telefon: " + F.tel + ".");
       if (F.randevuTel && F.randevuTel !== F.tel) parca.push("Randevu telefonu: " + F.randevuTel + ".");
+      if (F.isTel && F.isTel !== F.tel) parca.push("İş telefonu: " + F.isTel + ".");
+      if (F.eposta) parca.push("E-posta: " + F.eposta + ".");
+      if (F.web) parca.push("Web: " + F.web + ".");
       if (F.waHref) ak.push({ label: "WhatsApp'tan yaz", href: F.waHref });
       ak.push({ label: "Beni arayın", tur: "gorusme" });
       return { text: parca.join(" ") + " İsterseniz bilgilerinizi bırakın, sizi biz arayalım.", actions: ak };

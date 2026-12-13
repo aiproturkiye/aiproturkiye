@@ -22,29 +22,48 @@
     met('Kapora ve ödeme nasıl?', 'Örn. Kayıt sırasında %20 kapora alınır, kalanı teslimde ödenir.'),
     met('İptal ve iade koşulları neler?', 'Örn. Tarih değişikliği 30 gün önceden ücretsizdir.')
   ];
+  function B(bas, q) { q.baslik = bas; return q; }
+  var DUGUN_KAT = ['Kır düğünü', 'Otel düğünü', 'Tarihi mekân', 'Düğün salonu', 'Sosyal tesis', 'Balo ve davet salonu', 'Tekne düğünü', 'Nikâh salonu', 'Söz, nişan, kına mekânı', 'Restoran'];
   var BANK = {
     'dugun-mekani': {
+      menu: met('Menü seçenekleri neler?', 'Örn. Yemekli menü: çorba, ara sıcak, ana yemek, tatlı. Kokteyl menü: tuzlu ve tatlı ikramlıklar.'),
       oz: [
-        cok('Mekânın manzarası nasıl?', ['Şehir manzaralı', 'Deniz manzaralı', 'Boğaz manzaralı', 'Doğa manzaralı', 'Göl manzaralı'], 'Mekânımızın manzarası: ', 'Manzara'),
-        cok('Mekânın fiziksel özellikleri neler?', ['Havuz başında davet alanı', 'Kolonsuz salon', 'Şehir merkezinde', 'Yüksek tavan', 'After party alanı', 'Bahçe / açık alan', 'Kapalı salon', 'Gelin odası', 'Asansör'], 'Mekânımızın özellikleri: ', 'Fiziksel özellikler'),
-        cok('Hangi olanaklar sunuluyor?', ['Yemek servisi', 'Menü tadımı', 'Menüde değişiklik imkânı', 'Organizasyon sorumlusu', 'Işık, ses ve sahne hizmeti', 'Dışarıdan organizasyon firması getirme', 'Dışarıdan catering getirme', 'Nikâh masası', 'Süsleme'], 'Sunduğumuz olanaklar: ', 'Olanaklar')
+        B('Davet alanı', sec('Davet alanı nasıl?', ['Sadece açık alan', 'Sadece kapalı alan', 'Açık ve kapalı alan'], 'Davet alanımız: ', '.')),
+        B('Manzara', cok('Mekânın manzarası nasıl?', ['Şehir manzaralı', 'Deniz manzaralı', 'Boğaz manzaralı', 'Doğa manzaralı', 'Orman manzaralı', 'Göl manzaralı', 'Nehir manzaralı', 'Körfez manzaralı', 'Ada manzaralı', 'Panoramik manzaralı', 'Doğanın içinde', 'Tarihi atmosfer'], 'Mekânımızın manzarası: ')),
+        B('Fiziksel özellikler', cok('Mekânın fiziksel özellikleri neler?', ['Açılır kapanır tavan', 'Bahçede davet alanı', 'Balkonu var', 'Cam tavan', 'Çim zemin', 'Deniz kenarında', 'Dere kenarında', 'Göl kenarında', 'Havuz başında davet alanı', 'Kolonsuz salon', 'Orman içinde', 'Şehir merkezinde', 'Şehir dışında', 'Terasta davet alanı', 'Yüksek tavan', 'After party alanı', 'Hazırlık odası', 'Olumsuz hava koşullarına karşı önlem'], 'Mekânımızın özellikleri: ')),
+        B('Olanaklar', cok('Hangi olanaklar sunuluyor?', ['Yemek servisi', 'Menü tadımı', 'Menüde değişiklik imkânı', 'Organizasyon sorumlusu', 'Işık, ses ve sahne hizmeti', 'Dışarıdan fotoğrafçı getirme', 'Dışarıdan organizasyon firması getirme', 'Dışarıdan catering firması getirme', 'Dışarıdan müzisyen getirme', 'Dans şov', 'Canlı müzik', 'DJ', 'Karaoke eğlencesi', 'Nikâh masası', 'Süsleme', 'Nişan süslemesi', 'Nişan tepsisi', 'Nişan çikolatası hizmeti', 'Boş mekân kiralama'], 'Sunduğumuz olanaklar: ')),
+        B('Kısıtlamalar', cok('Mekânın kısıtlamaları neler?', ['Alkol servisi bulunmuyor', 'Evcil hayvan kabul edilmiyor', 'Havai fişek ve benzeri kullanılamaz', 'Dışarıdan yiyecek getirilemez', 'Konfeti ve köpük kullanılamaz'], 'Mekânımızın kısıtlamaları: ')),
+        B('Diğer organizasyonlar', cok('Hizmet verdiğiniz diğer organizasyon türleri neler?', ['Açılışlar', 'Baby shower', 'Bayi toplantısı', 'Davet ve resepsiyon', 'Doğum günü', 'Kına', 'Gelin hamamı', 'Söz ve isteme', 'Nişan', 'Nikâh sonrası yemek', 'After party', 'Evlilik teklifi', 'Kurumsal etkinlikler', 'Konferans ve toplantı', 'Mezuniyet ve balo', 'Parti', 'Piknik', 'Sünnet düğünü'], 'Düğünün yanında şu organizasyonlara da hizmet veriyoruz: ')),
+        B('Ekstra hizmetler', met('Ekstra verdiğiniz hizmetler neler?', 'Örn. Gelin arabası, konuk karşılama, çocuk oyun alanı, ücretsiz prova yemeği.'))
       ],
       ss: [
-        sec('Otopark araç kapasitesi ne kadar?', ['0-25', '25-50', '50-75', '75-100', '100 ve üzeri'], 'Otopark kapasitemiz ', ' araçtır.'),
-        yn('Aynı zamanda birden fazla düğün yapılıyor mu?', 'Evet, aynı anda birden fazla düğün yapılabiliyor.', 'Hayır, aynı anda tek düğün yapılır. Mekân yalnızca size ayrılır.'),
-        yn('Engelli girişi var mı?', 'Evet, engelli girişimiz var.', 'Hayır, şu an engelli girişimiz yok.'),
+        sec('Otopark araç kapasitesi ne kadar?', ['0-25', '25-50', '50-75', '75-100', '100-250', '250 ve üzeri'], 'Otopark kapasitemiz ', ' araçtır.'),
         yn('Vale hizmeti var mı?', 'Evet, vale hizmetimiz var.', 'Hayır, vale hizmetimiz yok.'),
+        yn('Salon iç tasarımı var mı?', 'Evet, salonumuzun özel bir iç tasarımı var.', 'Hayır, salonumuz sade bir düzende.'),
+        yn('Gelin ve damat odası var mı?', 'Evet, gelin ve damat odamız var.', 'Hayır, ayrı gelin ve damat odamız yok.'),
+        yn('Asansör var mı?', 'Evet, asansörümüz var.', 'Hayır, asansörümüz yok.'),
+        yn('Engelli girişi var mı?', 'Evet, engelli girişimiz var.', 'Hayır, şu an engelli girişimiz yok.'),
+        yn('Mekânın kendi fotoğraf ekibi var mı?', 'Evet, kendi fotoğraf ekibimiz var.', 'Hayır, kendi fotoğraf ekibimiz yok.'),
+        yn('Sanatçı ayarlayabiliyor musunuz?', 'Evet, sanatçı ayarlayabiliriz.', 'Hayır, sanatçıyı müşterimiz kendisi ayarlar.'),
+        yn('Düğün pastası hizmeti var mı?', 'Evet, düğün pastası hizmetimiz var.', 'Hayır, düğün pastası hizmetimiz yok.'),
+        met('İkramlar neler?', 'Örn. Gelen misafirlere çay, kahve ve tatlı ikramı yapılır.'),
+        yn('Teras var mı?', 'Evet, terasımız var.', 'Hayır, terasımız yok.'),
+        yn('Kafe var mı?', 'Evet, kafemiz var.', 'Hayır, kafemiz yok.'),
         sec('Servis saat kaçta sona eriyor?', SAATLER, 'Servis saat ', ' itibarıyla sona erer.'),
         sec('Müzik saat kaçta sona eriyor?', SAATLER, 'Müzik saat ', ' itibarıyla sona erer.'),
-        cok('Özel menü seçenekleriniz neler?', ['Çocuklara özel', 'Vejetaryen', 'Vegan', 'Glütensiz', 'Diyabetik'], 'Özel menü seçeneklerimiz: '),
-        cok('Mekânın kısıtlamaları neler?', ['Alkol servisi bulunmuyor', 'Evcil hayvan kabul edilmiyor', 'Havai fişek ve benzeri kullanılamaz', 'Dışarıdan yiyecek getirilemez', 'Konfeti ve köpük kullanılamaz'], 'Mekânımızın kısıtlamaları: '),
-        cok('Hizmet verdiğiniz diğer organizasyon türleri neler?', ['Açılışlar', 'Bayi toplantısı', 'Davet ve resepsiyon', 'Doğum günü', 'Kına', 'Kurumsal etkinlikler', 'Mezuniyet törenleri', 'Nişan', 'Parti', 'Sünnet düğünü'], 'Düğünün yanında şu organizasyonlara da hizmet veriyoruz: '),
+        met('Işık, ses ve sahne nasıl?', 'Örn. Profesyonel ses sistemi, LED ekran ve ışık sahne mevcut.'),
+        yn('Çocuk menüsü var mı?', 'Evet, çocuk menümüz var.', 'Hayır, çocuk menümüz yok.'),
+        cok('Özel menü seçenekleriniz neler?', ['Vejetaryen', 'Vegan', 'Glütensiz', 'Diyabetik'], 'Özel menü seçeneklerimiz: '),
+        yn('Aynı zamanda birden fazla düğün yapılıyor mu?', 'Evet, aynı anda birden fazla düğün yapılabiliyor.', 'Hayır, aynı anda tek düğün yapılır. Mekân yalnızca size ayrılır.'),
+        yn('Misafir oturma planı hizmeti veriyor musunuz?', 'Evet, misafir oturma planı hizmeti veriyoruz.', 'Hayır, oturma planı hizmeti vermiyoruz.'),
         yn('Mekânı gezmek için randevu gerekli mi?', 'Evet, mekânı gezmek için randevu almanız gerekir.', 'Hayır, randevusuz gelip mekânı gezebilirsiniz.')
       ].concat(ORTAK)
     },
     'gelinlikci': {
       oz: [
-        cok('Hangi hizmetleri veriyorsunuz?', ['Özel dikim', 'Hazır model', 'Kiralama', 'Abiye ve nişanlık', 'Tesettür gelinlik', 'Hafta sonu hizmet', 'Alterasyon'], 'Sunduğumuz hizmetler: ', 'Hizmetler')
+        B('Gelinlik modelleri', cok('Hangi gelinlik modellerini yapıyorsunuz?', ['A kesim', 'Balık', 'Bohem', 'Helen', 'Kısa', 'Prenses', 'Sade', 'Straplez', 'Tesettür', 'Vintage', 'Nikâh elbisesi', 'Saten'], 'Modellerimiz: ')),
+        B('Hizmetler', cok('Hangi hizmetleri veriyorsunuz?', ['Özel dikim', 'Hazır model', 'Kiralama', 'Abiye ve nişanlık', 'Tesettür gelinlik', 'Hafta sonu hizmet', 'Alterasyon'], 'Sunduğumuz hizmetler: ')),
+        B('Ekstra hizmetler', met('Ekstra verdiğiniz hizmetler neler?', 'Örn. Gelinlik temizliği, saklama kılıfı, ücretsiz boy ayarı.'))
       ],
       ss: [
         sec('Gelinlik ne kadar sürede teslim edilir?', ['1 haftadan az', '1-2 hafta', '2-4 hafta', '4 hafta', '4-8 hafta', '8 haftadan fazla'], 'Gelinlik teslim süremiz ', '.'),
@@ -60,7 +79,8 @@
     },
     'guzellik': {
       oz: [
-        cok('Hangi hizmetleri veriyorsunuz?', ['Gelin saç ve makyajı', 'Nişan / kına saç ve makyajı', 'Cilt bakımı', 'Ağda', 'Epilasyon', 'Manikür / pedikür', 'El / ayak masajı', 'Solaryum', 'Takma kirpik', 'Damat bakımı'], 'Verdiğimiz hizmetler: ', 'Hizmet içeriği')
+        B('Hizmetler', cok('Hangi hizmetleri veriyorsunuz?', ['Gelin saç ve makyajı', 'Nişan / kına saç ve makyajı', 'Cilt bakımı', 'Ağda', 'Epilasyon', 'Manikür / pedikür', 'El / ayak masajı', 'Solaryum', 'Takma kirpik', 'Damat bakımı'], 'Verdiğimiz hizmetler: ')),
+        B('Ekstra hizmetler', met('Ekstra verdiğiniz hizmetler neler?', 'Örn. Gelin evine gelme, ikram, ücretsiz kuaför prova.'))
       ],
       ss: [
         sec('Ne kadar önce iletişime geçilmeli?', BEKLEME, 'Bizimle ', ' önce iletişime geçmelisiniz.'),
@@ -73,7 +93,7 @@
       ].concat(ORTAK)
     }
   };
-  (function () { Object.keys(BANK).forEach(function (k) { ['oz', 'ss'].forEach(function (t) { BANK[k][t].forEach(function (q, i) { q.id = t + i; }); }); }); })();
+  (function () { Object.keys(BANK).forEach(function (k) { ['oz', 'ss'].forEach(function (t) { BANK[k][t].forEach(function (q, i) { q.id = t + i; }); }); if (BANK[k].menu) BANK[k].menu.id = 'menu'; }); })();
 
   var TUR = { randevu: 'Randevu', gorusme: 'Görüşme', goruntulu: 'Görüntülü konuşma', teklif: 'Fiyat teklifi', talep: 'Talep', soru: 'Soru' };
   var DURUM = { yeni: 'Yeni', goruldu: 'Görüldü', tamam: 'Tamamlandı' };
@@ -225,7 +245,22 @@
     '.sbHatir img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none;background:#E3F2F2}',
     '.sbHatir b{display:block;font-size:14px;margin-bottom:2px}.sbHatir p{margin:0 0 10px;font-size:13px;color:var(--muted)}',
     '.sbHatir .sbHb{display:flex;gap:8px;flex-wrap:wrap}',
-    '@media (max-width:700px){.sbTop{padding:12px 16px}.sbBody{padding:14px 12px 4px}.sbK{padding:18px 16px}.sbF,.sbSec{grid-template-columns:minmax(0,1fr)}.sbQa,.sbPrev{margin-left:0}.sbQh{gap:10px}.sbQh .sbIc svg{width:26px;height:26px}.sbQt{font-size:16.5px}.sbItem{flex-direction:column}.sbItem .ac{justify-content:flex-start}.sbDur{display:none}.sbOp{flex:1 1 auto;justify-content:center}.sbOp.yn{flex:1 1 40%}}'
+    '@media (max-width:700px){.sbTop{padding:12px 16px}.sbBody{padding:14px 12px 4px}.sbK{padding:18px 16px}.sbF,.sbSec{grid-template-columns:minmax(0,1fr)}.sbQa,.sbPrev{margin-left:0}.sbQh{gap:10px}.sbQh .sbIc svg{width:26px;height:26px}.sbQt{font-size:16.5px}.sbItem{flex-direction:column}.sbItem .ac{justify-content:flex-start}.sbDur{display:none}.sbOp{flex:1 1 auto;justify-content:center}.sbOp.yn{flex:1 1 40%}}',
+    'body.sbTam .side,body.sbTam .mbar,body.sbTam #tb,body.sbTam .bnav{display:none!important}body.sbTam .app{display:block}body.sbTam .main{padding:0!important}',
+    '.sbW.sbTamW{max-width:none;border-radius:0;min-height:100vh;overflow:visible}',
+    '.sbBar{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid var(--ln);padding:10px 20px;display:flex;align-items:center;gap:14px}',
+    '.sbBar .sbTt{flex:1;min-width:0;display:flex;align-items:center;gap:14px}.sbBar .sbTt b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3a4047}.sbBar .sbPg{flex:1;max-width:360px;margin:0}',
+    '.sbGeri{font:inherit;font-weight:700;color:var(--tl);background:none;border:0;cursor:pointer;padding:8px 4px;white-space:nowrap}',
+    '.sbBar .sbY{font-weight:800;font-size:19px;color:var(--tl)}.sbBar .sbRz{margin-left:6px}',
+    '.sbIn{align-items:flex-start}.sbIn .sbB{align-self:flex-start;flex:none}',
+    '.sbForm{max-width:860px;margin:0 auto;padding:22px 16px 80px;display:flex;flex-direction:column;gap:16px}',
+    '.sbHd h1{font-size:24px;line-height:1.25}.sbHd p{margin:6px 0 0}',
+    '.sbBl h2{display:flex;gap:12px;align-items:center}.sbN{width:30px;height:30px;border-radius:50%;background:var(--tl);color:#fff;font-size:15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}.sbN.ok{background:var(--ok)}',
+    '.sbLogo{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.sbLgB{width:120px;height:120px;border:2px dashed #c9d0d6;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#8a929b;font-size:13px;overflow:hidden;background:#fff}.sbLgB img{width:100%;height:100%;object-fit:contain}',
+    '.sbTg{display:flex;background:#eef0f3;border-radius:99px;padding:4px;width:max-content;max-width:100%;margin-bottom:16px}.sbTg button{font:inherit;font-weight:700;font-size:14.5px;border:0;background:none;color:#555d66;padding:9px 18px;border-radius:99px;cursor:pointer}.sbTg button.on{background:#fff;color:var(--tl);box-shadow:0 1px 3px rgba(0,0,0,.12)}',
+    '.sbAlt{margin-top:22px;padding-top:18px;border-top:1px solid var(--ln)}.sbAlt h3{font-size:16px;margin-bottom:10px}',
+    '@media (max-width:700px){.sbBar{padding:8px 12px;gap:8px}.sbBar .sbPg{display:none}.sbBar .sbTt b{font-size:15px}.sbTg button{padding:9px 12px;font-size:13.5px}}'
+
   ].join('\n');
   function stilEkle() { var s = document.getElementById('sbStil'); if (!s) { s = document.createElement('style'); s.id = 'sbStil'; document.head.appendChild(s); } s.textContent = CSS; }
 
@@ -258,7 +293,7 @@
 
   /* ---------- arama anahtarları (müşteri soruyu farklı yazsa da bulunsun) ---------- */
   var KW = {
-    'dugun-mekani': [[/manzara/, 'manzara, deniz, boğaz, doğa, göl'], [/fiziksel/, 'özellik, kolonsuz, havuz, bahçe, salon, tavan'], [/olanak/, 'olanak, hizmet, yemek, menü, catering, süsleme'], [/otopark/, 'otopark, park yeri, araç'], [/birden fazla/, 'aynı anda, birden fazla, aynı gün'], [/engelli/, 'engelli, tekerlekli sandalye'], [/vale/, 'vale'], [/servis/, 'servis, saat kaçta, bitiş'], [/muzik/, 'müzik, gürültü, saat'], [/ozel menu/, 'vegan, vejetaryen, glütensiz, çocuk menüsü, diyabetik'], [/kisit/, 'alkol, evcil, havai fişek, yasak, kural, kısıtlama'], [/organizasyon turleri/, 'nişan, kına, sünnet, doğum günü, kurumsal, toplantı'], [/gezmek/, 'gezmek, görmek, ziyaret'], [/kapora/, 'kapora, ödeme, avans, taksit'], [/iptal/, 'iptal, iade, tarih değişikliği']],
+    'dugun-mekani': [[/manzara/, 'manzara, deniz, boğaz, doğa, göl'], [/fiziksel/, 'özellik, kolonsuz, havuz, bahçe, salon, tavan'], [/olanak/, 'olanak, hizmet, yemek, menü, catering, süsleme'], [/otopark/, 'otopark, park yeri, araç'], [/birden fazla/, 'aynı anda, birden fazla, aynı gün'], [/engelli/, 'engelli, tekerlekli sandalye'], [/ic tasarim/, 'iç tasarım, dekor, salon'], [/gelin ve damat/, 'gelin odası, damat odası'], [/asansor/, 'asansör'], [/fotograf ekibi/, 'fotoğraf, fotoğrafçı, çekim'], [/sanatci/, 'sanatçı, müzisyen'], [/pasta/, 'pasta, düğün pastası'], [/ikram/, 'ikram, çay, kahve'], [/teras/, 'teras'], [/kafe/, 'kafe, cafe'], [/cocuk menu/, 'çocuk menüsü'], [/oturma plani/, 'oturma planı, masa planı'], [/menu secenek/, 'menü, yemek, kokteyl'], [/isik/, 'ışık, ses, sahne, ekran'], [/vale/, 'vale'], [/servis/, 'servis, saat kaçta, bitiş'], [/muzik/, 'müzik, gürültü, saat'], [/ozel menu/, 'vegan, vejetaryen, glütensiz, çocuk menüsü, diyabetik'], [/davet alani/, 'davet alanı, açık alan, kapalı alan'], [/ekstra/, 'ekstra, ek hizmet, ücretsiz'], [/kisit/, 'alkol, evcil, havai fişek, yasak, kural, kısıtlama'], [/organizasyon turleri/, 'nişan, kına, sünnet, doğum günü, kurumsal, toplantı'], [/gezmek/, 'gezmek, görmek, ziyaret'], [/kapora/, 'kapora, ödeme, avans, taksit'], [/iptal/, 'iptal, iade, tarih değişikliği']],
     'gelinlikci': [[/teslim/, 'teslim, kaç hafta, ne zaman hazır'], [/prova/, 'prova, kaç prova'], [/aksesuar/, 'aksesuar, duvak, taç, ayakkabı, eldiven'], [/terzilik/, 'terzi, düğün günü'], [/pazar/, 'pazar, hafta sonu'], [/deneme/, 'deneme, giyebilir miyim'], [/alterasyon/, 'alterasyon, düzeltme'], [/yanimda/, 'yanımda, kaç kişi, eşlik'], [/tarz|model/, 'model, tarz, tasarım'], [/kapora/, 'kapora, ödeme, avans, taksit'], [/iptal/, 'iptal, iade'], [/hizmet/, 'hizmet, kiralama, özel dikim, tesettür, abiye']],
     'guzellik': [[/once/, 'ne kadar önce, rezervasyon, ne zaman'], [/prova/, 'prova, deneme'], [/evde|mekanda/, 'evde, salonda, adrese gelme'], [/sehir disi/, 'şehir dışı, başka şehir'], [/yakin/, 'yakın, anne, kardeş, nedime'], [/kac kisi/, 'kaç kişi, kaç kişiye'], [/stil|tarz/, 'tarz, saç, makyaj, topuz'], [/kapora/, 'kapora, ödeme, avans, taksit'], [/iptal/, 'iptal, iade'], [/hizmet/, 'hizmet, ağda, cilt bakımı, kirpik, manikür, epilasyon']]
   };
@@ -269,14 +304,16 @@
   }
 
   /* =====================================================================
-     FİRMA EKRANI
+     FİRMA EKRANI: tek sayfa, tam ekran, yukarıdan aşağı form
      ===================================================================== */
   async function render(root, ctx) {
     stilEkle();
+    try { document.body.classList.add('sbTam'); } catch (e) {}
     var sb = ctx.sb, P = ctx.P || {}, uid = P.id, toast = ctx.toast || function () {}, hataYaz = ctx.hata || function (e) { return (e && e.message) || String(e); };
-    var S = { f: null, sss: [], foto: [], paket: [], dolu: [], talep: [], cevapsiz: [], bank: {}, tab: ctx.tab || 'baslangic', edSss: null, edPaket: null, filtre: 'hepsi', yeniSoru: '' };
+    var S = { f: null, sss: [], foto: [], paket: [], dolu: [], talep: [], cevapsiz: [], bank: {}, view: 'form', edSss: null, edPaket: null, filtre: 'hepsi', yeniSoru: '', menuMod: null, logoU: null, katDiger: false };
     var kuyruk = Promise.resolve(), onizT = null;
-    root.innerHTML = '<div class="sbW"><div class="sbTop"><div class="sbTt"><h1>Asistan Sorbi</h1><p>Yükleniyor...</p></div></div></div>';
+    function geri() { if (ctx.geri) ctx.geri(); else { try { document.body.classList.remove('sbTam'); } catch (e) {} ctx.go('projeler'); } }
+    root.innerHTML = '<div class="sbW"><div class="sbBar"><div class="sbTt"><h1>Asistan Sorbi</h1></div></div><div class="sbForm"><p class="muted">Yükleniyor...</p></div></div>';
 
     async function yukle() {
       var r = await Promise.all([
@@ -295,72 +332,41 @@
     }
     function sektor() { return (S.f && BANK[S.f.sektor]) ? S.f.sektor : 'dugun-mekani'; }
     function sek() { return SEK[sektor()]; }
-    function tumSorular() { return BANK[sektor()].oz.concat(BANK[sektor()].ss); }
+    function tumSorular() { var b = BANK[sektor()], l = b.oz.concat(b.ss); if (b.menu) l.push(b.menu); return l; }
     function qBul(id) { return tumSorular().filter(function (q) { return q.id === id; })[0]; }
     function satirBul(q) { var s = sade(q.soru); return S.sss.filter(function (x) { return sade(x.soru) === s; })[0]; }
-    function bankKur() {
-      S.bank = {};
-      tumSorular().forEach(function (q) { var r = satirBul(q); if (r) S.bank[q.id] = r.cevap; });
-    }
-    function bankSoruMu(soru) {
-      var s = sade(soru), k = Object.keys(BANK);
-      for (var i = 0; i < k.length; i++) { var l = BANK[k[i]].oz.concat(BANK[k[i]].ss); for (var j = 0; j < l.length; j++) if (sade(l[j].soru) === s) return true; }
-      return false;
-    }
+    function bankKur() { S.bank = {}; tumSorular().forEach(function (q) { var r = satirBul(q); if (r) S.bank[q.id] = r.cevap; }); }
     function ozelSorular() { var b = {}; tumSorular().forEach(function (q) { b[sade(q.soru)] = 1; }); return S.sss.filter(function (x) { return !b[sade(x.soru)]; }); }
-    function cevapliBank() { return Object.keys(S.bank).length; }
-    function sayim() { return { sss: cevapliBank() + ozelSorular().length, foto: S.foto.length, paket: S.paket.length }; }
+    function sayim() { return { sss: Object.keys(S.bank).length + ozelSorular().length, foto: S.foto.filter(function (x) { return !/^Menü/.test(x.baslik || ''); }).length, paket: S.paket.length }; }
     function yeniTalep() { return S.talep.filter(function (t) { return t.durum === 'yeni'; }).length; }
     function mesajSay() { return yeniTalep() + S.cevapsiz.length; }
     function link() { return S.f ? pasteLink(S.f.slug) : ''; }
     function bildir() { try { window.dispatchEvent(new CustomEvent('sorbi-degisti', { detail: { yuzde: S.f ? yuzde(S.f, sayim()) : 0, yeni: yeniTalep(), cevapsiz: S.cevapsiz.length } })); } catch (e) {} }
+    function fotoUrl(yol) { try { return sb.storage.from('sorbi').getPublicUrl(yol).data.publicUrl; } catch (e) { return ''; } }
+    function normFoto() { return S.foto.filter(function (x) { return !/^Menü/.test(x.baslik || ''); }); }
+    function menuFoto() { return S.foto.filter(function (x) { return /^Menü/.test(x.baslik || ''); }); }
 
-    /* ---------- iskelet: üst bant + sekme şeridi + içerik ---------- */
-    var TABS = function () {
-      var dm = S.f && S.f.sektor === 'dugun-mekani';
-      return [['baslangic', 'Başlangıç'], ['foto', 'Fotoğraflar (' + S.foto.length + ')'], ['fiyat', dm ? 'Fiyatlar ve tarihler' : 'Fiyatlar'], ['kampanya', 'Kampanya'], ['ozellik', 'Özellikler'], ['sss', 'S.S.S.'], ['hakkinda', 'Hakkında'], ['iletisim', 'İletişim'], ['mesaj', 'Mesajlar']];
-    };
-    function ustCiz() {
-      var top = root.querySelector('#sbTop'), strip = root.querySelector('#sbStrip'); if (!top || !S.f) return;
+    /* ---------- üst bant ---------- */
+    function barCiz() {
+      var bar = root.querySelector('#sbBar'); if (!bar) return;
+      if (!S.f) { bar.innerHTML = '<button type="button" class="sbGeri" data-a="geri">‹ Menüye dön</button><div class="sbTt"><b>Asistan Sorbi</b></div>'; return; }
       var p = yuzde(S.f, sayim()), hazir = p >= HAZIR_ESIK;
-      top.innerHTML = '<img src="img/sorbi-yuz.jpg" alt=""><div class="sbTt"><h1>' + esc(S.f.ad) + '</h1><p>' + esc(sek().ad) + ' · ' + (hazir ? 'Sorbi hazır, müşterilerinize cevap veriyor' : 'Sorbi sizden bilgi bekliyor') + '</p><div class="sbPg' + (hazir ? ' ok' : '') + '"><i style="width:' + p + '%"></i></div></div><div class="sbY">%' + p + '</div>';
-      var nav = TABS().map(function (t) {
-        var rz = t[0] === 'mesaj' && mesajSay() ? '<span class="sbRz">' + mesajSay() + '</span>' : '';
-        return '<button type="button" data-t="' + t[0] + '"' + (S.tab === t[0] ? ' aria-current="page"' : '') + '>' + esc(t[1]) + rz + '</button>';
-      }).join('');
-      strip.innerHTML = nav;
-      var a = strip.querySelector('[aria-current]'); if (a && a.scrollIntoView) { try { a.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
+      if (S.view === 'mesaj') { bar.innerHTML = '<button type="button" class="sbGeri" data-a="forma">‹ Forma dön</button><div class="sbTt"><b>Mesajlar</b></div>'; return; }
+      bar.innerHTML = '<button type="button" class="sbGeri" data-a="geri">‹ Menüye dön</button><div class="sbTt"><b>' + esc(S.f.ad) + '</b><span class="sbPg' + (hazir ? ' ok' : '') + '"><i style="width:' + p + '%"></i></span></div><span class="sbY">%' + p + '</span><button type="button" class="sbB sm" data-a="mesaj">Mesajlar' + (mesajSay() ? ' <span class="sbRz">' + mesajSay() + '</span>' : '') + '</button>';
       bildir();
     }
-    function iskelet() {
-      if (!S.f) { root.innerHTML = '<div class="sbW"><div class="sbBody"><div class="sbC" id="sbC"></div></div></div>'; return; }
-      root.innerHTML = '<div class="sbW"><div class="sbTop" id="sbTop"></div><nav class="sbStrip" id="sbStrip" aria-label="Asistan Sorbi bölümleri"></nav><div class="sbBody"><div class="sbC" id="sbC"></div><aside class="sbPv" id="sbPv"></aside></div></div>';
-      ustCiz();
+    function iskelet() { root.innerHTML = '<div class="sbW sbTamW"><div class="sbBar" id="sbBar"></div><div class="sbForm" id="sbC"></div></div>'; barCiz(); }
+    function formCiz() {
+      var c = root.querySelector('#sbC'); if (!c) return; var y = window.scrollY;
+      c.innerHTML = !S.f ? kurHtml() : (S.view === 'mesaj' ? mesajHtml() : formHtml());
+      if (S.f && S.view === 'form') { qrYaz(); logoGoster(); }
+      try { window.scrollTo(0, y); } catch (e) {}
     }
-    function ac(tab) { S.tab = tab; S.edSss = null; S.edPaket = null; icerikCiz(); ustCiz(); try { var s = root.querySelector('#sbStrip'); var y = s ? s.getBoundingClientRect().top + window.scrollY - 70 : 0; window.scrollTo(0, Math.max(0, Math.min(window.scrollY, y))); } catch (e) {} }
-    function ciz() { iskelet(); if (S.f) icerikCiz(); else root.querySelector('#sbC').innerHTML = kurHtml(); }
-    function icerikCiz() {
-      var c = root.querySelector('#sbC'); if (!c) return;
-      var f = { baslangic: baslangicHtml, foto: fotoHtml, fiyat: fiyatHtml, kampanya: kampanyaHtml, ozellik: ozellikHtml, sss: sssHtml, hakkinda: hakkindaHtml, iletisim: iletisimHtml, mesaj: mesajHtml }[S.tab] || baslangicHtml;
-      c.innerHTML = f();
-      if (S.tab === 'baslangic') qrYaz();
-      onizKur();
-    }
-    function onizKur() {
-      var pv = root.querySelector('#sbPv'); if (!pv || !S.f) return;
-      if (S.tab === 'mesaj' || S.tab === 'baslangic' && false) { pv.innerHTML = ''; return; }
-      if (window.innerWidth < 1120) { pv.innerHTML = ''; return; }
-      if (pv.querySelector('iframe')) return;
-      pv.innerHTML = '<div class="sbK"><h3>Müşterin böyle görecek</h3><iframe title="Sorbi önizleme" src="' + esc(link()) + '"></iframe></div>';
-    }
-    function onizYenile() {
-      clearTimeout(onizT);
-      onizT = setTimeout(function () { var i = root.querySelector('#sbPv iframe'); if (i) { try { i.src = link() + '&_=' + Date.now(); } catch (e) {} } }, 1500);
-    }
+    function ciz() { iskelet(); formCiz(); }
 
     /* ---------- ilk kurulum ---------- */
     function kurHtml() {
-      return '<div class="sbK sbKur"><h2>Sorbi\'yi kuralım</h2><p class="sbNot">İşletme türünü seç. Sorbi buna göre hazır soruları ve düğmeleri getirir. Sen yalnızca düğmelere basarsın.</p>'
+      return '<div class="sbK sbKur"><h2>Sorbi\'yi kuralım</h2><p class="sbNot">İşletme türünü seç. Sorbi buna göre hazır soruları getirir. Sen yalnızca düğmelere basarsın.</p>'
         + '<label>İşletme türü</label><div class="sbSec" id="kSek">'
         + '<button type="button" class="on" data-s="dugun-mekani"><b>Düğün mekânı</b><span>Salon, bahçe, tarih ve paket</span></button>'
         + '<button type="button" data-s="gelinlikci"><b>Gelinlik mağazası</b><span>Model, deneme ve dikim</span></button>'
@@ -378,121 +384,129 @@
         hata = r.error; if (!/duplicate|unique|23505/i.test(r.error.message || r.error.code || '')) break; deneme++;
       }
       if (hata) { toast(hataYaz(hata)); return; }
-      await yukle(); S.tab = 'hakkinda'; ciz(); toast('Sorbi oluşturuldu. Şimdi sorulara cevap ver.');
+      await yukle(); ciz(); toast('Sorbi oluşturuldu. Yukarıdan aşağı doldurun.');
     }
 
-    /* ---------- soru kartı: soru üstte, cevap düğmeleri altta ---------- */
+    /* ---------- soru kartı ---------- */
     function qHtml(q, baslikGoster) {
-      var cevap = S.bank[q.id], v = cevap != null ? oku(q, cevap) : null, dolu = cevap != null;
-      var a = '';
-      if (q.tip === 'yn') {
-        a = ['e', 'h'].map(function (k) { return '<button type="button" class="sbOp yn' + (v === k ? ' on' : '') + '" data-a="qYn" data-q="' + q.id + '" data-v="' + k + '">' + (k === 'e' ? 'Evet' : 'Hayır') + '</button>'; }).join('');
-      } else if (q.tip === 'sec') {
-        a = q.sec.map(function (o, i) { return '<button type="button" class="sbOp' + (v === o ? ' on' : '') + '" data-a="qSec" data-q="' + q.id + '" data-v="' + i + '">' + esc(o) + '</button>'; }).join('');
-      } else if (q.tip === 'cok') {
-        a = q.sec.map(function (o, i) { return '<button type="button" class="sbOp' + (v && v.indexOf(o) >= 0 ? ' on' : '') + '" data-a="qCok" data-q="' + q.id + '" data-v="' + i + '">' + esc(o) + '</button>'; }).join('');
-      } else if (q.tip === 'say') {
-        a = '<div class="sbIn"><input type="number" min="1" max="99999" inputmode="numeric" data-in="' + q.id + '" value="' + esc(v == null ? '' : v) + '" placeholder="' + esc(q.ph || '') + '"><button type="button" class="sbB sm pri" data-a="qSay" data-q="' + q.id + '">Kaydet</button></div>';
-      } else {
-        a = '<div class="sbIn"><textarea data-in="' + q.id + '" maxlength="600" placeholder="' + esc(q.ph || '') + '">' + esc(v == null ? '' : v) + '</textarea><button type="button" class="sbB sm pri" data-a="qMet" data-q="' + q.id + '">Kaydet</button></div>';
-      }
+      var cevap = S.bank[q.id], v = cevap != null ? oku(q, cevap) : null, dolu = cevap != null, a = '';
+      if (q.tip === 'yn') a = ['e', 'h'].map(function (k) { return '<button type="button" class="sbOp yn' + (v === k ? ' on' : '') + '" data-a="qYn" data-q="' + q.id + '" data-v="' + k + '">' + (k === 'e' ? 'Evet' : 'Hayır') + '</button>'; }).join('');
+      else if (q.tip === 'sec') a = q.sec.map(function (o, i) { return '<button type="button" class="sbOp' + (v === o ? ' on' : '') + '" data-a="qSec" data-q="' + q.id + '" data-v="' + i + '">' + esc(o) + '</button>'; }).join('');
+      else if (q.tip === 'cok') a = q.sec.map(function (o, i) { return '<button type="button" class="sbOp' + (v && v.indexOf(o) >= 0 ? ' on' : '') + '" data-a="qCok" data-q="' + q.id + '" data-v="' + i + '">' + esc(o) + '</button>'; }).join('');
+      else if (q.tip === 'say') a = '<div class="sbIn"><input type="number" min="1" max="99999" inputmode="numeric" data-in="' + q.id + '" value="' + esc(v == null ? '' : v) + '" placeholder="' + esc(q.ph || '') + '"><button type="button" class="sbB sm pri" data-a="qSay" data-q="' + q.id + '">Kaydet</button></div>';
+      else a = '<div class="sbIn"><textarea data-in="' + q.id + '" maxlength="600" placeholder="' + esc(q.ph || '') + '">' + esc(v == null ? '' : v) + '</textarea><button type="button" class="sbB sm pri" data-a="qMet" data-q="' + q.id + '">Kaydet</button></div>';
       var onizle = dolu ? '<div class="sbPrev"><b>Müşteri şunu görür:</b> ' + esc(cevap) + '</div>' : '';
       return '<div class="sbQ" data-qid="' + q.id + '"><div class="sbQh"><span class="sbIc">' + CHAT + '</span><div class="sbQt">' + (baslikGoster && q.baslik ? '<small>' + esc(q.baslik) + '</small>' : '') + esc(q.soru) + '</div><span class="sbDur' + (dolu ? ' ok' : '') + '">' + (dolu ? 'Cevaplandı' : 'Boş') + '</span></div><div class="sbQa">' + a + '</div>' + onizle + '</div>';
     }
     function kartCiz(q) {
       var el = root.querySelector('[data-qid="' + q.id + '"]'); if (!el) return;
-      var tmp = document.createElement('div'); tmp.innerHTML = qHtml(q, S.tab === 'ozellik');
+      var tmp = document.createElement('div'); tmp.innerHTML = qHtml(q, !!q.baslik && BANK[sektor()].oz.indexOf(q) >= 0);
       el.replaceWith(tmp.firstChild);
-      var s = root.querySelector('#sbSay'); if (s) s.textContent = bankSayi();
-    }
-    function bankSayi() {
-      var l = (S.tab === 'ozellik' ? BANK[sektor()].oz : BANK[sektor()].ss), n = l.filter(function (q) { return S.bank[q.id] != null; }).length;
-      return n + ' / ' + l.length + ' cevaplandı';
+      var sn = root.querySelector('#sbSsN'); if (sn) sn.textContent = BANK[sektor()].ss.filter(function (z) { return S.bank[z.id] != null; }).length;
     }
     async function kalici(q) {
       var cevap = S.bank[q.id], row = satirBul(q), r;
-      if (cevap == null) {
-        if (row) { r = await sb.from('sorbi_sss').delete().eq('id', row.id).eq('uye_id', uid); if (r.error) throw r.error; S.sss = S.sss.filter(function (x) { return x.id !== row.id; }); }
-        return;
-      }
+      if (cevap == null) { if (row) { r = await sb.from('sorbi_sss').delete().eq('id', row.id).eq('uye_id', uid); if (r.error) throw r.error; S.sss = S.sss.filter(function (x) { return x.id !== row.id; }); } return; }
       var an = kwOf(sektor(), q.soru);
-      if (row) {
-        if (row.cevap === cevap) return;
-        r = await sb.from('sorbi_sss').update({ cevap: cevap, anahtar: an }).eq('id', row.id).eq('uye_id', uid).select().single();
-        if (r.error) throw r.error; S.sss = S.sss.map(function (x) { return x.id === row.id ? r.data : x; });
-      } else {
-        r = await sb.from('sorbi_sss').insert({ uye_id: uid, soru: q.soru, cevap: cevap, anahtar: an, siralama: S.sss.length }).select().single();
-        if (r.error) throw r.error; S.sss.push(r.data);
-      }
+      if (row) { if (row.cevap === cevap) return; r = await sb.from('sorbi_sss').update({ cevap: cevap, anahtar: an }).eq('id', row.id).eq('uye_id', uid).select().single(); if (r.error) throw r.error; S.sss = S.sss.map(function (x) { return x.id === row.id ? r.data : x; }); }
+      else { r = await sb.from('sorbi_sss').insert({ uye_id: uid, soru: q.soru, cevap: cevap, anahtar: an, siralama: S.sss.length }).select().single(); if (r.error) throw r.error; S.sss.push(r.data); }
     }
     function cevapVer(q, cevap) {
       if (cevap == null || cevap === '') delete S.bank[q.id]; else S.bank[q.id] = cevap;
-      kartCiz(q); ustCiz();
-      kuyruk = kuyruk.then(function () { return kalici(q); }).then(function () { ustCiz(); onizYenile(); }).catch(async function (err) {
-        toast(hataYaz(err)); try { await yukle(); icerikCiz(); ustCiz(); } catch (e) {}
-      });
+      kartCiz(q); barCiz();
+      kuyruk = kuyruk.then(function () { return kalici(q); }).then(function () { barCiz(); onizYenile(); }).catch(async function (err) { toast(hataYaz(err)); try { await yukle(); formCiz(); barCiz(); } catch (e) {} });
     }
-    function bankListe(liste, baslikGoster) { return liste.map(function (q) { return qHtml(q, baslikGoster); }).join(''); }
+    function onizYenile() { /* önizleme kaldırıldı */ }
 
-    /* ---------- Başlangıç ---------- */
-    function baslangicHtml() {
-      var f = S.f, p = yuzde(f, sayim()), k = kontrol(f, sayim()), l = link();
-      var liste = k.map(function (x) {
-        var cls = x.o >= 1 ? 'ok' : (x.o > 0 ? 'kismi' : '');
-        return '<div class="' + cls + '"><span class="nk">' + (x.o >= 1 ? '✓' : '') + '</span><span class="tx">' + esc(x.t) + '</span>' + (x.o >= 1 ? '' : '<button type="button" class="sbB sm" data-t="' + x.tab + '">Doldur</button>') + '</div>';
-      }).join('');
-      return '<div class="sbK"><h2>Hazırlık durumu</h2><p class="sbNot">' + (p >= HAZIR_ESIK ? 'Sorbi hazır. Linki müşterilerinizle paylaşabilirsiniz.' : 'Sorbi\'nin cevap verebilmesi için aşağıdaki eksikleri tamamlayın. Hepsi düğmeye basarak olur.') + '</p><div class="sbChk">' + liste + '</div></div>'
-        + '<div class="sbK"><h2>Müşteri linkiniz</h2><p class="sbNot">Bu linki Instagram biyografinize, WhatsApp\'a ve broşürlerinize koyun. Müşteri giriş yapmadan Sorbi ile konuşur.</p>'
-        + '<div class="sbLink"><input type="text" id="sbLk" readonly value="' + esc(l) + '" aria-label="Sorbi linki"><button class="sbB pri" type="button" data-a="kopyala">Kopyala</button><a class="sbB" href="' + esc(l) + '" target="_blank" rel="noopener">Sorbi\'yi aç</a></div>'
-        + '<div class="sbQR" style="margin-top:18px"><img id="sbQr" alt="Sorbi QR kodu" width="132" height="132"><div><b>QR kod</b><p class="sbNot" style="margin:2px 0 8px">Masaya, vitrine ya da davetiyeye koyabilirsiniz.</p><button class="sbB sm" type="button" data-a="qrindir">QR kodu indir</button></div></div></div>'
-        + '<div class="sbK"><div class="row between"><div><h2>Asistan açık mı?</h2><p class="sbNot" style="margin:0">Kapatırsanız link açılır ama Sorbi cevap vermez.</p></div><label style="display:flex;gap:8px;align-items:center;margin:0;font-weight:700"><input type="checkbox" id="sbAkt" style="width:auto"' + (f.aktif ? ' checked' : '') + '> Açık</label></div></div>';
+    /* ---------- bölüm kabuğu ---------- */
+    var NO = 0;
+    function bolum(baslik, not, ic, tamam) {
+      NO++; return '<section class="sbK sbBl"><h2><span class="sbN' + (tamam ? ' ok' : '') + '">' + (tamam ? '✓' : NO) + '</span>' + esc(baslik) + '</h2>' + (not ? '<p class="sbNot">' + not + '</p>' : '') + ic + '</section>';
+    }
+    function inp(col, lb, v, ph, tip, tam, max) { return '<div' + (tam ? ' class="tam"' : '') + '><label for="f_' + col + '">' + lb + '</label><input type="' + (tip || 'text') + '" id="f_' + col + '" data-f="' + col + '" value="' + esc(v == null ? '' : v) + '" maxlength="' + (max || 120) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '></div>'; }
+
+    /* ---------- tüm form ---------- */
+    function formHtml() {
+      NO = 0; var f = S.f, dm = f.sektor === 'dugun-mekani', b = BANK[sektor()], s = sek(), n = sayim(), h = '';
+      h += '<div class="sbHd"><h1>' + esc(f.ad) + ' · Asistan Sorbi</h1><p class="muted">Yukarıdan aşağı sırayla doldurun. Yazdıklarınız kendiliğinden kaydedilir. Sorbi müşterilerinize yalnızca burada yazdıklarınızdan cevap verir.</p></div>';
+      h += bolum('Logonuzu yükleyin', 'Logonuz AI Pro tasarımlarınızda ve videolarınızda otomatik görünür.', '<div class="sbLogo"><div class="sbLgB" id="sbLgB">Logo yok</div><div><button class="sbB pri" type="button" data-a="lgSec" id="sbLgBtn">Logo seç</button> <button class="sbB bad sm" type="button" data-a="lgSil" id="sbLgSil" hidden>Kaldır</button><input type="file" id="sbLg" accept="image/*" hidden></div></div>', !!S.logoU);
+      var kat = '';
+      if (dm) {
+        var k = f.kategori || '', digerMi = k && DUGUN_KAT.indexOf(k) < 0;
+        kat = '<div class="tam"><label>Firma kategorisi</label><div class="sbChips">' + DUGUN_KAT.map(function (x, i) { return '<button type="button" class="sbOp' + (k === x ? ' on' : '') + '" data-a="kat" data-v="' + i + '">' + esc(x) + '</button>'; }).join('') + '<button type="button" class="sbOp' + (digerMi || S.katDiger ? ' on' : '') + '" data-a="kat" data-v="d">Diğer</button></div>' + (digerMi || S.katDiger ? '<div style="margin-top:10px"><input type="text" id="f_kategori" data-f="kategori" maxlength="60" value="' + esc(digerMi ? k : '') + '" placeholder="Kategoriyi kendiniz yazın"></div>' : '') + '</div>';
+      }
+      h += bolum('Firmanızı tanıtın', 'Müşteri Sorbi\'ye "siz kimsiniz" diye sorunca bunları okur.', '<div class="sbF"><div><label for="f_ad">Firma adı</label><input type="text" id="f_ad" data-f="ad" maxlength="80" value="' + esc(f.ad) + '"></div><div><label for="f_sektor">İşletme türü</label><select id="f_sektor" data-f="sektor">' + Object.keys(SEK).map(function (x) { return '<option value="' + x + '"' + (f.sektor === x ? ' selected' : '') + '>' + SEK[x].ad + '</option>'; }).join('') + '</select></div>' + kat
+        + inp('yetkili1', 'Yetkili 1 · adı soyadı', f.yetkili1, '', 'text', 0, 80) + inp('yetkili2', 'Yetkili 2 · adı soyadı', f.yetkili2, '', 'text', 0, 80)
+        + inp('slogan', 'Kısa tanıtım cümlesi', f.slogan, 'Örn. Bahçede açık hava düğünü ve kapalı salon', 'text', 1, 120)
+        + '<div class="tam"><label for="f_hakkimizda">Hakkımızda</label><textarea id="f_hakkimizda" data-f="hakkimizda" maxlength="1200" placeholder="Firmanızı, kuruluş yılınızı, farkınızı birkaç cümleyle anlatın.">' + esc(f.hakkimizda || '') + '</textarea></div>'
+        + (dm ? inp('kapasite_salon', 'Kapalı salon kapasitesi (kişi)', f.kapasite_salon, '400', 'number', 0, 6) + inp('kapasite_bahce', 'Açık alan / bahçe kapasitesi (kişi)', f.kapasite_bahce, '600', 'number', 0, 6) : '')
+        + '</div><p class="muted small" style="margin:12px 0 0">Yetkili adları müşteriye gösterilmez, yalnızca sizde ve AI Pro\'da durur.</p>', !!(f.ad && f.slogan && f.hakkimizda));
+      h += bolum('İletişim bilgileri', 'Müşteri size buradan ulaşır.', '<div class="sbF">' + inp('tel', 'Telefon (cep)', f.tel, '0 5xx xxx xx xx', 'tel', 0, 30) + inp('whatsapp', 'WhatsApp numarası', f.whatsapp, '0 5xx xxx xx xx', 'tel', 0, 30) + inp('is_tel', 'İş telefonu', f.is_tel, '0 (312) 000 00 00', 'tel', 0, 30) + inp('randevu_tel', 'Randevu telefonu (farklıysa)', f.randevu_tel, '', 'tel', 0, 30) + inp('eposta', 'E-posta', f.eposta, 'ornek@firma.com', 'email', 0, 80) + inp('web', 'Web adresi', f.web, 'www.firma.com', 'text', 0, 120) + inp('adres', 'Adres', f.adres, 'Mahalle, cadde, ilçe, şehir', 'text', 1, 200) + inp('harita_link', 'Harita linki', f.harita_link, 'Google Haritalar\'dan paylaş linki', 'url', 0, 300) + inp('saatler', 'Çalışma saatleri', f.saatler, 'Örn. Her gün 10.00 – 19.00', 'text', 0, 120) + '</div>', !!((f.tel || f.randevu_tel) && f.adres));
+      var nf = normFoto(), id = ytId(f.video_url);
+      h += bolum('Fotoğraflar', s.gez + ' en güzel fotoğraflarını ekleyin. En az 4, en çok 40 fotoğraf. Müşteri Sorbi\'den fotoğrafları isteyince bunları görür.', '<div class="sbDrop" id="sbDr"><input type="file" id="sbFi" accept="image/*" multiple hidden><button class="sbB pri" type="button" data-a="fSec">Fotoğraf seç</button><p class="small" style="margin:8px 0 0">ya da buraya sürükleyin. Büyük fotoğraflar otomatik küçültülür.</p><p class="small" id="sbUp" style="margin:6px 0 0"></p></div><div style="margin-top:16px">' + fotoGrid(nf, s.fotoYer) + '</div>', nf.length >= 4);
+      h += bolum('Tanıtım videosu', 'Videoyu YouTube\'a <b>"Listelenmeyen"</b> olarak yükleyin, linkini yapıştırın.', '<form id="sbVF" class="row" style="flex-wrap:nowrap"><input type="url" id="vUrl" style="flex:1;min-width:0" value="' + esc(f.video_url || '') + '" placeholder="https://www.youtube.com/watch?v=..." maxlength="300"><button class="sbB pri" type="submit">Kaydet</button></form>'
+        + (id ? '<div class="sbYt"><img src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt=""><div><b>Video bağlandı</b><p class="sbNot" style="margin:2px 0 8px">Müşteri "videoyu izle" deyince açılır.</p><button class="sbB sm bad" type="button" data-a="vSil">Videoyu kaldır</button></div></div>' : (f.video_url ? '<p class="sbMsg" style="margin-top:12px">Bu link bir YouTube linkine benzemiyor.</p>' : '')), !!id);
+      if (b.menu) {
+        var mod = S.menuMod || (S.bank.menu ? 'yazi' : 'foto'), mf = menuFoto();
+        h += bolum('Menü', 'Menünüzü nasıl vermek istersiniz?', '<div class="sbTg"><button type="button" class="' + (mod === 'foto' ? 'on' : '') + '" data-a="menuMod" data-v="foto">Fotoğraf olarak yükle</button><button type="button" class="' + (mod === 'yazi' ? 'on' : '') + '" data-a="menuMod" data-v="yazi">Yazı olarak yaz</button></div>'
+          + (mod === 'foto' ? '<div class="sbDrop" id="sbDr2"><input type="file" id="sbFm" accept="image/*" multiple hidden><button class="sbB pri" type="button" data-a="mSec">Menü fotoğrafı seç</button><p class="small" id="sbUp2" style="margin:8px 0 0"></p></div><div style="margin-top:16px">' + fotoGrid(mf, 'Menü adı', true) + '</div>' : qHtml(b.menu, false)), mf.length > 0 || S.bank.menu != null);
+      }
+      var oz = b.oz.filter(function (q) { return true; });
+      h += bolum(dm ? 'Mekân özellikleri ve hizmetler' : 'Verdiğiniz hizmetler', 'İşaretleyerek ilerleyin. Birden fazla seçebilirsiniz. Cevap cümlesini Sorbi kurar.', oz.map(function (q) { return qHtml(q, true); }).join(''), oz.some(function (q) { return S.bank[q.id] != null; }));
+      var cevS = b.ss.filter(function (q) { return S.bank[q.id] != null; }).length, ozel = ozelSorular(), ed = S.edSss ? S.sss.filter(function (x) { return x.id === S.edSss; })[0] : null;
+      h += bolum('Sık sorulan sorular', 'Her sorunun altından cevabınızı seçin. En az 8 soruyu cevaplayın. Şu an <b id="sbSsN">' + cevS + '</b> / ' + b.ss.length + '.', b.ss.map(function (q) { return qHtml(q, false); }).join('')
+        + '<div class="sbAlt"><h3>' + (ed ? 'Soruyu düzenle' : 'Kendi sorunuzu ekleyin') + '</h3><form id="sbSF" autocomplete="off"><div class="stack"><div><label for="sSo">Soru</label><input type="text" id="sSo" maxlength="200" required value="' + esc(ed ? ed.soru : S.yeniSoru) + '" placeholder="Örn. Çocuklar için oyun alanı var mı?"></div><div><label for="sCe">Cevap</label><textarea id="sCe" maxlength="1500" required placeholder="Müşteriye verilecek cevabı yazın.">' + esc(ed ? ed.cevap : '') + '</textarea></div><div class="row"><button class="sbB pri" type="submit">' + (ed ? 'Güncelle' : 'Ekle') + '</button>' + (ed ? '<button class="sbB" type="button" data-a="sssIptal">Vazgeç</button>' : '') + '</div></div></form>'
+        + (ozel.length ? ozel.map(function (x) { return '<div class="sbItem"><div class="ic"><b>' + esc(x.soru) + '</b><p>' + esc(x.cevap) + '</p></div><div class="ac"><button class="sbB sm" type="button" data-a="sssEd" data-id="' + x.id + '">Düzenle</button><button class="sbB sm bad" type="button" data-a="sssSil" data-id="' + x.id + '">Sil</button></div></div>'; }).join('') : '') + '</div>', n.sss >= 8);
+      var ed2 = S.edPaket ? S.paket.filter(function (x) { return x.id === S.edPaket; })[0] : null;
+      h += bolum('Fiyatlar', 'Müşteri "fiyatlar" deyince bu kartları görür. Hafta içi ve hafta sonu fiyatı farklıysa iki ayrı satır ekleyin. Fiyat boşsa "fiyat için sorunuz" yazar.',
+        '<form id="sbPF" autocomplete="off"><div class="sbF"><div><label for="pAd">Ad</label><input type="text" id="pAd" required maxlength="60" value="' + esc(ed2 ? ed2.ad : '') + '" placeholder="' + esc(s.paketAd) + '"></div><div class="sbF" style="grid-template-columns:1fr 1fr;gap:10px"><div><label for="pFi">Fiyat (₺)</label><input type="number" id="pFi" min="0" step="1" value="' + (ed2 && ed2.fiyat != null ? esc(ed2.fiyat) : '') + '" placeholder="1850"></div><div><label for="pBi">Fiyat türü</label><select id="pBi">' + BIRIMLER.map(function (x) { return '<option' + ((ed2 ? ed2.birim : s.birim) === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div></div>'
+        + '<div class="tam"><label for="pOz">Kısa özet</label><input type="text" id="pOz" maxlength="120" value="' + esc(ed2 ? (ed2.ozet || '') : '') + '" placeholder="' + esc(s.ozetYer) + '"></div><div class="tam"><label for="pIc">İçinde neler var? (her satıra bir madde)</label><textarea id="pIc" maxlength="800" placeholder="' + esc(s.icYer) + '">' + esc(ed2 ? (ed2.icerik || '') : '') + '</textarea></div></div><div class="row" style="margin-top:16px"><button class="sbB pri" type="submit">' + (ed2 ? 'Güncelle' : 'Fiyatı ekle') + '</button>' + (ed2 ? '<button class="sbB" type="button" data-a="pkIptal">Vazgeç</button>' : '') + '</div></form>'
+        + (S.paket.length ? '<div class="sbAlt"><h3>Fiyatlarınız (' + S.paket.length + ')</h3>' + S.paket.map(function (x) { return '<div class="sbItem"><div class="ic"><b>' + esc(x.ad) + '</b> <span class="muted">· ' + (x.fiyat != null ? Number(x.fiyat).toLocaleString('tr-TR') + ' ₺ ' + esc(x.birim) : 'fiyat sorunuz') + '</span>' + (x.ozet ? '<p>' + esc(x.ozet) + '</p>' : '') + (x.icerik ? '<p class="small">' + esc(x.icerik) + '</p>' : '') + '</div><div class="ac"><button class="sbB sm" type="button" data-a="pkEd" data-id="' + x.id + '">Düzenle</button><button class="sbB sm bad" type="button" data-a="pkSil" data-id="' + x.id + '">Sil</button></div></div>'; }).join('') + '</div>' : '')
+        + '<div class="sbAlt"><div class="sbF"><div class="tam"><label for="f_fiyat_notu">Fiyat notu (fiyatların altında görünür)</label><input type="text" id="f_fiyat_notu" data-f="fiyat_notu" maxlength="300" value="' + esc(f.fiyat_notu || '') + '" placeholder="Örn. Fiyatlar KDV dahildir."></div></div></div>'
+        + (dm ? '<div class="sbAlt"><h3>Dolu tarihler</h3><p class="sbNot">Dolu günleri ekleyin. Müşteri tarih sorunca Sorbi "bu tarih dolu" der ve yakın boş günleri önerir.</p><form id="sbDF" class="row" style="flex-wrap:nowrap"><input type="date" id="dTar" required style="flex:1;min-width:0"><button class="sbB pri" type="submit">Ekle</button></form><div class="sbChips" style="margin-top:14px">' + (S.dolu.length ? S.dolu.map(function (x) { return '<span class="sbChip">' + esc(gunYaz(x.tarih)) + ' <button type="button" class="sbB sm" style="padding:0 8px" data-a="dSil" data-id="' + x.id + '" aria-label="Tarihi sil">✕</button></span>'; }).join('') : '<span class="muted small">Henüz dolu tarih eklenmedi.</span>') + '</div></div>' : ''), S.paket.length > 0);
+      h += bolum('Kampanya', 'Kampanya yazarsanız Sorbi\'nin "Kampanyamızı gör" düğmesi açılır. Boş bırakırsanız görünmez.', '<form id="sbKF"><div class="stack"><div><label for="kBa">Kampanya başlığı</label><input type="text" id="kBa" maxlength="100" value="' + esc(f.kampanya_baslik || '') + '" placeholder="Örn. Hafta içi düğünlerde %15 indirim"></div><div><label for="kMe">Açıklama</label><textarea id="kMe" maxlength="400" placeholder="Kimler yararlanır, hangi tarihler arasında geçerli?">' + esc(f.kampanya_metin || '') + '</textarea></div><div class="row"><button class="sbB pri" type="submit">Kaydet</button>' + (f.kampanya_baslik ? '<button class="sbB bad" type="button" data-a="kampSil">Kampanyayı kaldır</button>' : '') + '</div></div></form>', !!f.kampanya_baslik);
+      var l = link();
+      h += bolum('Yayına alın', 'Bu linki Instagram biyografinize, WhatsApp\'a ve broşürlerinize koyun. Müşteri giriş yapmadan Sorbi ile konuşur.', '<div class="sbLink"><input type="text" id="sbLk" readonly value="' + esc(l) + '" aria-label="Sorbi linki"><button class="sbB pri" type="button" data-a="kopyala">Kopyala</button><a class="sbB" href="' + esc(l) + '" target="_blank" rel="noopener">Sorbi\'yi aç</a></div><div class="sbQR" style="margin-top:18px"><img id="sbQr" alt="Sorbi QR kodu" width="132" height="132"><div><b>QR kod</b><p class="sbNot" style="margin:2px 0 8px">Masaya, vitrine ya da davetiyeye koyabilirsiniz.</p><button class="sbB sm" type="button" data-a="qrindir">QR kodu indir</button></div></div><div class="row between" style="margin-top:18px"><div><b>Asistan açık mı?</b><p class="sbNot" style="margin:0">Kapatırsanız link açılır ama Sorbi cevap vermez.</p></div><label style="display:flex;gap:8px;align-items:center;margin:0;font-weight:700"><input type="checkbox" id="sbAkt" style="width:auto"' + (f.aktif ? ' checked' : '') + '> Açık</label></div>', false);
+      return h;
+    }
+    function fotoGrid(L, yer, menu) {
+      if (!L.length) return '<div class="sbBos">Henüz eklenmedi.</div>';
+      return '<div class="sbFoto">' + L.map(function (x) { return '<div><img src="' + esc(fotoUrl(x.yol)) + '" alt="" loading="lazy"><div class="fb"><input type="text" data-a="fBas" data-menu="' + (menu ? 1 : 0) + '" data-id="' + x.id + '" value="' + esc(menu ? String(x.baslik || '').replace(/^Menü\s*/, '') : (x.baslik || '')) + '" maxlength="60" placeholder="' + esc(yer) + '" aria-label="Başlık"><button class="sbB sm bad" type="button" data-a="fSil" data-id="' + x.id + '" aria-label="Sil">Sil</button></div></div>'; }).join('') + '</div>';
     }
     function qrYaz() { var i = root.querySelector('#sbQr'); if (!i) return; var u = qrPng(link(), 600); if (u) i.src = u; else i.hidden = true; }
 
-    /* ---------- Özellikler ---------- */
-    function ozellikHtml() {
-      return '<div class="sbK"><div class="sbSum"><h2 style="margin:0">Özellikler</h2><span class="sbDur ok" id="sbSay" style="display:inline-block">' + bankSayi() + '</span></div><p class="sbNot">' + sek().gez + ' özelliklerini işaretleyin. Birden fazlasını seçebilirsiniz. Cevap cümlesini Sorbi kurar.</p>' + bankListe(BANK[sektor()].oz, true) + '</div>';
+    /* ---------- logo (AI Pro'daki logo ile aynı yer) ---------- */
+    async function logoGoster() {
+      var bx = root.querySelector('#sbLgB'); if (!bx) return;
+      try { var r = await sb.storage.from('icerikler').createSignedUrl(uid + '/logo.png', 3600); S.logoU = r && r.data && r.data.signedUrl || null; } catch (e) { S.logoU = null; }
+      bx = root.querySelector('#sbLgB'); if (!bx) return;
+      if (S.logoU) { bx.innerHTML = '<img src="' + esc(S.logoU) + '?t=' + Date.now() + '" alt="Logo">'; var b1 = root.querySelector('#sbLgBtn'), b2 = root.querySelector('#sbLgSil'); if (b1) b1.textContent = 'Logoyu değiştir'; if (b2) b2.hidden = false; }
     }
-
-    /* ---------- S.S.S. ---------- */
-    function sssHtml() {
-      var ed = S.edSss ? S.sss.filter(function (x) { return x.id === S.edSss; })[0] : null, oz = ozelSorular();
-      var liste = oz.length ? oz.map(function (x) {
-        return '<div class="sbItem"><div class="ic"><b>' + esc(x.soru) + '</b><p>' + esc(x.cevap) + '</p></div><div class="ac"><button class="sbB sm" type="button" data-a="sssEd" data-id="' + x.id + '">Düzenle</button><button class="sbB sm bad" type="button" data-a="sssSil" data-id="' + x.id + '">Sil</button></div></div>';
-      }).join('') : '';
-      return '<div class="sbK"><div class="sbSum"><h2 style="margin:0">Sık sorulan sorular</h2><span class="sbDur ok" id="sbSay" style="display:inline-block">' + bankSayi() + '</span></div><p class="sbNot">Müşteriler bunları sık sorar. Her sorunun altındaki düğmeye basın, Sorbi cevabı kendisi söyler. En az 8 soruyu cevaplayın.</p>' + bankListe(BANK[sektor()].ss, false) + '</div>'
-        + '<div class="sbK"><h2>' + (ed ? 'Soruyu düzenle' : 'Kendi sorunuzu ekleyin') + '</h2><p class="sbNot">Listede olmayan bir soru mu var? Kendi sorunuzu ve cevabınızı yazın.</p>'
-        + '<form id="sbSF" autocomplete="off"><div class="stack"><div><label for="sSo">Soru</label><input type="text" id="sSo" maxlength="200" required value="' + esc(ed ? ed.soru : S.yeniSoru) + '" placeholder="Örn. Çocuklar için oyun alanı var mı?"></div>'
-        + '<div><label for="sCe">Cevap</label><textarea id="sCe" maxlength="1500" required placeholder="Müşteriye verilecek cevabı yazın.">' + esc(ed ? ed.cevap : '') + '</textarea></div>'
-        + '<div class="row"><button class="sbB pri" type="submit">' + (ed ? 'Güncelle' : 'Ekle') + '</button>' + (ed ? '<button class="sbB" type="button" data-a="sssIptal">Vazgeç</button>' : '') + '</div></div></form>'
-        + (liste ? '<div style="margin-top:20px"><label>Kendi sorularınız (' + oz.length + ')</label>' + liste + '</div>' : '') + '</div>';
-    }
-    async function sssKaydet() {
-      var so = root.querySelector('#sSo').value.trim(), ce = root.querySelector('#sCe').value.trim();
-      if (!so || !ce) { toast('Soru ve cevabı yazın.'); return; }
-      var an = kwOf(sektor(), so), r;
-      if (S.edSss) r = await sb.from('sorbi_sss').update({ soru: so, cevap: ce, anahtar: an }).eq('id', S.edSss).eq('uye_id', uid);
-      else r = await sb.from('sorbi_sss').insert({ uye_id: uid, soru: so, cevap: ce, anahtar: an, siralama: S.sss.length });
+    async function logoYukle(file) {
+      if (!file) return;
+      var r = await sb.storage.from('icerikler').upload(uid + '/logo.png', file, { upsert: true, contentType: file.type || 'image/png' });
       if (r.error) { toast(hataYaz(r.error)); return; }
-      var d = !!S.edSss; S.edSss = null; S.yeniSoru = ''; await yukle(); icerikCiz(); ustCiz(); onizYenile(); toast(d ? 'Güncellendi.' : 'Eklendi. Sorbi artık bu soruyu biliyor.');
+      try { var rd = new FileReader(); rd.onload = function () { try { localStorage.setItem('aipro_logo', rd.result); } catch (e) {} }; rd.readAsDataURL(file); } catch (e) {}
+      toast('Logo yüklendi.'); formCiz();
     }
 
-    /* ---------- Fotoğraflar ---------- */
-    function fotoUrl(yol) { try { return sb.storage.from('sorbi').getPublicUrl(yol).data.publicUrl; } catch (e) { return ''; } }
-    function fotoHtml() {
-      var f = S.f, id = ytId(f.video_url), s = sek();
-      var g = S.foto.length ? '<div class="sbFoto">' + S.foto.map(function (x) {
-        return '<div><img src="' + esc(fotoUrl(x.yol)) + '" alt="" loading="lazy"><div class="fb"><input type="text" data-a="fBas" data-id="' + x.id + '" value="' + esc(x.baslik || '') + '" maxlength="60" placeholder="' + esc(s.fotoYer) + '" aria-label="Fotoğraf başlığı"><button class="sbB sm bad" type="button" data-a="fSil" data-id="' + x.id + '" aria-label="Fotoğrafı sil">Sil</button></div></div>';
-      }).join('') + '</div>' : '<div class="sbBos">Henüz fotoğraf yok.</div>';
-      return '<div class="sbK"><h2>Fotoğraflar (' + S.foto.length + ')</h2><p class="sbNot">' + s.gez + ' en güzel fotoğraflarını ekleyin. Müşteri Sorbi\'den "fotoğrafları göster" deyince bunları görür. En çok 40 fotoğraf.</p>'
-        + '<div class="sbDrop" id="sbDr"><input type="file" id="sbFi" accept="image/*" multiple hidden><button class="sbB pri" type="button" data-a="fSec">Fotoğraf seç</button><p class="small" style="margin:8px 0 0">ya da fotoğrafları buraya sürükleyin. Büyük fotoğraflar otomatik küçültülür.</p><p class="small" id="sbUp" style="margin:6px 0 0"></p></div><div style="margin-top:16px">' + g + '</div></div>'
-        + '<div class="sbK"><h2>Tanıtım videosu</h2><p class="sbNot">Videoyu YouTube\'a <b>"Listelenmeyen"</b> olarak yükleyin, linkini buraya yapıştırın. Video bizim sunucumuzda durmaz, bu yüzden hızlı açılır.</p>'
-        + '<form id="sbVF" class="row" style="flex-wrap:nowrap"><input type="url" id="vUrl" style="flex:1;min-width:0" value="' + esc(f.video_url || '') + '" placeholder="https://www.youtube.com/watch?v=..." maxlength="300"><button class="sbB pri" type="submit">Kaydet</button></form>'
-        + (id ? '<div class="sbYt"><img src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt=""><div><b>Video bağlandı</b><p class="sbNot" style="margin:2px 0 8px">Müşteri "videoyu izle" deyince bu video açılır.</p><button class="sbB sm bad" type="button" data-a="vSil">Videoyu kaldır</button></div></div>' : (f.video_url ? '<p class="sbMsg" style="margin-top:12px">Bu link bir YouTube linkine benzemiyor. Videonun adresini YouTube\'dan kopyalayın.</p>' : '')) + '</div>';
+    /* ---------- kayıtlar ---------- */
+    async function firmaGuncelle(u, mesaj) {
+      u.guncelleme = new Date().toISOString();
+      var r = await sb.from('sorbi_firma').update(u).eq('uye_id', uid).select().single();
+      if (r.error) { toast(hataYaz(r.error)); return false; }
+      S.f = r.data; if (mesaj) toast(mesaj); barCiz(); return true;
     }
-    async function fotoYukle(dosyalar) {
+    async function alanKaydet(t) {
+      var col = t.dataset.f, v = t.value.trim();
+      if (col === 'ad' && !v) { toast('Firma adı boş olamaz.'); t.value = S.f.ad; return; }
+      if (col === 'kapasite_salon' || col === 'kapasite_bahce') v = v === '' ? null : Math.max(0, Math.min(999999, parseInt(v, 10) || 0)); else if (col !== 'ad' && col !== 'sektor') v = v || null;
+      var eski = S.f.sektor, u = {}; u[col] = v;
+      if (await firmaGuncelle(u, 'Kaydedildi.')) { if (col === 'sektor' && S.f.sektor !== eski) { bankKur(); S.menuMod = null; formCiz(); } }
+    }
+    async function fotoYukle(dosyalar, menu) {
       var d = Array.prototype.slice.call(dosyalar || []).filter(function (x) { return /^image\//.test(x.type); });
-      var up = root.querySelector('#sbUp');
+      var up = root.querySelector(menu ? '#sbUp2' : '#sbUp');
       if (!d.length) { toast('Fotoğraf dosyası seçin.'); return; }
       var kalan = 40 - S.foto.length; if (kalan <= 0) { toast('En fazla 40 fotoğraf eklenebilir.'); return; }
       d = d.slice(0, kalan); var ok = 0, hata = null;
@@ -502,42 +516,27 @@
           var b = await kucult(d[i], 1600, 0.82), yol = uid + '/' + Date.now() + '-' + rastgele(5) + '.jpg';
           var u = await sb.storage.from('sorbi').upload(yol, b, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
           if (u.error) throw u.error;
-          var r = await sb.from('sorbi_foto').insert({ uye_id: uid, yol: yol, baslik: '', siralama: S.foto.length + ok });
+          var r = await sb.from('sorbi_foto').insert({ uye_id: uid, yol: yol, baslik: menu ? 'Menü' : '', siralama: S.foto.length + ok });
           if (r.error) { try { await sb.storage.from('sorbi').remove([yol]); } catch (e) {} throw r.error; }
           ok++;
         } catch (e) { hata = e; }
       }
-      await yukle(); icerikCiz(); ustCiz(); onizYenile();
+      await yukle(); formCiz(); barCiz();
       if (ok) toast(ok + ' fotoğraf eklendi.'); if (hata) toast(hataYaz(hata));
-    }
-    async function firmaGuncelle(u, mesaj) {
-      u.guncelleme = new Date().toISOString();
-      var r = await sb.from('sorbi_firma').update(u).eq('uye_id', uid).select().single();
-      if (r.error) { toast(hataYaz(r.error)); return false; }
-      S.f = r.data; if (mesaj) toast(mesaj); onizYenile(); return true;
     }
     async function videoKaydet() {
       var v = root.querySelector('#vUrl').value.trim();
       if (v && !ytId(v)) { toast('Bu bir YouTube linki değil.'); return; }
-      if (await firmaGuncelle({ video_url: v || null }, v ? 'Video kaydedildi.' : 'Video kaldırıldı.')) { icerikCiz(); ustCiz(); }
+      if (await firmaGuncelle({ video_url: v || null }, v ? 'Video kaydedildi.' : 'Video kaldırıldı.')) formCiz();
     }
-
-    /* ---------- Fiyatlar ---------- */
-    function fiyatHtml() {
-      var f = S.f, dm = f.sektor === 'dugun-mekani', s = sek(), ed = S.edPaket ? S.paket.filter(function (x) { return x.id === S.edPaket; })[0] : null;
-      var liste = S.paket.length ? S.paket.map(function (x) {
-        return '<div class="sbItem"><div class="ic"><b>' + esc(x.ad) + '</b> <span class="muted">· ' + (x.fiyat != null ? Number(x.fiyat).toLocaleString('tr-TR') + ' ₺ ' + esc(x.birim) : 'fiyat sorunuz') + '</span>' + (x.ozet ? '<p>' + esc(x.ozet) + '</p>' : '') + (x.icerik ? '<p class="small">' + esc(x.icerik) + '</p>' : '') + '</div><div class="ac"><button class="sbB sm" type="button" data-a="pkEd" data-id="' + x.id + '">Düzenle</button><button class="sbB sm bad" type="button" data-a="pkSil" data-id="' + x.id + '">Sil</button></div></div>';
-      }).join('') : '<div class="sbBos">Henüz fiyat eklenmedi.</div>';
-      var dolu = dm ? '<div class="sbK"><h2>Dolu tarihler</h2><p class="sbNot">Dolu olduğunuz günleri ekleyin. Müşteri bir tarih sorunca Sorbi "bu tarih dolu" der ve yakın boş günleri önerir.</p><form id="sbDF" class="row" style="flex-wrap:nowrap"><input type="date" id="dTar" required style="flex:1;min-width:0"><button class="sbB pri" type="submit">Ekle</button></form><div class="sbChips" style="margin-top:14px">'
-        + (S.dolu.length ? S.dolu.map(function (x) { return '<span class="sbChip">' + esc(gunYaz(x.tarih)) + ' <button type="button" class="sbB sm" style="padding:0 8px" data-a="dSil" data-id="' + x.id + '" aria-label="Tarihi sil">✕</button></span>'; }).join('') : '<span class="muted small">Henüz dolu tarih eklenmedi.</span>') + '</div></div>' : '';
-      return '<div class="sbK"><h2>' + (ed ? 'Fiyatı düzenle' : 'Yeni fiyat / paket') + '</h2><p class="sbNot">Müşteri "fiyatlar" deyince bu kartları görür. Fiyat boş bırakılırsa "fiyat için sorunuz" yazar.</p>'
-        + '<form id="sbPF" autocomplete="off"><div class="sbF"><div><label for="pAd">Ad</label><input type="text" id="pAd" required maxlength="60" value="' + esc(ed ? ed.ad : '') + '" placeholder="' + esc(s.paketAd) + '"></div>'
-        + '<div class="sbF" style="grid-template-columns:1fr 1fr;gap:10px"><div><label for="pFi">Fiyat (₺)</label><input type="number" id="pFi" min="0" step="1" value="' + (ed && ed.fiyat != null ? esc(ed.fiyat) : '') + '" placeholder="1850"></div><div><label for="pBi">Fiyat türü</label><select id="pBi">' + BIRIMLER.map(function (b) { return '<option' + ((ed ? ed.birim : s.birim) === b ? ' selected' : '') + '>' + b + '</option>'; }).join('') + '</select></div></div>'
-        + '<div class="tam"><label for="pOz">Kısa özet</label><input type="text" id="pOz" maxlength="120" value="' + esc(ed ? (ed.ozet || '') : '') + '" placeholder="' + esc(s.ozetYer) + '"></div>'
-        + '<div class="tam"><label for="pIc">İçinde neler var? (her satıra bir madde)</label><textarea id="pIc" maxlength="800" placeholder="' + esc(s.icYer) + '">' + esc(ed ? (ed.icerik || '') : '') + '</textarea></div></div>'
-        + '<div class="row" style="margin-top:16px"><button class="sbB pri" type="submit">' + (ed ? 'Güncelle' : 'Ekle') + '</button>' + (ed ? '<button class="sbB" type="button" data-a="pkIptal">Vazgeç</button>' : '') + '</div></form></div>'
-        + '<div class="sbK"><h2>Fiyatlarınız (' + S.paket.length + ')</h2>' + liste + '</div>'
-        + '<form class="sbK" id="sbFN"><h2>Fiyat notu</h2><p class="sbNot">Fiyatların altında görünür.</p><div class="stack"><div><label for="kNo">Not</label><input type="text" id="kNo" maxlength="300" value="' + esc(f.fiyat_notu || '') + '" placeholder="Örn. Fiyatlar KDV dahildir."></div><div class="row"><button class="sbB pri" type="submit">Kaydet</button></div></div></form>' + dolu;
+    async function sssKaydet() {
+      var so = root.querySelector('#sSo').value.trim(), ce = root.querySelector('#sCe').value.trim();
+      if (!so || !ce) { toast('Soru ve cevabı yazın.'); return; }
+      var an = kwOf(sektor(), so), r;
+      if (S.edSss) r = await sb.from('sorbi_sss').update({ soru: so, cevap: ce, anahtar: an }).eq('id', S.edSss).eq('uye_id', uid);
+      else r = await sb.from('sorbi_sss').insert({ uye_id: uid, soru: so, cevap: ce, anahtar: an, siralama: S.sss.length });
+      if (r.error) { toast(hataYaz(r.error)); return; }
+      var d = !!S.edSss; S.edSss = null; S.yeniSoru = ''; await yukle(); formCiz(); barCiz(); toast(d ? 'Güncellendi.' : 'Eklendi. Sorbi artık bu soruyu biliyor.');
     }
     async function paketKaydet() {
       var ad = root.querySelector('#pAd').value.trim(); if (!ad) { toast('Adını yazın.'); return; }
@@ -545,61 +544,16 @@
       var o = { ad: ad, fiyat: fi === '' ? null : Math.max(0, Number(fi) || 0), birim: root.querySelector('#pBi').value, ozet: root.querySelector('#pOz').value.trim() || null, icerik: root.querySelector('#pIc').value.trim() || null };
       var r = S.edPaket ? await sb.from('sorbi_paket').update(o).eq('id', S.edPaket).eq('uye_id', uid) : await sb.from('sorbi_paket').insert(Object.assign({ uye_id: uid, siralama: S.paket.length }, o));
       if (r.error) { toast(hataYaz(r.error)); return; }
-      var d = !!S.edPaket; S.edPaket = null; await yukle(); icerikCiz(); ustCiz(); onizYenile(); toast(d ? 'Güncellendi.' : 'Eklendi.');
+      var d = !!S.edPaket; S.edPaket = null; await yukle(); formCiz(); barCiz(); toast(d ? 'Güncellendi.' : 'Eklendi.');
     }
     async function doluEkle() {
       var t = root.querySelector('#dTar').value; if (!t) return;
       var r = await sb.from('sorbi_dolu_tarih').insert({ uye_id: uid, tarih: t });
       if (r.error) { toast(/duplicate|unique/i.test(r.error.message || '') ? 'Bu tarih zaten ekli.' : hataYaz(r.error)); return; }
-      await yukle(); icerikCiz(); onizYenile();
+      await yukle(); formCiz();
     }
 
-    /* ---------- Kampanya ---------- */
-    function kampanyaHtml() {
-      var f = S.f;
-      return '<form class="sbK" id="sbKF"><h2>Kampanya</h2><p class="sbNot">Kampanya yazarsanız Sorbi\'nin "Kampanyamızı gör" düğmesi açılır. Boş bırakırsanız düğme görünmez.</p><div class="stack">'
-        + '<div><label for="kBa">Kampanya başlığı</label><input type="text" id="kBa" maxlength="100" value="' + esc(f.kampanya_baslik || '') + '" placeholder="Örn. Hafta içi düğünlerde %15 indirim"></div>'
-        + '<div><label for="kMe">Kampanya açıklaması</label><textarea id="kMe" maxlength="400" placeholder="Kimler yararlanır, hangi tarihler arasında geçerli?">' + esc(f.kampanya_metin || '') + '</textarea></div>'
-        + '<div class="row"><button class="sbB pri" type="submit">Kaydet</button>' + (f.kampanya_baslik ? '<button class="sbB bad" type="button" data-a="kampSil">Kampanyayı kaldır</button>' : '') + '</div></div></form>';
-    }
-
-    /* ---------- Hakkında ve İletişim ---------- */
-    function inp(id, lb, v, ph, tip, tam, max) { return '<div' + (tam ? ' class="tam"' : '') + '><label for="' + id + '">' + lb + '</label><input type="' + (tip || 'text') + '" id="' + id + '" value="' + esc(v) + '" maxlength="' + (max || 120) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '></div>'; }
-    function hakkindaHtml() {
-      var f = S.f, dm = f.sektor === 'dugun-mekani';
-      return '<form class="sbK" id="sbFH" autocomplete="off"><h2>Hakkında</h2><p class="sbNot">Sorbi firmanızı müşteriye bu yazılarla tanıtır.</p><div class="sbF">'
-        + inp('bAd', 'Firma adı', f.ad, 'Örn. Botanik Gardens', 'text', 0, 80)
-        + '<div><label for="bSek">İşletme türü</label><select id="bSek">' + Object.keys(SEK).map(function (k) { return '<option value="' + k + '"' + (f.sektor === k ? ' selected' : '') + '>' + SEK[k].ad + '</option>'; }).join('') + '</select></div>'
-        + inp('bSl', 'Kısa tanıtım cümlesi', f.slogan, 'Örn. Bahçede açık hava düğünü ve kapalı salon', 'text', 1, 120)
-        + '<div class="tam"><label for="bHk">Hakkımızda</label><textarea id="bHk" maxlength="1200" placeholder="Firmanızı, kuruluş yılınızı, farkınızı birkaç cümleyle anlatın.">' + esc(f.hakkimizda || '') + '</textarea></div>'
-        + (dm ? inp('bKs', 'Kapalı salon kapasitesi (kişi)', f.kapasite_salon, '400', 'number', 0, 6) + inp('bKb', 'Bahçe kapasitesi (kişi)', f.kapasite_bahce, '600', 'number', 0, 6) : '')
-        + '</div><div class="row" style="margin-top:18px"><button class="sbB pri" type="submit">Kaydet</button></div></form>';
-    }
-    function iletisimHtml() {
-      var f = S.f;
-      return '<form class="sbK" id="sbFI" autocomplete="off"><h2>İletişim</h2><p class="sbNot">Müşteri "ulaşmak istiyorum" deyince bu bilgileri görür.</p><div class="sbF">'
-        + inp('bTel', 'Telefon', f.tel, '0 (312) 000 00 00', 'tel', 0, 30)
-        + inp('bRt', 'Randevu telefonu', f.randevu_tel, 'Farklıysa yazın', 'tel', 0, 30)
-        + inp('bWa', 'WhatsApp numarası', f.whatsapp, '0 5xx xxx xx xx', 'tel', 0, 30)
-        + inp('bSa', 'Çalışma saatleri', f.saatler, 'Örn. Her gün 10.00 – 19.00', 'text', 0, 120)
-        + inp('bAd2', 'Adres', f.adres, 'Mahalle, cadde, ilçe, şehir', 'text', 1, 200)
-        + inp('bHr', 'Harita linki (isteğe bağlı)', f.harita_link, 'Google Haritalar\'dan paylaş linki', 'url', 1, 300)
-        + '</div><div class="row" style="margin-top:18px"><button class="sbB pri" type="submit">Kaydet</button></div></form>';
-    }
-    async function formKaydet(kimlik) {
-      var g = function (id) { var e = root.querySelector('#' + id); return e ? e.value.trim() : null; };
-      var n = function (id) { var v = g(id); return v === null || v === '' ? null : Math.max(0, Math.min(999999, parseInt(v, 10) || 0)); };
-      var u;
-      if (kimlik === 'sbFH') {
-        var ad = g('bAd'); if (!ad) { toast('Firma adı boş olamaz.'); return; }
-        u = { ad: ad, sektor: g('bSek'), slogan: g('bSl'), hakkimizda: g('bHk') };
-        if (root.querySelector('#bKs')) { u.kapasite_salon = n('bKs'); u.kapasite_bahce = n('bKb'); }
-      } else u = { tel: g('bTel'), randevu_tel: g('bRt'), whatsapp: g('bWa'), saatler: g('bSa'), adres: g('bAd2'), harita_link: g('bHr') };
-      var eski = S.f.sektor;
-      if (await firmaGuncelle(u, 'Kaydedildi.')) { if (S.f.sektor !== eski) bankKur(); icerikCiz(); ustCiz(); }
-    }
-
-    /* ---------- Mesajlar ---------- */
+    /* ---------- mesajlar ---------- */
     function mesajHtml() {
       var L = S.talep.filter(function (t) { return S.filtre === 'hepsi' || (S.filtre === 'yeni' ? t.durum === 'yeni' : t.kaynak === S.filtre); });
       var nL = S.talep.filter(function (t) { return t.kaynak === 'link'; }).length, nT = S.talep.length - nL;
@@ -633,72 +587,77 @@
       if (a.error) { toast(hataYaz(a.error)); return; }
       var b = await sb.from('sorbi_cevapsiz').update({ durum: 'cevaplandi' }).eq('id', x.id).eq('uye_id', uid);
       if (b.error) { toast(hataYaz(b.error)); return; }
-      await yukle(); icerikCiz(); ustCiz(); onizYenile(); toast('Kaydedildi. Sorbi artık bu soruyu biliyor.');
+      await yukle(); formCiz(); barCiz(); toast('Kaydedildi. Sorbi artık bu soruyu biliyor.');
     }
 
     /* ---------- olaylar ---------- */
     root.onclick = async function (e) {
-      var t = e.target.closest('[data-t]'); if (t && !t.dataset.a) { ac(t.dataset.t); return; }
       var s = e.target.closest('#kSek button'); if (s) { root.querySelectorAll('#kSek button').forEach(function (b) { b.classList.toggle('on', b === s); }); return; }
       var b = e.target.closest('[data-a]'); if (!b) return;
       var a = b.dataset.a, id = b.dataset.id, q = b.dataset.q ? qBul(b.dataset.q) : null;
       try {
-        if (a === 'qYn' && q) { var cur = S.bank[q.id] != null ? oku(q, S.bank[q.id]) : null; cevapVer(q, cur === b.dataset.v ? null : cumle(q, b.dataset.v)); }
+        if (a === 'geri') geri();
+        else if (a === 'mesaj') { S.view = 'mesaj'; formCiz(); barCiz(); try { window.scrollTo(0, 0); } catch (x) {} }
+        else if (a === 'forma') { S.view = 'form'; formCiz(); barCiz(); }
+        else if (a === 'qYn' && q) { var cur = S.bank[q.id] != null ? oku(q, S.bank[q.id]) : null; cevapVer(q, cur === b.dataset.v ? null : cumle(q, b.dataset.v)); }
         else if (a === 'qSec' && q) { var o = q.sec[Number(b.dataset.v)], c2 = S.bank[q.id] != null ? oku(q, S.bank[q.id]) : null; cevapVer(q, c2 === o ? null : cumle(q, o)); }
         else if (a === 'qCok' && q) { var o2 = q.sec[Number(b.dataset.v)], l = (S.bank[q.id] != null ? oku(q, S.bank[q.id]) : null) || []; l = l.indexOf(o2) >= 0 ? l.filter(function (z) { return z !== o2; }) : l.concat([o2]); l = q.sec.filter(function (z) { return l.indexOf(z) >= 0; }); cevapVer(q, l.length ? cumle(q, l) : null); }
         else if ((a === 'qSay' || a === 'qMet') && q) {
           var el = root.querySelector('[data-in="' + q.id + '"]'), v = el ? el.value.trim() : '';
           if (a === 'qSay' && v && !(Number(v) >= 1)) { toast('Bir sayı yazın.'); return; }
-          cevapVer(q, v ? cumle(q, a === 'qSay' ? String(parseInt(v, 10)) : v) : null); if (v) toast('Kaydedildi.');
+          cevapVer(q, v ? cumle(q, a === 'qSay' ? String(parseInt(v, 10)) : v) : null); if (v) toast('Kaydetti.'.replace('Kaydetti', 'Kaydedildi'));
         }
         else if (a === 'kur') await kur();
+        else if (a === 'kat') { var dv = b.dataset.v; if (dv === 'd') { S.katDiger = true; formCiz(); var ki = root.querySelector('#f_kategori'); if (ki) ki.focus(); } else { S.katDiger = false; if (await firmaGuncelle({ kategori: DUGUN_KAT[Number(dv)] }, 'Kaydedildi.')) formCiz(); } }
+        else if (a === 'lgSec') root.querySelector('#sbLg').click();
+        else if (a === 'lgSil') { if (!confirm('Logo kaldırılsın mı? Tasarım ve videolarda otomatik gelmeyecek.')) return; try { await sb.storage.from('icerikler').remove([uid + '/logo.png']); } catch (x) {} try { localStorage.removeItem('aipro_logo'); } catch (x) {} S.logoU = null; formCiz(); }
+        else if (a === 'menuMod') { S.menuMod = b.dataset.v; formCiz(); }
+        else if (a === 'mSec') root.querySelector('#sbFm').click();
         else if (a === 'kopyala') { var i = root.querySelector('#sbLk'); kopyala(i.value, function () { toast('Link kopyalandı.'); }); }
         else if (a === 'qrindir') { var u = qrPng(link(), 900); if (!u) { toast('QR kod oluşturulamadı.'); return; } var an = document.createElement('a'); an.href = u; an.download = 'sorbi-qr-' + S.f.slug + '.png'; document.body.appendChild(an); an.click(); an.remove(); }
-        else if (a === 'sssEd') { S.edSss = Number(id); icerikCiz(); var so = root.querySelector('#sSo'); if (so) so.scrollIntoView({ block: 'center' }); }
-        else if (a === 'sssIptal') { S.edSss = null; icerikCiz(); }
-        else if (a === 'sssSil') { if (!confirm('Bu soru silinsin mi?')) return; var r1 = await sb.from('sorbi_sss').delete().eq('id', id).eq('uye_id', uid); if (r1.error) { toast(hataYaz(r1.error)); return; } await yukle(); icerikCiz(); ustCiz(); onizYenile(); }
+        else if (a === 'sssEd') { S.edSss = Number(id); formCiz(); var so = root.querySelector('#sSo'); if (so) so.scrollIntoView({ block: 'center' }); }
+        else if (a === 'sssIptal') { S.edSss = null; formCiz(); }
+        else if (a === 'sssSil') { if (!confirm('Bu soru silinsin mi?')) return; var r1 = await sb.from('sorbi_sss').delete().eq('id', id).eq('uye_id', uid); if (r1.error) { toast(hataYaz(r1.error)); return; } await yukle(); formCiz(); barCiz(); }
         else if (a === 'fSec') root.querySelector('#sbFi').click();
-        else if (a === 'fSil') { if (!confirm('Bu fotoğraf silinsin mi?')) return; var ft = S.foto.filter(function (z) { return String(z.id) === String(id); })[0]; var r2 = await sb.from('sorbi_foto').delete().eq('id', id).eq('uye_id', uid); if (r2.error) { toast(hataYaz(r2.error)); return; } if (ft) { try { await sb.storage.from('sorbi').remove([ft.yol]); } catch (x) {} } await yukle(); icerikCiz(); ustCiz(); onizYenile(); }
+        else if (a === 'fSil') { if (!confirm('Bu fotoğraf silinsin mi?')) return; var ft = S.foto.filter(function (z) { return String(z.id) === String(id); })[0]; var r2 = await sb.from('sorbi_foto').delete().eq('id', id).eq('uye_id', uid); if (r2.error) { toast(hataYaz(r2.error)); return; } if (ft) { try { await sb.storage.from('sorbi').remove([ft.yol]); } catch (x) {} } await yukle(); formCiz(); barCiz(); }
         else if (a === 'vSil') { root.querySelector('#vUrl').value = ''; await videoKaydet(); }
-        else if (a === 'pkEd') { S.edPaket = Number(id); icerikCiz(); var pa = root.querySelector('#pAd'); if (pa) pa.scrollIntoView({ block: 'center' }); }
-        else if (a === 'pkIptal') { S.edPaket = null; icerikCiz(); }
-        else if (a === 'pkSil') { if (!confirm('Bu fiyat silinsin mi?')) return; var r3 = await sb.from('sorbi_paket').delete().eq('id', id).eq('uye_id', uid); if (r3.error) { toast(hataYaz(r3.error)); return; } await yukle(); icerikCiz(); ustCiz(); onizYenile(); }
-        else if (a === 'dSil') { var r4 = await sb.from('sorbi_dolu_tarih').delete().eq('id', id).eq('uye_id', uid); if (r4.error) { toast(hataYaz(r4.error)); return; } await yukle(); icerikCiz(); onizYenile(); }
-        else if (a === 'kampSil') { if (await firmaGuncelle({ kampanya_baslik: null, kampanya_metin: null }, 'Kampanya kaldırıldı.')) icerikCiz(); }
-        else if (a === 'filtre') { S.filtre = b.dataset.k; icerikCiz(); }
-        else if (a === 'tSil') { if (!confirm('Bu mesaj silinsin mi?')) return; var r5 = await sb.from('sorbi_talep').delete().eq('id', id).eq('uye_id', uid); if (r5.error) { toast(hataYaz(r5.error)); return; } await yukle(); icerikCiz(); ustCiz(); }
+        else if (a === 'pkEd') { S.edPaket = Number(id); formCiz(); var pa = root.querySelector('#pAd'); if (pa) pa.scrollIntoView({ block: 'center' }); }
+        else if (a === 'pkIptal') { S.edPaket = null; formCiz(); }
+        else if (a === 'pkSil') { if (!confirm('Bu fiyat silinsin mi?')) return; var r3 = await sb.from('sorbi_paket').delete().eq('id', id).eq('uye_id', uid); if (r3.error) { toast(hataYaz(r3.error)); return; } await yukle(); formCiz(); barCiz(); }
+        else if (a === 'dSil') { var r4 = await sb.from('sorbi_dolu_tarih').delete().eq('id', id).eq('uye_id', uid); if (r4.error) { toast(hataYaz(r4.error)); return; } await yukle(); formCiz(); }
+        else if (a === 'kampSil') { if (await firmaGuncelle({ kampanya_baslik: null, kampanya_metin: null }, 'Kampanya kaldırıldı.')) formCiz(); }
+        else if (a === 'filtre') { S.filtre = b.dataset.k; formCiz(); }
+        else if (a === 'tSil') { if (!confirm('Bu mesaj silinsin mi?')) return; var r5 = await sb.from('sorbi_talep').delete().eq('id', id).eq('uye_id', uid); if (r5.error) { toast(hataYaz(r5.error)); return; } await yukle(); formCiz(); barCiz(); }
         else if (a === 'csv') csvIndir();
         else if (a === 'cvEkle') await cevapla(id);
-        else if (a === 'cvYok') { var r6 = await sb.from('sorbi_cevapsiz').update({ durum: 'yoksayildi' }).eq('id', id).eq('uye_id', uid); if (r6.error) { toast(hataYaz(r6.error)); return; } await yukle(); icerikCiz(); ustCiz(); }
+        else if (a === 'cvYok') { var r6 = await sb.from('sorbi_cevapsiz').update({ durum: 'yoksayildi' }).eq('id', id).eq('uye_id', uid); if (r6.error) { toast(hataYaz(r6.error)); return; } await yukle(); formCiz(); barCiz(); }
       } catch (err) { toast(hataYaz(err)); }
     };
     root.onsubmit = async function (e) {
       e.preventDefault(); var id = e.target.id;
       try {
-        if (id === 'sbFH' || id === 'sbFI') await formKaydet(id);
-        else if (id === 'sbSF') await sssKaydet();
-        else if (id === 'sbVF') await videoKaydet();
-        else if (id === 'sbPF') await paketKaydet();
-        else if (id === 'sbDF') await doluEkle();
-        else if (id === 'sbFN') { if (await firmaGuncelle({ fiyat_notu: root.querySelector('#kNo').value.trim() || null }, 'Kaydedildi.')) icerikCiz(); }
-        else if (id === 'sbKF') { var ba = root.querySelector('#kBa').value.trim(), me = root.querySelector('#kMe').value.trim(); if ((ba && !me) || (!ba && me)) { toast('Başlık ve açıklamayı birlikte yazın.'); return; } if (await firmaGuncelle({ kampanya_baslik: ba || null, kampanya_metin: me || null }, 'Kaydedildi.')) icerikCiz(); }
+        if (id === 'sbSF') await sssKaydet(); else if (id === 'sbVF') await videoKaydet(); else if (id === 'sbPF') await paketKaydet(); else if (id === 'sbDF') await doluEkle();
+        else if (id === 'sbKF') { var ba = root.querySelector('#kBa').value.trim(), me = root.querySelector('#kMe').value.trim(); if ((ba && !me) || (!ba && me)) { toast('Başlık ve açıklamayı birlikte yazın.'); return; } if (await firmaGuncelle({ kampanya_baslik: ba || null, kampanya_metin: me || null }, 'Kaydedildi.')) formCiz(); }
       } catch (err) { toast(hataYaz(err)); }
     };
     root.onchange = async function (e) {
       var t = e.target;
       try {
-        if (t.id === 'sbFi') { await fotoYukle(t.files); t.value = ''; }
+        if (t.id === 'sbFi') { await fotoYukle(t.files, false); t.value = ''; }
+        else if (t.id === 'sbFm') { await fotoYukle(t.files, true); t.value = ''; }
+        else if (t.id === 'sbLg') { await logoYukle(t.files && t.files[0]); t.value = ''; }
         else if (t.id === 'sbAkt') { var r = await sb.from('sorbi_firma').update({ aktif: t.checked }).eq('uye_id', uid).select().single(); if (r.error) { toast(hataYaz(r.error)); t.checked = !t.checked; return; } S.f = r.data; toast(t.checked ? 'Asistan açıldı.' : 'Asistan kapatıldı.'); }
-        else if (t.dataset && t.dataset.a === 'fBas') { var r2 = await sb.from('sorbi_foto').update({ baslik: t.value.trim() }).eq('id', t.dataset.id).eq('uye_id', uid); if (r2.error) toast(hataYaz(r2.error)); else { toast('Başlık kaydedildi.'); onizYenile(); } }
-        else if (t.dataset && t.dataset.a === 'tDur') { var r3 = await sb.from('sorbi_talep').update({ durum: t.value }).eq('id', t.dataset.id).eq('uye_id', uid); if (r3.error) { toast(hataYaz(r3.error)); return; } await yukle(); ustCiz(); }
+        else if (t.dataset && t.dataset.f) await alanKaydet(t);
+        else if (t.dataset && t.dataset.a === 'fBas') { var bs = t.value.trim(), tam = t.dataset.menu === '1' ? ('Menü' + (bs ? ' ' + bs : '')) : bs; var r2 = await sb.from('sorbi_foto').update({ baslik: tam }).eq('id', t.dataset.id).eq('uye_id', uid); if (r2.error) toast(hataYaz(r2.error)); else toast('Başlık kaydedildi.'); }
+        else if (t.dataset && t.dataset.a === 'tDur') { var r3 = await sb.from('sorbi_talep').update({ durum: t.value }).eq('id', t.dataset.id).eq('uye_id', uid); if (r3.error) { toast(hataYaz(r3.error)); return; } await yukle(); barCiz(); }
       } catch (err) { toast(hataYaz(err)); }
     };
-    root.ondragover = function (e) { var d = e.target.closest('#sbDr'); if (d) { e.preventDefault(); d.classList.add('on'); } };
-    root.ondragleave = function (e) { var d = e.target.closest('#sbDr'); if (d) d.classList.remove('on'); };
-    root.ondrop = function (e) { var d = e.target.closest('#sbDr'); if (!d) return; e.preventDefault(); d.classList.remove('on'); fotoYukle(e.dataTransfer.files); };
+    root.ondragover = function (e) { var d = e.target.closest('#sbDr,#sbDr2'); if (d) { e.preventDefault(); d.classList.add('on'); } };
+    root.ondragleave = function (e) { var d = e.target.closest('#sbDr,#sbDr2'); if (d) d.classList.remove('on'); };
+    root.ondrop = function (e) { var d = e.target.closest('#sbDr,#sbDr2'); if (!d) return; e.preventDefault(); d.classList.remove('on'); fotoYukle(e.dataTransfer.files, d.id === 'sbDr2'); };
 
     try { await yukle(); } catch (err) {
-      root.innerHTML = '<div class="sbW"><div class="sbBody"><div class="sbC"><div class="sbMsg">Bilgiler yüklenemedi: ' + esc(hataYaz(err)) + '</div></div></div></div>'; return;
+      root.innerHTML = '<div class="sbW"><div class="sbForm"><div class="sbMsg">Bilgiler yüklenemedi: ' + esc(hataYaz(err)) + '</div></div></div>'; return;
     }
     ciz();
   }
@@ -707,7 +666,7 @@
      YÖNETİM ÖZETİ (yalnızca yönetici)
      ===================================================================== */
   async function renderAdmin(root, ctx) {
-    stilEkle();
+    stilEkle(); try { document.body.classList.remove('sbTam'); } catch (e) {}
     var sb = ctx.sb, toast = ctx.toast || function () {}, hataYaz = ctx.hata || function (e) { return (e && e.message) || String(e); };
     root.innerHTML = '<div class="sbW"><div class="sbTop"><div class="sbTt"><h1>Asistan Sorbi</h1><p>Ticari Tam Paket firmalarının Sorbi durumu. Kim ne kadar doldurmuş, kaç talep gelmiş.</p></div></div><div class="sbBody"><div class="sbC"><p class="muted">Yükleniyor...</p></div></div></div>';
     var r = await sb.rpc('sorbi_yonetim_ozet');
@@ -725,7 +684,7 @@
       + '<div class="sbK"><h2>Firmalar (' + L.length + ')</h2>' + (L.length ? '<div class="tw"><table class="sbTb"><thead><tr><th>Firma</th><th>Doluluk</th><th>İçerik</th><th>Talep</th><th>Cevapsız</th><th></th></tr></thead><tbody>' + satir + '</tbody></table></div>' : '<div class="sbBos">Henüz Ticari Tam Paketli firma yok.</div>') + '</div></div></div></div>';
     root.onclick = function (e) {
       var b = e.target.closest('[data-a]'); if (!b) return;
-      if (b.dataset.a === 'kendi') { render(root, ctx); return; }
+      if (b.dataset.a === 'kendi') { render(root, Object.assign({}, ctx, { geri: function () { renderAdmin(root, ctx); } })); return; }
       var x = L[Number(b.dataset.k)]; if (!x || !x.firma) return;
       var l = pasteLink(x.firma.slug); if (b.dataset.a === 'tm') l += '&k=temsilci&t=' + encodeURIComponent(ad);
       kopyala(l, function () { toast('Link kopyalandı.'); });
