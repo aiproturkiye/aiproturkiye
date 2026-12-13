@@ -1,0 +1,184 @@
+/* AI Pro Asistan — Sorbi renkleri: turkuaz, somon, beyaz */
+:root{
+  --bg:#F7F3EE; --card:#fff; --ink:#1E3A40; --muted:#556B70; --line:#E3DDD3;
+  --pri:#1F7A82; --pri2:#2E98A1; --lav:#E3F2F2; --lav2:#BFE0E1; --pink:#E9964F;
+  --sicak:#FFF0E3; --sicak2:#F6D3B2; --sicakInk:#9A5410; --sahne:#e2ddd5;
+  --ok:#1F8A5B; --bad:#B83227;
+  --sh:0 1px 2px rgba(30,58,64,.05),0 14px 34px rgba(30,58,64,.09);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+h1,h2{margin:0;line-height:1.15;font-weight:700}
+img{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+
+.sayfa{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.ust{display:none}
+
+/* telefon ekranı */
+.telefon{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
+
+/* Sorbi sahnesi: üç video üst üste, biri görünür */
+.hero{position:relative;flex:0 0 auto;height:clamp(230px,min(92vw,42dvh),400px);overflow:hidden;background:var(--sahne)}
+.sv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block;opacity:0;transition:opacity .3s}
+.sv.aktif{opacity:1}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(to bottom,rgba(247,243,238,0),var(--bg));pointer-events:none}
+.heroUst{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:8px;padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));z-index:2;pointer-events:none}
+.pill{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:700;color:var(--ink);box-shadow:0 1px 6px rgba(30,58,64,.12)}
+.aiPill{color:var(--pri)}
+.adEtiket{display:none}
+
+.anaDon{display:none;position:absolute;z-index:4;right:max(14px,env(safe-area-inset-right,0px));top:max(10px,env(safe-area-inset-top,0px));align-items:center;gap:6px;border:1px solid var(--lav2);background:rgba(255,255,255,.92);color:var(--pri);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;min-height:42px;cursor:pointer;white-space:nowrap}
+
+/* sohbet modunda Sorbi küçük bir şeride iner (yüzü görünür kalır) */
+.telefon[data-mod="ana"] .sohbetAlan{display:none}
+.telefon[data-mod="sohbet"] .ana{display:none}
+.telefon[data-mod="sohbet"] .anaDon{display:flex}
+.telefon[data-mod="sohbet"] .aiPill{display:none}
+.telefon[data-mod="sohbet"] .hero{height:160px;border-bottom:1px solid var(--line)}
+.telefon[data-mod="sohbet"] .hero::after{display:none}
+.telefon[data-mod="sohbet"] .sv{inset:auto;top:-45px;left:50%;width:auto;height:390px;transform:translateX(-50%);-webkit-mask-image:linear-gradient(to right,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(to right,transparent,#000 24%,#000 76%,transparent)}
+
+.orta{flex:1;min-height:0;display:flex;flex-direction:column}
+
+/* ana ekran: karşılama + düğmeler */
+.ana{flex:1;min-height:0;overflow-y:auto;padding:0 max(14px,env(safe-area-inset-right,0px)) 12px max(14px,env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch}
+.selam{position:relative;margin-top:-14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 15px;font-size:16px;box-shadow:var(--sh);z-index:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dg{display:flex;align-items:center;gap:10px;min-height:62px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:16px;text-align:left;font-weight:700;font-size:14.5px;line-height:1.25;cursor:pointer;color:var(--ink);box-shadow:0 1px 2px rgba(30,58,64,.04)}
+.dg:active{transform:scale(.98)}
+.dg .ik{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--lav);display:grid;place-items:center;color:var(--pri)}
+.dg .ik svg{width:19px;height:19px}
+.dg.vurgu{grid-column:1/-1;background:var(--pri);border-color:var(--pri);color:#fff;font-size:17px;min-height:66px}
+.dg.vurgu .ik{background:rgba(255,255,255,.2);color:#fff}
+.dg.sicak{background:var(--sicak);border-color:var(--sicak2)}
+.dg.sicak .ik{background:#FADDBF;color:var(--sicakInk)}
+
+/* sohbet */
+.sohbetAlan{flex:1;min-height:0;display:flex;flex-direction:column}
+.akis{flex:1;min-height:0;overflow-y:auto;padding:16px max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
+.m.b{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(30,58,64,.04)}
+.m.k{align-self:flex-end;background:var(--pri);color:#fff;border-bottom-right-radius:6px}
+.m.yaz{display:flex;gap:5px;padding:14px 16px}
+.m.yaz i{width:7px;height:7px;border-radius:50%;background:#9CB8BB;animation:z 1s infinite}
+.m.yaz i:nth-child(2){animation-delay:.15s}.m.yaz i:nth-child(3){animation-delay:.3s}
+@keyframes z{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.m.yaz i{animation:none}.akis{scroll-behavior:auto}.sv{transition:none}}
+
+.ek{align-self:stretch;display:flex;flex-direction:column;gap:10px}
+.kartlar{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.kart{flex:0 0 min(78%,280px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.kart img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.kart .ic{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.kart h3{margin:0;font-size:17px}
+.kart .fy{font-weight:800;color:var(--pri);font-size:19px}
+.kart .fy small{font-weight:600;color:var(--muted);font-size:13px}
+.kart .oz{color:var(--muted);font-size:14.5px}
+.kart ul{margin:2px 0 0;padding-left:18px;font-size:14.5px}
+.kart li{margin:1px 0}
+.galeri{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.galeri button{flex:0 0 min(70%,240px);scroll-snap-align:start;border:0;padding:0;background:none;border-radius:16px;overflow:hidden;cursor:pointer;position:relative}
+.galeri img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.galeri span{position:absolute;left:10px;bottom:10px;background:rgba(30,58,64,.74);color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.sorular{display:flex;flex-direction:column;gap:8px}
+.sorular button{text-align:left;background:#fff;border:1px solid var(--lav2);color:var(--pri);border-radius:14px;padding:12px 14px;font-weight:600;font-size:15px;cursor:pointer;min-height:46px}
+
+.aksiyon{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:0;border-radius:99px;padding:11px 18px;font-weight:700;font-size:15.5px;cursor:pointer;background:var(--pri);color:#fff;min-height:44px}
+.btn.ikinci{background:var(--lav);color:var(--pri)}
+.btn:active{transform:scale(.98)}
+
+.hizli{flex:0 0 auto;display:flex;gap:8px;overflow-x:auto;padding:6px max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));scrollbar-width:none}
+.hizli::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--lav2);background:#fff;color:var(--pri);border-radius:99px;padding:9px 15px;font-weight:600;font-size:14.5px;cursor:pointer;min-height:40px;white-space:nowrap}
+
+/* giriş: yazı + mikrofon */
+.giris{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:8px max(14px,env(safe-area-inset-right,0px)) 6px max(14px,env(safe-area-inset-left,0px));background:var(--bg)}
+.giris input{flex:1;min-width:0;border:1px solid var(--lav2);background:#fff;border-radius:99px;padding:13px 16px;font-size:16px;outline:none;min-height:48px}
+.giris input:focus{border-color:var(--pri2);box-shadow:0 0 0 3px rgba(46,152,161,.18)}
+.mik,.gonder{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.mik{border:1px solid var(--lav2);background:#fff;color:var(--pri)}
+.mik.dinliyor{background:var(--pink);border-color:var(--pink);color:#fff;animation:nabiz2 1.2s infinite}
+@keyframes nabiz2{0%{box-shadow:0 0 0 0 rgba(233,150,79,.5)}100%{box-shadow:0 0 0 14px rgba(233,150,79,0)}}
+.gonder{border:0;background:var(--pri)}
+.alt{margin:0;padding:2px 16px max(10px,env(safe-area-inset-bottom,0px));text-align:center;font-size:12px;color:var(--muted);background:var(--bg)}
+.bildir{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:88%;background:var(--ink);color:#fff;font-size:14.5px;padding:10px 16px;border-radius:14px;z-index:20;text-align:center;box-shadow:var(--sh)}
+
+/* talep formu */
+.perde{position:fixed;inset:0;background:rgba(30,58,64,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.sheetBas{display:flex;justify-content:space-between;align-items:center}
+.sheet h2{font-size:21px}
+.bilgiM{margin:0;background:var(--lav);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.kapat{border:0;background:var(--lav);color:var(--pri);width:36px;height:36px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer}
+.sheet label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14.5px}
+.sheet input[type=text],.sheet input[type=tel],.sheet textarea{border:1px solid var(--lav2);border-radius:12px;padding:12px 14px;font-weight:400;font-size:16px;outline:none;background:#fff;width:100%}
+.sheet input:focus,.sheet textarea:focus{border-color:var(--pri2);box-shadow:0 0 0 3px rgba(46,152,161,.18)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.iki.tek{grid-template-columns:1fr}
+.onay{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:14px!important;color:var(--muted)}
+.onay input{margin-top:3px;width:20px;height:20px;flex:0 0 20px;accent-color:var(--pri)}
+.hata{margin:0;color:var(--bad);font-size:14.5px;font-weight:600}
+.birincil{border:0;background:var(--pri);color:#fff;border-radius:14px;padding:14px;font-weight:700;font-size:16.5px;cursor:pointer;min-height:50px}
+
+.foto{position:fixed;inset:0;background:rgba(10,24,28,.92);z-index:60;display:grid;place-items:center;padding:16px}
+.foto img{max-height:88dvh;max-width:100%;border-radius:12px;object-fit:contain}
+.foto .kapat{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:14px;background:#fff}
+
+/* MASAÜSTÜ: web sayfası düzeni. Üstte firma şeridi, solda Sorbi tam boy, sağda düğmeler ve sohbet */
+@media (min-width:900px){
+  body{overflow:hidden}
+  .sayfa{display:grid;grid-template-rows:auto 1fr;height:100vh;--yuk:calc(100vh - 76px - 44px)}
+  .ust{display:flex;align-items:center;gap:28px;height:76px;padding:0 32px;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+  .marka{background:var(--lav);color:var(--pri);font-weight:700;font-size:13.5px;border-radius:99px;padding:7px 14px;white-space:nowrap}
+  .ustFirma{display:flex;flex-direction:column;min-width:0}
+  .ustFirma strong{font-size:22px;line-height:1.15}
+  .ustFirma span{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ustBilgi{margin:0 0 0 auto;display:flex;gap:34px}
+  .ustBilgi dt{font-size:12.5px;color:var(--muted);font-weight:600}
+  .ustBilgi dd{margin:0;font-size:15px;white-space:nowrap}
+
+  .telefon{flex:none;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto;height:var(--yuk);margin:22px 32px;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--sh)}
+  .hero{grid-row:1/4;grid-column:1;height:100%;width:min(calc(var(--yuk) * .5625),46vw)}
+  .telefon[data-mod] .hero{height:100%;border-bottom:0}
+  .hero::after,.telefon[data-mod="sohbet"] .hero::after{display:none}
+  .sv,.telefon[data-mod="sohbet"] .sv{position:absolute;inset:0;top:0;left:0;width:100%;height:100%;transform:none;object-fit:cover;object-position:50% 50%;-webkit-mask-image:none;mask-image:none}
+  .heroUst{display:none}
+  .anaDon,.telefon[data-mod="sohbet"] .anaDon{display:none}
+  .adEtiket{display:flex;flex-direction:column;position:absolute;left:18px;bottom:18px;z-index:3;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:16px;padding:9px 16px;box-shadow:0 2px 10px rgba(30,58,64,.12);pointer-events:none}
+  .adEtiket b{font-size:17px;line-height:1.2}
+  .adEtiket span{font-size:12.5px;color:var(--pri);font-weight:700}
+
+  .orta{grid-column:2;grid-row:1;min-width:0;background:var(--bg)}
+  .telefon[data-mod] .ana,.telefon[data-mod] .sohbetAlan{display:flex}
+  .ana{flex:0 0 auto;flex-direction:column;overflow:visible;padding:20px 24px 4px}
+  .selam,.hizli{display:none}
+  .grid{margin-top:0;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .dg{min-height:56px;font-size:14px;padding:8px 12px}
+  .dg.vurgu{grid-column:span 2;min-height:56px;font-size:16px}
+  .dg.mobil{display:none}
+  .akis{padding:14px 24px 8px;max-width:none}
+  .m{max-width:68%}
+  .kart{flex-basis:270px}
+  .giris{grid-column:2;grid-row:2;padding:8px 24px 6px}
+  .alt{grid-column:2;grid-row:3;padding-bottom:12px}
+  .bildir{bottom:84px}
+  .perde{align-items:center}
+  .sheet{border-radius:22px}
+}
+@media (min-width:900px) and (max-width:1220px){
+  .ust{gap:18px;padding:0 20px}
+  .ustFirma span{display:none}
+  .ustBilgi{gap:20px}
+  .ustBilgi dd{font-size:13.5px}
+  .telefon{margin:16px 20px}
+  .dg{font-size:13px;gap:8px;padding:8px 10px}
+  .dg .ik{flex-basis:30px;width:30px;height:30px}
+}
