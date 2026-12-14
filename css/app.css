@@ -1577,3 +1577,19 @@ body.koyu .ajGn i.var{background:#3d7bf0}
 body.koyu .pnLgB .btn.pri{background:#3d7bf0;border-color:#3d7bf0}
 body.koyu .pnCh .btn.pri{background:linear-gradient(135deg,#2fc48d,#179b6c);border-color:transparent}
 .pkQf{flex-wrap:nowrap}.pkQf .price{white-space:nowrap;font-size:clamp(1.35rem,2.1vw,2rem)}
+
+/* V135 · Yönetici paneli: müşteri panelinden ayrı, mavi-lacivert görünüm */
+body.tamAdm{background:#0d1130!important}
+body.tamAdm #tamBar{background:linear-gradient(180deg,#171c52,#10143f);border-bottom:1px solid #2f3a96}
+body.tamAdm #tamBar button{border-color:#5b78ff;color:#a9bcff}
+body.tamAdm #tamBar button:hover{background:#4c6fff;color:#fff}
+body.tamAdm #tamBar .tamTab button{background:#1b2160;border-color:#31399a;color:#dfe4ff}
+body.tamAdm #tamBar .tamTab button:hover{border-color:#6f8cff;background:#252d80;color:#fff}
+body.tamAdm #tamBar .tamTab button[aria-current]{background:linear-gradient(135deg,#4c6fff,#2f4bd8);border-color:transparent;color:#fff}
+body.tamAdm #tamBar .tamRz{background:linear-gradient(135deg,#4c6fff,#2f4bd8);color:#fff;font-weight:800;font-size:11px;letter-spacing:.08em;border-radius:99px;padding:4px 10px}
+body.tamAdm #tamBar .tamSp{flex:1}
+body.tamAdm .btn.pri{background:linear-gradient(135deg,#4c6fff,#2f4bd8);border-color:transparent;color:#fff}
+body.tamAdm .card{background:#151a4a;border-color:#2b3485}
+body.tamAdm .head h1{color:#fff}
+body.tamAdm th{color:#9fb0ff}
+@media (max-width:640px){body.tamAdm #tamBar .tamUst{gap:8px}body.tamAdm #tamBar .tamUst b{display:none}body.tamAdm #tamBar button{padding:7px 12px}}

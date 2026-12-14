@@ -9,7 +9,7 @@
       <div><label for="gE">E-posta</label><input id="gE" type="email" required autocomplete="email"></div>
       <div><label for="gP">Şifre</label><div class="pw"><input id="gP" type="password" required autocomplete="current-password"><button type="button">Göster</button></div></div>
       <button class="btn pri" type="submit">Giriş yap</button>
-      <button class="btn sm" type="button" id="unuttum">Şifremi unuttum</button>
+      <button class="btn sm" type="button" id="unuttum">Şifremi unuttum</button> <a class="muted small" href="yonetici.html" style="margin-left:6px">Yönetici girişi</a>
     </form>
     <form id="fKayit" class="stack" hidden autocomplete="on">
       <div class="hsTur" id="hsTur" role="group" aria-label="Hesap türü"><button type="button" data-h="bireysel">Bireysel</button><button type="button" data-h="firma" class="on">Firma</button></div>
@@ -26,12 +26,12 @@
     </form>
   </div>
 </div>
-<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js"></script>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js?v=4"></script>
 <script>
 (async()=>{
   const msg=(t,k='err')=>{ $('#msg').innerHTML=t?'<div class="msg '+k+'">'+esc(t)+'</div>':''; };
   pwToggle(document);
-  const s=await getSession(); if(s){ location.href=await hedef(); return; }
+  if(/type=recovery/.test(location.hash)) return; const s=await getSession(); if(s){ location.href=await hedef(); return; }
   const base=location.origin+location.pathname.replace('giris.html','');
   const sw=k=>{ $('#fGiris').hidden=k!=='g'; $('#fKayit').hidden=k!=='k'; $('#tGiris').className='btn sm'+(k==='g'?' dark':''); $('#tKayit').className='btn sm'+(k==='k'?' dark':''); msg(''); };
   $('#tGiris').onclick=()=>sw('g'); $('#tKayit').onclick=()=>sw('k');

@@ -129,7 +129,7 @@
     manifestEkle(window.FIRMA);
     try {
       await betik("js/sektor.js?v=7");
-      await betik("js/motor.js?v=2");
+      await betik("js/motor.js?v=3");
       await betik("js/app.js?v=5");
     } catch (e) { mesaj("Asistan açılamadı", "Sayfa dosyaları yüklenemedi. Lütfen sayfayı yenileyin."); return; }
     var y = document.getElementById("asYukle"); if (y) y.remove();

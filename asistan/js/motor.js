@@ -70,6 +70,9 @@
     if (icerir(q, ["teklif", "bana ozel"]))
       return { text: "Size özel teklif için bilgilerinizi bırakın, yetkilimiz isteğinize göre teklifi hazırlayıp sizi arasın.", actions: [{ label: "Teklif iste", tur: "teklif" }] };
 
+    /* tanıtım videosu isteği, firmanın sık sorulan sorularından önce bakılır */
+    if (icerir(q, ["tanitim video", "tanitim film", "videoyu", "videonuz", "videosu", "video var", "video yok", "video izle"])) return { gez: true };
+
     /* firmanın kendi sık sorulan soruları önce bakılır */
     var sss = F.sss || [];
     for (var i = 0; i < sss.length; i++) if (icerir(q, (sss[i].s || []).map(sade))) return { text: sss[i].c };

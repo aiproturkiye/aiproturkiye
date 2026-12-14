@@ -712,7 +712,7 @@
     root.ondrop = function (e) { var d = e.target.closest('#sbDr,#sbDr2'); if (!d) return; e.preventDefault(); d.classList.remove('on'); fotoYukle(e.dataTransfer.files, d.id === 'sbDr2'); };
 
     try { await yukle(); } catch (err) {
-      root.innerHTML = '<div class="sbW"><div class="sbForm"><div class="sbMsg">Bilgiler yüklenemedi: ' + esc(hataYaz(err)) + '</div></div></div>'; return;
+      root.innerHTML = '<div class="sbW"><div class="sbForm"><div class="sbMsg">Bilgiler yüklenemedi: ' + esc(hataYaz(err)) + '<br><small>Teknik bilgi: ' + esc((err && (err.message || err.code)) || String(err)) + '</small></div></div></div>'; return;
     }
     ciz();
   }

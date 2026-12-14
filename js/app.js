@@ -17,3 +17,23 @@
   window.cikis = async()=>{ await sb.auth.signOut(); location.href='giris.html'; };
   window.ayarlar = async()=>{ const {data}=await sb.from('ayarlar').select('anahtar,deger'); const o={}; (data||[]).forEach(r=>o[r.anahtar]=r.deger); return o; };
 })();
+
+/* Şifre yenileme bağlantısından gelen kişiye "Yeni şifre belirle" penceresini her sayfada göster */
+(function(){
+  window.sifreBelirle = function(recovery){
+    if(document.getElementById('sifRec')) return;
+    const ov=document.createElement('div'); ov.id='sifRec';
+    ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(8,10,24,.82);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Montserrat,system-ui,sans-serif';
+    ov.innerHTML='<form style="background:#fff;color:#22252b;max-width:420px;width:100%;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)"><h2 style="margin:0;font-size:22px">Yeni şifre belirle</h2><p style="margin:0;color:#5b6270;font-size:14px">'+(recovery?'Bağlantı doğrulandı. Yeni şifreni yaz, Kaydet\'e bas.':'Yeni şifreni yaz.')+'</p><div style="position:relative"><input id="srP" type="password" minlength="8" required autocomplete="new-password" placeholder="Yeni şifre (en az 8 karakter)" style="width:100%;box-sizing:border-box;padding:13px 70px 13px 14px;border:2px solid #d5d9e0;border-radius:12px;font-size:16px"><button type="button" id="srG" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-weight:700;color:#3d6cf0;padding:8px;cursor:pointer">Göster</button></div><button type="submit" style="border:0;border-radius:12px;padding:13px;font-weight:800;font-size:16px;background:#1f9d6b;color:#fff;cursor:pointer">Kaydet</button><p id="srM" style="margin:0;font-size:14px;color:#5b6270"></p></form>';
+    document.body.appendChild(ov);
+    const g=ov.querySelector('#srG'), i=ov.querySelector('#srP'), m=ov.querySelector('#srM');
+    g.onclick=()=>{ const a=i.type==='password'; i.type=a?'text':'password'; g.textContent=a?'Gizle':'Göster'; };
+    ov.querySelector('form').onsubmit=async e=>{ e.preventDefault(); if(i.value.length<8){ m.textContent='Şifre en az 8 karakter olmalı.'; return; } m.textContent='Kaydediliyor...';
+      const {error}=await sb.auth.updateUser({password:i.value});
+      if(error){ m.style.color='#b3261e'; m.textContent=hata(error); return; }
+      m.style.color='#1f7a52'; m.textContent='Şifren değişti. Yönlendiriliyorsun...';
+      setTimeout(()=>{ try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} location.href=(/yonetici|yonetim/.test(location.pathname)?'panel.html#y_ozet':'panel.html'); },900); };
+  };
+  try{ sb.auth.onAuthStateChange((ev)=>{ if(ev==='PASSWORD_RECOVERY') setTimeout(()=>window.sifreBelirle(true),60); }); }catch(_){}
+  try{ if(/type=recovery/.test(location.hash)) setTimeout(()=>window.sifreBelirle(true),1200); }catch(_){}
+})();
