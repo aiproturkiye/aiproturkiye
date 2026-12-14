@@ -7,6 +7,7 @@ const yLbl=root=>{ $$('table',root||main).forEach(t=>{ const H=[...t.querySelect
 const head=(t,p)=>'<div class="head"><h1>'+t+'</h1>'+(p?'<p class="muted">'+p+'</p>':'')+'</div>';
 function go(v){ X.go('y_'+v); }
 const pro=u=>{ const p=PK.find(x=>x.id===u.paket_id); return !!(p&&/^pro/.test(p.kod||'')&&u.durum==='aktif'&&(!u.paket_bitis||new Date(u.paket_bitis+'T23:59:59')>=new Date())); };
+const sbi=u=>{ const p=PK.find(x=>x.id===u.paket_id); return !!(p&&/^plus/.test(p.kod||'')&&u.durum==='aktif'&&(!u.paket_bitis||new Date(u.paket_bitis+'T23:59:59')>=new Date())); };
 const isl=u=>{ const p=PK.find(x=>x.id===u.paket_id); return !!(p&&u.durum==='aktif'&&(!u.paket_bitis||new Date(u.paket_bitis+'T23:59:59')>=new Date())); };
 const pkAd=id=>{ const p=PK.find(x=>x.id===id); return p?p.ad:'-'; };
 const DURUM={beklemede:'warn',aktif:'good',pasif:'bad'};
@@ -56,9 +57,9 @@ R.basvuru=async()=>{
 };
 
 R.uyeler=async()=>{
-  main.innerHTML=head('Müşteriler','Bir firmaya tıkla: tasarım, indirme, yazışma, toplantı ve notların hepsi tarihleriyle o firmanın dosyasında.')+'<div class="card"><div class="tw"><table><thead><tr><th>Firma</th><th>Durum</th><th>Paket</th><th>Haftalık otomatik</th><th>Bitiş</th><th></th></tr></thead><tbody id="ub"><tr><td colspan="6" class="muted">Yükleniyor...</td></tr></tbody></table></div></div><div id="ud"></div>';
+  main.innerHTML=head('Müşteriler','Bir firmaya tıkla: tasarım, indirme, yazışma, toplantı ve notların hepsi tarihleriyle o firmanın dosyasında.')+'<div class="card"><div class="tw"><table><thead><tr><th>Firma</th><th>Durum</th><th>Paket</th><th>Haftalık otomatik</th><th>Sorbi izni</th><th>Bitiş</th><th></th></tr></thead><tbody id="ub"><tr><td colspan="7" class="muted">Yükleniyor...</td></tr></tbody></table></div></div><div id="ud"></div>';
   const {data}=await sb.from('profiles').select('*').eq('rol','uye').order('olusturma',{ascending:false});
-  $('#ub').innerHTML=(data&&data.length)?data.map(u=>'<tr><td><b>'+esc(u.firma_adi||'-')+'</b><br><span class="muted small">'+esc(u.yetkili||'')+' · '+esc(u.eposta||'')+' · '+esc(u.telefon||'')+'</span></td><td><span class="pill '+DURUM[u.durum]+'">'+esc(u.durum)+'</span></td><td>'+esc(pkAd(u.paket_id))+'</td><td>'+(isl(u)?'<span class="pill good">Evet</span>':'<span class="muted">Hayır</span>')+'</td><td>'+fmtDate(u.paket_bitis)+'</td><td><button class="btn sm dark" data-u="'+u.id+'">Firma dosyası</button></td></tr>').join(''):'<tr><td colspan="6" class="muted">Henüz üye yok.</td></tr>'; yLbl($('#ub').closest('table').parentElement);
+  $('#ub').innerHTML=(data&&data.length)?data.map(u=>'<tr><td><b>'+esc(u.firma_adi||'-')+'</b><br><span class="muted small">'+esc(u.yetkili||'')+' · '+esc(u.eposta||'')+' · '+esc(u.telefon||'')+'</span></td><td><span class="pill '+DURUM[u.durum]+'">'+esc(u.durum)+'</span></td><td>'+esc(pkAd(u.paket_id))+'</td><td>'+(isl(u)?'<span class="pill good">Evet</span>':'<span class="muted">Hayır</span>')+'</td><td>'+(sbi(u)?'<span class="pill good">Var</span>':'<span class="pill warn" title="Durum aktif, paket Ticari Tam Paket ve bitiş tarihi geçmemiş olmalı">Yok</span>')+'</td><td>'+fmtDate(u.paket_bitis)+'</td><td><button class="btn sm dark" data-u="'+u.id+'">Firma dosyası</button></td></tr>').join(''):'<tr><td colspan="7" class="muted">Henüz üye yok.</td></tr>'; yLbl($('#ub').closest('table').parentElement);
   const um={}; (data||[]).forEach(u=>um[u.id]=u);
   main.onclick=e=>{ const b=e.target.closest('[data-u]'); if(!b) return; firmaDosya(um[b.dataset.u]); };
 };
@@ -109,8 +110,8 @@ const F={
  async hesap(u,ft){
   ft.innerHTML='<div class="grid g3"><div><label for="ud1">Durum</label><select id="ud1"><option value="beklemede">beklemede</option><option value="aktif">aktif</option><option value="pasif">pasif</option></select></div><div><label for="ud2">Paket</label><select id="ud2"><option value="">(yok)</option>'+PK.map(p=>'<option value="'+p.id+'">'+esc(p.ad)+'</option>').join('')+'</select></div><div><label for="ud3">Bitiş tarihi</label><input id="ud3" type="date"></div></div><div class="row" style="margin:12px 0 20px"><button class="btn pri" id="usave">Kaydet</button></div>'+
   '<h3 style="margin-bottom:8px">Firma logosu</h3><p class="muted small" style="margin-bottom:8px">Burada yüklediğin logo, üyenin Tasarım stüdyosunda otomatik gelir. Şeffaf arka planlı PNG en iyisidir.</p><div class="row"><input id="lgf" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" id="lgb">Logoyu yükle</button></div>';
-  $('#ud1').value=u.durum; $('#ud2').value=u.paket_id||''; $('#ud3').value=u.paket_bitis||'';
-  $('#usave').onclick=async()=>{ const {error}=await sb.rpc('uye_guncelle',{p_id:u.id,p_durum:$('#ud1').value,p_paket_id:$('#ud2').value||null,p_bitis:$('#ud3').value||null}); if(error) return toast(hata(error)); toast('Kaydedildi'); };
+  $('#ud1').value=u.durum; $('#ud2').value=u.paket_id||''; $('#ud3').value=u.paket_bitis||''; $('#ud2').onchange=()=>{ if($('#ud2').value&&$('#ud1').value==='beklemede'){ $('#ud1').value='aktif'; toast('Paket verildiği için durum "aktif" yapıldı. Kaydet\'e bas.'); } };
+  $('#usave').onclick=async()=>{ if($('#ud2').value&&$('#ud1').value==='beklemede'){ $('#ud1').value='aktif'; } const {error}=await sb.rpc('uye_guncelle',{p_id:u.id,p_durum:$('#ud1').value,p_paket_id:$('#ud2').value||null,p_bitis:$('#ud3').value||null}); if(error) return toast(hata(error)); toast('Kaydedildi'); };
   $('#lgb').onclick=async()=>{ const f=$('#lgf').files[0]; if(!f) return toast('Önce bir dosya seç'); if(f.size>5*1024*1024) return toast('Logo 5 MB üstünde'); const {error}=await sb.storage.from('icerikler').upload(u.id+'/logo.png',f,{contentType:f.type||'image/png',upsert:true}); if(error) return toast(hata(error)); toast('Logo yüklendi'); }; }
 };
 async function firmaDosya(u,sek){ sek=sek||'akis'; clearInterval(window.__tp); const box=$('#ud');
