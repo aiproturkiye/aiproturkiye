@@ -9,7 +9,8 @@
   var SEK = {
     'dugun-mekani': { ad: 'Düğün mekânı', gez: 'Mekânın', birim: 'kişi başı', fotoYer: 'Başlık (örn. Bahçe)', paketAd: 'Örn. Kokteyl Menü', ozetYer: 'Örn. Bahçe + salon, kokteyl, 5 saat', icYer: 'Bahçe ve salon birlikte\nKokteyl ikramı\nAkşam yemeği menüsü' },
     'gelinlikci': { ad: 'Gelinlik mağazası', gez: 'Mağazanın', birim: 'başlangıç', fotoYer: 'Model adı (örn. V yaka balon kollu)', paketAd: 'Örn. Hazır model gelinlik', ozetYer: 'Örn. Stoktan hazır, 2 provada teslim', icYer: 'Tadilat dahil\nDuvak hediye\nGelinlik kılıfı' },
-    'guzellik': { ad: 'Güzellik merkezi', gez: 'Salonun', birim: 'paket fiyat', fotoYer: 'Başlık (örn. Gelin makyajı)', paketAd: 'Örn. Gelin saç makyaj', ozetYer: 'Örn. Prova dahil, mekânda hizmet', icYer: 'Ücretsiz prova\nSaç ve makyaj\nTakma kirpik' }
+    'guzellik': { ad: 'Güzellik merkezi', gez: 'Salonun', birim: 'paket fiyat', fotoYer: 'Başlık (örn. Gelin makyajı)', paketAd: 'Örn. Gelin saç makyaj', ozetYer: 'Örn. Prova dahil, mekânda hizmet', icYer: 'Ücretsiz prova\nSaç ve makyaj\nTakma kirpik' },
+    'ajans': { ad: 'Reklam ajansı / yazılım', gez: 'Ajansın', birim: 'aylık', fotoYer: 'Başlık (örn. Sosyal medya çalışması)', paketAd: 'Örn. Aylık sosyal medya paketi', ozetYer: 'Örn. Aylık 12 paylaşım, tasarım dahil', icYer: 'Aylık 12 tasarım\nİçerik takvimi\nAylık rapor' }
   };
   var SAATLER = ['22:00', '23:00', '00:00', '01:00', '02:00'];
   var BEKLEME = ['1 haftadan az', '1-2 hafta', '1 ay', '2-3 ay', '3 aydan fazla'];
@@ -98,13 +99,31 @@
         yn('Düğün günü gelinin yakınlarına da hizmet veriyor musunuz?', 'Evet, düğün günü gelinin yakınlarına da hizmet veriyoruz.', 'Hayır, düğün günü yalnızca geline hizmet veriyoruz.'),
         say('Düğün günü kaç kişiye hizmet verebilirsiniz?', 'Düğün günü ', ' kişiye kadar hizmet verebiliriz.', '50')
       ].concat(ORTAK)
+    },
+    'ajans': {
+      oz: [
+        B('Hizmetler', cok('Hangi hizmetleri veriyorsunuz?', ['Sosyal medya tasarımı', 'Kartvizit, el ilanı ve baskı', 'Video ve reels', 'Ses ve seslendirme', 'Reklam filmi', 'Web sitesi', 'Logo ve marka kimliği', 'Reklam yönetimi', 'Yazılım ve uygulama', 'Fotoğraf çekimi', 'İçerik takvimi ve strateji'], 'Hizmetlerimiz: ')),
+        B('Çalıştığımız sektörler', cok('Hangi sektörlere hizmet veriyorsunuz?', ['Güzellik ve gelinlik', 'Düğün ve davet', 'Restoran ve kafe', 'Sürücü kursu', 'Emlak', 'Otomotiv ve motosiklet', 'Eğitim', 'Sağlık', 'Perakende ve mağaza', 'Her sektör'], 'Çalıştığımız sektörler: ')),
+        B('Çalışma şekli', sec('Nasıl çalışıyorsunuz?', ['Sadece online', 'Online ve yüz yüze', 'Firmaya gelerek'], 'Çalışma şeklimiz: ', '.')),
+        B('Neden biz', met('Bizi farklı kılan nedir?', 'Örn. Tek panelden tasarım, video, ses ve web; talepler panelden takip edilir.'))
+      ],
+      ss: [
+        sec('Teslim süresi nedir?', ['Aynı gün', '1-2 gün', '3-5 gün', '1 hafta', '2 hafta', '1 ay'], 'Teslim sürelerimiz genelde ', '.'),
+        yn('Revize hakkı var mı?', 'Evet, paketlerimizde revize hakkı vardır.', 'Hayır, revize ayrıca ücretlendirilir.'),
+        yn('Aylık paketle çalışıyor musunuz?', 'Evet, aylık paketlerimiz var.', 'Hayır, proje bazlı çalışıyoruz.'),
+        yn('Ücretsiz ilk görüşme var mı?', 'Evet, ilk tanışma görüşmemiz ücretsizdir.', 'Hayır, ilk görüşme ücretlidir.'),
+        yn('Web sitesi veya yazılım yapıyor musunuz?', 'Evet, web sitesi ve yazılım hizmeti veriyoruz.', 'Hayır, web sitesi ve yazılım hizmeti vermiyoruz.'),
+        yn('Sosyal medya hesabımı sizin yönetmenizi isteyebilir miyim?', 'Evet, sosyal medya hesabınızı sizin adınıza yönetebiliriz.', 'Hayır, hesap yönetimi yapmıyoruz.'),
+        yn('Fatura kesiyor musunuz?', 'Evet, her hizmet için fatura kesiyoruz.', 'Hayır, fatura kesmiyoruz.'),
+        yn('Çalışmalarınızı telif ve kullanım hakkıyla mı teslim ediyorsunuz?', 'Evet, teslim edilen çalışmaların kullanım hakkı size aittir.', 'Hayır, kullanım hakkı için ayrıca anlaşma yapılır.')
+      ].concat(ORTAK)
     }
   };
   (function () { Object.keys(BANK).forEach(function (k) { ['oz', 'ss'].forEach(function (t) { BANK[k][t].forEach(function (q, i) { q.id = t + i; }); }); if (BANK[k].menu) BANK[k].menu.id = 'menu'; }); })();
 
   var TUR = { randevu: 'Randevu', gorusme: 'Görüşme', goruntulu: 'Görüntülü konuşma', teklif: 'Fiyat teklifi', talep: 'Talep', soru: 'Soru' };
   var DURUM = { yeni: 'Yeni', goruldu: 'Görüldü', tamam: 'Tamamlandı' };
-  var BIRIMLER = ['kişi başı', 'başlangıç', 'paket fiyat', 'sabit fiyat'];
+  var BIRIMLER = ['kişi başı', 'başlangıç', 'paket fiyat', 'sabit fiyat', 'aylık', 'proje başı'];
   var HAZIR_ESIK = 80;
   var CHAT = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a6 5 0 0 1 12 0 6 5 0 0 1-12 0z"/><path d="M5 15.5 4 19l3.6-1.8"/><path d="M15 9.2a5.5 4.6 0 0 1 6 4.5 5.5 4.6 0 0 1-2.4 3.7L19.6 21l-3.2-1.6"/></svg>';
 
@@ -228,7 +247,7 @@
     '.sbChk .nk{width:24px;height:24px;border-radius:50%;border:2px solid #c9d0d6;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}',
     '.sbChk .ok .nk{background:var(--ok);border-color:var(--ok);color:#fff}.sbChk .kismi .nk{border-color:var(--wn)}',
     '.sbChk span.tx{flex:1;min-width:0}',
-    '.sbSec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}',
+    '.sbSec{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}',
     '.sbSec button{font:inherit;border:2px solid var(--ln);background:#fff;color:var(--ink);border-radius:16px;padding:16px;text-align:left;cursor:pointer}.sbSec button.on{border-color:var(--tl);background:var(--tb)}.sbSec b{display:block;font-size:16px;color:var(--tl)}.sbSec span{font-size:13px;color:var(--mu)}',
     '.sbLink{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sbLink input{flex:1;min-width:200px}',
     '.sbQR{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.sbQR img{width:132px;height:132px;border:1px solid var(--ln);border-radius:12px;padding:6px;background:#fff}',
@@ -305,7 +324,8 @@
   var KW = {
     'dugun-mekani': [[/manzara/, 'manzara, deniz, boğaz, doğa, göl'], [/fiziksel/, 'özellik, kolonsuz, havuz, bahçe, salon, tavan'], [/olanak/, 'olanak, hizmet, yemek, menü, catering, süsleme'], [/otopark/, 'otopark, park yeri, araç'], [/birden fazla/, 'aynı anda, birden fazla, aynı gün'], [/engelli/, 'engelli, tekerlekli sandalye'], [/ic tasarim/, 'iç tasarım, dekor, salon'], [/gelin ve damat/, 'gelin odası, damat odası'], [/asansor/, 'asansör'], [/fotograf ekibi/, 'fotoğraf, fotoğrafçı, çekim'], [/sanatci/, 'sanatçı, müzisyen'], [/pasta/, 'pasta, düğün pastası'], [/ikram/, 'ikram, çay, kahve'], [/teras/, 'teras'], [/kafe/, 'kafe, cafe'], [/cocuk menu/, 'çocuk menüsü'], [/oturma plani/, 'oturma planı, masa planı'], [/menu secenek/, 'menü, yemek, kokteyl'], [/isik/, 'ışık, ses, sahne, ekran'], [/vale/, 'vale'], [/servis/, 'servis, saat kaçta, bitiş'], [/muzik/, 'müzik, gürültü, saat'], [/ozel menu/, 'vegan, vejetaryen, glütensiz, çocuk menüsü, diyabetik'], [/davet alani/, 'davet alanı, açık alan, kapalı alan'], [/ekstra/, 'ekstra, ek hizmet, ücretsiz'], [/kisit/, 'alkol, evcil, havai fişek, yasak, kural, kısıtlama'], [/organizasyon turleri/, 'nişan, kına, sünnet, doğum günü, kurumsal, toplantı'], [/gezmek/, 'gezmek, görmek, ziyaret'], [/kapora|odeme/, 'kapora, ödeme, avans, taksit'], [/iptal/, 'iptal, iade, tarih değişikliği']],
     'gelinlikci': [[/tadilat|alterasyon/, 'tadilat, alterasyon, boy kısaltma, beden ayarı'], [/teslim/, 'teslim, kaç hafta, ne zaman hazır'], [/prova/, 'prova, kaç prova'], [/aksesuar/, 'aksesuar, duvak, taç, ayakkabı, eldiven'], [/terzilik/, 'terzi, düğün günü'], [/pazar/, 'pazar, hafta sonu'], [/deneme/, 'deneme, giyebilir miyim'], [/alterasyon/, 'alterasyon, düzeltme'], [/yanimda/, 'yanımda, kaç kişi, eşlik'], [/tarz|model/, 'model, tarz, tasarım'], [/kapora/, 'kapora, ödeme, avans, taksit'], [/iptal/, 'iptal, iade'], [/hizmet/, 'hizmet, kiralama, özel dikim, tesettür, abiye']],
-    'guzellik': [[/once/, 'ne kadar önce, rezervasyon, ne zaman'], [/prova/, 'prova, deneme'], [/evde|mekanda/, 'evde, salonda, adrese gelme'], [/sehir disi/, 'şehir dışı, başka şehir'], [/yakin/, 'yakın, anne, kardeş, nedime'], [/kac kisi/, 'kaç kişi, kaç kişiye'], [/stil|tarz/, 'tarz, saç, makyaj, topuz'], [/kapora/, 'kapora, ödeme, avans, taksit'], [/iptal/, 'iptal, iade'], [/gelin icin/, 'gelin makyajı, gelin saçı, gelin hizmetleri, prova'], [/ozel gun/, 'kına, nişan, söz, nikâh, mezuniyet, makyaj'], [/yakinlari ve davet/, 'davet, gelin annesi, gündüz makyajı, gece makyajı'], [/^sac icin/, 'saç, fön, boya, röfle, keratin, kesim, bakım'], [/kas.*kirpik/, 'kaş, kirpik, yüz ağdası, lifting, laminasyon'], [/manikur/, 'manikür, pedikür, oje, tırnak'], [/agda ve/, 'ağda, epilasyon, lazer'], [/baska hangi/, 'damat, cilt bakımı, masaj, solaryum'], [/hizmet/, 'hizmet, ağda, cilt bakımı, kirpik, manikür, epilasyon']]
+    'guzellik': [[/once/, 'ne kadar önce, rezervasyon, ne zaman'], [/prova/, 'prova, deneme'], [/evde|mekanda/, 'evde, salonda, adrese gelme'], [/sehir disi/, 'şehir dışı, başka şehir'], [/yakin/, 'yakın, anne, kardeş, nedime'], [/kac kisi/, 'kaç kişi, kaç kişiye'], [/stil|tarz/, 'tarz, saç, makyaj, topuz'], [/kapora/, 'kapora, ödeme, avans, taksit'], [/iptal/, 'iptal, iade'], [/gelin icin/, 'gelin makyajı, gelin saçı, gelin hizmetleri, prova'], [/ozel gun/, 'kına, nişan, söz, nikâh, mezuniyet, makyaj'], [/yakinlari ve davet/, 'davet, gelin annesi, gündüz makyajı, gece makyajı'], [/^sac icin/, 'saç, fön, boya, röfle, keratin, kesim, bakım'], [/kas.*kirpik/, 'kaş, kirpik, yüz ağdası, lifting, laminasyon'], [/manikur/, 'manikür, pedikür, oje, tırnak'], [/agda ve/, 'ağda, epilasyon, lazer'], [/baska hangi/, 'damat, cilt bakımı, masaj, solaryum'], [/hizmet/, 'hizmet, ağda, cilt bakımı, kirpik, manikür, epilasyon']],
+    'ajans': [[/hangi hizmet/, 'hizmet, ne yapıyorsunuz, tasarım, video, ses, web, reklam, yazılım'], [/sektor/, 'sektör, hangi sektör, hangi alan'], [/nasil calis/, 'nasıl çalışıyorsunuz, online, yüz yüze, süreç'], [/farkli|neden biz/, 'fark, neden siz, avantaj'], [/teslim/, 'teslim, kaç gün, ne zaman, süre'], [/revize/, 'revize, düzeltme, değişiklik'], [/aylik/, 'aylık, paket, abonelik'], [/ucretsiz/, 'ücretsiz, görüşme, tanışma'], [/web sitesi|yazilim/, 'web sitesi, site, yazılım, uygulama'], [/sosyal medya hesab/, 'hesap yönetimi, sosyal medya yönetimi'], [/fatura/, 'fatura'], [/telif|kullanim hakki/, 'telif, hak, kullanım hakkı'], [/kapora/, 'kapora, ödeme, avans, taksit'], [/iptal/, 'iptal, iade']]
   };
   function kwOf(sektor, soru) {
     var l = KW[sektor] || [], s = sade(soru);
@@ -380,7 +400,8 @@
         + '<label>İşletme türü</label><div class="sbSec" id="kSek">'
         + '<button type="button" class="on" data-s="dugun-mekani"><b>Düğün mekânı</b><span>Salon, bahçe, tarih ve paket</span></button>'
         + '<button type="button" data-s="gelinlikci"><b>Gelinlik mağazası</b><span>Model, deneme ve dikim</span></button>'
-        + '<button type="button" data-s="guzellik"><b>Güzellik merkezi</b><span>Gelin makyajı, saç, bakım</span></button></div>'
+        + '<button type="button" data-s="guzellik"><b>Güzellik merkezi</b><span>Gelin makyajı, saç, bakım</span></button>'
+        + '<button type="button" data-s="ajans"><b>Reklam ajansı / yazılım</b><span>Tasarım, video, ses, web, sosyal medya</span></button></div>'
         + '<div style="margin-top:16px"><label for="kAd">Firma adı</label><input type="text" id="kAd" maxlength="80" value="' + esc(P.firma_adi || '') + '" placeholder="Örn. Botanik Gardens"></div>'
         + '<div class="row" style="margin-top:18px"><button class="sbB pri" type="button" data-a="kur">Sorbi\'yi oluştur</button></div></div>';
     }
@@ -709,7 +730,7 @@
     var satir = L.map(function (x, i) {
       var f = x.firma, p = f ? yuzde(f, x) : 0, l = f ? pasteLink(f.slug) : '';
       return '<tr><td><b>' + esc(x.firma_adi) + '</b><br><span class="muted small">' + esc(x.eposta || '') + '</span></td>'
-        + '<td style="min-width:140px">' + (f ? '<b>%' + p + '</b>' + (f.aktif ? '' : ' <span class="pill warn">Kapalı</span>') + '<div class="sbPg' + (p >= HAZIR_ESIK ? ' ok' : '') + '"><i style="width:' + p + '%"></i></div>' : '<span class="pill warn">Hiç başlamamış</span>') + '</td>'
+        + '<td style="min-width:140px">' + (f ? '<b>%' + p + '</b>' + (f.aktif ? '' : ' <span class="pill warn">Kapalı</span>') + '<div class="sbPg' + (p >= HAZIR_ESIK ? ' ok' : '') + '"><i style="width:' + p + '%"></i></div>' : '<b>%0</b> <span class="pill warn">Henüz kurmamış</span><div class="sbPg"><i style="width:0%"></i></div>') + '</td>'
         + '<td>' + (x.sss || 0) + ' soru · ' + (x.foto || 0) + ' foto · ' + (x.paket || 0) + ' paket</td><td>' + (x.talep_yeni ? '<span class="sbRz" style="background:#ff5a36;color:#fff;border-radius:99px;padding:2px 8px;font-weight:800;font-size:12px">' + x.talep_yeni + ' yeni</span> ' : '') + (x.talep || 0) + ' toplam</td><td>' + (x.cevapsiz || 0) + '</td>'
         + '<td>' + (f ? '<a class="sbB sm" href="' + esc(l) + '" target="_blank" rel="noopener">Aç</a> <button class="sbB sm" type="button" data-k="' + i + '" data-a="lk">Linki kopyala</button> <button class="sbB sm" type="button" data-k="' + i + '" data-a="tm">Temsilci linki</button>' : '') + '</td></tr>';
     }).join('');
@@ -718,7 +739,7 @@
       + '<div class="sbK"><h2>Firmalar (' + L.length + ')</h2>' + (L.length ? '<div class="tw"><table class="sbTb"><thead><tr><th>Firma</th><th>Doluluk</th><th>İçerik</th><th>Talep</th><th>Cevapsız</th><th></th></tr></thead><tbody>' + satir + '</tbody></table></div>' : '<div class="sbBos">Henüz Ticari Tam Paketli firma yok.</div>') + '</div></div></div></div>';
     root.onclick = function (e) {
       var b = e.target.closest('[data-a]'); if (!b) return;
-      if (b.dataset.a === 'kendi') { render(root, Object.assign({}, ctx, { geri: function () { renderAdmin(root, ctx); } })); return; }
+      if (b.dataset.a === 'kendi') { render(root, Object.assign({}, ctx, { geri: function () { renderAdmin(root, ctx); } })); try { window.scrollTo(0, 0); } catch (e2) {} return; }
       var x = L[Number(b.dataset.k)]; if (!x || !x.firma) return;
       var l = pasteLink(x.firma.slug); if (b.dataset.a === 'tm') l += '&k=temsilci&t=' + encodeURIComponent(ad);
       kopyala(l, function () { toast('Link kopyalandı.'); });

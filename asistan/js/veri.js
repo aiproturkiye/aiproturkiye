@@ -53,11 +53,11 @@
       video: f.video_url || "",
       tarihSorgu: dugun && (v.dolu || []).length > 0, kisiSor: dugun,
       doluTarihler: isoDolu(v.dolu),
-      galeriBaslik: f.sektor === "gelinlikci" ? "Modellerimizden örnekler:" : (f.sektor === "guzellik" ? "Çalışmalarımızdan örnekler:" : "Mekândan kareler:"),
+      galeriBaslik: f.sektor === "gelinlikci" ? "Modellerimizden örnekler:" : (f.sektor === "ajans" ? "Çalışmalarımızdan örnekler:" : f.sektor === "guzellik" ? "Çalışmalarımızdan örnekler:" : "Mekândan kareler:"),
       paketBaslik: f.sektor === "gelinlikci" || f.sektor === "guzellik" ? "Fiyat bilgilerimiz aşağıda." : "Paketlerimiz aşağıda.",
       fiyatNotu: f.fiyat_notu || "",
       menu: null,
-      randevuMetin: (f.sektor === "gelinlikci" ? "Deneme için" : (f.sektor === "guzellik" ? "Hizmet için" : "Mekânı yerinde görmek için")) + " randevu bırakabilirsiniz. Yetkilimiz sizi arayıp gün ve saati netleştirir.",
+      randevuMetin: (f.sektor === "gelinlikci" ? "Deneme için" : (f.sektor === "ajans" ? "Tanışma görüşmesi için" : f.sektor === "guzellik" ? "Hizmet için" : "Mekânı yerinde görmek için")) + " randevu bırakabilirsiniz. Yetkilimiz sizi arayıp gün ve saati netleştirir.",
       karsilama: "Merhaba, ben Sorbi! " + (f.ad || "Firma") + "'in yapay zekâ asistanıyım. Aşağıdan seçebilir ya da yazıp konuşabilirsiniz."
     };
     if (f.kapasite_salon || f.kapasite_bahce) F.kapasite = { salon: f.kapasite_salon || 0, bahce: f.kapasite_bahce || 0 };
@@ -128,7 +128,7 @@
     window.FIRMA = firmaKur(r.data);
     manifestEkle(window.FIRMA);
     try {
-      await betik("js/sektor.js?v=6");
+      await betik("js/sektor.js?v=7");
       await betik("js/motor.js?v=2");
       await betik("js/app.js?v=5");
     } catch (e) { mesaj("Asistan açılamadı", "Sayfa dosyaları yüklenemedi. Lütfen sayfayı yenileyin."); return; }

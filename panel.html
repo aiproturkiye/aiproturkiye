@@ -6,11 +6,11 @@
   <aside class="side" id="side">
     <img src="img/logo-koyu.png" alt="AI Pro Türkiye">
     <nav class="nav" id="nav" aria-label="Menü"></nav>
-    <div class="bot"><div id="kim" class="muted" style="margin-bottom:8px"></div><a id="yonLink" class="btn sm dark" href="yonetim.html" hidden>Yönetim paneli</a> <button class="btn sm" id="cik">Çıkış</button></div>
+    <div class="bot"><div id="kim" class="muted" style="margin-bottom:8px"></div><a id="yonLink" class="btn sm dark" href="yonetim.html" hidden>Yönetim paneli</a> <button class="btn sm" id="cik">Çıkış</button> <button class="btn sm" id="sifD" type="button" hidden>Şifreni değiştir</button></div>
   </aside>
   <main class="main" id="mainW"><div id="tb" class="tb"><div id="mg" class="mgHide"></div><button class="nsB" type="button" aria-label="AI Pro nasıl çalışır"><i>?</i><span>Nasıl çalışır</span></button></div><div id="main"></div></main>
 </div>
-<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js?v=2"></script><script src="js/sablonlar.js?v=2"></script><script src="js/kamera.js?v=5"></script><script src="js/ajanda.js?v=2"></script><script src="js/sorbi.js?v=129"></script><script src="js/qrcode.js?v=11"></script><script src="js/tasarim.js?v=155"></script><script src="js/film.js?v=29"></script><script src="js/mega.js?v=28"></script>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js?v=2"></script><script src="js/sablonlar.js?v=2"></script><script src="js/kamera.js?v=5"></script><script src="js/ajanda.js?v=2"></script><script src="js/sorbi.js?v=133"></script><script src="js/qrcode.js?v=11"></script><script src="js/tasarim.js?v=155"></script><script src="js/film.js?v=29"></script><script src="js/mega.js?v=28"></script>
 <script>
 (async()=>{
 const ses=await getSession(); const MISAFIR=!ses;
@@ -31,7 +31,7 @@ const kalan = P.paket_bitis? Math.ceil((new Date(P.paket_bitis+'T23:59:59')-new 
 $('#yuk').hidden=true; $('#app').hidden=false;
 const pkAkt=PK.find(p=>p.id===P.paket_id); const PKKOD=(pkAkt&&pkAkt.kod)||''; const TEMEL=false; const PREM=aktif&&!TEMEL; const ISL=PREM; const PLUS=!!(P.rol==='admin'||(aktif&&/^plus/.test(PKKOD))); const PRO=!!(PLUS||(aktif&&/^pro/.test(PKKOD))); const YIL=PRO;
 if(MISAFIR){ $('#kim').innerHTML='<b>Misafir</b> · indirmek için üye ol'; $('#cik').textContent='Giriş yap'; $('#cik').onclick=()=>location.href='giris.html'; const ub=document.createElement('a'); ub.className='btn sm pri'; ub.href='giris.html#uye'; ub.textContent='Üye ol'; $('#cik').after(' ',ub); }
-else { $('#kim').innerHTML='<button class="kimB" id="kimB" title="Panelim"><b>'+esc(P.firma_adi||P.eposta)+'</b><small>Panelim ›</small><small id="kotaS" style="display:block"></small></button>'; $('#kimB').onclick=()=>{ if(typeof yanK==='function') yanK(); go('projeler',{tam:1}); }; $('#cik').onclick=cikis; if(false) $('#yonLink').hidden=false; }
+else { $('#kim').innerHTML='<button class="kimB" id="kimB" title="Panelim"><b>'+esc(P.firma_adi||P.eposta)+'</b><small>Panelim ›</small><small id="kotaS" style="display:block"></small></button>'; $('#kimB').onclick=()=>{ if(typeof yanK==='function') yanK(); go('projeler',{tam:1}); }; $('#cik').onclick=cikis; if(false) $('#yonLink').hidden=false; const sd=$('#sifD'); if(sd){ sd.hidden=false; sd.onclick=sifreAc; } }
 try{ if(!MISAFIR&&aktif&&P.rol!=='admin'&&pkAkt&&pkAkt.indirme_kota!=null){ window.KOTA.limit=Number(pkAkt.indirme_kota); const ab=new Date(); const t0=new Date(ab.getFullYear(),ab.getMonth(),1).toISOString(); sb.from('indirme_log').select('hak').eq('uye_id',P.id).gte('olusturma',t0).then(r=>{ if(!r||r.error){ window.KOTA.limit=null; return; } window.KOTA.kul=(r.data||[]).reduce((a,x)=>a+(x.hak||0),0); window.KOTA_YAZ(); },()=>{ window.KOTA.limit=null; }); window.KOTA_YAZ(); } }catch(_){}
 /* Üyelik duvarı: stüdyolar herkese açık, indirme/kaydetme/AI Pro'ya gönder için aktif paket gerekir */
 window.UYE_KAPI=(neden,ozel)=>{ if(aktif&&!ozel) return true; if(ozel==='prem'&&PREM) return true; if(document.querySelector('.uyeD')) return false;
@@ -77,13 +77,13 @@ if(!aktif){ const sb0=$('#navSub'), nm0=$('#navMore'); if(sb0&&nm0){ sb0.hidden=
 /* Alt menü (sadece telefon) */
 const BIC={ana:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',projeler:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',sab:'<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',giris:'<path d="M15 4h4v16h-4M10 8l4 4-4 4M14 12H4"/>'};
 const bnSv=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(BIC[k]||NIC[k]||'')+'</svg>';
-const BT=MISAFIR?[['ana','Ana sayfa'],['paket','Paketler'],['giris','Giriş yap'],['menu','Menü']]:[['ana','Ana sayfa'],['sab','Şablonlar'],['plus','Yeni'],['icerik','Gelenler'],['projeler','Panelim']];
+BIC.studyo=NIC.tasarim||BIC.ana;
+const BT=MISAFIR?[['ana','Ana sayfa'],['paket','Paketler'],['giris','Giriş yap'],['studyo','Stüdyo']]:[['ana','Ana sayfa'],['sab','Şablonlar'],['plus','Yeni'],['icerik','Gelenler'],['projeler','Panelim']];
 const bnav=document.createElement('nav'); bnav.className='bnav'; bnav.id='bnav'; bnav.setAttribute('aria-label','Hızlı menü');
 const BTP=ADM?[['y_ozet','Özet'],['y_gonder','Gönder'],['y_uyeler','Müşteriler'],['y_talepler','Talepler'],['studyo','Stüdyo']]:[['projeler','Panelim'],['icerik','Gelenler'],['talepler','Talepler'],['studyo','Stüdyo']];
 let bnMode='site';
 const bnRender=m=>{ if(MISAFIR||m===bnMode) return; bnMode=m; bnav.dataset.mode=m; bnav.innerHTML=(m==='pnl'?BTP:BT).map(b=>'<button type="button" data-bn="'+b[0]+'">'+bnSv(b[0])+'<span>'+b[1]+'</span></button>').join(''); };
 bnav.innerHTML=BT.map(b=>'<button type="button" data-bn="'+b[0]+'">'+bnSv(b[0])+'<span>'+b[1]+'</span></button>').join(''); document.body.appendChild(bnav);
-BIC.studyo=NIC.tasarim||BIC.ana;
 const bnavSet=v=>{ const mp={tasarim:'ana',talepler:'projeler',icerik:'projeler',strateji:'projeler',paket:'projeler',ajanda:'projeler',takvim:'projeler',gelir:'projeler'}; const k=bnMode==='pnl'?v:(mp[v]||v); bnav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.bn===k)); };
 bnav.onclick=e=>{ const b=e.target.closest('[data-bn]'); if(!b) return; const k=b.dataset.bn; if(k==='menu'){ $('#hmb').click(); return; } if(k==='giris'){ location.href='giris.html'; return; }
   if(k==='plus'||k==='studyo'){ yeniSheet(); return; }
@@ -91,6 +91,11 @@ bnav.onclick=e=>{ const b=e.target.closest('[data-bn]'); if(!b) return; const k=
   if(k==='sab'){ go('ana'); setTimeout(()=>{ const c=document.querySelector('#main .tpChB'); const t=c&&(c.closest('section')||c.parentElement); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); },250); return; }
   
   go(k); };
+function sifreAc(){ if(document.getElementById('sifOv')) return; const ov=document.createElement('div'); ov.id='sifOv'; ov.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  ov.innerHTML='<form class="card" style="max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0">Şifreni değiştir</h2><p class="muted" style="margin:0">Hesap e-postan: <b>'+esc(P.eposta||'')+'</b></p><div class="pw"><input id="sifY" type="password" minlength="8" required autocomplete="new-password" placeholder="Yeni şifre (en az 8 karakter)"><button type="button" id="sifG">Göster</button></div><div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" type="submit">Kaydet</button><button class="btn" type="button" id="sifK">Vazgeç</button></div><p id="sifM" class="muted" style="margin:0"></p></form>';
+  document.body.appendChild(ov); const kapat=()=>ov.remove(); $('#sifK',ov).onclick=kapat; ov.onclick=e=>{ if(e.target===ov) kapat(); };
+  $('#sifG',ov).onclick=()=>{ const i=$('#sifY',ov); const g=i.type==='password'; i.type=g?'text':'password'; $('#sifG',ov).textContent=g?'Gizle':'Göster'; };
+  $('form',ov).onsubmit=async e=>{ e.preventDefault(); const v=$('#sifY',ov).value; const m=$('#sifM',ov); if(v.length<8){ m.textContent='Şifre en az 8 karakter olmalı.'; return; } m.textContent='Kaydediliyor...'; const {error}=await sb.auth.updateUser({password:v}); if(error){ m.textContent='Şifre değiştirilemedi: '+error.message; return; } toast('Şifren değişti.'); kapat(); }; }
 function yeniSheet(){ if(document.querySelector('.pls')) return; if(typeof yanK==='function') yanK();
   const d=document.createElement('div'); d.className='pls'; const B=[['ana','Tasarım yap','Şablon seç, yazını ve logonu yerleştir','tasarim'],['ses','Ses kaydı','Spot, jingle, seslendirme','ses'],['film','Video yap','Reklam filmi, Reels, kurgu','film'],['kamera','Fotoğraf çek / video kaydet','Telefonunla hemen çek','kamera']];
   d.innerHTML='<div class="plsK" role="dialog" aria-modal="true" aria-label="Yeni"><div class="plsT"><b>Ne yapmak istiyorsun?</b><button type="button" class="plsX" aria-label="Kapat">&times;</button></div>'+B.map(b=>'<button type="button" class="plsB" data-g="'+b[0]+'"><span class="plsI"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(NIC[b[3]]||'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>')+'</svg></span><span><b>'+b[1]+'</b><small>'+b[2]+'</small></span></button>').join('')+'</div>';

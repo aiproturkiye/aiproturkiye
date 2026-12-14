@@ -21,7 +21,14 @@ window.SEKTORLER = {
     goster: "Gelinlik Modellerini Göster",
     paket: "Fiyatları Göster",
     butonlar: ["randevu", "gorusme", "goruntulu", "gez", "goster", "teklif", "talep", "paket", "kampanya", "sss", "hakkinda"],
-    sssSablon: ["Deneme için randevu gerekli mi?", "Gelinlik ne kadar sürede hazır olur?", "Özel dikim yapıyor musunuz?", "Alterasyon fiyata dahil mi?", "Yanımda kaç kişi gelebilir?", "Kiralık gelinlik var mı?", "Duvak ve aksesuar var mı?", "Beden değişimi yapılıyor mu?", "Kapora ve ödeme nasıl?", "İptal ve iade koşulları neler?"]
+    sssSablon: ["Deneme için randevu gerekli mi?", "Gelinlik ne kadar sürede hazır olur?", "Özel dikim yapıyor musunuz?", "Alterasyon fiyata dahil mi?", "Yanımda kaç kişi gelebilir?", "Kiralık gelinlik var mı?", "Duvak ve aksesuar var mı?", "Beden değişimi yapılıyor mu?", "Kapora ve ödeme nasıl?", "İptal ve iade koşulları neler?"],
+  "ajans": {
+    gez: "Ajansı Tanı (Video)",
+    goster: "Çalışmalarımızı Göster",
+    paket: "Paketleri Göster",
+    butonlar: ["randevu", "gorusme", "goruntulu", "gez", "goster", "teklif", "talep", "paket", "kampanya", "sss", "hakkinda"],
+    sssSablon: ["Hangi hizmetleri veriyorsunuz?", "Teslim süresi nedir?", "Revize hakkı var mı?", "Aylık paketle çalışıyor musunuz?", "Ücretsiz ilk görüşme var mı?", "Kapora ve ödeme nasıl?"]
+  }
   }
 };
 
