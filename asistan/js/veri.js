@@ -128,7 +128,7 @@
     window.FIRMA = firmaKur(r.data);
     manifestEkle(window.FIRMA);
     try {
-      await betik("js/sektor.js?v=7");
+      await betik("js/sektor.js?v=8");
       await betik("js/motor.js?v=3");
       await betik("js/app.js?v=5");
     } catch (e) { mesaj("Asistan açılamadı", "Sayfa dosyaları yüklenemedi. Lütfen sayfayı yenileyin."); return; }
