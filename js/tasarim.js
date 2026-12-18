@@ -3636,9 +3636,12 @@ case 124:{ const BG='#F1EAE0',DK='#2B221B',AC='#B5651D'; rc(0,0,W,H,BG);
 
     /* ---- açılış ---- */
     (async()=>{
-      try{ const u=ctx.logoUrl?await ctx.logoUrl():null; if(u) S.logo=await loadImg(u); }catch(_){}
+      try{ if(ctx.start&&ctx.start.logoData) S.logo=await loadImg(ctx.start.logoData); }catch(_){}
+      if(!S.logo){ try{ const u=ctx.logoUrl?await ctx.logoUrl():null; if(u) S.logo=await loadImg(u); }catch(_){} }
       if(!S.logo){ try{ const d=localStorage.getItem('aipro_logo'); if(d) S.logo=await loadImg(d); }catch(_){} }
       try{ if(S.logo&&S.started&&S.bos&&!S.items.length&&!S.hist.length&&!F().cift){ const lg=otoLogo(); if(lg){ S.items.push(lg); oz(); ciz(); } } }catch(_){}
+      try{ if(S.logo&&S.started&&ctx.start&&ctx.start.lg&&!F().cift&&!S.items.some(x=>x.t==='logo')){ const lg=otoLogo(); if(lg){ S.items.push(lg); oz(); } } }catch(_){}
+      try{ if(S.logo&&S.started&&!S.bos){ ciz(); } }catch(_){}
     })();
     const st=ctx.start;
     if(st&&st.proje){ projeAc(st.proje); }
