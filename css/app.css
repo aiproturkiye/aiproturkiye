@@ -1678,3 +1678,18 @@ button.pgK:hover{border-color:var(--r);box-shadow:0 8px 24px rgba(15,31,74,.10)}
 .pgPb .pgBt{display:inline-block;text-decoration:none;text-align:center}
 .pgBt.ik{background:#fff;color:#0F1F4A;border:1px solid #C5CCE4}
 @media (max-width:560px){.pgPk{grid-template-columns:minmax(0,1fr)}}
+
+.nav .acG{display:block}
+.nav .acB{width:100%}
+.nav .acB i{font-style:normal;font-size:11px;opacity:.7;transition:transform .15s}
+.nav .acB[aria-expanded="true"] i{transform:rotate(180deg)}
+.nav .acS{display:flex;flex-direction:column;gap:2px;padding:2px 0 8px 14px;margin-left:12px;border-left:1px solid #34353D}
+.nav .acS[hidden]{display:none}
+.nav .acI{font-weight:600;font-size:13px;padding:8px 10px;color:#A9ABB8}
+.nav .acI:hover{color:#fff}
+.pgMs{margin:10px 12px 14px;padding:14px;border-radius:14px;background:#0A1535;border:1px solid rgba(250,232,28,.45);color:#DDE3F7;font-size:13px;display:flex;flex-direction:column;gap:10px}
+.pgMs b{color:#fff}
+.pgMs div{display:flex;gap:8px;flex-wrap:wrap}
+.pgMs a{text-decoration:none;font-weight:800;font-size:13px;padding:9px 14px;border-radius:10px;text-align:center}
+.pgMg{border:1px solid rgba(255,255,255,.3);color:#fff}
+.pgMu{background:#FAE81C;color:#0F1F4A;flex:1}

@@ -11,11 +11,10 @@
     {t:'Ses prodüksiyon',cols:[
       {h:'Ses stüdyosu',a:[['Radyo spotu','go','ses'],['Jingle','go','ses'],['Seslendirme','go','ses'],['Santral anonsu','go','ses']]}]},
     {t:'Film ve kurgu',cols:[
-      {h:'Film stüdyosu',a:[['Reklam filmi','go','film'],['Hikaye ve reels videosu','go','film'],['Fotoğraflardan video','go','film'],['Kurgu ve düzenleme','go','film']]}]},
-    {t:'Paketler',go:['go','paket'],paket:true}
+      {h:'Film stüdyosu',a:[['Reklam filmi','go','film'],['Hikaye ve reels videosu','go','film'],['Fotoğraflardan video','go','film'],['Kurgu ve düzenleme','go','film']]}]}
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  window.MegaMenu={ mount(el,onAct,pkGet){
+  window.MegaMenu={ D:D, mount(el,onAct,pkGet){
     el.className='mgW'; let acik=-1;
     el.innerHTML='<nav class="mgN">'+D.map((m,i)=>'<button class="mgI" data-m="'+i+'">'+esc(m.t)+((m.cols||m.paket)?' <i>&#9662;</i>':'')+'</button>').join('')+'</nav>'
       +D.map((m,i)=>m.cols?'<div class="mgP" data-p="'+i+'" hidden><div class="mgC">'+m.cols.map(c=>'<div class="mgK"><h4>'+esc(c.h)+'</h4>'+c.a.map(a=>'<button data-t="'+a[1]+'" data-a="'+esc(a[2])+'">'+esc(a[0])+'</button>').join('')+'</div>').join('')+(m.promo?'<button class="mgR" data-t="'+m.promo.a[0]+'" data-a="'+esc(m.promo.a[1])+'"><img src="'+m.promo.img+'" alt="" loading="lazy"><b>'+esc(m.promo.b)+'</b><small>'+esc(m.promo.s)+'</small></button>':'')+'</div></div>':(m.paket?'<div class="mgP mgPk" data-p="'+i+'" hidden></div>':'')).join('');
