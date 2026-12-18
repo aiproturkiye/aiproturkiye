@@ -1669,3 +1669,12 @@ button.pgK:hover{border-color:var(--r);box-shadow:0 8px 24px rgba(15,31,74,.10)}
 }
 @media (max-width:560px){.pgG{grid-template-columns:minmax(0,1fr)}.pgKc{min-height:0}.pgBan{width:100%}}
 .pgGl{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#8F9DCB;padding:16px 12px 6px}
+
+.pgPk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 16px}
+.pgPc{background:#fff;border:1px solid #D9DEEE;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px;color:#0F1F4A}
+.pgPc.on{border:2px solid #0F1F4A;box-shadow:0 0 0 3px #FAE81C inset}
+.pgPc h3{margin:0;font-size:15px;font-weight:700}.pgPc b{font-size:30px}.pgPc span{font-size:13px;color:#4A5784}
+.pgPb{display:flex;gap:10px;flex-wrap:wrap}
+.pgPb .pgBt{display:inline-block;text-decoration:none;text-align:center}
+.pgBt.ik{background:#fff;color:#0F1F4A;border:1px solid #C5CCE4}
+@media (max-width:560px){.pgPk{grid-template-columns:minmax(0,1fr)}}
