@@ -4,7 +4,8 @@
   const saat=z=>{ const d=new Date(z); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
   const gunSaat=z=>{ const d=new Date(z), b=new Date(); const ayni=d.toDateString()===b.toDateString(); return ayni?saat(z):d.getDate()+'.'+(d.getMonth()+1)+' '+saat(z); };
   const dep=(k,v)=>{ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(_){ return null; } };
-  const HOS='Merhaba, ben Sorbi. Size yardımcı olmak için buradayım. Web sitesi, otomasyon ya da programlarımız hakkında yazabilirsiniz, mesajınız doğrudan ekibimize düşer.';
+  const HOS='Merhaba, ben Sorbi. Size yardımcı olmak için buradayım.';
+  const HIZLI=['Programlar ve fiyatlar','Web sitesi istiyorum','Otomasyon','Randevu sistemi'];
   const HATA={cok_fazla:'Çok fazla mesaj gönderdiniz. Biraz sonra tekrar deneyin.'};
 
   /* ---------- ziyaretçi kutusu ---------- */
@@ -19,6 +20,7 @@
     const L=P.querySelector('#csL'), M=P.querySelector('#csM'), E=P.querySelector('#csE');
     const bal=(kim,metin,z)=>{ const d=document.createElement('div'); d.className='csT '+(kim==='ziyaretci'?'ben':'o'); d.innerHTML='<span></span><small>'+(kim==='yonetici'?'Ekibimiz':kim==='sorbi'?'Sorbi':'')+(z&&kim!=='ziyaretci'?' · ':'')+(z?saat(z):'')+'</small>'; d.firstChild.textContent=metin; L.appendChild(d); L.scrollTop=L.scrollHeight; };
     L.innerHTML=''; bal('sorbi',HOS,null);
+    const hz=document.createElement('div'); hz.className='csQ'; if(!ilkGonderim){ HIZLI.forEach(t=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=()=>{ M.value=t; P.querySelector('#csG').requestSubmit(); }; hz.appendChild(b); }); L.appendChild(hz); }
     if(ilkGonderim) P.querySelector('#csK').hidden=true;
     const rozet=()=>{ const b=F.querySelector('.csB'); b.hidden=!okunmayan; b.textContent=okunmayan>9?'9+':okunmayan; };
     const getir=async()=>{ if(!dep('aipro_cs_var')) return; try{ const r=await sb.rpc('cs_oku',{p_token:token,p_sonra:son}); if(r.error||!r.data) return; r.data.forEach(m=>{ if(m.id>son) son=m.id; if(!L.querySelector('[data-m="'+m.id+'"]')){ bal(m.kim,m.metin,m.zaman); L.lastChild.dataset.m=m.id; if(!acik&&m.kim!=='ziyaretci') okunmayan++; } }); rozet(); }catch(_){} };
@@ -31,7 +33,7 @@
     P.querySelector('#csG').onsubmit=async e=>{ e.preventDefault(); const m=M.value.trim(); if(!m) return; const b=P.querySelector('.csY button'); b.disabled=true; E.hidden=true;
       const r=await sb.rpc('cs_gonder',{p_token:token,p_metin:m,p_ad:P.querySelector('#csAd').value.trim()||null,p_iletisim:P.querySelector('#csIl').value.trim()||null,p_sayfa:location.pathname.slice(0,120)});
       b.disabled=false; if(r.error){ const k=Object.keys(HATA).find(x=>String(r.error.message).includes(x)); E.textContent=HATA[k]||'Mesaj gönderilemedi. Birazdan tekrar deneyin.'; E.hidden=false; return; }
-      M.value=''; M.style.height='auto'; dep('aipro_cs_var','1'); P.querySelector('#csK').hidden=true; await getir(); zamanla(); };
+      M.value=''; M.style.height='auto'; hz.remove(); dep('aipro_cs_var','1'); P.querySelector('#csK').hidden=true; await getir(); zamanla(); };
     if(ilkGonderim){ getir().then(()=>{ if(son&&L.children.length>1){} }); zamanla(); }
   }
 
