@@ -25,7 +25,7 @@
     root.innerHTML='<div class="head"><h1>Çağrı Merkezi</h1><p class="muted">Müşterin bağlantıdan yazar, asistan karşılar, talepler burada toplanır.</p></div><div id="cmK"></div>';
     const K=root.querySelector('#cmK');
     const sec=()=>'<div class="card"><h2>İşletmeni seç</h2><p class="muted">Sektörüne göre hazır sorular gelir. Cevapları sen yazarsın, asistan yalnızca senin yazdığını söyler.</p><div class="rvSb">'+Object.keys(SB).map(k=>'<button type="button" class="rvSbK" data-sb="'+k+'"><b>'+esc(SB[k].ad)+'</b><span>'+SB[k].sss.length+' hazır soru</span></button>').join('')+'</div></div>';
-    if(!c.aktif){ K.innerHTML=sec()+'<div class="msg" style="margin-top:14px"><b>Kaydetmek için üye ol.</b> Üye olunca 7 gün ücretsiz denersin.</div>'; K.onclick=e=>{ if(e.target.closest('[data-sb]')&&c.kapi) c.kapi(); }; return; }
+    if(!c.aktif){ K.innerHTML=sec()+'<div class="msg" style="margin-top:14px">'+(c.ban||'<b>Kaydetmek için üye ol.</b> Üye olunca 7 gün ücretsiz denersin.')+'</div>'; K.onclick=e=>{ if(e.target.closest('[data-sb]')&&c.kapi) c.kapi(); }; return; }
     let I=null, SS=[], T=[], O=[], RV=null, sekme='talep', filtre='yeni', donem='gun', zm=null;
     const yukle=async()=>{
       const a=await sb.from('cm_firma').select('*').maybeSingle();

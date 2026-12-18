@@ -34,7 +34,8 @@ R.ozet=async()=>{ const o=await sayac()||{};
   const kart=(k,r,t,n,a)=>'<button type="button" class="yK" data-yk="'+k+'" style="--yc:'+r+'"><span class="yKt">'+t+'</span><span class="yKn">'+(n||0)+'</span><span class="yKa">'+a+' ›</span></button>';
   main.innerHTML=head('Özet','Bugün neye bakman gerektiğini buradan görürsün. Karta tıklayınca ilgili sayfa açılır.')
   +'<div class="yKg">'+kart('y_uyeler','#4C8DFF','Toplam müşteri',o.uye_toplam,'Müşterilere git')+kart('y_uyeler','#27B98A','Aktif müşteri',o.uye_aktif,'Müşterilere git')+kart('y_basvuru','#F59E2B','Bekleyen başvuru',o.bekleyen_basvuru,'Başvuruları aç')+kart('y_talepler','#9B7BFF','Açık talep',o.acik_talep,'Talepleri aç')+'</div>'
-  +'<h2 class="yH">Hızlı işlemler</h2><div class="yKh"><button class="btn pri" data-yk="y_gonder">Müşteriye dosya gönder</button><button class="btn" data-yk="y_kutuphane" style="border-color:#F59E2B;color:#F59E2B">Şablon / içerik yükle</button><button class="btn" data-yk="y_talepler" style="border-color:#9B7BFF;color:#9B7BFF">Müşteri mesajlarını aç</button><button class="btn" data-yk="y_basvuru" style="border-color:#27B98A;color:#27B98A">Yeni başvuruları onayla</button></div>';
+  +'<div id="ozPi"></div>'+'<h2 class="yH">Hızlı işlemler</h2><div class="yKh"><button class="btn pri" data-yk="y_gonder">Müşteriye dosya gönder</button><button class="btn" data-yk="y_kutuphane" style="border-color:#F59E2B;color:#F59E2B">Şablon / içerik yükle</button><button class="btn" data-yk="y_talepler" style="border-color:#9B7BFF;color:#9B7BFF">Müşteri mesajlarını aç</button><button class="btn" data-yk="y_basvuru" style="border-color:#27B98A;color:#27B98A">Yeni başvuruları onayla</button><button class="btn" data-yk="y_programlar">Program fiyat ve istekleri</button><button class="btn" data-yk="y_kullanim">Firmalar ne yapıyor</button></div>';
+  sb.from('program_uyelik').select('id',{count:'exact',head:true}).eq('durum','istek').then(r=>{ const n=r&&r.count||0; const el=$('#ozPi'); if(el&&n) el.innerHTML='<button type="button" class="yK" data-yk="y_programlar" style="--yc:#F59E2B;width:100%;margin-bottom:14px"><span class="yKt">Onay bekleyen program isteği</span><span class="yKn">'+n+'</span><span class="yKa">Programları aç ›</span></button>'; }).catch?.(()=>{});
   main.onclick=e=>{ const b=e.target.closest('[data-yk]'); if(b) X.go(b.dataset.yk); }; };
 
 /* Müşteriye gönder: önce müşteriyi seç, sonra tasarım, video, fotoğraf ya da dosyayı toplu yükle. Müşteri kendi panelinde görür ve indirir. */
@@ -107,6 +108,16 @@ const F={
   ld();
   $('#nf').onsubmit=async e=>{ e.preventDefault(); const {error}=await sb.from('firma_notlari').insert({user_id:u.id,metin:$('#nt').value.trim()}); if(error) return toast(hata(error)); $('#nt').value=''; ld(); };
   ft.onclick=async e=>{ const x=e.target.closest('[data-nx]'); if(!x||!confirm('Not silinsin mi?')) return; const {error}=await sb.from('firma_notlari').delete().eq('id',x.dataset.nx); if(error) return toast(hata(error)); ld(); }; },
+ async prog(u,ft){
+  ft.innerHTML='<p class="muted">Yükleniyor...</p>';
+  const [a,r]=await Promise.all([sb.from('program_ayar').select('*').order('siralama'),sb.from('program_uyelik').select('*').eq('uye_id',u.id)]);
+  if(a.error||r.error){ ft.innerHTML='<div class="msg err">Program tabloları bulunamadı. SQL V147\'yi çalıştırdığından emin ol.</div>'; return; }
+  const A=a.data||[], U=r.data||[];
+  ft.innerHTML='<p class="muted" style="margin-bottom:10px">Bu firmaya hangi programı açacağını buradan seç. Deneme süresini ve fiyatı "Programlar" sayfasından değiştirirsin.</p><div class="tw"><table><thead><tr><th>Program</th><th>Durum</th><th>Bitiş</th><th></th></tr></thead><tbody>'+A.map(x=>{ const m=U.find(y=>y.program===x.program), d=m?PDRM[m.durum]:['Açılmadı','']; return '<tr><td><b>'+esc(x.ad)+'</b></td><td><span class="pill '+d[1]+'">'+d[0]+'</span></td><td>'+(m&&m.bitis?fmtDate(m.bitis):'-')+'</td><td><button class="btn sm" data-pk="dene" data-p="'+x.program+'">'+x.deneme_gun+' gün deneme</button> <button class="btn sm pri" data-pk="aktif" data-p="'+x.program+'">Aktif yap (30 gün)</button> <button class="btn sm bad" data-pk="kapat" data-p="'+x.program+'">Kapat</button></td></tr>'; }).join('')+'</tbody></table></div>';
+  yLbl(ft);
+  ft.onclick=async e=>{ const b=e.target.closest('[data-pk]'); if(!b) return; const p=b.dataset.p, m=U.find(y=>y.program===p), ay=A.find(y=>y.program===p)||{deneme_gun:7}, k=b.dataset.pk; if(k==='kapat'&&!confirm('Bu program kapatılsın mı?')) return; b.disabled=true;
+    const err=await progYaz(u.id,p,k==='dene'?'deneme':k==='aktif'?'aktif':'kapali',k==='dene'?(ay.deneme_gun||7):k==='aktif'?30:0,m&&m.id); if(err){ toast(hata(err)); b.disabled=false; return; } toast('Tamam'); F.prog(u,ft); };
+ },
  async hesap(u,ft){
   ft.innerHTML='<div class="grid g3"><div><label for="ud1">Durum</label><select id="ud1"><option value="beklemede">beklemede</option><option value="aktif">aktif</option><option value="pasif">pasif</option></select></div><div><label for="ud2">Paket</label><select id="ud2"><option value="">(yok)</option>'+PK.map(p=>'<option value="'+p.id+'">'+esc(p.ad)+'</option>').join('')+'</select></div><div><label for="ud3">Bitiş tarihi</label><input id="ud3" type="date"></div></div><div class="row" style="margin:12px 0 20px"><button class="btn pri" id="usave">Kaydet</button></div>'+
   '<h3 style="margin-bottom:8px">Firma logosu</h3><p class="muted small" style="margin-bottom:8px">Burada yüklediğin logo, üyenin Tasarım stüdyosunda otomatik gelir. Şeffaf arka planlı PNG en iyisidir.</p><div class="row"><input id="lgf" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" id="lgb">Logoyu yükle</button></div>';
@@ -115,7 +126,7 @@ const F={
   $('#lgb').onclick=async()=>{ const f=$('#lgf').files[0]; if(!f) return toast('Önce bir dosya seç'); if(f.size>5*1024*1024) return toast('Logo 5 MB üstünde'); const {error}=await sb.storage.from('icerikler').upload(u.id+'/logo.png',f,{contentType:f.type||'image/png',upsert:true}); if(error) return toast(hata(error)); toast('Logo yüklendi'); }; }
 };
 async function firmaDosya(u,sek){ sek=sek||'akis'; clearInterval(window.__tp); const box=$('#ud');
-  const TB=[['akis','Zaman akışı'],['icerik','Tasarım ve içerik'],['talep','Talepler ve yazışma'],['toplanti','Toplantılar'],['not','Notlar'],['hesap','Hesap ve logo']];
+  const TB=[['akis','Zaman akışı'],['icerik','Tasarım ve içerik'],['talep','Talepler ve yazışma'],['toplanti','Toplantılar'],['not','Notlar'],['hesap','Hesap ve logo'],['prog','Programlar']];
   box.innerHTML='<div class="card" style="margin-top:16px"><div class="row between" style="margin-bottom:12px"><h2>'+esc(u.firma_adi||u.eposta)+'</h2><span class="muted small">'+esc(u.yetkili||'')+' · '+esc(u.telefon||'')+' · '+esc(u.eposta||'')+'</span></div><div class="row" style="margin-bottom:14px">'+TB.map(t=>'<button class="btn sm'+(t[0]===sek?' dark':'')+'" data-tb="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><div id="ft"></div></div>';
   box.onclick=e=>{ const b=e.target.closest('[data-tb]'); if(b) firmaDosya(u,b.dataset.tb); };
   box.scrollIntoView({behavior:'smooth',block:'start'}); await F[sek](u,$('#ft')); }
@@ -297,6 +308,61 @@ R.bulten=async()=>{
     const x=e.target.closest('[data-be]'); if(x){ const b=B.find(y=>String(y.id)===x.dataset.be); if(!b) return; edit=b.id; $('#b1').value=b.ay; $('#b2').value=b.baslik; $('#b3').checked=!!b.aktif; bolumCiz(b.bolumler||[]); $('#bh').textContent='Bülteni düzenle'; $('#bVz').hidden=false; $('#bh').scrollIntoView({behavior:'smooth'}); return; }
     const d=e.target.closest('[data-bd]'); if(d){ if(!confirm('Bülten silinsin mi?')) return; const {error}=await sb.from('bulten').delete().eq('id',d.dataset.bd); if(error) return toast(hata(error)); lst(); } };
   sifir(); lst();
+};
+
+/* ===== Programlar: ayarlar, onay bekleyen istekler, firmalarda açık olanlar ===== */
+const PROG=[['tasarim','Tasarım Yap'],['sesvideo','Ses ve Video Üret'],['gelir','Cari Gelir Gider / Stok'],['randevu','Randevu Sistemi'],['cagri','Çağrı Merkezi']];
+const PAD=Object.fromEntries(PROG);
+const PDRM={istek:['İstek geldi','warn'],deneme:['Deneme','good'],aktif:['Aktif','good'],kapali:['Kapalı','bad']};
+const gunEkle=n=>{ const d=new Date(); d.setDate(d.getDate()+n); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+async function progYaz(uye,prog,durum,gun,mevcut){
+  const o={uye_id:uye,program:prog,durum:durum,baslangic:durum==='kapali'?null:gunEkle(0),bitis:gun?gunEkle(gun):null,guncelleme:new Date().toISOString()};
+  const r=mevcut?await sb.from('program_uyelik').update(o).eq('id',mevcut):await sb.from('program_uyelik').insert(o); return r.error; }
+
+R.programlar=async()=>{
+  main.innerHTML=head('Programlar','Beş programın fiyatını, deneme süresini ve açık/kapalı durumunu buradan değiştirirsin. Firmaların isteklerini de buradan onaylarsın.')+'<div id="pgI"></div><h2 class="yH">Program ayarları</h2><div id="pgA" class="yKg"></div><h2 class="yH">Hangi firmada hangi program açık</h2><div class="card"><div class="tw"><table><thead><tr><th>Firma</th><th>Program</th><th>Durum</th><th>Bitiş</th><th></th></tr></thead><tbody id="pgT"><tr><td colspan="5" class="muted">Yükleniyor...</td></tr></tbody></table></div></div>';
+  const [a,u,p]=await Promise.all([sb.from('program_ayar').select('*').order('siralama'),sb.from('program_uyelik').select('*').order('istek_zaman',{ascending:false}),sb.from('profiles').select('id,firma_adi,yetkili,eposta,telefon,sektor').eq('rol','uye')]);
+  if(a.error||u.error){ $('#pgA').innerHTML='<div class="msg err">Program tabloları bulunamadı. SQL V147\'yi Supabase\'de çalıştırdığından emin ol.</div>'; $('#pgT').innerHTML=''; return; }
+  const A=a.data||[], U=u.data||[], PM={}; (p.data||[]).forEach(x=>PM[x.id]=x);
+  const fad=id=>{ const x=PM[id]||{}; return esc(x.firma_adi||x.eposta||'-'); };
+  const ciz=()=>{
+    const ist=U.filter(x=>x.durum==='istek');
+    $('#pgI').innerHTML=ist.length?'<div class="card" style="border-color:#F59E2B"><h2>Onay bekleyen istekler ('+ist.length+')</h2><div class="list">'+ist.map(x=>'<div><span><b>'+fad(x.uye_id)+'</b> · '+esc(PAD[x.program]||x.program)+'<br><span class="muted small">'+esc((PM[x.uye_id]||{}).yetkili||'')+' · '+esc((PM[x.uye_id]||{}).telefon||'')+' · '+fmtDT(x.istek_zaman)+'</span></span><span class="row"><button class="btn sm pri" data-k="dene" data-id="'+x.id+'">Denemeyi başlat</button><button class="btn sm" data-k="aktif" data-id="'+x.id+'">Aktif yap</button><button class="btn sm bad" data-k="red" data-id="'+x.id+'">Reddet</button></span></div>').join('')+'</div></div>':'<div class="card"><p class="muted">Onay bekleyen istek yok.</p></div>';
+    $('#pgA').innerHTML=A.map(x=>'<form class="yK" data-p="'+x.program+'" style="--yc:'+(x.acik?'#27B98A':'#8A8F9C')+';align-items:stretch;text-align:left;cursor:default;gap:8px"><span class="yKt" style="font-size:15px"><b>'+esc(x.ad)+'</b></span>'+(x.program==='tasarim'||x.program==='sesvideo'?'<span class="muted small">Bu program şimdilik paket sistemiyle açılır (Müşteriler > Hesap). Fiyat ve açık/kapalı burada geçerli.</span>':'')
+      +'<label class="rvCk"><input type="checkbox" name="acik"'+(x.acik?' checked':'')+'> Açık (kapatırsan "Yakında" görünür)</label>'
+      +'<label>Aylık fiyat (TL)<input name="ay" inputmode="decimal" value="'+(x.fiyat_ay==null?'':String(x.fiyat_ay).replace('.',','))+'" placeholder="Boş = bize yazın"></label>'
+      +'<label>Yıllık fiyat (TL)<input name="yil" inputmode="decimal" value="'+(x.fiyat_yil==null?'':String(x.fiyat_yil).replace('.',','))+'" placeholder="Boş = yok"></label>'
+      +'<label>Ücretsiz deneme (gün)<input name="gun" inputmode="numeric" value="'+x.deneme_gun+'"></label>'
+      +'<label>Kısa açıklama<input name="ac" maxlength="140" value="'+esc(x.aciklama||'')+'"></label><button class="btn sm pri" type="submit">Kaydet</button></form>').join('');
+    const T=U.filter(x=>x.durum!=='istek');
+    $('#pgT').innerHTML=T.length?T.map(x=>'<tr><td><b>'+fad(x.uye_id)+'</b></td><td>'+esc(PAD[x.program]||x.program)+'</td><td><span class="pill '+PDRM[x.durum][1]+'">'+PDRM[x.durum][0]+'</span></td><td>'+(x.bitis?fmtDate(x.bitis):'-')+'</td><td><button class="btn sm" data-k="uzat" data-id="'+x.id+'">+7 gün</button> <button class="btn sm" data-k="aktif" data-id="'+x.id+'">Aktif yap</button> <button class="btn sm bad" data-k="kapat" data-id="'+x.id+'">Kapat</button></td></tr>').join(''):'<tr><td colspan="5" class="muted">Henüz açılmış program yok.</td></tr>';
+    yLbl(main); };
+  ciz();
+  const say=n=>{ const v=String(n||'').trim().replace(/\./g,'').replace(',','.'); if(!v) return null; const x=Number(v); return isFinite(x)&&x>=0?x:NaN; };
+  main.onsubmit=async e=>{ const f=e.target.closest('form[data-p]'); if(!f) return; e.preventDefault(); const ay=say(f.ay.value), yil=say(f.yil.value), gun=parseInt(f.gun.value,10);
+    if(isNaN(ay)||isNaN(yil)||!(gun>=0&&gun<=90)){ toast('Sayıları kontrol et'); return; }
+    const {error}=await sb.from('program_ayar').update({acik:f.acik.checked,fiyat_ay:ay,fiyat_yil:yil,deneme_gun:gun,aciklama:f.ac.value.trim()||null}).eq('program',f.dataset.p); if(error) return toast(hata(error)); toast('Kaydedildi'); };
+  main.onclick=async e=>{ const b=e.target.closest('[data-k]'); if(!b) return; const x=U.find(y=>y.id===b.dataset.id); if(!x) return; const k=b.dataset.k, ayar=A.find(y=>y.program===x.program)||{deneme_gun:7};
+    if(k==='kapat'||k==='red'){ if(!confirm(k==='red'?'İstek reddedilsin mi?':'Bu program kapatılsın mı?')) return; }
+    b.disabled=true; let err;
+    if(k==='dene') err=await progYaz(x.uye_id,x.program,'deneme',ayar.deneme_gun||7,x.id);
+    else if(k==='aktif') err=await progYaz(x.uye_id,x.program,'aktif',30,x.id);
+    else if(k==='uzat') err=await progYaz(x.uye_id,x.program,x.durum==='aktif'?'aktif':'deneme',7,x.id);
+    else err=await progYaz(x.uye_id,x.program,'kapali',0,x.id);
+    if(err){ toast(hata(err)); b.disabled=false; return; } toast('Tamam'); R.programlar(); };
+};
+
+/* ===== Firmalar ne yapıyor: her firmanın programları ve kullanımı ===== */
+R.kullanim=async()=>{
+  main.innerHTML=head('Firmalar ne yapıyor','Hangi firma hangi programı kullanıyor, kaç randevu ve talep aldı, stokta kaç ürünü var. Bir firmaya tıklayınca dosyası açılır.')+'<div class="card"><div class="tw"><table><thead><tr><th>Firma</th><th>Sektör</th><th>Programlar</th><th>Randevu</th><th>Çağrı talebi</th><th>Stok</th><th>Son işlem</th></tr></thead><tbody id="kb"><tr><td colspan="7" class="muted">Yükleniyor...</td></tr></tbody></table></div></div><div id="ud"></div>';
+  const [k,u]=await Promise.all([sb.rpc('y_kullanim'),sb.from('program_uyelik').select('uye_id,program,durum,bitis')]);
+  if(k.error){ $('#kb').innerHTML='<tr><td colspan="7"><div class="msg err">Liste açılamadı. SQL V147\'yi çalıştırdığından emin ol.</div></td></tr>'; return; }
+  const PU={}; (u.data||[]).forEach(x=>{ (PU[x.uye_id]=PU[x.uye_id]||[]).push(x); });
+  const L=k.data||[], um={}; L.forEach(x=>um[x.uye_id]=x);
+  const chip=x=>{ const d=PDRM[x.durum]; return '<span class="pill '+d[1]+'" title="'+esc(d[0])+'">'+esc((PAD[x.program]||x.program).split(' ')[0])+'</span>'; };
+  $('#kb').innerHTML=L.length?L.map(x=>'<tr style="cursor:pointer" data-u="'+x.uye_id+'"><td><b>'+esc(x.firma||x.eposta||'-')+'</b><br><span class="muted small">'+esc(x.yetkili||'')+' · '+esc(x.telefon||'')+'</span></td><td>'+esc(x.sektor||'-')+'</td><td>'+((PU[x.uye_id]||[]).map(chip).join(' ')||'<span class="muted">-</span>')+'</td><td>'+x.randevu_toplam+(x.randevu_bekleyen>0?' <span class="pill warn">'+x.randevu_bekleyen+' bekliyor</span>':'')+'</td><td>'+x.talep_toplam+(x.talep_yeni>0?' <span class="pill warn">'+x.talep_yeni+' yeni</span>':'')+'</td><td>'+x.stok_urun+' ürün · '+x.stok_hareket+' hareket</td><td>'+(x.son_islem?fmtDT(x.son_islem):'-')+'</td></tr>').join(''):'<tr><td colspan="7" class="muted">Henüz firma yok.</td></tr>';
+  yLbl(main);
+  main.onclick=async e=>{ const t=e.target.closest('[data-u]'); if(!t) return; const {data}=await sb.from('profiles').select('*').eq('id',t.dataset.u).single(); if(data) firmaDosya(data,'prog'); };
 };
 
 window.__yonSayac=sayac;

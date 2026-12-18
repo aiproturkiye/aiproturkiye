@@ -21,7 +21,7 @@
     const esc=c.esc, sb=c.sb;
     root.innerHTML='<div class="head"><h1>Randevu takvimi</h1><p class="muted">Müşterin bağlantıdan randevu alır, burada görürsün.</p></div><div id="rvK"></div>';
     const K=root.querySelector('#rvK');
-    if(!c.aktif){ K.innerHTML=sec(esc)+'<div class="msg" style="margin-top:14px"><b>Kaydetmek için üye ol.</b> Üye olunca 7 gün ücretsiz denersin. Sektörünü seçip ayarlarını yapabilirsin.</div>'; K.onclick=e=>{ if(e.target.closest('[data-sb]')){ c.kapi&&c.kapi(); } }; return; }
+    if(!c.aktif){ K.innerHTML=sec(esc)+'<div class="msg" style="margin-top:14px">'+(c.ban||'<b>Kaydetmek için üye ol.</b> Üye olunca 7 gün ücretsiz denersin. Sektörünü seçip ayarlarını yapabilirsin.')+'</div>'; K.onclick=e=>{ if(e.target.closest('[data-sb]')){ c.kapi&&c.kapi(); } }; return; }
     let I=null, H=[], KY=[], R=[], sekme='liste', filtre='bek';
     const yukle=async()=>{
       const a=await sb.from('rv_isletme').select('*').maybeSingle();
