@@ -1984,3 +1984,26 @@ button[data-k=iptal],button[data-k=sil]{border-color:#E0574F!important;color:#E0
 .isPz{width:100%;box-sizing:border-box;background:#F3F5FA;border-color:#E3E7F0;color:#0F1F4A}
 .isPz b{color:#0F1F4A}.isPz small{color:#5E6785}
 .isPz .isN{margin:0}
+#tamBar #tamLogo{border:0;padding:0;border-radius:0;background:none;display:flex;align-items:center}
+#tamBar #tamLogo:hover{background:none}
+#tamBar #tamLogo img{height:34px;width:auto;display:block}
+.pgGr{display:none;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.pgGr:hover{background:#FAE81C;color:#1A2D63;border-color:#FAE81C}
+.pgTam .pgGr{display:inline-block}
+.pgTam .pgY,.pgTam .pgPd,.pgTam .pgAb,.pgTam .pgHm{display:none!important}
+.pgTam .pgB{grid-template-columns:minmax(0,1fr)}
+.pgTam .pgN{max-width:1100px;margin:0 auto;width:100%;box-sizing:border-box}
+.vdH{font-size:26px;margin:0 0 6px}.vdS{margin:0 0 18px}
+.vdG{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
+.vdK .vdP{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#111}
+.vdK .vdP.vdHz{aspect-ratio:16/9}
+.vdK:has(.vdHz){grid-column:span 2}
+.vdA{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.vdB{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px}
+@media(max-width:640px){.vdK:has(.vdHz){grid-column:1/-1}}
+@media(min-width:641px){
+.pgTam .pgTb th,.pgTam .pgTb td{padding:8px 16px;font-size:14px;vertical-align:middle}
+.pgTam .pgTb thead th{font-size:12.5px}
+.pgTam .pgDt h1{margin-bottom:4px}
+.pgTam .pgN{padding-top:16px;padding-bottom:20px}
+}
