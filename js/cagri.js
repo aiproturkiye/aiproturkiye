@@ -16,6 +16,14 @@
   const waNo=t=>{ let n=String(t||'').replace(/\D/g,''); if(n.length===11&&n[0]==='0') n='9'+n; else if(n.length===10) n='90'+n; return n; };
   const httpMi=s=>/^https?:\/\//i.test(String(s||'').trim());
   const gecen=z=>{ const dk=Math.max(0,Math.round((Date.now()-new Date(z).getTime())/60000)); if(dk<1) return 'az önce'; if(dk<60) return dk+' dk önce'; if(dk<1440) return Math.floor(dk/60)+' saat önce'; return Math.floor(dk/1440)+' gün önce'; };
+const SEKS={gelinlik:['👰','#E0457B'],dugun:['🎉','#8B5CF6'],kuafor:['💇','#F59E2B'],guzellik:['💇','#F59E2B'],surucu:['🚗','#2F5BD3'],klinik:['🩺','#12A594'],genel:['🏪','#64748B']};
+  const sekK=(k,esc,ad,alt)=>'<button type="button" class="rvSbK" data-sb="'+k+'" style="--sc:'+(SEKS[k]||SEKS.genel)[1]+'"><i class="rvSi">'+(SEKS[k]||SEKS.genel)[0]+'</i><b>'+esc(ad)+'</b><span>'+esc(alt)+'</span><em>Seç ›</em></button>';
+  const ORT=[['Mehmet K.','Fiyat öğrenmek istiyorum','1 saat önce'],['Aylin D.','Geri aranmak istiyorum','25 dk önce'],['Burcu Y.','Cumartesi için yer var mı?','8 dk önce']];
+  function onizle(k,esc,c,K,geri){ const T=SB[k];
+    K.innerHTML='<div class="card"><div class="mdOz"><span class="pill warn">Örnek ekran</span> Bu ekran örnektir, kayıt yapılmaz.</div><h2>'+esc(T.ad)+'</h2><p class="muted">Müşterin bu soruları bağlantıdan sorar, asistan senin yazdığın cevapla karşılar.</p>'
+      +'<div class="rvOz"><div><h3>Hazır sorular</h3><ul class="rvOl">'+T.sss.map(x=>'<li><b>'+esc(x[0])+'</b></li>').join('')+'</ul></div><div><h3>Gelen talepler (örnek)</h3><ul class="rvOl">'+ORT.map(x=>'<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+' · '+x[2]+'</span></li>').join('')+'</ul></div></div>'
+      +'<div class="msg" style="margin:14px 0">'+(c.ban||'<b>Beğendin mi?</b> Ücretsiz üye ol: kart bilgisi istenmez, 7 gün her şey açık, süre bitince kendiliğinden kapanır.')+'</div><div class="rvBt"><button type="button" class="btn" id="cmOGeri">Başka sektör seç</button>'+(c.kapi?'<button type="button" class="btn pri" id="cmOUye">'+(c.kapiYazi||'Ücretsiz üye ol, dene')+'</button>':'')+'</div></div>';
+    K.querySelector('#cmOGeri').onclick=geri; const u=K.querySelector('#cmOUye'); if(u) u.onclick=()=>c.kapi(); }
   const kucult=(file,maks)=>new Promise((ok,no)=>{ const u=URL.createObjectURL(file), im=new Image(); im.onload=()=>{ const o=Math.min(1,maks/Math.max(im.width,im.height)), cv=document.createElement('canvas'); cv.width=Math.round(im.width*o); cv.height=Math.round(im.height*o); const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.drawImage(im,0,0,cv.width,cv.height); URL.revokeObjectURL(u); cv.toBlob(b=>b?ok(b):no(),'image/jpeg',.85); }; im.onerror=()=>{ URL.revokeObjectURL(u); no(); }; im.src=u; });
   const HATIRLAT_DK=60;
   const gerek=t=>['teklif','geri_arama','mesaj'].includes(t.tur)||(t.tur==='randevu');
@@ -24,8 +32,8 @@
     const esc=c.esc, sb=c.sb;
     root.innerHTML='<div class="head"><h1>Çağrı Merkezi</h1><p class="muted">Müşterin bağlantıdan yazar, asistan karşılar, talepler burada toplanır.</p></div><div id="cmK"></div>';
     const K=root.querySelector('#cmK');
-    const sec=()=>'<div class="card"><h2>İşletmeni seç</h2><p class="muted">Sektörüne göre hazır sorular gelir. Cevapları sen yazarsın, asistan yalnızca senin yazdığını söyler.</p><div class="rvSb">'+Object.keys(SB).map(k=>'<button type="button" class="rvSbK" data-sb="'+k+'"><b>'+esc(SB[k].ad)+'</b><span>'+SB[k].sss.length+' hazır soru</span></button>').join('')+'</div></div>';
-    if(!c.aktif){ K.innerHTML=sec()+'<div class="msg" style="margin-top:14px">'+(c.ban||'<b>Kaydetmek için üye ol.</b> Üye olunca 7 gün ücretsiz denersin.')+'</div>'; K.onclick=e=>{ if(e.target.closest('[data-sb]')&&c.kapi) c.kapi(); }; return; }
+    const sec=()=>'<div class="card"><h2>İşletmeni seç</h2><p class="muted">Sektörüne göre hazır sorular gelir. Cevapları sen yazarsın, asistan yalnızca senin yazdığını söyler.</p><div class="rvSb">'+Object.keys(SB).map(k=>sekK(k,esc,SB[k].ad,SB[k].sss.length+' hazır soru')).join('')+'</div></div>';
+    if(!c.aktif){ const bas=()=>{ K.innerHTML=sec()+'<div class="msg" style="margin-top:14px">'+(c.ban||'<b>Önce sektörünü seç, örnek ekranı gör.</b> Beğenirsen ücretsiz üye ol: kart gerekmez, 7 gün her şey açık.')+'</div>'; K.onclick=e=>{ const b=e.target.closest('[data-sb]'); if(b) onizle(b.dataset.sb,esc,c,K,bas); }; }; bas(); return; }
     let I=null, SS=[], T=[], O=[], RV=null, sekme='talep', filtre='yeni', donem='gun', zm=null;
     const yukle=async()=>{
       const a=await sb.from('cm_firma').select('*').maybeSingle();

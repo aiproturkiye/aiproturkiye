@@ -35,7 +35,7 @@ R.ozet=async()=>{ const o=await sayac()||{};
   main.innerHTML=head('Özet','Bugün neye bakman gerektiğini buradan görürsün. Karta tıklayınca ilgili sayfa açılır.')
   +'<div class="yKg">'+kart('y_uyeler','#4C8DFF','Toplam müşteri',o.uye_toplam,'Müşterilere git')+kart('y_uyeler','#27B98A','Aktif müşteri',o.uye_aktif,'Müşterilere git')+kart('y_basvuru','#F59E2B','Bekleyen başvuru',o.bekleyen_basvuru,'Başvuruları aç')+kart('y_talepler','#9B7BFF','Açık talep',o.acik_talep,'Talepleri aç')+'</div>'
   +'<div id="ozPi"></div>'+'<h2 class="yH">Hızlı işlemler</h2><div class="yKh"><button class="btn pri" data-yk="y_gonder">Müşteriye dosya gönder</button><button class="btn" data-yk="y_kutuphane" style="border-color:#F59E2B;color:#F59E2B">Şablon / içerik yükle</button><button class="btn" data-yk="y_talepler" style="border-color:#9B7BFF;color:#9B7BFF">Müşteri mesajlarını aç</button><button class="btn" data-yk="y_basvuru" style="border-color:#27B98A;color:#27B98A">Yeni başvuruları onayla</button><button class="btn" data-yk="y_programlar">Program fiyat ve istekleri</button><button class="btn" data-yk="y_kullanim">Firmalar ne yapıyor</button></div>';
-  sb.from('program_uyelik').select('id',{count:'exact',head:true}).eq('durum','istek').then(r=>{ const n=r&&r.count||0; const el=$('#ozPi'); if(el&&n) el.innerHTML='<button type="button" class="yK" data-yk="y_programlar" style="--yc:#F59E2B;width:100%;margin-bottom:14px"><span class="yKt">Onay bekleyen program isteği</span><span class="yKn">'+n+'</span><span class="yKa">Programları aç ›</span></button>'; }).catch?.(()=>{});
+  sb.from('program_uyelik').select('id',{count:'exact',head:true}).or('durum.eq.istek,odeme_bekliyor.eq.true').then(r=>{ const n=r&&r.count||0; const el=$('#ozPi'); if(el&&n) el.innerHTML='<button type="button" class="yK" data-yk="y_programlar" style="--yc:#F59E2B;width:100%;margin-bottom:14px"><span class="yKt">Onay bekleyen program isteği</span><span class="yKn">'+n+'</span><span class="yKa">Programları aç ›</span></button>'; }).catch?.(()=>{});
   main.onclick=e=>{ const b=e.target.closest('[data-yk]'); if(b) X.go(b.dataset.yk); }; };
 
 /* Müşteriye gönder: önce müşteriyi seç, sonra tasarım, video, fotoğraf ya da dosyayı toplu yükle. Müşteri kendi panelinde görür ve indirir. */
@@ -316,7 +316,8 @@ const PAD=Object.fromEntries(PROG);
 const PDRM={istek:['İstek geldi','warn'],deneme:['Deneme','good'],aktif:['Aktif','good'],kapali:['Kapalı','bad']};
 const gunEkle=n=>{ const d=new Date(); d.setDate(d.getDate()+n); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 async function progYaz(uye,prog,durum,gun,mevcut){
-  const o={uye_id:uye,program:prog,durum:durum,baslangic:durum==='kapali'?null:gunEkle(0),bitis:gun?gunEkle(gun):null,guncelleme:new Date().toISOString()};
+  const o={uye_id:uye,program:prog,durum:durum,baslangic:durum==='kapali'?null:gunEkle(0),bitis:gun?gunEkle(gun):null,guncelleme:new Date().toISOString(),odeme_bekliyor:false,deneme_kullanildi:durum==='deneme'||durum==='aktif'?true:undefined};
+  if(o.deneme_kullanildi===undefined) delete o.deneme_kullanildi;
   const r=mevcut?await sb.from('program_uyelik').update(o).eq('id',mevcut):await sb.from('program_uyelik').insert(o); return r.error; }
 
 R.programlar=async()=>{
@@ -326,15 +327,15 @@ R.programlar=async()=>{
   const A=a.data||[], U=u.data||[], PM={}; (p.data||[]).forEach(x=>PM[x.id]=x);
   const fad=id=>{ const x=PM[id]||{}; return esc(x.firma_adi||x.eposta||'-'); };
   const ciz=()=>{
-    const ist=U.filter(x=>x.durum==='istek');
-    $('#pgI').innerHTML=ist.length?'<div class="card" style="border-color:#F59E2B"><h2>Onay bekleyen istekler ('+ist.length+')</h2><div class="list">'+ist.map(x=>'<div><span><b>'+fad(x.uye_id)+'</b> · '+esc(PAD[x.program]||x.program)+'<br><span class="muted small">'+esc((PM[x.uye_id]||{}).yetkili||'')+' · '+esc((PM[x.uye_id]||{}).telefon||'')+' · '+fmtDT(x.istek_zaman)+'</span></span><span class="row"><button class="btn sm pri" data-k="dene" data-id="'+x.id+'">Denemeyi başlat</button><button class="btn sm" data-k="aktif" data-id="'+x.id+'">Aktif yap</button><button class="btn sm bad" data-k="red" data-id="'+x.id+'">Reddet</button></span></div>').join('')+'</div></div>':'<div class="card"><p class="muted">Onay bekleyen istek yok.</p></div>';
+    const ist=U.filter(x=>x.durum==='istek'||x.odeme_bekliyor);
+    $('#pgI').innerHTML=ist.length?'<div class="card" style="border-color:#F59E2B"><h2>Onay bekleyen istekler ('+ist.length+')</h2><div class="list">'+ist.map(x=>'<div><span><b>'+fad(x.uye_id)+'</b> · '+esc(PAD[x.program]||x.program)+(x.odeme_bekliyor?' · <span class="pill warn">Ödeme bildirdi: '+(x.plan==='yillik'?'yıllık':'aylık')+'</span>':'')+'<br><span class="muted small">'+esc((PM[x.uye_id]||{}).yetkili||'')+' · '+esc((PM[x.uye_id]||{}).telefon||'')+' · '+fmtDT(x.istek_zaman)+'</span></span><span class="row"><button class="btn sm pri" data-k="dene" data-id="'+x.id+'">Denemeyi başlat</button><button class="btn sm" data-k="aktif" data-id="'+x.id+'">Aktif yap</button><button class="btn sm bad" data-k="red" data-id="'+x.id+'">Reddet</button></span></div>').join('')+'</div></div>':'<div class="card"><p class="muted">Onay bekleyen istek yok.</p></div>';
     $('#pgA').innerHTML=A.map(x=>'<form class="yK" data-p="'+x.program+'" style="--yc:'+(x.acik?'#27B98A':'#8A8F9C')+';align-items:stretch;text-align:left;cursor:default;gap:8px"><span class="yKt" style="font-size:15px"><b>'+esc(x.ad)+'</b></span>'+(x.program==='tasarim'||x.program==='sesvideo'?'<span class="muted small">Bu program şimdilik paket sistemiyle açılır (Müşteriler > Hesap). Fiyat ve açık/kapalı burada geçerli.</span>':'')
       +'<label class="rvCk"><input type="checkbox" name="acik"'+(x.acik?' checked':'')+'> Açık (kapatırsan "Yakında" görünür)</label>'
       +'<label>Aylık fiyat (TL)<input name="ay" inputmode="decimal" value="'+(x.fiyat_ay==null?'':String(x.fiyat_ay).replace('.',','))+'" placeholder="Boş = bize yazın"></label>'
       +'<label>Yıllık fiyat (TL)<input name="yil" inputmode="decimal" value="'+(x.fiyat_yil==null?'':String(x.fiyat_yil).replace('.',','))+'" placeholder="Boş = yok"></label>'
       +'<label>Ücretsiz deneme (gün)<input name="gun" inputmode="numeric" value="'+x.deneme_gun+'"></label>'
       +'<label>Kısa açıklama<input name="ac" maxlength="140" value="'+esc(x.aciklama||'')+'"></label><button class="btn sm pri" type="submit">Kaydet</button></form>').join('');
-    const T=U.filter(x=>x.durum!=='istek');
+    const T=U.filter(x=>!(x.durum==='istek'||x.odeme_bekliyor));
     $('#pgT').innerHTML=T.length?T.map(x=>'<tr><td><b>'+fad(x.uye_id)+'</b></td><td>'+esc(PAD[x.program]||x.program)+'</td><td><span class="pill '+PDRM[x.durum][1]+'">'+PDRM[x.durum][0]+'</span></td><td>'+(x.bitis?fmtDate(x.bitis):'-')+'</td><td><button class="btn sm" data-k="uzat" data-id="'+x.id+'">+7 gün</button> <button class="btn sm" data-k="aktif" data-id="'+x.id+'">Aktif yap</button> <button class="btn sm bad" data-k="kapat" data-id="'+x.id+'">Kapat</button></td></tr>').join(''):'<tr><td colspan="5" class="muted">Henüz açılmış program yok.</td></tr>';
     yLbl(main); };
   ciz();
@@ -346,7 +347,7 @@ R.programlar=async()=>{
     if(k==='kapat'||k==='red'){ if(!confirm(k==='red'?'İstek reddedilsin mi?':'Bu program kapatılsın mı?')) return; }
     b.disabled=true; let err;
     if(k==='dene') err=await progYaz(x.uye_id,x.program,'deneme',ayar.deneme_gun||7,x.id);
-    else if(k==='aktif') err=await progYaz(x.uye_id,x.program,'aktif',30,x.id);
+    else if(k==='aktif') err=await progYaz(x.uye_id,x.program,'aktif',x.plan==='yillik'?365:30,x.id);
     else if(k==='uzat') err=await progYaz(x.uye_id,x.program,x.durum==='aktif'?'aktif':'deneme',7,x.id);
     else err=await progYaz(x.uye_id,x.program,'kapali',0,x.id);
     if(err){ toast(hata(err)); b.disabled=false; return; } toast('Tamam'); R.programlar(); };

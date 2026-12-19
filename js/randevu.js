@@ -15,13 +15,23 @@
   const linkAl=slug=>{ const u=new URL('randevu.html',location.href); u.search='?f='+slug; return u.href; };
   const waNo=t=>{ let n=String(t||'').replace(/\D/g,''); if(n.length===11&&n[0]==='0') n='9'+n; else if(n.length===10) n='90'+n; return n; };
 
+const SEKS={gelinlik:['👰','#E0457B'],dugun:['🎉','#8B5CF6'],kuafor:['💇','#F59E2B'],guzellik:['💇','#F59E2B'],surucu:['🚗','#2F5BD3'],klinik:['🩺','#12A594'],genel:['🏪','#64748B']};
+  const sekK=(k,esc,ad,alt)=>'<button type="button" class="rvSbK" data-sb="'+k+'" style="--sc:'+(SEKS[k]||SEKS.genel)[1]+'"><i class="rvSi">'+(SEKS[k]||SEKS.genel)[0]+'</i><b>'+esc(ad)+'</b><span>'+esc(alt)+'</span><em>Seç ›</em></button>';
+  const GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  const ORN=[['Ayşe Y.','Bekliyor','11:00'],['Merve D.','Onaylandı','14:30'],['Selin A.','Bekliyor','16:00']];
+  function onizle(k,esc,c,K,geri){ const T=SB[k]; const gn=T.gunler.map(g=>GUN[g]).join(', ');
+    K.innerHTML='<div class="card"><div class="mdOz"><span class="pill warn">Örnek ekran</span> Bu ekran örnektir, kayıt yapılmaz.</div><h2>'+esc(T.ad)+'</h2><p class="muted">Sektörüne göre hazır gelen ayarlar böyle görünür. Sonra hepsini değiştirebilirsin.</p>'
+      +'<div class="rvOz"><div><h3>Hizmetler</h3><ul class="rvOl">'+T.hizmetler.map(x=>'<li><b>'+esc(x[0])+'</b><span>'+x[1]+' dk</span></li>').join('')+'</ul></div><div><h3>'+esc(T.kaynak)+'</h3><ul class="rvOl">'+T.kaynaklar.map(x=>'<li><b>'+esc(x)+'</b></li>').join('')+'</ul><h3>Çalışma saatleri</h3><p class="muted">'+esc(gn)+'<br>'+T.bas+' - '+T.bit+'</p></div>'
+      +'<div><h3>Gelen randevular (örnek)</h3><ul class="rvOl">'+ORN.map(x=>'<li><b>'+x[2]+' · '+x[0]+'</b><span class="pill '+(x[1]==='Bekliyor'?'warn':'good')+'">'+x[1]+'</span></li>').join('')+'</ul></div></div>'
+      +'<div class="msg" style="margin:14px 0">'+(c.ban||'<b>Beğendin mi?</b> Ücretsiz üye ol: kart bilgisi istenmez, 7 gün her şey açık, süre bitince kendiliğinden kapanır.')+'</div><div class="rvBt"><button type="button" class="btn" id="rvOGeri">Başka sektör seç</button>'+(c.kapi?'<button type="button" class="btn pri" id="rvOUye">'+(c.kapiYazi||'Ücretsiz üye ol, dene')+'</button>':'')+'</div></div>';
+    K.querySelector('#rvOGeri').onclick=geri; const u=K.querySelector('#rvOUye'); if(u) u.onclick=()=>c.kapi(); }
   const kucult=(file,maks)=>new Promise((ok,no)=>{ const u=URL.createObjectURL(file), im=new Image(); im.onload=()=>{ const o=Math.min(1,maks/Math.max(im.width,im.height)), cv=document.createElement('canvas'); cv.width=Math.round(im.width*o); cv.height=Math.round(im.height*o); const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.drawImage(im,0,0,cv.width,cv.height); URL.revokeObjectURL(u); cv.toBlob(b=>b?ok(b):no(),'image/jpeg',.85); }; im.onerror=()=>{ URL.revokeObjectURL(u); no(); }; im.src=u; });
   const httpMi=s=>/^https?:\/\//i.test(String(s||'').trim());
   async function render(root,c){
     const esc=c.esc, sb=c.sb;
     root.innerHTML='<div class="head"><h1>Randevu takvimi</h1><p class="muted">Müşterin bağlantıdan randevu alır, burada görürsün.</p></div><div id="rvK"></div>';
     const K=root.querySelector('#rvK');
-    if(!c.aktif){ K.innerHTML=sec(esc)+'<div class="msg" style="margin-top:14px">'+(c.ban||'<b>Kaydetmek için üye ol.</b> Üye olunca 7 gün ücretsiz denersin. Sektörünü seçip ayarlarını yapabilirsin.')+'</div>'; K.onclick=e=>{ if(e.target.closest('[data-sb]')){ c.kapi&&c.kapi(); } }; return; }
+    if(!c.aktif){ const bas=()=>{ K.innerHTML=sec(esc)+'<div class="msg" style="margin-top:14px">'+(c.ban||'<b>Önce sektörünü seç, örnek ekranı gör.</b> Beğenirsen ücretsiz üye ol: kart gerekmez, 7 gün her şey açık.')+'</div>'; K.onclick=e=>{ const b=e.target.closest('[data-sb]'); if(b) onizle(b.dataset.sb,esc,c,K,bas); }; }; bas(); return; }
     let I=null, H=[], KY=[], R=[], sekme='liste', filtre='bek';
     const yukle=async()=>{
       const a=await sb.from('rv_isletme').select('*').maybeSingle();
@@ -31,7 +41,7 @@
       H=h.data||[]; KY=k.data||[]; R=r.data||[]; return true; };
     const ok=await yukle(); if(!ok) return;
 
-    function sec(esc){ return '<div class="card"><h2>İşletmeni seç</h2><p class="muted">Sektörüne göre hazır ayarlar gelir. Sonra hepsini değiştirebilirsin.</p><div class="rvSb">'+Object.keys(SB).map(k=>'<button type="button" class="rvSbK" data-sb="'+k+'"><b>'+esc(SB[k].ad)+'</b><span>'+esc(SB[k].ac)+'</span></button>').join('')+'</div></div>'; }
+    function sec(esc){ return '<div class="card"><h2>İşletmeni seç</h2><p class="muted">Sektörüne göre hazır ayarlar gelir. Sonra hepsini değiştirebilirsin.</p><div class="rvSb">'+Object.keys(SB).map(k=>sekK(k,esc,SB[k].ad,SB[k].ac)).join('')+'</div></div>'; }
 
     function ilk(){
       K.innerHTML=sec(esc);

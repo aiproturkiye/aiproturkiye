@@ -11,7 +11,7 @@
     const o=[];
     if(C.ADM){
       const r=await C.sb.from('canli_sohbet').select('id,ad,okunmadi,son_zaman').gt('okunmadi',0).order('son_zaman',{ascending:false}).limit(20);
-      const pi=await C.sb.from('program_uyelik').select('id,program,istek_zaman').eq('durum','istek').order('istek_zaman',{ascending:false}).limit(20);
+      const pi=await C.sb.from('program_uyelik').select('id,program,istek_zaman').or('durum.eq.istek,odeme_bekliyor.eq.true').order('istek_zaman',{ascending:false}).limit(20);
       (pi.data||[]).forEach(x=>o.push({id:'p'+x.id,tur:'Program isteği',ad:'Yeni program isteği',alt:x.program,zaman:x.istek_zaman,git:'y_programlar'}));
       (r.data||[]).forEach(s=>o.push({id:'s'+s.id+'-'+s.okunmadi,tur:'Canlı sohbet',ad:(s.ad||'Ziyaretçi')+' yazdı',alt:s.okunmadi+' okunmamış mesaj',zaman:s.son_zaman,git:'y_sohbet'}));
     } else {
