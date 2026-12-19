@@ -2007,3 +2007,54 @@ button[data-k=iptal],button[data-k=sil]{border-color:#E0574F!important;color:#E0
 .pgTam .pgDt h1{margin-bottom:4px}
 .pgTam .pgN{padding-top:16px;padding-bottom:20px}
 }
+.pgFt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;margin-top:36px;padding:26px 28px 14px;background:#0F1F4A;border-radius:18px;color:#C9D2F0}
+.pgFtB b{display:block;color:#fff;font-size:17px;margin-bottom:6px}
+.pgFtB p{margin:0;font-size:13.5px;line-height:1.6;max-width:360px}
+.pgFtK{display:flex;flex-direction:column;gap:8px}
+.pgFtK h4{margin:0 0 2px;color:#fff;font-size:13.5px}
+.pgFtK a{color:#C9D2F0;text-decoration:none;font-size:13.5px;font-weight:600;width:fit-content}
+.pgFtK a:hover{color:#FAE81C}
+.pgFtA{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;font-size:12px;color:#97A3CF}
+@media(max-width:640px){.pgFt{grid-template-columns:1fr;padding:22px 18px 14px}.pgGr,#tamBar #tamGeri.tamPg{display:none!important}}
+.pgFtB img{width:150px;height:auto;display:block;margin-bottom:10px}
+.pgFtKi{margin-top:10px!important;font-size:12.5px!important;color:#AEBBE4}
+.pgFtK a[data-go]{cursor:pointer}
+body.tamSf .pgFt{margin-top:40px}
+@media(min-width:861px){.pgFt{grid-template-columns:2fr 1fr 1fr 1.2fr}}
+@media(min-width:641px) and (max-width:860px){.pgFt{grid-template-columns:1fr 1fr}.pgFtB{grid-column:1/-1}}
+.pgGr,#tamBar #tamGeri.tamPg{display:none!important}
+/* v154 referans: ortalı kurumsal tablo */
+.pgTam .pgDt{text-align:center}.pgTam .pgDt h1,.pgTam .pgDt p{margin-left:auto;margin-right:auto}
+.pgTam .pgTw{max-width:900px;margin:18px auto 0;border:1px solid #DDE3F0;border-radius:14px;overflow:hidden;background:#fff}
+.pgTam .pgTb{width:100%;border-collapse:collapse}.pgTam .pgTb thead th{background:#1A2D63;color:#fff;text-align:center;font-weight:700;letter-spacing:.2px}
+.pgTam .pgTb th[scope=row],.pgTam .pgTb td{text-align:center}.pgTam .pgTb tbody tr{border-top:1px solid #E6EAF4}.pgTam .pgTb tbody tr:nth-child(even){background:#F6F8FD}
+@media(max-width:640px){.pgTam .pgTw{border:0;background:none}.pgTam .pgTb thead{display:none}.pgTam .pgTb tr{display:block;background:#fff;border:1px solid #DDE3F0;border-radius:12px;margin-bottom:10px;padding:6px 0}.pgTam .pgTb th[scope=row],.pgTam .pgTb td{display:block;padding:4px 14px;text-align:center}.pgTam .pgTb td::before{content:attr(data-l)": ";color:#6A7694;font-size:12px}}
+.pgTam .pgDt{margin-left:auto;margin-right:auto;max-width:900px}.pgTam .pgTw{width:100%;box-sizing:border-box}
+/* v154 yönetim paneli: açık kurumsal görünüm */
+body.tamAdm{background:#F3F5FA!important;color:#1A2D63}
+body.tamAdm #tamBar{background:#fff;border-bottom:1px solid #DDE3F0;color:#1A2D63;box-shadow:0 2px 10px rgba(15,31,74,.06)}
+body.tamAdm #tamBar b{color:#1A2D63}
+body.tamAdm #tamBar button{background:#fff;border-color:#C9D2E6;color:#1A2D63}
+body.tamAdm #tamBar button:hover{background:#EDF0F8;color:#1A2D63;border-color:#1A2D63}
+body.tamAdm #tamBar .tamRz{background:#1A2D63;color:#fff}
+body.tamAdm #tamBar .tamTab{padding-bottom:8px}
+body.tamAdm #tamBar .tamG button{background:#EDF0F8;border-color:transparent;color:#4A5778;font-weight:700;padding:9px 18px;border-radius:10px}
+body.tamAdm #tamBar .tamG button[aria-current]{background:#1A2D63;color:#fff}
+body.tamAdm #tamBar .tamS button{background:#fff;border-color:#DDE3F0;color:#4A5778;font-size:13.5px;padding:6px 12px;border-radius:99px}
+body.tamAdm #tamBar .tamS button[aria-current]{background:#FAE81C;border-color:#FAE81C;color:#111}
+body.tamAdm .main{padding-top:150px!important}
+body.tamAdm .card{background:#fff;border-color:#DDE3F0;color:#1A2D63;box-shadow:0 4px 16px rgba(15,31,74,.05)}
+body.tamAdm .head h1,body.tamAdm h1,body.tamAdm h2,body.tamAdm h3{color:#1A2D63}
+body.tamAdm th{color:#4A5778}
+body.tamAdm .muted,body.tamAdm .small{color:#5A6788}
+body.tamAdm input,body.tamAdm select,body.tamAdm textarea{background:#fff;color:#1A2D63;border-color:#C9D2E6}
+body.tamAdm .btn:not(.pri){background:#fff;color:#1A2D63;border-color:#C9D2E6}
+body.tamAdm table td,body.tamAdm table th{border-color:#E6EAF4}
+body.tamAdm .yK{background:#fff;border-color:#DDE3F0;border-top:3px solid var(--yc);box-shadow:0 4px 16px rgba(15,31,74,.05)}
+body.tamAdm .yKt{color:#5A6788}body.tamAdm .yKn{color:#1A2D63}body.tamAdm .yH{color:#1A2D63}
+body.tamAdm .pill{background:#EDF0F8;color:#1A2D63;border-color:#DDE3F0}
+body.tamAdm .pill.warn{background:#FFF3D6;color:#8A5A00}body.tamAdm .pill.good{background:#DDF5E6;color:#0F6B3A}body.tamAdm .pill.bad{background:#FDE3E1;color:#A3261C}
+body.tamAdm .main{padding-top:172px!important}
+body.tamAdm .list>*,body.tamAdm .empty{color:#1A2D63}
+body.tamAdm .btn.sm.dark,body.tamAdm .btn.dark{background:#1A2D63;color:#fff;border-color:#1A2D63}
+@media(max-width:640px){body.tamAdm #tamGeri{white-space:nowrap;padding:7px 10px}body.tamAdm .main{padding-top:160px!important}}

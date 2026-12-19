@@ -283,9 +283,14 @@ R.strateji=async()=>{
 };
 
 R.ayar=async()=>{
-  const {data}=await sb.from('ayarlar').select('*').order('anahtar'); const L={whatsapp:'WhatsApp numarası',instagram:'Instagram kullanıcı adı',hesap_unvan:'Havale alıcı unvanı',iban:'IBAN',havale_notu:'Havale notu'};
-  main.innerHTML=head('Ayarlar','Bu bilgiler vitrinde ve ödeme ekranında görünür.')+'<div class="card"><form id="af" class="stack">'+(data||[]).map(a=>'<div><label>'+esc(L[a.anahtar]||a.anahtar)+'</label><input data-k="'+esc(a.anahtar)+'" value="'+esc(a.deger||'')+'" maxlength="300"></div>').join('')+'<div><button class="btn pri" type="submit">Kaydet</button></div></form></div>';
-  $('#af').onsubmit=async e=>{ e.preventDefault(); for(const i of $$('[data-k]')){ const {error}=await sb.from('ayarlar').update({deger:i.value.trim()}).eq('anahtar',i.dataset.k); if(error) return toast(hata(error)); } toast('Kaydedildi'); };
+  const {data}=await sb.from('ayarlar').select('*'); const V={}; (data||[]).forEach(a=>V[a.anahtar]=a.deger||'');
+  const G=[['Firma ve sözleşme bilgileri','Sözleşmelerde ve sayfa altında görünür. Boş bıraktığın alan görünmez.',[['firma_unvan','Şirket unvanı'],['firma_adres','Adres','t'],['vergi_dairesi','Vergi dairesi'],['vergi_no','Vergi numarası'],['mersis_no','Mersis numarası'],['firma_telefon','Telefon'],['firma_eposta','E-posta']]],['Sözleşme metinleri','Boş bırakırsan sözleşme sayfasında "yazılacak" notu kalır.',[['iade_metni','Süre içi iptal ve iade koşulları','t'],['fesih_metni','Yıllık paket erken fesih ve iade koşulları','t']]],['Vitrin ve ödeme','Vitrinde ve ödeme ekranında görünür.',[['whatsapp','WhatsApp numarası'],['instagram','Instagram kullanıcı adı'],['hesap_unvan','Havale alıcı unvanı'],['iban','IBAN'],['havale_notu','Havale notu','t']]]];
+  const bilinen=new Set(G.flatMap(g=>g[2].map(f=>f[0])));
+  const diger=Object.keys(V).filter(k=>!bilinen.has(k));
+  if(diger.length) G.push(['Diğer ayarlar','',diger.map(k=>[k,k])]);
+  const alan=f=>'<div><label for="ay_'+esc(f[0])+'">'+esc(f[1])+'</label>'+(f[2]==='t'?'<textarea id="ay_'+esc(f[0])+'" data-k="'+esc(f[0])+'" rows="3" maxlength="1500" style="width:100%;min-height:84px">'+esc(V[f[0]]||'')+'</textarea>':'<input id="ay_'+esc(f[0])+'" data-k="'+esc(f[0])+'" value="'+esc(V[f[0]]||'')+'" maxlength="300">')+'</div>';
+  main.innerHTML=head('Ayarlar','Firma, sözleşme ve ödeme bilgileri. Telefondan da düzenlenir.')+'<form id="af" class="stack">'+G.map(g=>'<div class="card"><h2 style="margin-bottom:4px">'+esc(g[0])+'</h2>'+(g[1]?'<p class="muted" style="margin:0 0 12px">'+esc(g[1])+'</p>':'')+'<div class="stack">'+g[2].map(alan).join('')+'</div></div>').join('')+'<div><button class="btn pri" type="submit" style="width:100%;max-width:320px">Kaydet</button></div></form>';
+  $('#af').onsubmit=async e=>{ e.preventDefault(); const L=$$('[data-k]').map(i=>({anahtar:i.dataset.k,deger:i.value.trim()})); const {error}=await sb.from('ayarlar').upsert(L,{onConflict:'anahtar'}); if(error) return toast(hata(error)); toast('Kaydedildi'); };
 };
 
 R.bulten=async()=>{

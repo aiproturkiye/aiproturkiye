@@ -1,9 +1,9 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0F1F4A"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI Pro"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap"><link rel="stylesheet" href="css/app.css?v=71"><title>Giriş · AI Pro Türkiye</title></head>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0F1F4A"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI Pro"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap"><link rel="stylesheet" href="css/app.css?v=172"><title>Giriş · AI Pro Türkiye</title><style>body{background:#F3F5FA}.gW{max-width:480px;margin:0 auto;padding:32px 16px 40px}.gL{display:block;margin:0 auto 18px;width:190px}.gK{background:#fff;border:1px solid #DDE3F0;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(15,31,74,.08);color:#1A2D63}.gK label{color:#1A2D63}.gT{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#EDF0F8;border-radius:12px;padding:4px;margin-bottom:16px}.gT button{border:0;background:none;border-radius:9px;padding:11px;font:inherit;font-weight:700;color:#4A5778;cursor:pointer}.gT button.on{background:#1A2D63;color:#fff}.gH{margin:0 0 4px;font-size:21px}.gS{margin:0 0 16px;color:#4A5778;font-size:14px}.gSz{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13.5px;line-height:1.5;background:#F6F8FD;border:1px solid #DDE3F0;border-radius:12px;padding:12px}.gSz input{width:20px;height:20px;flex:none;margin-top:2px}.gSz a{color:#1A2D63;font-weight:700}.gF{text-align:center;margin-top:16px;font-size:12.5px;color:#6A7694}.gF a{color:#4A5778;margin:0 6px}.gK button.pri:disabled{opacity:.45;cursor:not-allowed}.gK input,.gK select{background:#fff;color:#1A2D63;border:1px solid #C9D2E6}</style></head>
 <body>
 <div class="wrap" style="max-width:460px;padding-block:40px">
   <a href="index.html"><img src="img/logo.png" alt="AI Pro Türkiye" style="width:190px;margin-bottom:22px"></a>
   <div class="card">
-    <div class="row" style="margin-bottom:16px"><button class="btn sm dark" id="tGiris">Giriş yap</button><button class="btn sm" id="tKayit">Üye ol</button></div>
+    <div class="gT"><button type="button" id="tGiris" class="on">Giriş yap</button><button type="button" id="tKayit">Üye ol</button></div><h1 class="gH" id="gBas">Giriş yap</h1><p class="gS" id="gAlt">E-posta ve şifrenle devam et.</p>
     <div id="msg"></div>
     <form id="fGiris" class="stack" autocomplete="on">
       <div><label for="gE">E-posta</label><input id="gE" type="email" required autocomplete="email"></div>
@@ -20,11 +20,9 @@
       <div><label for="kT">Telefon</label><input id="kT" type="tel" maxlength="40" autocomplete="tel"></div>
       <div><label for="kE">E-posta</label><input id="kE" type="email" required autocomplete="email"></div>
       <div><label for="kP">Şifre (en az 8 karakter)</label><div class="pw"><input id="kP" type="password" required minlength="8" autocomplete="new-password"><button type="button">Göster</button></div></div>
-      <label style="font-weight:500;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="kK" required style="width:auto;margin-top:3px"><span>Kişisel verilerimin aydınlatma metnine göre işlenmesini kabul ediyorum.</span></label>
-      <button class="btn pri" type="submit">Üye ol</button>
-      <p class="muted small">Üye olduktan sonra panelden paketini seçersin. Ödeme onaylanınca hesabın açılır.</p>
-    </form>
+      <label class="gSz"><input type="checkbox" id="kK" required><span><a href="belgeler.html#mesafeli" target="_blank" rel="noopener">Mesafeli satış sözleşmesini</a>, <a href="belgeler.html#kullanim" target="_blank" rel="noopener">kullanım şartlarını</a> ve <a href="belgeler.html#gizlilik" target="_blank" rel="noopener">gizlilik / KVKK aydınlatma metnini</a> okudum, kabul ediyorum.</span></label> <button class="btn pri" type="submit" id="kBtn" disabled>Ücretsiz üye ol</button> <p class="muted small">Üyelik ücretsiz. Kart bilgisi istenmez. Her programı 7 gün ücretsiz denersin, süre bitince kendiliğinden kapanır, ücret çıkmaz.</p> </form>
   </div>
+  <div class="gF"><a href="belgeler.html#mesafeli">Sözleşmeler</a>·<a href="belgeler.html#gizlilik">Gizlilik ve KVKK</a>·<a href="index.html">Ana sayfa</a><br>© 2026 AI Pro Türkiye. Tüm hakları saklıdır.</div>
 </div>
 <script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js?v=4"></script>
 <script>
@@ -33,8 +31,8 @@
   pwToggle(document);
   if(/type=recovery/.test(location.hash)) return; const s=await getSession(); if(s){ location.href=await hedef(); return; }
   const base=location.origin+location.pathname.replace('giris.html','');
-  const sw=k=>{ $('#fGiris').hidden=k!=='g'; $('#fKayit').hidden=k!=='k'; $('#tGiris').className='btn sm'+(k==='g'?' dark':''); $('#tKayit').className='btn sm'+(k==='k'?' dark':''); msg(''); };
-  $('#tGiris').onclick=()=>sw('g'); $('#tKayit').onclick=()=>sw('k');
+  const sw=k=>{ $('#fGiris').hidden=k!=='g'; $('#fKayit').hidden=k!=='k'; $('#tGiris').className=k==='g'?'on':''; $('#tKayit').className=k==='k'?'on':''; $('#gBas').textContent=k==='g'?'Giriş yap':'Ücretsiz üye ol'; $('#gAlt').textContent=k==='g'?'E-posta ve şifrenle devam et.':'Her programı 7 gün ücretsiz dene. Kart bilgisi istenmez.'; msg(''); };
+  $('#kK').onchange=()=>{ $('#kBtn').disabled=!$('#kK').checked; }; $('#tGiris').onclick=()=>sw('g'); $('#tKayit').onclick=()=>sw('k');
   let hs='firma';
   const hsAyar=k=>{ hs=k; const b=k==='bireysel'; document.querySelectorAll('#hsTur button').forEach(x=>x.classList.toggle('on',x.dataset.h===k)); $('#kFl').textContent=b?'Marka / sayfa adı (isteğe bağlı)':'Firma adı'; $('#kF').required=!b; $('#kF').placeholder=b?'Yoksa boş bırak':''; $('#kYl').textContent=b?'Ad soyad':'Yetkili adı soyadı'; $('#kSl').textContent=b?'Ne iş yapıyorsun?':'Sektör'; $('#kS').placeholder=b?'Örn. esnaf, içerik üreticisi, emlak danışmanı':'Örn. güzellik merkezi, sürücü kursu'; $('#hsNot').textContent=b?'Firman olmadan, kendi adına kullanırsın. Firma adı sormayız.':'Şirketin, işletmen ya da markan için üye oluyorsun.'; };
   $('#hsTur').onclick=e=>{ const b=e.target.closest('[data-h]'); if(b) hsAyar(b.dataset.h); };
@@ -47,8 +45,8 @@
     const {error}=await sb.auth.resetPasswordForEmail(m,{redirectTo:base+'sifre.html'});
     msg(error?hata(error):'Şifre yenileme bağlantısı e-postana gönderildi.',error?'err':'ok'); };
   $('#fKayit').onsubmit=async e=>{ e.preventDefault(); const b=e.submitter; b.disabled=true;
-    const pw=$('#kP').value; if(pw.length<8){ b.disabled=false; return msg('Şifre en az 8 karakter olmalı.'); }
-    const {data,error}=await sb.auth.signUp({email:$('#kE').value.trim(),password:pw,options:{data:{firma_adi:$('#kF').value.trim()||(hs==='bireysel'?$('#kY').value.trim():''),yetkili:$('#kY').value.trim(),sektor:(hs==='bireysel'?'Bireysel'+($('#kS').value.trim()?' · '+$('#kS').value.trim():''):$('#kS').value.trim()),telefon:$('#kT').value.trim(),hesap_turu:hs},emailRedirectTo:base+'panel.html'}});
+    if(!$('#kK').checked){ b.disabled=false; return msg('Devam etmek için sözleşmeleri kabul etmen gerekir.'); } const pw=$('#kP').value; if(pw.length<8){ b.disabled=false; return msg('Şifre en az 8 karakter olmalı.'); }
+    const {data,error}=await sb.auth.signUp({email:$('#kE').value.trim(),password:pw,options:{data:{firma_adi:$('#kF').value.trim()||(hs==='bireysel'?$('#kY').value.trim():''),yetkili:$('#kY').value.trim(),sektor:(hs==='bireysel'?'Bireysel'+($('#kS').value.trim()?' · '+$('#kS').value.trim():''):$('#kS').value.trim()),telefon:$('#kT').value.trim(),hesap_turu:hs,sozlesme_kabul:new Date().toISOString()},emailRedirectTo:base+'panel.html'}});
     b.disabled=false; if(error) return msg(hata(error));
     if(data.session){ location.href=await hedef(); } else { msg('Kaydın alındı. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.','ok'); } };
 })();
