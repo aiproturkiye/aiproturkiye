@@ -2058,3 +2058,12 @@ body.tamAdm .main{padding-top:172px!important}
 body.tamAdm .list>*,body.tamAdm .empty{color:#1A2D63}
 body.tamAdm .btn.sm.dark,body.tamAdm .btn.dark{background:#1A2D63;color:#fff;border-color:#1A2D63}
 @media(max-width:640px){body.tamAdm #tamGeri{white-space:nowrap;padding:7px 10px}body.tamAdm .main{padding-top:160px!important}}
+/* v155 */
+.pgN>*{max-width:none}
+.pgTam .pgDt{max-width:900px}
+#yuk.yukIs{position:fixed;inset:0;z-index:99999;max-width:none;margin:0;padding:0;background:#F3F5FA;display:flex;align-items:center;justify-content:center}
+#yuk[hidden]{display:none!important}
+#yuk .yukM{display:flex;align-items:center;gap:12px;animation:yukP 1.2s ease-in-out infinite alternate}
+#yuk .yukL{width:52px;height:52px;border-radius:14px;background:#FAE81C;color:#0F1F4A;font:800 24px Montserrat,Arial,sans-serif;display:flex;align-items:center;justify-content:center;animation:none;background-image:none}
+#yuk .yukM b{font:800 28px Montserrat,Arial,sans-serif;color:#0F1F4A}
+@keyframes yukP{from{opacity:.55}to{opacity:1}}
