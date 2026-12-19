@@ -1938,3 +1938,5 @@ body.edit .csF,body.film .csF,body.sbTam .csF,body.edit .csP,body.film .csP{disp
 @media(max-width:720px){.blP{max-height:60vh}}
 .pgMk,.pgMk b{white-space:nowrap}
 @media(max-width:820px){.pgU .blB{width:32px;height:32px;margin-right:2px}.pgU .blB svg{width:17px;height:17px}.pgU .pgTs{padding:3px 4px 3px 8px}}
+.stFt{width:36px;height:36px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:6px;background:#222}
+.stFt.big{width:96px;height:96px;margin:4px 10px 8px 0}
