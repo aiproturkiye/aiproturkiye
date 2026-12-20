@@ -32,7 +32,7 @@
       const {error}=await sb.auth.updateUser({password:i.value});
       if(error){ m.style.color='#b3261e'; m.textContent=hata(error); return; }
       m.style.color='#1f7a52'; m.textContent='Şifren değişti. Yönlendiriliyorsun...';
-      setTimeout(()=>{ try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} location.href=(/yonetici|yonetim/.test(location.pathname)?'panel.html#y_ozet':'panel.html'); },900); };
+      setTimeout(()=>{ try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} location.href=(/yonetici|yonetim/.test(location.pathname)?'yonetim.html':'panel.html'); },900); };
   };
   try{ sb.auth.onAuthStateChange((ev)=>{ if(ev==='PASSWORD_RECOVERY') setTimeout(()=>window.sifreBelirle(true),60); }); }catch(_){}
   try{ if(/type=recovery/.test(location.hash)) setTimeout(()=>window.sifreBelirle(true),1200); }catch(_){}

@@ -40,7 +40,7 @@ R.ozet=async()=>{ const o=await sayac()||{};
 
 /* Müşteriye gönder: önce müşteriyi seç, sonra tasarım, video, fotoğraf ya da dosyayı toplu yükle. Müşteri kendi panelinde görür ve indirir. */
 R.gonder=async()=>{
-  main.innerHTML=head('Müşteriye gönder','Önce müşteriyi seç. Sonra tasarım, video, fotoğraf veya dosyaları yükle. Müşteri kendi panelinde görür ve indirir.')
+  main.innerHTML=head('Müşteriye yükle','Önce müşteriyi seç. Sonra görsel, video, ses, jingle ya da prodüksiyon yükle. Müşteri kendi panelinde görür ve indirir.')
   +'<div class="card" style="margin-bottom:16px"><label for="gU">1. Hangi müşteriye gönderiyorsun?</label><select id="gU"><option value="">Müşteri seç...</option></select></div><div id="gB"></div>';
   const {data:uy}=await sb.from('profiles').select('*').eq('rol','uye').order('firma_adi'); const U=uy||[];
   $('#gU').innerHTML='<option value="">Müşteri seç...</option>'+U.map(u=>'<option value="'+esc(u.id)+'">'+esc(u.firma_adi||u.eposta)+'</option>').join('');
@@ -371,7 +371,111 @@ R.kullanim=async()=>{
   main.onclick=async e=>{ const t=e.target.closest('[data-u]'); if(!t) return; const {data}=await sb.from('profiles').select('*').eq('id',t.dataset.u).single(); if(data) firmaDosya(data,'prog'); };
 };
 
-/* ===== Hızlı satış: müşteriyi anında üye yap, program aç, randevu / çağrı merkezi bilgilerini hazır koy ===== */
+/* ===================== AI Pro Yönetici Paneli: yeni sade ekranlar ===================== */
+function ypModal(baslik,html,kaydet){
+  const ov=document.createElement('div'); ov.className='ypOv';
+  ov.innerHTML='<div class="ypMd" role="dialog" aria-modal="true"><div class="ypMh"><h2>'+baslik+'</h2><button type="button" class="btn sm" data-x>Kapat</button></div><div class="ypMb">'+html+'</div><div class="ypMf"><button class="btn" data-x type="button">Vazgeç</button><button class="btn pri" data-s type="button">Kaydet</button></div></div>';
+  document.body.appendChild(ov); const kapat=()=>ov.remove();
+  ov.onclick=e=>{ if(e.target===ov||e.target.closest('[data-x]')) kapat(); };
+  ov.querySelector('[data-s]').onclick=async e=>{ const b=e.currentTarget; b.disabled=true; let ok=false; try{ ok=await kaydet(ov); }catch(x){ toast('Hata: '+(x&&x.message||x)); } if(ok) kapat(); else b.disabled=false; };
+  return ov; }
+
+/* ---------- Ana menü ---------- */
+R.ana=async()=>{
+  const IC={
+    musteriler:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14c2 .7 3 2.6 3 6"/>',
+    yeni:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/>',
+    basvurular:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+    fiyatlar:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+    yukle:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+    sablon:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',
+    talepler:'<path d="M21 12a8 8 0 0 1-8 8H6l-3 2 1-4.5A8 8 0 1 1 21 12z"/>',
+    sohbet:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    ayarlar:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+  const K=[['musteriler','Müşteriler','Üye olan firmaları gör. Aktif ya da pasif yap.'],['yeni','Yeni müşteri / Sözleşme','Müşteri karşındayken üye yap, programı aç, sözleşmeyi onaylat.'],['basvurular','Başvurular','Gelen başvuruları gör. Onayla ya da reddet.'],['fiyatlar','Programlar ve fiyatlar','Program ve paket fiyatlarını buradan değiştir.'],['yukle','Müşteriye yükle','Bir firmaya görsel, video, ses, jingle ya da prodüksiyon gönder.'],['sablon','Şablon kütüphanesi','Tüm müşterilerin kullanacağı görsel, video, ses ve müzik yükle.'],['talepler','Talepler','Müşteri taleplerini incele ve yanıtla.'],['sohbet','Sohbet','Müşterilerin canlı sohbet isteklerine cevap ver.'],['ayarlar','Ayarlar','Firma, sözleşme ve ödeme bilgilerin.']];
+  main.innerHTML='<div class="head"><h1>Ana menü</h1><p class="muted">Yapmak istediğin işi seç.</p></div><div class="ypK" id="ypK">'+K.map(k=>'<button type="button" class="ypKart" data-yk="'+k[0]+'"><span class="ypKi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+IC[k[0]]+'</svg></span><span class="ypKt"><b>'+k[1]+'</b><small>'+k[2]+'</small></span><span class="ypKs" data-rz="'+k[0]+'" hidden></span></button>').join('')+'</div>';
+  main.onclick=e=>{ const b=e.target.closest('[data-yk]'); if(b) X.go('yp_'+b.dataset.yk); };
+  const o=await sayac()||{}; const set=(k,n)=>{ const el=$('[data-rz="'+k+'"]',main); if(el&&n>0){ el.hidden=false; el.textContent=n+' bekliyor'; } };
+  set('basvurular',o.bekleyen_basvuru); set('talepler',o.acik_talep); };
+
+/* ---------- Müşteriler ---------- */
+R.musteriler=async()=>{
+  let f='tumu', q='';
+  main.innerHTML=head('Müşteriler','Üye olan firmalar. Aktif ve pasif olanları ayır, bir firmayı açıp dosyasına bak.')+'<div class="ypBar"><div class="ypTabs" id="mf"></div><input id="mq" type="search" class="ypAra" placeholder="Firma, yetkili, e-posta ya da telefon ara"></div><div class="card"><div class="tw"><table><thead><tr><th>Firma</th><th>İletişim</th><th>Açık programlar</th><th>Durum</th><th>Kayıt tarihi</th><th>İşlem</th></tr></thead><tbody id="mb"><tr><td colspan="6" class="muted">Yükleniyor...</td></tr></tbody></table></div></div><div id="ud"></div>';
+  const [a,b]=await Promise.all([sb.from('profiles').select('*').eq('rol','uye').order('olusturma',{ascending:false}),sb.from('program_uyelik').select('uye_id,program,durum,bitis')]);
+  if(a.error){ $('#mb').innerHTML='<tr><td colspan="6"><div class="msg err">Liste açılamadı: '+esc(hata(a.error))+'</div></td></tr>'; return; }
+  const U=a.data||[], PU={}; (b.data||[]).forEach(x=>{ (PU[x.uye_id]=PU[x.uye_id]||[]).push(x); });
+  const D={aktif:['Aktif','good'],pasif:['Pasif','bad'],beklemede:['Beklemede','warn']};
+  const sy=k=>k==='tumu'?U.length:U.filter(u=>u.durum===k).length;
+  const ciz=()=>{
+    $('#mf').innerHTML=[['tumu','Tümü'],['aktif','Aktif'],['pasif','Pasif'],['beklemede','Beklemede']].map(t=>'<button type="button" class="ypT'+(t[0]===f?' on':'')+'" data-f="'+t[0]+'">'+t[1]+' <span>'+sy(t[0])+'</span></button>').join('');
+    const L=U.filter(u=>(f==='tumu'||u.durum===f)&&(!q||[u.firma_adi,u.yetkili,u.eposta,u.telefon].join(' ').toLowerCase().includes(q)));
+    $('#mb').innerHTML=L.length?L.map(u=>{ const d=D[u.durum]||[u.durum||'-','']; const pr=(PU[u.id]||[]).filter(x=>x.durum==='aktif'||x.durum==='deneme');
+      return '<tr><td><b>'+esc(u.firma_adi||'-')+'</b><br><span class="muted small">'+esc(u.yetkili||'')+'</span></td><td><span class="small">'+esc(u.telefon||'')+'<br>'+esc(u.eposta||'')+'</span></td><td>'+(pr.length?pr.map(x=>'<span class="pill '+(x.durum==='aktif'?'good':'warn')+'">'+esc((PAD[x.program]||x.program).split(' ')[0])+(x.durum==='deneme'?' (deneme)':'')+'</span>').join(' '):'<span class="muted small">Yok</span>')+'</td><td><span class="pill '+d[1]+'">'+d[0]+'</span></td><td class="small">'+fmtDate(u.olusturma)+'</td><td><div class="ypEy"><button class="btn sm dark" data-a="ac" data-id="'+u.id+'">Firma dosyası</button><button class="btn sm '+(u.durum==='aktif'?'bad':'')+'" data-a="'+(u.durum==='aktif'?'pasif':'aktif')+'" data-id="'+u.id+'">'+(u.durum==='aktif'?'Pasif yap':'Aktif yap')+'</button></div></td></tr>'; }).join(''):'<tr><td colspan="6"><div class="empty">'+(U.length?'Bu filtreye uyan müşteri yok.':'Henüz üye yok.')+'</div></td></tr>';
+    yLbl($('#mb').closest('table').parentElement); };
+  main.onclick=async e=>{ const t=e.target.closest('[data-f]'); if(t){ f=t.dataset.f; ciz(); return; }
+    const b=e.target.closest('[data-a]'); if(!b) return; const u=U.find(x=>x.id===b.dataset.id); if(!u) return;
+    if(b.dataset.a==='ac'){ main.innerHTML='<div class="ypBack2"><button type="button" class="btn sm" id="mGeri">‹ Müşteri listesine dön</button></div><div id="ud"></div>'; $('#mGeri').onclick=()=>R.musteriler(); firmaDosya(u,'akis'); return; }
+    const yeni=b.dataset.a; if(yeni==='pasif'&&!confirm((u.firma_adi||u.eposta)+' pasif yapılsın mı?')) return; b.disabled=true;
+    const {error}=await sb.rpc('uye_guncelle',{p_id:u.id,p_durum:yeni,p_paket_id:u.paket_id||null,p_bitis:u.paket_bitis||null});
+    if(error){ toast(hata(error)); b.disabled=false; return; } u.durum=yeni; toast(yeni==='aktif'?'Müşteri aktif yapıldı':'Müşteri pasif yapıldı'); ciz(); };
+  $('#mq').oninput=e=>{ q=e.target.value.trim().toLowerCase(); ciz(); };
+  ciz(); };
+
+/* ---------- Başvurular ---------- */
+R.basvurular=async()=>{
+  let f='bekleyen';
+  main.innerHTML=head('Başvurular','Müşterilerden gelen paket başvuruları ve program istekleri. Ödeme geldiyse onayla.')+'<div class="ypBar"><div class="ypTabs" id="bf"></div></div><div class="card"><div class="tw"><table><thead><tr><th>Firma</th><th>Ne için?</th><th>Başvuru tarihi</th><th>Durum</th><th>Karar tarihi</th><th>İşlem</th></tr></thead><tbody id="bb"><tr><td colspan="6" class="muted">Yükleniyor...</td></tr></tbody></table></div></div>';
+  const [b,u,pu,pa]=await Promise.all([sb.from('basvurular').select('*').order('olusturma',{ascending:false}).limit(300),sb.from('profiles').select('id,firma_adi,yetkili,eposta,telefon'),sb.from('program_uyelik').select('*').or('durum.eq.istek,odeme_bekliyor.eq.true').order('istek_zaman',{ascending:false}),sb.from('program_ayar').select('*')]);
+  const um={}; (u.data||[]).forEach(x=>um[x.id]=x); const A=pa.data||[];
+  const R2=[];
+  (b.data||[]).forEach(r=>R2.push({tur:'paket',id:r.id,uye:r.user_id,ne:'Paket: '+pkAd(r.paket_id),tarih:r.olusturma,karar:r.karar_zaman||r.karar_tarihi||r.guncelleme||null,d:r.durum==='bekliyor'?'bekleyen':(r.durum==='onaylandi'?'onaylanan':'reddedilen')}));
+  (pu.data||[]).forEach(r=>R2.push({tur:'program',id:r.id,uye:r.uye_id,ne:'Program: '+(PAD[r.program]||r.program)+(r.odeme_bekliyor?' (ödeme bekliyor)':''),tarih:r.istek_zaman,karar:null,d:'bekleyen',raw:r}));
+  R2.sort((x,y)=>new Date(y.tarih||0)-new Date(x.tarih||0));
+  const T=[['bekleyen','Bekleyen'],['onaylanan','Onaylanan'],['reddedilen','Reddedilen'],['tumu','Tümü']];
+  const sy=k=>k==='tumu'?R2.length:R2.filter(x=>x.d===k).length;
+  const P2={bekleyen:['Bekliyor','warn'],onaylanan:['Onaylandı','good'],reddedilen:['Reddedildi','bad']};
+  const ciz=()=>{
+    $('#bf').innerHTML=T.map(t=>'<button type="button" class="ypT'+(t[0]===f?' on':'')+'" data-f="'+t[0]+'">'+t[1]+' <span>'+sy(t[0])+'</span></button>').join('');
+    const L=R2.filter(x=>f==='tumu'||x.d===f);
+    $('#bb').innerHTML=L.length?L.map(x=>{ const m=um[x.uye]||{}; const dd=P2[x.d];
+      const is=x.d!=='bekleyen'?'<span class="muted small">-</span>':(x.tur==='paket'?'<div class="ypEy"><button class="btn sm pri" data-k="onay" data-id="'+x.id+'">Ödeme geldi, onayla</button><button class="btn sm bad" data-k="red" data-id="'+x.id+'">Reddet</button></div>':'<div class="ypEy"><button class="btn sm" data-pk="dene" data-id="'+x.id+'">Deneme başlat</button><button class="btn sm pri" data-pk="aktif" data-id="'+x.id+'">Aktif yap</button><button class="btn sm bad" data-pk="red" data-id="'+x.id+'">Reddet</button></div>');
+      return '<tr><td><b>'+esc(m.firma_adi||m.eposta||'-')+'</b><br><span class="muted small">'+esc(m.yetkili||'')+' · '+esc(m.telefon||'')+'</span></td><td>'+esc(x.ne)+'</td><td class="small">'+fmtDT(x.tarih)+'</td><td><span class="pill '+dd[1]+'">'+dd[0]+'</span></td><td class="small">'+(x.karar?fmtDT(x.karar):'-')+'</td><td>'+is+'</td></tr>'; }).join(''):'<tr><td colspan="6"><div class="empty">Bu başlıkta başvuru yok.</div></td></tr>';
+    yLbl($('#bb').closest('table').parentElement); };
+  main.onclick=async e=>{ const t=e.target.closest('[data-f]'); if(t){ f=t.dataset.f; ciz(); return; }
+    const k=e.target.closest('[data-k]'); if(k){ if(!confirm(k.dataset.k==='onay'?'Başvuru onaylansın mı? Firmanın hesabı açılır, süre başlar.':'Başvuru reddedilsin mi?')) return; k.disabled=true; const {error}=await sb.rpc('basvuru_karar',{p_id:k.dataset.id,p_karar:k.dataset.k}); if(error){ toast(hata(error)); k.disabled=false; return; } toast('Tamam'); R.basvurular(); return; }
+    const p=e.target.closest('[data-pk]'); if(!p) return; const x=R2.find(y=>y.tur==='program'&&String(y.id)===p.dataset.id); if(!x) return; const r=x.raw, ay=A.find(y=>y.program===r.program)||{deneme_gun:7}, c=p.dataset.pk;
+    if(c==='red'&&!confirm('İstek reddedilsin mi?')) return; p.disabled=true;
+    const err=await progYaz(r.uye_id,r.program,c==='dene'?'deneme':c==='aktif'?'aktif':'kapali',c==='dene'?(ay.deneme_gun||7):c==='aktif'?(r.plan==='yillik'?365:30):0,r.id);
+    if(err){ toast(hata(err)); p.disabled=false; return; } toast('Tamam'); R.basvurular(); };
+  ciz(); };
+
+/* ---------- Programlar ve fiyatlar ---------- */
+R.fiyatlar=async()=>{
+  main.innerHTML=head('Programlar ve fiyatlar','Programların ve paketlerin fiyatını buradan değiştirirsin. Değişiklik müşterilerin ekranında hemen görünür.')+'<h2 class="yH">Programlar</h2><div class="card"><div class="tw"><table><thead><tr><th>Program</th><th>Aylık fiyat</th><th>Yıllık fiyat</th><th>Deneme</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="fp"><tr><td colspan="6" class="muted">Yükleniyor...</td></tr></tbody></table></div></div><h2 class="yH">Paketler</h2><div class="card"><div class="tw"><table><thead><tr><th>Paket</th><th>Fiyat</th><th>Süre</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="fk"><tr><td colspan="5" class="muted">Yükleniyor...</td></tr></tbody></table></div></div>';
+  await loadPK();
+  const {data:pa,error:pe}=await sb.from('program_ayar').select('*').order('siralama'); const A=pa||[];
+  const tl=n=>n==null?'<span class="muted">Teklifle</span>':fmtTL(n);
+  $('#fp').innerHTML=pe?'<tr><td colspan="6"><div class="msg err">Program tablosu açılamadı.</div></td></tr>':A.map(x=>'<tr><td><b>'+esc(x.ad)+'</b></td><td>'+tl(x.fiyat_ay)+'</td><td>'+tl(x.fiyat_yil)+'</td><td>'+(x.deneme_gun||0)+' gün</td><td><span class="pill '+(x.acik?'good':'bad')+'">'+(x.acik?'Açık':'Kapalı')+'</span></td><td><button class="btn sm dark" data-pe="'+x.program+'">Düzenle</button></td></tr>').join('');
+  $('#fk').innerHTML=PK.length?PK.map(p=>'<tr><td><b>'+esc(p.ad)+'</b>'+(p.etiket?'<br><span class="muted small">'+esc(p.etiket)+'</span>':'')+'</td><td>'+esc(p.fiyat_metin||'-')+'</td><td>'+(p.sure_ay||'-')+' ay</td><td><span class="pill '+(p.aktif?'good':'bad')+'">'+(p.aktif?'Yayında':'Gizli')+'</span></td><td><button class="btn sm dark" data-ke="'+p.id+'">Düzenle</button></td></tr>').join(''):'<tr><td colspan="5"><div class="empty">Paket yok.</div></td></tr>';
+  yLbl(main);
+  const say=n=>{ const v=String(n||'').trim().replace(/\./g,'').replace(',','.'); if(!v) return null; const x=Number(v); return isFinite(x)&&x>=0?x:NaN; };
+  main.onclick=e=>{ const pe2=e.target.closest('[data-pe]'), ke=e.target.closest('[data-ke]');
+    if(pe2){ const x=A.find(y=>y.program===pe2.dataset.pe); if(!x) return;
+      ypModal(esc(x.ad),'<div class="ypF"><label for="fa1">Aylık fiyat (₺)</label><input id="fa1" inputmode="decimal" value="'+(x.fiyat_ay==null?'':esc(x.fiyat_ay))+'" placeholder="Boş bırakırsan: Teklifle"><label for="fa2">Yıllık fiyat (₺)</label><input id="fa2" inputmode="decimal" value="'+(x.fiyat_yil==null?'':esc(x.fiyat_yil))+'"><label for="fa3">Ücretsiz deneme süresi (gün)</label><input id="fa3" type="number" min="0" max="90" value="'+(x.deneme_gun||0)+'"><label for="fa4">Kısa açıklama</label><input id="fa4" maxlength="200" value="'+esc(x.aciklama||'')+'"><label class="ypCk"><input id="fa5" type="checkbox"'+(x.acik?' checked':'')+'><span>Müşteriler bu programı görebilsin ve isteyebilsin</span></label></div>',async ov=>{
+        const ay=say($('#fa1',ov).value), yil=say($('#fa2',ov).value), gun=parseInt($('#fa3',ov).value,10);
+        if(isNaN(ay)||isNaN(yil)||!(gun>=0&&gun<=90)){ toast('Sayıları kontrol et'); return false; }
+        const {error}=await sb.from('program_ayar').update({acik:$('#fa5',ov).checked,fiyat_ay:ay,fiyat_yil:yil,deneme_gun:gun,aciklama:$('#fa4',ov).value.trim()||null}).eq('program',x.program);
+        if(error){ toast(hata(error)); return false; } toast('Kaydedildi'); setTimeout(()=>R.fiyatlar(),50); return true; }); return; }
+    if(ke){ const p=PK.find(y=>String(y.id)===ke.dataset.ke); if(!p) return;
+      ypModal(esc(p.ad),'<div class="ypF"><label for="kp1">Paket adı</label><input id="kp1" maxlength="80" value="'+esc(p.ad)+'"><label for="kp2">Fiyat (yazı olarak, örn. 7.500 ₺)</label><input id="kp2" maxlength="40" value="'+esc(p.fiyat_metin||'')+'"><label for="kp3">Eski fiyat (üstü çizili görünür, isteğe bağlı)</label><input id="kp3" maxlength="40" value="'+esc(p.eski_fiyat_metin||'')+'"><label for="kp4">Fiyatın altındaki yazı (örn. aylık)</label><input id="kp4" maxlength="120" value="'+esc(p.alt_metin||'')+'"><label for="kp5">Etiket (örn. 2 ay hediye)</label><input id="kp5" maxlength="60" value="'+esc(p.etiket||'')+'"><label for="kp6">Süre (ay)</label><input id="kp6" type="number" min="1" max="36" value="'+(p.sure_ay||1)+'"><label for="kp7">Paketin içindekiler (her satıra bir tane)</label><textarea id="kp7" style="min-height:130px">'+esc((p.ozellikler||[]).join('\n'))+'</textarea><label class="ypCk"><input id="kp8" type="checkbox"'+(p.vurgulu?' checked':'')+'><span>Öne çıkar (vitrinde vurgulu görünür)</span></label><label class="ypCk"><input id="kp9" type="checkbox"'+(p.aktif?' checked':'')+'><span>Yayında (müşteriler görebilsin)</span></label></div>',async ov=>{
+        const upd={ad:$('#kp1',ov).value.trim(),fiyat_metin:$('#kp2',ov).value.trim(),eski_fiyat_metin:$('#kp3',ov).value.trim()||null,alt_metin:$('#kp4',ov).value.trim(),etiket:$('#kp5',ov).value.trim()||null,sure_ay:+$('#kp6',ov).value,ozellikler:$('#kp7',ov).value.split('\n').map(s=>s.trim()).filter(Boolean),vurgulu:$('#kp8',ov).checked,aktif:$('#kp9',ov).checked};
+        if(!upd.ad||!(upd.sure_ay>0)){ toast('Ad ve süreyi kontrol et'); return false; }
+        const {error}=await sb.from('paketler').update(upd).eq('id',p.id); if(error){ toast(hata(error)); return false; } toast('Kaydedildi'); setTimeout(()=>R.fiyatlar(),50); return true; }); } };
+};
+
+
+/* ---------- Yeni müşteri / Sözleşme (4 adım) ---------- */
 R.satis=async()=>{
   const SEK={
     gelinlik:{ad:'Gelinlik / Gelin mağazası',k:'Prova odası',kay:['Prova odası 1','Prova odası 2'],hz:[['Gelinlik prova',60],['Ölçü alma',45],['Son prova ve teslim',30]],gn:[1,2,3,4,5,6],bas:'10:00',bit:'19:00',sl:60,ek:['Düğün tarihi',null]},
@@ -382,78 +486,79 @@ R.satis=async()=>{
     genel:{ad:'Diğer işletme',k:'Personel',kay:[],hz:[],gn:[1,2,3,4,5,6],bas:'09:00',bit:'18:00',sl:30,ek:null}
   };
   const GN=[[1,'Pzt'],[2,'Sal'],[3,'Çar'],[4,'Per'],[5,'Cum'],[6,'Cmt'],[7,'Paz']];
+  const ADIM=[['Firma bilgileri','Müşterinin firma ve fatura bilgileri'],['Programlar ve ödeme','Ne satıyorsun, ne kadar, nasıl ödeyecek'],['Programa özel bilgiler','Randevu ve Çağrı Merkezi için gerekenler'],['Sözleşme ve onay','Müşteri okusun, onaylasın, hesap açılsın']];
   const slugla=s=>String(s||'').toLowerCase().replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,32);
   const sifreUret=()=>{ const A='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from(crypto.getRandomValues(new Uint8Array(10))).map(x=>A[x%A.length]).join(''); };
   const {data:pa}=await sb.from('program_ayar').select('*').order('siralama'); const PA=pa||[];
   const PROGS=PA.length?PA:PROG.map(x=>({program:x[0],ad:x[1],fiyat_ay:null,fiyat_yil:null}));
   const tl=n=>n==null?'':Number(n).toLocaleString('tr-TR')+' ₺';
-  const kadSec=Object.keys(SEK).map(k=>'<option value="'+k+'">'+esc(SEK[k].ad)+'</option>').join('');
-  let made=null; /* signUp başarılı olduysa tekrar açmayalım */
-  main.innerHTML=head('Hızlı satış','Müşteri karşındayken firmayı üye yap, programı aç, gerekli bilgileri gir. Kaydedince hesap hazır olur.')+`
-  <form id="sf" autocomplete="off">
-  <div class="card" style="margin-bottom:16px"><h2>1. Firma bilgileri</h2>
-   <div class="grid g2" style="margin-top:10px">
+  const sekSec=Object.keys(SEK).map(k=>'<option value="'+k+'">'+esc(SEK[k].ad)+'</option>').join('');
+  let made=null, adim=1;
+  main.innerHTML=head('Yeni müşteri / Sözleşme','Dört adımda müşteriyi üye yap. Her adımda sadece o adımın soruları var.')+
+  '<ol class="ypSt" id="sSt">'+ADIM.map((a,i)=>'<li data-i="'+(i+1)+'"><b>'+(i+1)+'</b><span><strong>'+a[0]+'</strong><small>'+a[1]+'</small></span></li>').join('')+'</ol>'+
+  `<form id="sf" autocomplete="off" novalidate>
+  <section class="card ypS" data-st="1"><h2>1. Firma bilgileri</h2><p class="muted ypSd">Fatura için gereken bilgileri de burada alıyoruz.</p>
+   <div class="grid g2">
     <div><label for="sF">Firma adı</label><input id="sF" maxlength="160"></div>
     <div><label for="sY">Yetkili adı soyadı</label><input id="sY" maxlength="120"></div>
     <div><label for="sT">Telefon</label><input id="sT" type="tel" maxlength="40"></div>
-    <div><label for="sE">E-posta (giriş adresi olur)</label><input id="sE" type="email" maxlength="120"></div>
-    <div><label for="sS">Sektör</label><select id="sS">${kadSec}</select></div>
+    <div><label for="sE">E-posta (müşterinin giriş adresi olur)</label><input id="sE" type="email" maxlength="120"></div>
+    <div><label for="sS">Sektör</label><select id="sS">${sekSec}</select></div>
     <div><label for="sVd">Vergi dairesi</label><input id="sVd" maxlength="80"></div>
     <div><label for="sVn">Vergi no / TC kimlik no</label><input id="sVn" inputmode="numeric" maxlength="11" placeholder="Şirketse vergi no, şahıs firmasıysa TC"><small class="muted">Yalnızca fatura için alınır. Sadece sen ve firma görür.</small></div>
     <div><label for="sA">Adres</label><input id="sA" maxlength="300"></div>
-   </div></div>
-  <div class="card" style="margin-bottom:16px"><h2>2. Ne satıyorsun?</h2>
-   <p class="muted small" style="margin:6px 0 10px">Satılan programları işaretle.</p>
-   <div id="sPr" style="display:grid;gap:8px">${PROGS.map(x=>'<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-sp="'+x.program+'" style="width:20px;height:20px"><span>'+esc(x.ad)+(x.fiyat_ay!=null?' <span class="muted small">· ay '+tl(x.fiyat_ay)+(x.fiyat_yil!=null?' · yıl '+tl(x.fiyat_yil):'')+'</span>':'')+'</span></label>').join('')}</div>
-   <div class="grid g3" style="margin-top:14px">
+   </div></section>
+  <section class="card ypS" data-st="2" hidden><h2>2. Programlar ve ödeme</h2><p class="muted ypSd">Satılan programları işaretle.</p>
+   <div id="sPr" class="ypPr">${PROGS.map(x=>'<label class="ypCk"><input type="checkbox" data-sp="'+x.program+'"><span><b>'+esc(x.ad)+'</b>'+(x.fiyat_ay!=null?'<small>Aylık '+tl(x.fiyat_ay)+(x.fiyat_yil!=null?' · Yıllık '+tl(x.fiyat_yil):'')+'</small>':'<small>Fiyat teklifle belirlenir</small>')+'</span></label>').join('')}</div>
+   <div class="grid g2" style="margin-top:16px">
     <div><label for="sPl">Süre</label><select id="sPl"><option value="30">Aylık (30 gün)</option><option value="365">Yıllık (365 gün)</option></select></div>
-    <div><label for="sPk">Paket (varsa)</label><select id="sPk"><option value="">(paket yok)</option>${PK.map(p=>'<option value="'+p.id+'">'+esc(p.ad)+'</option>').join('')}</select></div>
+    <div><label for="sPk">Paket (varsa)</label><select id="sPk"><option value="">Paket yok</option>${PK.map(p=>'<option value="'+p.id+'">'+esc(p.ad)+'</option>').join('')}</select></div>
     <div><label for="sOd">Ödeme şekli</label><select id="sOd"><option>Havale / EFT</option><option>Nakit</option><option>Kredi kartı</option><option>Sonra ödeyecek</option></select></div>
     <div><label for="sTu">Tutar (isteğe bağlı)</label><input id="sTu" maxlength="60" placeholder="Örn. 800 ₺"></div>
-   </div></div>
-  <div class="card" id="bRv" hidden style="margin-bottom:16px"><h2>Randevu Sistemi bilgileri</h2><p class="muted small" style="margin:6px 0 10px">Müşteri randevu sayfası bu bilgilerle hazır açılır. Sonra firma kendisi de değiştirebilir.</p>
-   <div class="grid g2">
-    <div><label for="rAd">İşletme adı</label><input id="rAd" maxlength="80"></div>
-    <div><label for="rSl">Bağlantı adı</label><input id="rSl" maxlength="40"><small class="muted">…/randevu.html?f=<b id="rSg">firma</b></small></div>
-    <div><label for="rTl">Randevu telefonu</label><input id="rTl" type="tel" maxlength="16"></div>
-    <div><label for="rSa">Randevu aralığı (dakika)</label><input id="rSa" type="number" min="5" max="240" value="30"></div>
-    <div><label for="rBs">Açılış saati</label><input id="rBs" type="time" value="09:00"></div>
-    <div><label for="rBt">Kapanış saati</label><input id="rBt" type="time" value="18:00"></div>
-   </div>
-   <label style="margin-top:12px">Çalışma günleri</label><div id="rGn" class="row" style="flex-wrap:wrap">${GN.map(g=>'<label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" data-g="'+g[0]+'" style="width:18px;height:18px">'+g[1]+'</label>').join('')}</div>
-   <label for="rHz" style="margin-top:12px">Hizmetler (her satıra bir tane: Ad | süre dk | fiyat)</label><textarea id="rHz" style="min-height:96px" placeholder="Saç kesimi | 45 | 500 ₺"></textarea>
-   <label for="rKy" style="margin-top:12px"><span id="rKyl">Çalışan / oda</span> adları (her satıra bir tane)</label><textarea id="rKy" style="min-height:70px"></textarea>
-   <label for="rNo" style="margin-top:12px">İptal kuralı / not (isteğe bağlı)</label><input id="rNo" maxlength="200" placeholder="Örn. Randevudan 2 saat önce haber verilir">
-  </div>
-  <div class="card" id="bCm" hidden style="margin-bottom:16px"><h2>Çağrı Merkezi bilgileri</h2><p class="muted small" style="margin:6px 0 10px">Yapay zekâ asistan bu bilgilerle müşteriyi karşılar. Boş bıraktığın yeri firma sonra doldurur.</p>
-   <div class="grid g2">
-    <div><label for="cAd">İşletme adı</label><input id="cAd" maxlength="80"></div>
-    <div><label for="cSl">Bağlantı adı</label><input id="cSl" maxlength="40"><small class="muted">…/cagri.html?f=<b id="cSg">firma</b></small></div>
-    <div><label for="cAs">Asistanın adı</label><input id="cAs" maxlength="40" placeholder="Örn. Elif"></div>
-    <div><label for="cSes">Ses tercihi</label><select id="cSes"><option>Kadın sesi</option><option>Erkek sesi</option></select></div>
-    <div><label for="cTl">Firma telefonu</label><input id="cTl" type="tel" maxlength="20"></div>
-    <div><label for="cEp">Firma e-postası</label><input id="cEp" type="email" maxlength="120"></div>
-    <div><label for="cSa">Çalışma saatleri</label><input id="cSa" maxlength="200" placeholder="Örn. Hafta içi 09:00-18:00, Cumartesi 10:00-16:00"></div>
-    <div><label for="cAk">Konuşma kime aktarılsın? (telefon / kişi)</label><input id="cAk" maxlength="120"></div>
-   </div>
-   <label for="cAdr" style="margin-top:12px">Adres ve yol tarifi</label><input id="cAdr" maxlength="200">
-   <label for="cKr" style="margin-top:12px">Karşılama cümlesi</label><input id="cKr" maxlength="300" placeholder="Örn. Merhaba, Botanik Gelinlik'e hoş geldiniz. Size nasıl yardımcı olabilirim?">
-   <label for="cHk" style="margin-top:12px">Firma tanıtımı (kısaca)</label><textarea id="cHk" maxlength="1200" style="min-height:80px"></textarea>
-   <label for="cMn" style="margin-top:12px">Menü ve fiyatlar</label><textarea id="cMn" maxlength="800" style="min-height:80px"></textarea>
-   <label for="cSs" style="margin-top:12px">Sık sorulan sorular (her satıra bir tane: Soru | Cevap)</label><textarea id="cSs" style="min-height:96px" placeholder="Pazar günü açık mısınız? | Pazar günü kapalıyız."></textarea>
-   <label for="cYb" style="margin-top:12px">Asistan şu konularda konuşmasın</label><input id="cYb" maxlength="200" placeholder="Örn. indirim sözü vermesin, kesin fiyat söylemesin">
-  </div>
-  <div class="card" style="margin-bottom:16px"><h2>3. Sözleşme ve giriş şifresi</h2>
-   <p class="muted small" style="margin:6px 0 10px">Müşteriye sözleşmeyi göster, okusun. <a href="belgeler.html#mesafeli" target="_blank" rel="noopener">Mesafeli satış sözleşmesi</a> · <a href="belgeler.html#kullanim" target="_blank" rel="noopener">Kullanım şartları</a> · <a href="belgeler.html#gizlilik" target="_blank" rel="noopener">Gizlilik ve KVKK</a></p>
-   <label class="gSz" style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" id="sOn" style="width:20px;height:20px;flex:none;margin-top:2px"><span>Müşteri sözleşmeyi, kullanım şartlarını ve KVKK aydınlatma metnini okudu ve onayladı.</span></label>
-   <div class="grid g2" style="margin-top:14px"><div><label for="sPw">Giriş şifresi (müşteri sonra değiştirebilir)</label><div class="row" style="flex-wrap:nowrap"><input id="sPw" type="text" maxlength="60"><button type="button" class="btn sm" id="sPn">Yenile</button></div></div>
-   <div><label for="sNt">Satış notu (sadece sen görürsün)</label><input id="sNt" maxlength="300"></div></div>
-  </div>
+   </div></section>
+  <section class="card ypS" data-st="3" hidden><h2>3. Programa özel bilgiler</h2>
+   <div id="bYok" class="msg ok">Seçtiğin programlar için ek bilgi gerekmiyor. Devam'a basabilirsin.</div>
+   <div id="bRv" hidden><h3 class="ypH3">Randevu Sistemi</h3><p class="muted ypSd">Müşterinin randevu sayfası bu bilgilerle hazır açılır. Sonra firma kendisi de değiştirebilir.</p>
+    <div class="grid g2">
+     <div><label for="rAd">İşletme adı</label><input id="rAd" maxlength="80"></div>
+     <div><label for="rSl">Bağlantı adı</label><input id="rSl" maxlength="40"><small class="muted">…/randevu.html?f=<b id="rSg">firma</b></small></div>
+     <div><label for="rTl">Randevu telefonu</label><input id="rTl" type="tel" maxlength="16"></div>
+     <div><label for="rSa">Randevu aralığı (dakika)</label><input id="rSa" type="number" min="5" max="240" value="30"></div>
+     <div><label for="rBs">Açılış saati</label><input id="rBs" type="time" value="09:00"></div>
+     <div><label for="rBt">Kapanış saati</label><input id="rBt" type="time" value="18:00"></div>
+    </div>
+    <label style="margin-top:14px">Çalışma günleri</label><div id="rGn" class="ypGn">${GN.map(g=>'<label class="ypCk ypCs"><input type="checkbox" data-g="'+g[0]+'"><span>'+g[1]+'</span></label>').join('')}</div>
+    <label for="rHz" style="margin-top:14px">Hizmetler (her satıra bir tane: Ad | süre dk | fiyat)</label><textarea id="rHz" style="min-height:96px" placeholder="Saç kesimi | 45 | 500 ₺"></textarea>
+    <label for="rKy" style="margin-top:14px"><span id="rKyl">Çalışan / oda</span> adları (her satıra bir tane)</label><textarea id="rKy" style="min-height:70px"></textarea>
+    <label for="rNo" style="margin-top:14px">İptal kuralı / not (isteğe bağlı)</label><input id="rNo" maxlength="200" placeholder="Örn. Randevudan 2 saat önce haber verilir"></div>
+   <div id="bCm" hidden><h3 class="ypH3">Çağrı Merkezi</h3><p class="muted ypSd">Yapay zekâ asistan bu bilgilerle müşteriyi karşılar. Boş bıraktığın yeri firma sonra doldurur.</p>
+    <div class="grid g2">
+     <div><label for="cAd">İşletme adı</label><input id="cAd" maxlength="80"></div>
+     <div><label for="cSl">Bağlantı adı</label><input id="cSl" maxlength="40"><small class="muted">…/cagri.html?f=<b id="cSg">firma</b></small></div>
+     <div><label for="cAs">Asistanın adı</label><input id="cAs" maxlength="40" placeholder="Örn. Elif"></div>
+     <div><label for="cSes">Ses tercihi</label><select id="cSes"><option>Kadın sesi</option><option>Erkek sesi</option></select></div>
+     <div><label for="cTl">Firma telefonu</label><input id="cTl" type="tel" maxlength="20"></div>
+     <div><label for="cEp">Firma e-postası</label><input id="cEp" type="email" maxlength="120"></div>
+     <div><label for="cSa">Çalışma saatleri</label><input id="cSa" maxlength="200" placeholder="Örn. Hafta içi 09:00-18:00, Cumartesi 10:00-16:00"></div>
+     <div><label for="cAk">Konuşma kime aktarılsın? (telefon / kişi)</label><input id="cAk" maxlength="120"></div>
+    </div>
+    <label for="cAdr" style="margin-top:14px">Adres ve yol tarifi</label><input id="cAdr" maxlength="200">
+    <label for="cKr" style="margin-top:14px">Karşılama cümlesi</label><input id="cKr" maxlength="300" placeholder="Örn. Merhaba, Botanik Gelinlik'e hoş geldiniz. Size nasıl yardımcı olabilirim?">
+    <label for="cHk" style="margin-top:14px">Firma tanıtımı (kısaca)</label><textarea id="cHk" maxlength="1200" style="min-height:80px"></textarea>
+    <label for="cMn" style="margin-top:14px">Menü ve fiyatlar</label><textarea id="cMn" maxlength="800" style="min-height:80px"></textarea>
+    <label for="cSs" style="margin-top:14px">Sık sorulan sorular (her satıra bir tane: Soru | Cevap)</label><textarea id="cSs" style="min-height:96px" placeholder="Pazar günü açık mısınız? | Pazar günü kapalıyız."></textarea>
+    <label for="cYb" style="margin-top:14px">Asistan şu konularda konuşmasın</label><input id="cYb" maxlength="200" placeholder="Örn. indirim sözü vermesin, kesin fiyat söylemesin"></div>
+  </section>
+  <section class="card ypS" data-st="4" hidden><h2>4. Sözleşme ve onay</h2>
+   <p class="muted ypSd">Müşteriye sözleşmeyi göster, okusun. <a href="belgeler.html#mesafeli" target="_blank" rel="noopener">Mesafeli satış sözleşmesi</a> · <a href="belgeler.html#kullanim" target="_blank" rel="noopener">Kullanım şartları</a> · <a href="belgeler.html#gizlilik" target="_blank" rel="noopener">Gizlilik ve KVKK</a></p>
+   <label class="ypCk"><input type="checkbox" id="sOn"><span><b>Müşteri sözleşmeyi, kullanım şartlarını ve KVKK aydınlatma metnini okudu ve onayladı.</b><small>Onayın tarihi ve saati kaydedilir.</small></span></label>
+   <div class="grid g2" style="margin-top:16px"><div><label for="sPw">Giriş şifresi (müşteri sonra değiştirebilir)</label><div class="row" style="flex-wrap:nowrap"><input id="sPw" type="text" maxlength="60"><button type="button" class="btn sm" id="sPn">Yenile</button></div></div>
+   <div><label for="sNt">Satış notu (sadece sen görürsün)</label><input id="sNt" maxlength="300"></div></div></section>
   <div id="sMs"></div>
-  <div class="row"><button class="btn pri" type="submit" id="sBt">Satışı tamamla ve üye yap</button></div>
+  <div class="ypNav"><button type="button" class="btn" id="sGe" hidden>‹ Geri</button><button type="button" class="btn pri" id="sIl">Devam ›</button></div>
   </form><div id="sOk"></div>`;
   const q=id=>$('#'+id,main), v=id=>(q(id)||{}).value||'', T=s=>String(s||'').trim();
-  const ms=(t,k)=>{ q('sMs').innerHTML=t?'<div class="msg '+(k||'err')+'" style="margin-bottom:12px">'+esc(t)+'</div>':''; };
+  const ms=(t,k)=>{ q('sMs').innerHTML=t?'<div class="msg '+(k||'err')+'" style="margin:14px 0">'+esc(t)+'</div>':''; };
   q('sPw').value=sifreUret(); q('sPn').onclick=()=>{ q('sPw').value=sifreUret(); };
   const rvDef=()=>{ const t=SEK[v('sS')]||SEK.genel; q('rKyl').textContent=t.k; q('rHz').value=t.hz.map(x=>x[0]+' | '+x[1]).join('\n'); q('rKy').value=t.kay.join('\n'); q('rSa').value=t.sl; q('rBs').value=t.bas; q('rBt').value=t.bit; $$('[data-g]',q('rGn')).forEach(c=>{ c.checked=t.gn.includes(+c.dataset.g); }); };
   rvDef(); q('sS').onchange=rvDef;
@@ -463,56 +568,56 @@ R.satis=async()=>{
   q('rSl').oninput=()=>{ rEl=true; q('rSl').value=slugla(q('rSl').value); q('rSg').textContent=q('rSl').value||'firma'; };
   q('cSl').oninput=()=>{ cEl=true; q('cSl').value=slugla(q('cSl').value); q('cSg').textContent=q('cSl').value||'firma'; };
   const sec=()=>$$('[data-sp]',q('sPr')).filter(c=>c.checked).map(c=>c.dataset.sp);
-  q('sPr').onchange=()=>{ const s=sec(); q('bRv').hidden=!s.includes('randevu'); q('bCm').hidden=!s.includes('cagri'); const t=PROGS.filter(x=>s.includes(x.program)); const ay=q('sPl').value==='365'; const top=t.reduce((a,x)=>a+Number(ay?x.fiyat_yil:x.fiyat_ay||0),0); if(!q('sTu').dataset.d&&top) q('sTu').value=top.toLocaleString('tr-TR')+' ₺'; };
-  q('sPl').onchange=q('sPr').onchange; q('sTu').oninput=()=>{ q('sTu').dataset.d=1; };
+  const fiyatHesap=()=>{ const s=sec(); const ay=q('sPl').value==='365'; const top=PROGS.filter(x=>s.includes(x.program)).reduce((a,x)=>a+Number((ay?x.fiyat_yil:x.fiyat_ay)||0),0); if(!q('sTu').dataset.d&&top) q('sTu').value=top.toLocaleString('tr-TR')+' ₺'; else if(!q('sTu').dataset.d) q('sTu').value=''; };
+  q('sPr').onchange=fiyatHesap; q('sPl').onchange=fiyatHesap; q('sTu').oninput=()=>{ q('sTu').dataset.d=1; };
   const satir=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
-  q('sf').onsubmit=async e=>{ e.preventDefault(); ms('');
+  const dogrula=n=>{ const s=sec();
+    if(n===1){ if(!T(v('sF'))||!T(v('sY'))||!T(v('sT'))) return 'Firma adı, yetkili adı ve telefon boş olamaz.'; if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(T(v('sE')))) return 'E-posta adresi hatalı görünüyor.'; const vn=v('sVn').replace(/\D/g,''); if(!(vn.length===10||vn.length===11)) return 'Vergi no 10 haneli, TC kimlik no 11 haneli olmalı.'; }
+    if(n===2){ if(!s.length) return 'En az bir program işaretle.'; if(s.includes('randevu')&&v('sS')==='genel') return 'Randevu Sistemi için sektörü gelinlik, düğün, kuaför, sürücü kursu ya da klinik olarak seç. (1. adıma dönüp değiştirebilirsin.)'; }
+    if(n===3){ if(s.includes('randevu')){ if(!satir(v('rHz')).length) return 'Randevu için en az bir hizmet yaz.'; if(!$$('[data-g]',q('rGn')).some(c=>c.checked)) return 'Randevu için en az bir çalışma günü seç.'; if(slugla(v('rSl')||v('sF')).length<3) return 'Randevu bağlantı adı en az 3 harf olmalı.'; } if(s.includes('cagri')&&slugla(v('cSl')||v('sF')).length<3) return 'Çağrı merkezi bağlantı adı en az 3 harf olmalı.'; }
+    if(n===4){ if(v('sPw').length<8) return 'Şifre en az 8 karakter olmalı.'; if(!q('sOn').checked) return 'Müşterinin sözleşmeyi onayladığını işaretle.'; }
+    return ''; };
+  const goster=n=>{ adim=n; const s=sec(); $$('[data-st]',main).forEach(x=>{ x.hidden=+x.dataset.st!==n; }); $$('#sSt li').forEach(li=>{ const i=+li.dataset.i; li.className=i===n?'on':(i<n?'ok':''); });
+    if(n===3){ q('bRv').hidden=!s.includes('randevu'); q('bCm').hidden=!s.includes('cagri'); q('bYok').hidden=s.includes('randevu')||s.includes('cagri'); }
+    q('sGe').hidden=n===1; q('sIl').textContent=n===4?'Satışı tamamla ve üye yap':'Devam ›'; ms(''); window.scrollTo({top:0,behavior:'smooth'}); };
+  q('sGe').onclick=()=>goster(adim-1);
+  q('sIl').onclick=async()=>{ const h=dogrula(adim); if(h) return ms(h); if(adim<4) return goster(adim+1); await kaydet(); };
+  q('sf').onsubmit=e=>{ e.preventDefault(); q('sIl').click(); };
+  goster(1);
+  const kaydet=async()=>{ ms('');
+    for(let n=1;n<=4;n++){ const h=dogrula(n); if(h){ goster(n); return ms(h); } }
     const fa=T(v('sF')), ye=T(v('sY')), te=T(v('sT')), ep=T(v('sE')).toLowerCase(), vn=v('sVn').replace(/\D/g,''), pw=v('sPw'), s=sec();
-    if(!fa||!ye||!te) return ms('Firma adı, yetkili adı ve telefon boş olamaz.');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ep)) return ms('E-posta adresi hatalı görünüyor.');
-    if(!(vn.length===10||vn.length===11)) return ms('Vergi no 10 haneli, TC kimlik no 11 haneli olmalı.');
-    if(!s.length) return ms('En az bir program işaretle.');
-    if(s.includes('randevu')&&v('sS')==='genel') return ms('Randevu Sistemi için sektörü gelinlik, düğün, kuaför, sürücü kursu ya da klinik olarak seç.');
-    if(pw.length<8) return ms('Şifre en az 8 karakter olmalı.');
-    if(!q('sOn').checked) return ms('Müşterinin sözleşmeyi onayladığını işaretle.');
     const sek=SEK[v('sS')]||SEK.genel, gun=+q('sPl').value;
-    const body={firma_adi:fa,yetkili:ye,telefon:te,sektor:SEK[v('sS')]?SEK[v('sS')].ad:'',adres:T(v('sA')),vergi_dairesi:T(v('sVd')),vergi_no:vn,
-      programlar:s.map(p=>({program:p,gun:gun})),paket_ad:(q('sPk').selectedOptions[0]||{}).value?q('sPk').selectedOptions[0].textContent:'',odeme_sekli:v('sOd'),tutar_metin:T(v('sTu')),
+    const body={firma_adi:fa,yetkili:ye,telefon:te,sektor:sek.ad,adres:T(v('sA')),vergi_dairesi:T(v('sVd')),vergi_no:vn,
+      programlar:s.map(p=>({program:p,gun:gun})),paket_ad:q('sPk').value?q('sPk').selectedOptions[0].textContent:'',odeme_sekli:v('sOd'),tutar_metin:T(v('sTu')),
       sozlesme_surum:'mesafeli-satis-'+new Date().toISOString().slice(0,10),onay_yontemi:'yonetici_ekrani',ek_bilgi:{not:T(v('sNt'))}};
     if(s.includes('randevu')){ const hz=satir(v('rHz')).map(l=>{ const a=l.split('|').map(x=>x.trim()); return {ad:a[0],sure:parseInt(a[1],10)||30,fiyat:a[2]||''}; }).filter(x=>x.ad);
-      if(!hz.length) return ms('Randevu için en az bir hizmet yaz.');
-      const gn=$$('[data-g]',q('rGn')).filter(c=>c.checked).map(c=>+c.dataset.g); if(!gn.length) return ms('Randevu için en az bir çalışma günü seç.');
-      const sl=slugla(v('rSl')||fa); if(sl.length<3) return ms('Randevu bağlantı adı en az 3 harf olmalı.');
-      body.randevu={ad:T(v('rAd'))||fa,slug:sl,sektor:v('sS'),kaynak_etiket:sek.k,telefon:T(v('rTl'))||te,gunler:gn,bas:v('rBs')||'09:00',bit:v('rBt')||'18:00',slot_dk:parseInt(v('rSa'),10)||30,adres:T(v('sA')),hizmetler:hz,kaynaklar:satir(v('rKy')),ek_etiket:sek.ek?sek.ek[0]:null,ek_secenek:sek.ek&&sek.ek[1]?sek.ek[1]:null};
+      const gn=$$('[data-g]',q('rGn')).filter(c=>c.checked).map(c=>+c.dataset.g);
+      body.randevu={ad:T(v('rAd'))||fa,slug:slugla(v('rSl')||fa),sektor:v('sS'),kaynak_etiket:sek.k,telefon:T(v('rTl'))||te,gunler:gn,bas:v('rBs')||'09:00',bit:v('rBt')||'18:00',slot_dk:parseInt(v('rSa'),10)||30,adres:T(v('sA')),hizmetler:hz,kaynaklar:satir(v('rKy')),ek_etiket:sek.ek?sek.ek[0]:null,ek_secenek:sek.ek&&sek.ek[1]?sek.ek[1]:null};
       body.ek_bilgi.randevu_not=T(v('rNo')); }
-    if(s.includes('cagri')){ const sl=slugla(v('cSl')||fa); if(sl.length<3) return ms('Çağrı merkezi bağlantı adı en az 3 harf olmalı.');
-      const sss=satir(v('cSs')).map(l=>{ const a=l.split('|').map(x=>x.trim()); return {soru:a[0],cevap:a.slice(1).join(' | ')}; }).filter(x=>x.soru&&x.cevap);
+    if(s.includes('cagri')){ const sss=satir(v('cSs')).map(l=>{ const a=l.split('|').map(x=>x.trim()); return {soru:a[0],cevap:a.slice(1).join(' | ')}; }).filter(x=>x.soru&&x.cevap);
       if(T(v('cMn'))) sss.unshift({soru:'Menü ve fiyatlar nedir?',anahtar:'menü, fiyat, ücret, ne kadar',cevap:T(v('cMn'))});
-      body.cagri={ad:T(v('cAd'))||fa,slug:sl,sektor:v('sS'),asistan_adi:T(v('cAs')),karsilama:T(v('cKr')),hakkinda:T(v('cHk')),telefon:T(v('cTl'))||te,eposta:T(v('cEp'))||ep,adres:T(v('cAdr'))||T(v('sA')),saatler:T(v('cSa')),sss:sss};
+      body.cagri={ad:T(v('cAd'))||fa,slug:slugla(v('cSl')||fa),sektor:v('sS'),asistan_adi:T(v('cAs')),karsilama:T(v('cKr')),hakkinda:T(v('cHk')),telefon:T(v('cTl'))||te,eposta:T(v('cEp'))||ep,adres:T(v('cAdr'))||T(v('sA')),saatler:T(v('cSa')),sss:sss};
       body.ek_bilgi.cagri={aktarilacak:T(v('cAk')),ses:v('cSes'),konusmasin:T(v('cYb'))}; }
-    const bt=q('sBt'); bt.disabled=true; bt.textContent='Kaydediliyor...';
+    const bt=q('sIl'); bt.disabled=true; bt.textContent='Kaydediliyor...';
     const bitir=()=>{ bt.disabled=false; bt.textContent='Satışı tamamla ve üye yap'; };
     try{
-      let oturum=false;
       if(!made){
         const C=window.AIPRO; const sb2=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'aipro-satis-gecici'}});
         const base=location.origin+location.pathname.replace(/[^/]*$/,'');
-        const {data,error}=await sb2.auth.signUp({email:ep,password:pw,options:{data:{firma_adi:fa,yetkili:ye,sektor:body.sektor,telefon:te,hesap_turu:'firma',sozlesme_kabul:new Date().toISOString()},emailRedirectTo:base+'panel.html'}});
-        if(error){ bitir(); return ms(/registered|already|exists/i.test(error.message||'')?'Bu e-posta ile zaten bir hesap var. Müşteriler sayfasından bul.':hata(error)); }
-        if(!data||!data.user||(data.user.identities&&data.user.identities.length===0)){ bitir(); return ms('Bu e-posta ile zaten bir hesap var. Müşteriler sayfasından bul.'); }
+        const {data,error}=await sb2.auth.signUp({email:ep,password:pw,options:{data:{firma_adi:fa,yetkili:ye,sektor:body.sektor,telefon:te,hesap_turu:'firma',sozlesme_kabul:new Date().toISOString()},emailRedirectTo:base+'giris.html'}});
+        if(error){ bitir(); goster(1); return ms(/registered|already|exists/i.test(error.message||'')?'Bu e-posta ile zaten bir hesap var. Müşteriler sayfasından bul.':hata(error)); }
+        if(!data||!data.user||(data.user.identities&&data.user.identities.length===0)){ bitir(); goster(1); return ms('Bu e-posta ile zaten bir hesap var. Müşteriler sayfasından bul.'); }
         made={id:data.user.id,oturum:!!data.session}; }
-      body.uye_id=made.id; oturum=made.oturum;
+      body.uye_id=made.id;
       const r=await sb.rpc('y_satis_kaydet',{p:body});
       if(r.error){ bitir(); return ms('Hesap açıldı ama bilgiler kaydedilemedi: '+hata(r.error)+' Aynı bilgilerle tekrar "Satışı tamamla" düğmesine basabilirsin. SQL V158\'i çalıştırdığından emin ol.'); }
       const pk=q('sPk').value; if(pk){ const u=await sb.rpc('uye_guncelle',{p_id:made.id,p_durum:'aktif',p_paket_id:pk,p_bitis:gunEkle(gun)}); if(u.error) toast('Paket atanamadı: '+hata(u.error)); }
       const giris=location.origin+location.pathname.replace(/[^/]*$/,'')+'giris.html';
-      q('sf').hidden=true; ms('');
-      q('sOk').innerHTML=`<div class="card"><h2>Satış tamamlandı: ${esc(fa)}</h2><p class="muted" style="margin:6px 0 12px">Hesap açıldı, seçilen programlar ${gun===365?'1 yıl':'30 gün'} süreyle aktif.</p>
-       <div class="list"><div><span>Giriş adresi</span><b>${esc(giris)}</b></div><div><span>E-posta</span><b>${esc(ep)}</b></div><div><span>Geçici şifre</span><b>${esc(pw)}</b></div></div>
-       <div class="msg ${oturum?'ok':'warn'}" style="margin:12px 0">${oturum?'E-posta doğrulaması gerekmiyor, müşteri hemen girebilir.':'Müşterinin e-postasına doğrulama bağlantısı gitti. Bağlantıya tıkladıktan sonra giriş yapabilir.'}</div>
-       <div class="row"><button class="btn pri" id="sKp">Giriş bilgilerini kopyala</button><button class="btn" id="sDs">Firma dosyasını aç</button><button class="btn" id="sYn">Yeni satış</button></div></div>`;
+      q('sf').hidden=true; q('sSt').hidden=true; ms('');
+      q('sOk').innerHTML='<div class="card"><h2>Satış tamamlandı: '+esc(fa)+'</h2><p class="muted" style="margin:6px 0 14px">Hesap açıldı. Seçilen programlar '+(gun===365?'1 yıl':'30 gün')+' süreyle aktif.</p><div class="list"><div><span>Giriş adresi</span><b>'+esc(giris)+'</b></div><div><span>E-posta</span><b>'+esc(ep)+'</b></div><div><span>Geçici şifre</span><b>'+esc(pw)+'</b></div></div><div class="msg '+(made.oturum?'ok':'warn')+'" style="margin:14px 0">'+(made.oturum?'E-posta doğrulaması gerekmiyor, müşteri hemen girebilir.':'Müşterinin e-postasına doğrulama bağlantısı gitti. Bağlantıya tıkladıktan sonra giriş yapabilir.')+'</div><div class="ypEy"><button class="btn pri" id="sKp">Giriş bilgilerini kopyala</button><button class="btn" id="sDs">Firma dosyasını aç</button><button class="btn" id="sYn">Yeni müşteri ekle</button></div></div>';
       q('sKp').onclick=async()=>{ const t='AI Pro Türkiye giriş bilgileri\nAdres: '+giris+'\nE-posta: '+ep+'\nGeçici şifre: '+pw+'\nGirdikten sonra şifreni değiştirebilirsin.'; try{ await navigator.clipboard.writeText(t); toast('Kopyalandı'); }catch(_){ toast('Kopyalanamadı, elle seç'); } };
-      q('sDs').onclick=async()=>{ const {data}=await sb.from('profiles').select('*').eq('id',made.id).single(); if(data){ q('sOk').innerHTML='<div id="ud"></div>'; firmaDosya(data,'akis'); } };
+      q('sDs').onclick=async()=>{ const {data}=await sb.from('profiles').select('*').eq('id',made.id).single(); if(data){ main.onclick=null; main.innerHTML='<div class="ypBack2"><button type="button" class="btn sm" id="mGeri">‹ Müşteri listesine dön</button></div><div id="ud"></div>'; $('#mGeri').onclick=()=>R.musteriler(); firmaDosya(data,'akis'); } };
       q('sYn').onclick=()=>R.satis(); sayac();
     }catch(x){ bitir(); ms('Beklenmeyen hata: '+(x&&x.message||x)); } };
 };

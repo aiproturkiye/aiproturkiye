@@ -1,15 +1,57 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Yönetim · AI Pro Türkiye</title></head>
-<body style="background:#16171B;color:#C9CAD3;font-family:sans-serif;padding:40px"><p id="m">Yönetim paneli açılıyor...</p>
-<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js?v=4"></script>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#E8472B"><link rel="icon" href="img/icon-192.png"><title>AI Pro Yönetici Paneli</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="css/app.css?v=180"><link rel="stylesheet" href="css/yp.css?v=2"></head>
+<body class="tamAdm yp">
+<header class="ypH">
+ <div class="ypW ypHi">
+  <a class="ypBr" href="#ana" aria-label="Ana menü"><img src="img/icon-192.png" alt=""><span><b>AI Pro Yönetici Paneli</b><small>Sadece AI Pro yönetimi içindir</small></span></a>
+  <span class="ypRz">AI PRO YÖNETİCİ</span><span class="ypSp"></span>
+  <button type="button" class="btn sm" id="ypSif">Şifre</button><button type="button" class="btn sm" id="ypCik">Çıkış</button>
+ </div>
+ <nav class="ypN" id="ypN" aria-label="Yönetim menüsü" hidden><div class="ypW ypNi" id="ypNi"></div></nav>
+</header>
+<div class="ypW ypGv">
+ <div class="ypBack" id="ypGeri" hidden><button type="button" class="btn sm" id="ypGeriB">‹ Menüye dön</button></div>
+ <main id="ypM"><p class="muted" style="padding:24px 0">Yönetim paneli açılıyor...</p></main>
+</div>
+<span id="nb" hidden></span>
+<script src="js/supabase.js"></script><script src="config.js"></script><script src="js/app.js?v=5"></script><script src="js/sohbet.js?v=3"></script>
 <script>
 (async()=>{
+ const main=document.getElementById('ypM'), nav=document.getElementById('ypNi'), geri=document.getElementById('ypGeri');
+ const ROT=[['ana','Ana menü'],['musteriler','Müşteriler'],['yeni','Yeni müşteri / Sözleşme'],['basvurular','Başvurular'],['fiyatlar','Programlar ve fiyatlar'],['yukle','Müşteriye yükle'],['sablon','Şablon kütüphanesi'],['talepler','Talepler'],['sohbet','Sohbet'],['ayarlar','Ayarlar']];
+ const MAP={ana:'ana',musteriler:'musteriler',yeni:'satis',basvurular:'basvurular',fiyatlar:'fiyatlar',yukle:'gonder',sablon:'kutuphane',talepler:'talepler',ayarlar:'ayar'};
+ const ESKI={y_ozet:'ana',y_uyeler:'musteriler',y_kullanim:'musteriler',y_basvuru:'basvurular',y_programlar:'fiyatlar',y_paketler:'fiyatlar',y_talepler:'talepler',y_gonder:'yukle',y_kutuphane:'sablon',y_ayar:'ayarlar',y_satis:'yeni',y_sohbet:'sohbet'};
+ const cik=async()=>{ try{ await sb.auth.signOut(); }catch(_){} location.href='yonetici.html'; };
+ document.getElementById('ypCik').onclick=cik;
+ document.getElementById('ypSif').onclick=()=>{ if(window.sifreBelirle) window.sifreBelirle(false); };
+ let P=null, R=null, tok=0;
  try{
-  const ses=await getSession();
-  if(!ses){ location.replace('yonetici.html'); return; }
-  const P=await getProfile(ses.user.id);
-  if(P.rol==='admin'){ location.replace('panel.html#y_ozet'); return; }
-  document.getElementById('m').innerHTML='Bu hesap yönetici değil ('+(P.eposta||'')+'). Yönetici hesabıyla girmek için önce <a href="#" style="color:#FF5A36" id="c">çıkış yap</a>.';
-  document.getElementById('c').onclick=async e=>{ e.preventDefault(); await cikis(); };
- }catch(e){ location.replace('yonetici.html'); }
+  const ses=await getSession(); if(!ses){ location.replace('yonetici.html'); return; }
+  P=await getProfile(ses.user.id);
+ }catch(e){ location.replace('yonetici.html'); return; }
+ if(P.rol!=='admin'){ main.innerHTML='<div class="card" style="max-width:520px;margin:40px auto"><h2>Bu hesap yönetici değil</h2><p class="muted" style="margin:8px 0 14px">'+esc(P.eposta||'')+' ile yönetim paneline girilemez. Yönetici hesabıyla girmek için önce çıkış yap.</p><button class="btn pri" id="c2">Çıkış yap</button></div>'; document.getElementById('c2').onclick=cik; return; }
+ nav.innerHTML=ROT.map(r=>'<button type="button" data-r="'+r[0]+'">'+r[1]+'<span class="ypNb" data-nb="'+r[0]+'" hidden></span></button>').join('');
+ document.getElementById('ypN').hidden=false;
+ const git=k=>{ if(location.hash.slice(1)===k) route(k); else location.hash='#'+k; };
+ nav.onclick=e=>{ const b=e.target.closest('[data-r]'); if(b) git(b.dataset.r); };
+ document.getElementById('ypGeriB').onclick=()=>git('ana');
+ document.querySelector('.ypBr').onclick=e=>{ e.preventDefault(); git('ana'); };
+ async function badges(){ try{ const {data}=await sb.rpc('yonetim_ozet'); const o=data||{}; const set=(k,n)=>{ const el=document.querySelector('[data-nb="'+k+'"]'); if(!el) return; el.hidden=!(n>0); el.textContent=n>0?n:''; }; set('basvurular',o.bekleyen_basvuru); set('talepler',o.acik_talep); }catch(_){} }
+ async function route(k){
+  if(!R) return; if(!ROT.some(r=>r[0]===k)) k='ana'; const my=++tok;
+  clearInterval(window.__tp); main.onclick=main.onchange=main.onsubmit=main.oninput=null;
+  document.querySelectorAll('.ypOv').forEach(x=>x.remove());
+  main.innerHTML='<p class="muted" style="padding:24px 0">Yükleniyor...</p>'; geri.hidden=(k==='ana');
+  nav.querySelectorAll('[data-r]').forEach(b=>{ if(b.dataset.r===k){ b.setAttribute('aria-current','page'); try{ b.scrollIntoView({inline:'center',block:'nearest'}); }catch(_){} } else b.removeAttribute('aria-current'); });
+  document.title=(k==='ana'?'':(ROT.find(r=>r[0]===k)||[0,''])[1]+' · ')+'AI Pro Yönetici Paneli';
+  try{ if(k==='sohbet'){ main.innerHTML='<div class="head"><h1>Sohbet</h1><p class="muted">Müşterilerin canlı sohbet istekleri.</p></div><div id="shb"></div>'; await Sohbet.admin(document.getElementById('shb'),{sb,toast}); } else await R[MAP[k]](); }
+  catch(e){ if(my===tok) main.innerHTML='<div class="msg err">Bu ekran açılamadı: '+esc(e&&e.message||e)+'</div>'; }
+  if(my===tok) badges(); }
+ window.addEventListener('hashchange',()=>{ if(!/type=recovery/.test(location.hash)) route(location.hash.slice(1)||'ana'); });
+ try{
+  await new Promise((ok,no)=>{ const sc=document.createElement('script'); sc.src='js/yonetim.js?v=14'; sc.onload=ok; sc.onerror=no; document.head.appendChild(sc); });
+  R=await window.YONETIM({P:P,main:main,go:v=>{ const k=v.startsWith('yp_')?v.slice(3):(ESKI[v]||'ana'); git(k); }});
+ }catch(e){ main.innerHTML='<div class="msg err">Yönetim paneli yüklenemedi. Sayfayı yenile. ('+esc(e&&e.message||e)+')</div>'; return; }
+ route(location.hash.slice(1)||'ana');
 })();
 </script></body></html>

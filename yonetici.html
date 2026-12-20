@@ -41,7 +41,7 @@ input:focus{outline:none;border-color:#6f8cff}
  const gB=document.getElementById('g'), pI=document.getElementById('p');
  gB.onclick=()=>{ const a=pI.type==='password'; pI.type=a?'text':'password'; gB.textContent=a?'Gizle':'Göster'; };
  if(/type=recovery/.test(location.hash)) return;
- const git=async()=>{ const s=await getSession(); if(!s) return false; try{ const P=await getProfile(s.user.id); if(P.rol==='admin'){ location.href='panel.html#y_ozet'; return true; } msg('Bu hesap ('+(P.eposta||s.user.email)+') yönetici değil. Müşteri girişini kullan ya da yönetici hesabıyla gir.'); await sb.auth.signOut(); }catch(e){ msg(hata(e)); } return false; };
+ const git=async()=>{ const s=await getSession(); if(!s) return false; try{ const P=await getProfile(s.user.id); if(P.rol==='admin'){ location.href='yonetim.html'; return true; } msg('Bu hesap ('+(P.eposta||s.user.email)+') yönetici değil. Müşteri girişini kullan ya da yönetici hesabıyla gir.'); await sb.auth.signOut(); }catch(e){ msg(hata(e)); } return false; };
  await git();
  document.getElementById('f').onsubmit=async e=>{ e.preventDefault(); const b=e.submitter; b.disabled=true; msg('');
   const {error}=await sb.auth.signInWithPassword({email:document.getElementById('e').value.trim(),password:pI.value});

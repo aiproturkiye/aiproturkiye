@@ -1,0 +1,116 @@
+/* AI Pro Yönetici Paneli: ayrı sistem, sade ve net */
+body.yp{margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.5;color:#1A2D63;background:#F3F5FA!important;min-height:100vh}
+.ypW{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ypH{position:sticky;top:0;z-index:50;background:#fff;border-top:6px solid #E8472B;box-shadow:0 2px 12px rgba(15,31,74,.07)}
+.ypHi{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:6px;padding-bottom:6px}
+.ypBr{display:flex;align-items:center;gap:12px;text-decoration:none;color:#1A2D63;min-width:0;flex:0 1 auto}
+.ypBr img{width:40px;height:40px;border-radius:11px;flex:none}
+.ypBr span{display:flex;flex-direction:column;min-width:0}
+.ypBr b{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ypBr small{font-size:12px;color:#5A6788;font-weight:500;white-space:nowrap}
+.ypRz{background:linear-gradient(135deg,#FF7A59,#E8472B);color:#fff;font-weight:800;font-size:11px;letter-spacing:.07em;border-radius:99px;padding:5px 11px;white-space:nowrap}
+.ypSp{flex:1}
+.ypHi .btn{flex:none}
+.ypN{border-top:1px solid #EDF0F8;background:#fff}
+.ypNi{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ypNi::-webkit-scrollbar{display:none}
+.ypNi button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:#4A5778;font:inherit;font-weight:700;font-size:14px;padding:13px 9px 10px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.ypNi button:hover{color:#1A2D63;background:#F6F8FD}
+.ypNi button[aria-current]{color:#1A2D63;border-bottom-color:#E8472B}
+.ypNb{background:#E8472B;color:#fff;font-size:11px;font-weight:800;border-radius:99px;min-width:19px;height:19px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center}
+.ypGv{padding-top:24px;padding-bottom:64px}
+.ypBack{margin-bottom:6px}
+body.yp #ypM .head{margin:6px 0 20px}
+body.yp #ypM .head h1{font-size:28px;font-weight:800;margin:0 0 6px;color:#1A2D63}
+body.yp #ypM .head p{margin:0;font-size:15px;color:#5A6788;max-width:760px}
+body.yp .yH{font-size:19px;margin:28px 0 12px;color:#1A2D63}
+body.yp .card{padding:22px}
+body.yp label{display:block;font-weight:700;font-size:14px;margin:0 0 6px;color:#1A2D63}
+body.yp input,body.yp select,body.yp textarea{font-size:16px;font-family:inherit}
+body.yp small.muted,body.yp .muted.small{font-size:13px}
+body.yp .btn{min-height:40px}
+body.yp .btn.sm{min-height:34px}
+body.yp .btn.bad{background:#fff;color:#A3261C;border-color:#F0B8B3}
+body.yp .btn.bad:hover{background:#FDE3E1}
+body.yp .msg.ok{background:#DDF5E6;color:#0F6B3A}
+body.yp .msg.err{background:#FDE3E1;color:#A3261C}
+body.yp .msg.warn{background:#FFF3D6;color:#8A5A00}
+body.yp .msg{border-radius:12px;padding:12px 14px;font-size:14.5px}
+body.yp .empty{padding:24px;text-align:center;color:#5A6788}
+body.yp table{width:100%;border-collapse:collapse}
+body.yp th{text-align:left;font-size:13px;font-weight:700;padding:10px 12px}
+body.yp td{padding:12px;vertical-align:top;font-size:14.5px}
+/* Ana menü kartları */
+.ypK{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.ypKart{position:relative;display:flex;gap:16px;align-items:flex-start;text-align:left;background:#fff;border:1px solid #DDE3F0;border-radius:18px;padding:22px;cursor:pointer;font:inherit;color:#1A2D63;box-shadow:0 4px 16px rgba(15,31,74,.05);transition:border-color .15s,transform .15s,box-shadow .15s}
+.ypKart:hover{border-color:#E8472B;transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,31,74,.10)}
+.ypKi{flex:none;width:52px;height:52px;border-radius:14px;background:#E4ECFF;color:#1A2D63;display:flex;align-items:center;justify-content:center}
+.ypKi svg{width:26px;height:26px}
+.ypKt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ypKt b{font-size:18px;font-weight:800}
+.ypKt small{font-size:14px;color:#5A6788;line-height:1.45;font-weight:500}
+.ypKs{position:absolute;top:14px;right:14px;background:#E8472B;color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:4px 10px}
+/* Filtre sekmeleri ve arama */
+.ypBar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.ypTabs{display:flex;flex-wrap:wrap;gap:8px}
+.ypT{background:#fff;border:1px solid #DDE3F0;color:#4A5778;border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+.ypT span{background:#EDF0F8;color:#1A2D63;border-radius:99px;font-size:12px;padding:1px 8px;margin-left:4px}
+.ypT.on{background:#1A2D63;border-color:#1A2D63;color:#fff}
+.ypT.on span{background:#E8472B;color:#fff}
+.ypAra{flex:1 1 280px;max-width:440px;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid #C9D2E6;background:#fff;color:#1A2D63}
+.ypEy{display:flex;flex-wrap:wrap;gap:8px}
+.ypBack2{margin-bottom:14px}
+/* Adımlı ekran */
+.ypSt{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ypSt li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #DDE3F0;border-radius:14px;padding:14px;opacity:.65}
+.ypSt li b{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #C9D2E6;color:#4A5778;display:flex;align-items:center;justify-content:center;font-size:15px}
+.ypSt li span{display:flex;flex-direction:column;min-width:0}
+.ypSt li strong{font-size:15px;font-weight:800}
+.ypSt li small{font-size:12.5px;color:#5A6788;line-height:1.35}
+.ypSt li.on{opacity:1;border-color:#1A2D63;box-shadow:0 4px 14px rgba(15,31,74,.08)}
+.ypSt li.on b{background:#1A2D63;border-color:#1A2D63;color:#fff}
+.ypSt li.ok{opacity:1}
+.ypSt li.ok b{background:#1F8A5B;border-color:#1F8A5B;color:#fff}
+.ypS h2{font-size:21px;margin:0 0 4px}
+.ypSd{margin:0 0 16px;font-size:14.5px;color:#5A6788}
+.ypH3{font-size:18px;margin:6px 0 4px}
+#bRv+#bCm{margin-top:28px;padding-top:24px;border-top:1px solid #E6EAF4}
+.ypPr{display:grid;gap:10px}
+.ypCk{display:flex!important;gap:12px;align-items:flex-start;font-weight:600!important;background:#F6F8FD;border:1px solid #DDE3F0;border-radius:12px;padding:12px 14px;cursor:pointer;margin:0!important}
+.ypCk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#1A2D63}
+.ypCk span{display:flex;flex-direction:column;gap:2px;font-weight:600}
+.ypCk small{font-size:13px;color:#5A6788;font-weight:500}
+.ypGn{display:flex;flex-wrap:wrap;gap:8px}
+.ypCs{padding:8px 12px;align-items:center}
+.ypNav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.ypNav .btn{min-width:150px;padding:12px 22px;font-size:16px}
+.ypNav #sIl{margin-left:auto}
+/* Pencere */
+.ypOv{position:fixed;inset:0;z-index:200;background:rgba(15,31,74,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.ypMd{background:#fff;color:#1A2D63;border-radius:20px;max-width:560px;width:100%;max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.ypMh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid #E6EAF4}
+.ypMh h2{margin:0;font-size:20px}
+.ypMb{padding:20px 22px;overflow:auto}
+.ypMf{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid #E6EAF4}
+.ypF{display:flex;flex-direction:column;gap:6px}
+.ypF input:not([type=checkbox]),.ypF textarea{width:100%;margin-bottom:8px}
+.ypF .ypCk{margin-top:4px!important}
+@media(max-width:900px){.ypSt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .ypBr small,.ypRz{display:none}
+ .ypBr b{font-size:14px;white-space:normal;line-height:1.15}
+ .ypHi{gap:8px}
+ .ypHi .btn{padding:6px 11px}
+ .ypBr img{width:34px;height:34px}
+ .ypSt{display:flex;gap:8px}
+ .ypSt li{padding:8px;flex:none}
+ .ypSt li span{display:none}
+ .ypSt li.on{flex:1}
+ .ypSt li.on span{display:flex}
+ .ypSt li.on small{display:none}
+ .ypK{grid-template-columns:1fr}
+ .ypNav .btn{min-width:0;flex:1}
+ body.yp #ypM .head h1{font-size:24px}
+ .ypAra{min-width:0;width:100%}
+ body.yp .card{padding:16px}
+}
