@@ -432,7 +432,7 @@
       '<div class="fkTlW"><div class="fkTlH" id="fkTlH"></div><div class="fkTl" id="fkTl"></div></div></div></div>';
       cv=$('#fkC'); c2=cv.getContext('2d'); boyut();
     }
-    function boyut(){ const f=fm(); const mob=innerWidth<=860; const ozl=$('.fkOnizle'); const maxH=mob?Math.max(200,innerHeight*.36):Math.max(160,(ozl?ozl.clientHeight:400)-120); const wrapW=Math.max(160,($('.fkOnizle')?$('.fkOnizle').clientWidth:500)-28); const [W,H]=sizeFor(540); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } let w=Math.min(wrapW,maxH*f.w/f.h); cv.style.width=w+'px'; cv.style.height=(w*f.h/f.w)+'px'; }
+    function boyut(){ const f=fm(); const mob=innerWidth<=860; const ozl=$('.fkOnizle'); const maxH=mob?(host.classList.contains('fkKolay')?Math.max(240,innerHeight-340):Math.max(200,innerHeight*.44)):Math.max(160,(ozl?ozl.clientHeight:400)-120); const wrapW=Math.max(160,($('.fkOnizle')?$('.fkOnizle').clientWidth:500)-28); const [W,H]=sizeFor(540); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } let w=Math.min(wrapW,maxH*f.w/f.h); cv.style.width=w+'px'; cv.style.height=(w*f.h/f.w)+'px'; }
     function all(){ boyut(); panel(); detay(); tl(); render(); }
     const kutuTab=t=>{ S.tab=t; root.querySelectorAll('#fkRail button').forEach(b=>b.classList.toggle('on',b.dataset.k===t)); panel(); };
     function panel(){ const p=$('#fkPanel'); if(!p) return; root.querySelectorAll('#fkRail button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.tab)); const t=S.tab;

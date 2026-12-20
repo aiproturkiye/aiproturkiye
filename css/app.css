@@ -2067,3 +2067,34 @@ body.tamAdm .btn.sm.dark,body.tamAdm .btn.dark{background:#1A2D63;color:#fff;bor
 #yuk .yukL{width:52px;height:52px;border-radius:14px;background:#FAE81C;color:#0F1F4A;font:800 24px Montserrat,Arial,sans-serif;display:flex;align-items:center;justify-content:center;animation:none;background-image:none}
 #yuk .yukM b{font:800 28px Montserrat,Arial,sans-serif;color:#0F1F4A}
 @keyframes yukP{from{opacity:.55}to{opacity:1}}
+
+/* V156 telefon: alt bölüm ortalı (masaüstü değişmez) */
+@media(max-width:640px){
+ .pgFt{text-align:center;justify-items:center}
+ .pgFtB img{margin-left:auto;margin-right:auto}
+ .pgFtB p{margin-left:auto;margin-right:auto}
+ .pgFtK{align-items:center}
+ .pgFtK a{width:auto}
+ .pgFtA{width:100%;text-align:center;padding-bottom:64px}
+ .pgRf{text-align:center}
+}
+
+/* V156: örnek ekrandaki iki düğme aynı boyda (yalnızca örnek ekran) */
+.card:has(>.mdOz) .rvBt>.btn{flex:1 1 170px;max-width:260px;text-align:center;justify-content:center}
+@media(max-width:480px){.card:has(>.mdOz) .rvBt>.btn{flex:1 1 100%;max-width:none}}
+
+/* V156: Randevu > Müşteri takip */
+.tkS{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 12px}
+.tkS>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tkS b{font-size:20px;color:var(--ink)}.tkS span{font-size:12px;color:var(--muted)}
+.tkBt{margin:0 0 12px}
+.tkK{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 10px;padding:14px}
+.tkB{display:flex;flex-direction:column;gap:3px}.tkB b{font-size:16px}
+.tkP{align-self:flex-start;margin-top:4px;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--chip);color:var(--ink)}
+.tkK.d-sozlesme .tkP,.tkK.d-rezerve .tkP{background:var(--good-bg);color:var(--good)}.tkK.d-iptal .tkP{background:var(--bad-bg);color:var(--bad)}.tkK.d-tamam{opacity:.75}
+.tkM{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}.tkM b{color:var(--ink)}
+.tkO{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.tkO span:first-child{grid-column:1;font-weight:700}.tkO span:nth-child(2){grid-column:1;font-size:13px;color:var(--muted)}.tkO b{grid-column:2;grid-row:1}.tkO .btn{grid-column:2;grid-row:2}
+.tkOf{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.tkK .btn{justify-self:start}
+@media(min-width:700px){.tkK{grid-template-columns:1.2fr 1.4fr auto;align-items:center}.tkK .btn{justify-self:end}.tkO{grid-template-columns:110px 1fr auto auto}.tkO span:nth-child(2),.tkO span:first-child,.tkO b,.tkO .btn{grid-column:auto;grid-row:auto}}

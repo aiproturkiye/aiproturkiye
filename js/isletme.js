@@ -18,7 +18,7 @@
   const oku=()=>{ try{ return localStorage.getItem(LS)||''; }catch(_){ return ''; } };
   const yaz=v=>{ try{ localStorage.setItem(LS,v); }catch(_){} };
   const eslestir=t=>{ t=String(t||'').toLocaleLowerCase('tr'); if(!t) return ''; if(/sürücü|direksiyon|kurs/.test(t)) return 'surucu'; if(/klinik|diş|doktor|sağlık|muayene|hastane|veteriner|psikolog/.test(t)) return 'klinik'; if(/düğün|nikah|organizasyon|mekan|mekân|event|davet/.test(t)) return 'dugun'; if(/gelin|moda|butik|tekstil|abiye/.test(t)) return 'gelinlik'; if(/kuaför|güzellik|makyaj|berber|estetik|spa|bakım|saç|tırnak|salon/.test(t)) return 'guzellik'; return ''; };
-  const rvMap={gelinlik:'gelinlik',kuafor:'guzellik',surucu:'surucu',klinik:'klinik'};
+  const rvMap={gelinlik:'gelinlik',dugun:'dugun',kuafor:'guzellik',surucu:'surucu',klinik:'klinik'};
   const pad=n=>String(n).padStart(2,'0');
   const bugun=()=>{ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
   const tl=n=>Number(n||0).toLocaleString('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0});

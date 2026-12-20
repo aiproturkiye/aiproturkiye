@@ -2,6 +2,7 @@
 (function(){
   const SB={
     gelinlik:{ad:'Gelinlik / Gelin mağazası',ac:'Prova ve ölçü randevusu',kaynak:'Prova odası',kaynaklar:['Prova odası 1','Prova odası 2'],hizmetler:[['Gelinlik prova',60],['Ölçü alma',45],['Son prova ve teslim',30]],gunler:[1,2,3,4,5,6],bas:'10:00',bit:'19:00',slot:60,ek:{e:'Düğün tarihi',s:null}},
+    dugun:{ad:'Düğün salonu / Mekân',ac:'Mekân gezisi ve sözleşme görüşmesi',kaynak:'Salon',kaynaklar:['Salon 1'],hizmetler:[['Mekân gezisi',30],['Sözleşme görüşmesi',45],['Menü tadımı',60]],gunler:[1,2,3,4,5,6,7],bas:'10:00',bit:'18:00',slot:30,ek:{e:'Düğün tarihi',s:null}},
     kuafor:{ad:'Kuaför / Güzellik salonu',ac:'Personel seçerek randevu',kaynak:'Personel',kaynaklar:['Personel 1','Personel 2'],hizmetler:[['Saç kesimi',45],['Fön',30],['Saç boyama',120],['Bakım',60]],gunler:[1,2,3,4,5,6],bas:'09:30',bit:'19:00',slot:30,ek:null},
     surucu:{ad:'Sürücü kursu',ac:'Direksiyon dersi ve kayıt görüşmesi',kaynak:'Eğitmen',kaynaklar:['Eğitmen 1','Eğitmen 2'],hizmetler:[['Direksiyon dersi',50],['Sınav öncesi ders',50],['Kayıt görüşmesi',30]],gunler:[1,2,3,4,5,6],bas:'08:00',bit:'18:00',slot:50,ek:{e:'Ehliyet sınıfı',s:['B','A2','A','C','D']}},
     klinik:{ad:'Klinik / Muayenehane',ac:'Doktor seçerek muayene randevusu',kaynak:'Doktor',kaynaklar:['Doktor 1'],hizmetler:[['Muayene',20],['Kontrol',15]],gunler:[1,2,3,4,5],bas:'09:00',bit:'17:00',slot:15,ek:null}
@@ -41,6 +42,70 @@ const SEKS={gelinlik:['👰','#E0457B'],dugun:['🎉','#8B5CF6'],kuafor:['💇',
       H=h.data||[]; KY=k.data||[]; R=r.data||[]; return true; };
     const ok=await yukle(); if(!ok) return;
 
+
+    let TK=[], OD=[], TKYENI=null;
+    const TLF=n=>Number(n||0).toLocaleString('tr-TR',{maximumFractionDigits:2})+' ₺';
+    const TKD={gorusme:'Görüşme',rezerve:'Rezerve',sozlesme:'Sözleşme imzalandı',tamam:'Tamamlandı',iptal:'İptal'};
+    const ODT={kapora:'Kapora',taksit:'Taksit',kalan:'Kalan ödeme',diger:'Diğer'};
+    const tkOd=id=>OD.filter(o=>o.takip_id===id).reduce((s,o)=>s+Number(o.tutar),0);
+    const tkTar=s=>{ if(!s) return 'Tarih yok'; const d=dt(s); return d.getDate()+' '+AY[d.getMonth()]+' '+d.getFullYear(); };
+    async function takip(){
+      const G=K.querySelector('#rvGv'); G.innerHTML='<p class="muted">Yükleniyor…</p>';
+      const a=await sb.from('rv_takip').select('*').eq('isletme_id',I.id).order('olusturma',{ascending:false});
+      if(a.error){ G.innerHTML='<div class="card"><p class="muted">Müşteri takip şu an açılamadı. Veritabanı kurulumu yapılmamış olabilir. Birazdan tekrar dene.</p></div>'; return; }
+      TK=a.data||[]; OD=[];
+      if(TK.length){ const b=await sb.from('rv_odeme').select('*').in('takip_id',TK.map(x=>x.id)).order('tarih',{ascending:true}); OD=b.data||[]; }
+      if(TKYENI){ const y=TKYENI; TKYENI=null; tkForm(null,y); return; }
+      tkListe();
+    }
+    function tkListe(){
+      const G=K.querySelector('#rvGv'); const kapali=x=>x.durum==='iptal'||x.durum==='tamam';
+      const acik=TK.filter(x=>!kapali(x)); const bor=TK.filter(x=>x.durum!=='iptal').reduce((s,x)=>s+Math.max(0,Number(x.toplam)-tkOd(x.id)),0);
+      const sirali=TK.slice().sort((a,b)=>{ const ka=kapali(a)?1:0, kb=kapali(b)?1:0; if(ka!==kb) return ka-kb; return String(a.tarih||'9999').localeCompare(String(b.tarih||'9999')); });
+      let h='<div class="tkS"><div><b>'+acik.length+'</b><span>Açık kayıt</span></div><div><b>'+TLF(bor)+'</b><span>Toplam kalan ödeme</span></div></div><div class="rvBt tkBt"><button type="button" class="btn pri" data-tk="yeni">+ Yeni kayıt</button>'+(TK.length?'<button type="button" class="btn" data-tk="csv">Kayıtları indir</button>':'')+'</div>';
+      if(!TK.length) h+='<div class="card"><b>Henüz kayıt yok</b><p class="muted">Sözleşme tutarını, kaporayı ve taksitleri burada takip edersin. Randevu listesinde "Takip aç" düğmesiyle de başlatabilirsin.</p></div>';
+      else h+=sirali.map(x=>{ const t=tkOd(x.id), k=Math.max(0,Number(x.toplam)-t); return '<div class="card tkK d-'+esc(x.durum)+'" data-id="'+x.id+'"><div class="tkB"><b>'+esc(x.ad)+'</b><span class="muted small">'+esc(tkTar(x.tarih))+(x.kisi?' · '+x.kisi+' kişi':'')+(x.paket?' · '+esc(x.paket):'')+'</span><span class="tkP">'+esc(TKD[x.durum]||x.durum)+'</span></div><div class="tkM"><span>Toplam <b>'+TLF(x.toplam)+'</b></span><span>Tahsil <b>'+TLF(t)+'</b></span><span>Kalan <b>'+TLF(k)+'</b></span></div><button type="button" class="btn sm" data-tk="ac">Aç</button></div>'; }).join('');
+      G.innerHTML=h;
+      G.onclick=e=>{ const b=e.target.closest('[data-tk]'); if(!b) return; const a=b.dataset.tk; if(a==='yeni') tkForm(null,null); else if(a==='csv') tkCsv(); else if(a==='ac') tkForm(b.closest('[data-id]').dataset.id,null); };
+    }
+    function tkForm(id,pre){
+      const G=K.querySelector('#rvGv'); const x=id?TK.find(t=>t.id===id):null; const v=x||pre||{};
+      const od=x?OD.filter(o=>o.takip_id===x.id):[]; const t=od.reduce((s,o)=>s+Number(o.tutar),0), kal=Math.max(0,Number(v.toplam||0)-t), wa=waNo(v.telefon);
+      G.innerHTML='<form id="tkF" class="rvF"><div class="card"><h2>'+(x?esc(x.ad):'Yeni kayıt')+'</h2>'
+        +'<label>Ad soyad<input id="tkAd" maxlength="80" required value="'+esc(v.ad||'')+'"></label>'
+        +'<label>Telefon<input id="tkTl" type="tel" maxlength="20" value="'+esc(v.telefon||'')+'"></label>'
+        +'<label>E-posta <span class="muted small">(isteğe bağlı)</span><input id="tkEp" type="email" maxlength="120" value="'+esc(v.eposta||'')+'"></label>'
+        +'<label>Tarih <span class="muted small">(düğün, teslim ya da görüşme günü)</span><input id="tkTr" type="date" value="'+esc(v.tarih||'')+'"></label>'
+        +'<label>Kişi sayısı<input id="tkKs" type="number" min="0" max="5000" value="'+esc(v.kisi==null?'':v.kisi)+'"></label>'
+        +'<label>Paket ya da menü<input id="tkPk" maxlength="120" value="'+esc(v.paket||'')+'"></label>'
+        +'<label>Anlaşılan toplam tutar (₺)<input id="tkTp" type="number" min="0" step="0.01" value="'+esc(v.toplam==null?'':v.toplam)+'"></label>'
+        +'<label>Durum<select id="tkDr">'+Object.keys(TKD).map(k=>'<option value="'+k+'"'+((v.durum||'gorusme')===k?' selected':'')+'>'+TKD[k]+'</option>').join('')+'</select></label>'
+        +'<label>Not<textarea id="tkNt" maxlength="1000" rows="3">'+esc(v.notu||'')+'</textarea></label><div id="tkHt"></div>'
+        +'<div class="rvBt"><button type="button" class="btn" data-tk="geri">Listeye dön</button><button class="btn pri" type="submit">Kaydet</button></div>'
+        +(wa?'<p class="small"><a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">WhatsApp ile yaz</a></p>':'')+'</div></form>'
+        +(x?'<div class="card tkOd"><h2>Ödemeler</h2><div class="tkS"><div><b>'+TLF(v.toplam)+'</b><span>Toplam</span></div><div><b>'+TLF(t)+'</b><span>Tahsil edilen</span></div><div><b>'+TLF(kal)+'</b><span>Kalan</span></div></div>'
+          +(od.length?od.map(o=>'<div class="tkO"><span>'+esc(tkTar(o.tarih))+'</span><span>'+esc(ODT[o.tur]||o.tur)+(o.notu?' · '+esc(o.notu):'')+'</span><b>'+TLF(o.tutar)+'</b><button type="button" class="btn sm" data-tk="odesil" data-oid="'+o.id+'" aria-label="Ödemeyi sil">Sil</button></div>').join(''):'<p class="muted small">Henüz ödeme yok.</p>')
+          +'<form id="tkOf" class="rvF tkOf"><label>Tarih<input id="oTr" type="date" required value="'+bugun()+'"></label><label>Tutar (₺)<input id="oTp" type="number" min="0.01" step="0.01" required></label><label>Tür<select id="oTu">'+Object.keys(ODT).map(k=>'<option value="'+k+'">'+ODT[k]+'</option>').join('')+'</select></label><label>Not<input id="oNt" maxlength="200" placeholder="Örn. nakit, IBAN"></label><button class="btn pri" type="submit">Ödeme ekle</button></form>'
+          +'<div class="rvBt"><button type="button" class="btn" data-tk="sil">Bu kaydı sil</button></div></div>':'<p class="muted small">Ödeme eklemek için önce kaydı kaydet.</p>');
+      G.onclick=async e=>{ const b=e.target.closest('[data-tk]'); if(!b) return; const a=b.dataset.tk;
+        if(a==='geri'){ tkListe(); return; }
+        if(a==='sil'){ if(!confirm('Bu kayıt ve ödemeleri silinsin mi?')) return; const r=await sb.from('rv_takip').delete().eq('id',x.id); if(r.error){ toast('Silinemedi'); return; } TK=TK.filter(z=>z.id!==x.id); OD=OD.filter(z=>z.takip_id!==x.id); toast('Silindi'); tkListe(); return; }
+        if(a==='odesil'){ const oid=b.dataset.oid; b.disabled=true; const r=await sb.from('rv_odeme').delete().eq('id',oid); if(r.error){ toast('Silinemedi'); b.disabled=false; return; } OD=OD.filter(z=>z.id!==oid); tkForm(x.id,null); } };
+      G.querySelector('#tkF').onsubmit=async e=>{ e.preventDefault(); const ht=G.querySelector('#tkHt'), bt=e.target.querySelector('.pri'); const g=s=>G.querySelector(s).value.trim();
+        const p={ad:g('#tkAd'),telefon:g('#tkTl')||null,eposta:g('#tkEp')||null,tarih:g('#tkTr')||null,kisi:g('#tkKs')===''?null:Math.max(0,Math.min(5000,Math.round(+g('#tkKs')||0))),paket:g('#tkPk')||null,toplam:Math.max(0,+g('#tkTp')||0),durum:G.querySelector('#tkDr').value,notu:g('#tkNt')||null};
+        if(p.ad.length<2){ ht.innerHTML='<div class="msg err">Ad soyad en az 2 harf olmalı.</div>'; return; } bt.disabled=true; ht.innerHTML='';
+        const r=x?await sb.from('rv_takip').update(p).eq('id',x.id).select().single():await sb.from('rv_takip').insert(Object.assign({isletme_id:I.id},p)).select().single();
+        if(r.error||!r.data){ bt.disabled=false; ht.innerHTML='<div class="msg err">Kaydedilemedi. Alanları kontrol edip tekrar dene.</div>'; return; }
+        if(x) Object.assign(x,r.data); else TK.unshift(r.data); toast('Kaydedildi'); tkForm(r.data.id,null); };
+      const of=G.querySelector('#tkOf'); if(of) of.onsubmit=async e=>{ e.preventDefault(); const bt=e.target.querySelector('.pri'); const tt=+G.querySelector('#oTp').value; if(!(tt>0)){ toast('Tutar yaz'); return; } bt.disabled=true;
+        const r=await sb.from('rv_odeme').insert({takip_id:x.id,tarih:G.querySelector('#oTr').value||bugun(),tutar:tt,tur:G.querySelector('#oTu').value,notu:G.querySelector('#oNt').value.trim()||null}).select().single();
+        if(r.error||!r.data){ bt.disabled=false; toast('Kaydedilemedi'); return; } OD.push(r.data); toast('Ödeme eklendi'); tkForm(x.id,null); };
+    }
+    function tkCsv(){ const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"'; const r=[['Ad','Telefon','E-posta','Tarih','Kişi','Paket','Toplam','Tahsil','Kalan','Durum','Not']];
+      TK.forEach(x=>{ const t=tkOd(x.id); r.push([x.ad,x.telefon,x.eposta,x.tarih,x.kisi,x.paket,x.toplam,t,Math.max(0,Number(x.toplam)-t),TKD[x.durum],x.notu]); });
+      r.push([]); r.push(['Ödemeler']); r.push(['Müşteri','Tarih','Tutar','Tür','Not']); OD.forEach(o=>{ const x=TK.find(z=>z.id===o.takip_id); r.push([x?x.ad:'',o.tarih,o.tutar,ODT[o.tur]||o.tur,o.notu]); });
+      const csv='\ufeff'+r.map(a=>a.map(q).join(';')).join('\r\n'); const bl=new Blob([csv],{type:'text/csv;charset=utf-8'}), u=URL.createObjectURL(bl), a=document.createElement('a'); a.href=u; a.download='musteri-takip-'+bugun()+'.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); }
+
     function sec(esc){ return '<div class="card"><h2>İşletmeni seç</h2><p class="muted">Sektörüne göre hazır ayarlar gelir. Sonra hepsini değiştirebilirsin.</p><div class="rvSb">'+Object.keys(SB).map(k=>sekK(k,esc,SB[k].ad,SB[k].ac)).join('')+'</div></div>'; }
 
     function ilk(){
@@ -65,10 +130,10 @@ const SEKS={gelinlik:['👰','#E0457B'],dugun:['🎉','#8B5CF6'],kuafor:['💇',
       const bek=R.filter(r=>r.durum==='bekliyor'&&String(r.tarih).slice(0,10)>=bugun()).length;
       const link=linkAl(I.slug);
       K.innerHTML='<div class="card rvLk"><div><b>Müşteri bağlantın</b><span class="muted small">Instagram biyografine koy.</span></div><input readonly id="rvLink" value="'+esc(link)+'" aria-label="Randevu bağlantısı"><div class="rvBt"><button type="button" class="btn pri" id="rvKop">Kopyala</button><a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener">Önizle</a></div></div>'
-        +'<div class="rvTab" role="tablist"><button type="button" data-t="liste" class="'+(sekme==='liste'?'on':'')+'">Randevular'+(bek?' <i>'+bek+'</i>':'')+'</button><button type="button" data-t="ayar" class="'+(sekme==='ayar'?'on':'')+'">Ayarlar</button></div><div id="rvGv"></div>';
+        +'<div class="rvTab" role="tablist"><button type="button" data-t="liste" class="'+(sekme==='liste'?'on':'')+'">Randevular'+(bek?' <i>'+bek+'</i>':'')+'</button><button type="button" data-t="takip" class="'+(sekme==='takip'?'on':'')+'">Müşteri takip</button><button type="button" data-t="ayar" class="'+(sekme==='ayar'?'on':'')+'">Ayarlar</button></div><div id="rvGv"></div>';
       K.querySelector('#rvKop').onclick=async()=>{ const i=K.querySelector('#rvLink'); try{ await navigator.clipboard.writeText(i.value); toast('Bağlantı kopyalandı'); }catch(_){ i.select(); toast('Bağlantıyı seçtim, kopyala'); } };
       K.querySelector('.rvTab').onclick=e=>{ const b=e.target.closest('[data-t]'); if(!b) return; sekme=b.dataset.t; ana(); };
-      K.onclick=null; sekme==='liste'?liste():ayar();
+      K.onclick=null; sekme==='liste'?liste():sekme==='takip'?takip():ayar();
     }
 
     function liste(){
@@ -79,9 +144,9 @@ const SEKS={gelinlik:['👰','#E0457B'],dugun:['🎉','#8B5CF6'],kuafor:['💇',
       let h='<div class="rvFl">'+[['bek','Onay bekleyen'],['yak','Yaklaşan'],['gec','Geçmiş ve iptal']].map(x=>'<button type="button" data-f="'+x[0]+'" class="'+(filtre===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
       if(!L.length) h+='<div class="card"><b>'+(filtre==='bek'?'Onay bekleyen randevu yok':'Randevu yok')+'</b><p class="muted">Bağlantını paylaşınca randevular burada görünür.</p></div>';
       else { let son=''; h+=L.map(r=>{ const g=String(r.tarih).slice(0,10); const bas=g!==son?'<h3 class="rvGn">'+esc(gunB(g))+'</h3>':''; son=g; const wa=waNo(r.telefon);
-        return bas+'<div class="card rvR d-'+r.durum+'" data-id="'+r.id+'"><div class="rvS"><b>'+String(r.saat).slice(0,5)+'</b><span class="rvD">'+({bekliyor:'Bekliyor',onaylandi:'Onaylandı',iptal:'İptal'})[r.durum]+'</span></div><div class="rvB"><b>'+esc(r.ad)+'</b><span class="muted small">'+esc(r.hizmet_ad||'Hizmet')+(r.kaynak_ad&&KY.length>1?' · '+esc(r.kaynak_ad):'')+(r.ek?' · '+esc(r.ek):'')+'</span>'+(r.notu?'<span class="small">'+esc(r.notu)+'</span>':'')+'<span class="rvTl"><a href="tel:'+esc(r.telefon)+'">'+esc(r.telefon)+'</a>'+(wa?' · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</span></div><div class="rvA">'+(r.durum!=='onaylandi'&&r.durum!=='iptal'?'<button class="btn sm pri" data-a="onay">Onayla</button>':'')+(r.durum!=='iptal'?'<button class="btn sm" data-a="iptal">İptal et</button>':'<button class="btn sm" data-a="geri">Geri al</button>')+'</div></div>'; }).join(''); }
+        return bas+'<div class="card rvR d-'+r.durum+'" data-id="'+r.id+'"><div class="rvS"><b>'+String(r.saat).slice(0,5)+'</b><span class="rvD">'+({bekliyor:'Bekliyor',onaylandi:'Onaylandı',iptal:'İptal'})[r.durum]+'</span></div><div class="rvB"><b>'+esc(r.ad)+'</b><span class="muted small">'+esc(r.hizmet_ad||'Hizmet')+(r.kaynak_ad&&KY.length>1?' · '+esc(r.kaynak_ad):'')+(r.ek?' · '+esc(r.ek):'')+'</span>'+(r.notu?'<span class="small">'+esc(r.notu)+'</span>':'')+'<span class="rvTl"><a href="tel:'+esc(r.telefon)+'">'+esc(r.telefon)+'</a>'+(wa?' · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</span></div><div class="rvA">'+(r.durum!=='onaylandi'&&r.durum!=='iptal'?'<button class="btn sm pri" data-a="onay">Onayla</button>':'')+(r.durum!=='iptal'?'<button class="btn sm" data-a="iptal">İptal et</button>':'<button class="btn sm" data-a="geri">Geri al</button>')+'<button class="btn sm" data-a="takip">Takip aç</button></div></div>'; }).join(''); }
       G.innerHTML=h;
-      G.onclick=async e=>{ const f=e.target.closest('[data-f]'); if(f){ filtre=f.dataset.f; liste(); return; } const b=e.target.closest('[data-a]'); if(!b) return; const id=b.closest('[data-id]').dataset.id, d={onay:'onaylandi',iptal:'iptal',geri:'bekliyor'}[b.dataset.a]; b.disabled=true;
+      G.onclick=async e=>{ const f=e.target.closest('[data-f]'); if(f){ filtre=f.dataset.f; liste(); return; } const b=e.target.closest('[data-a]'); if(!b) return; const id=b.closest('[data-id]').dataset.id; if(b.dataset.a==='takip'){ const r0=R.find(x=>x.id===id)||{}; TKYENI={ad:r0.ad||'',telefon:r0.telefon||''}; sekme='takip'; ana(); return; } const d={onay:'onaylandi',iptal:'iptal',geri:'bekliyor'}[b.dataset.a]; b.disabled=true;
         const u=await sb.from('rv_randevu').update({durum:d}).eq('id',id); if(u.error){ toast('Kaydedilemedi'); b.disabled=false; return; } const r=R.find(x=>x.id===id); if(r) r.durum=d; ana(); };
     }
 
