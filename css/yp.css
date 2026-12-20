@@ -163,3 +163,43 @@ body.yp td{padding:12px;vertical-align:top;font-size:14.5px}
 .ypYk textarea{width:100%;margin-bottom:12px}
 @media(max-width:1000px){.ypKat{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.ypKat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ypKt2{padding:14px;min-height:96px}}
+
+/* V161b: sade üst şerit (logo + Şifre/Çıkış), menü yok, ortalı sayfa, alt bant */
+body.yp{display:flex;flex-direction:column;min-height:100vh}
+.ypH{position:static}
+.ypHi{min-height:72px;justify-content:space-between}
+.ypBr{gap:14px}
+.ypBr img{width:46px;height:46px;border-radius:12px}
+.ypBr b{font-size:20px;font-weight:800;letter-spacing:-.01em}
+#ypN{display:none!important}
+.ypHi .ypNx{background:none;border:1px solid #C9D2E6;border-radius:99px;color:#1A2D63;font-weight:700;font-size:14px;padding:8px 18px;cursor:pointer;min-height:0}
+.ypHi .ypNx:hover{border-color:#E8472B;color:#E8472B}
+.ypHi .ypCk2{background:#1A2D63;border-color:#1A2D63;color:#fff;margin-left:8px}
+.ypHi .ypCk2:hover{background:#E8472B;border-color:#E8472B;color:#fff}
+.ypGv{flex:1 0 auto;width:100%;max-width:1180px;margin:0 auto}
+body.yp #ypM .head{text-align:center;margin:12px 0 28px}
+body.yp #ypM .head p{margin:0 auto}
+.ypK{max-width:1000px;margin:0 auto}
+.ypFt{flex:none;background:#1A2D63;color:#C9D2E6;font-size:13.5px;padding:18px 0;margin-top:40px}
+.ypFt .ypW{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;text-align:center}
+.ypFt b{color:#fff;font-weight:700}
+.ypFt a{color:#FFB3A3;font-weight:700;text-decoration:underline}
+@media(max-width:640px){.ypBr b{font-size:17px}.ypBr img{width:40px;height:40px}.ypHi .ypNx{padding:7px 13px}}
+.ypHi .ypSp{display:block!important;flex:1}
+
+/* V162b: sola hizalı başlık, renkli ikonlar */
+body.yp #ypM .head{text-align:left;margin:8px 0 22px}
+body.yp #ypM .head p{margin:0}
+.ypK{max-width:none;margin:0}
+.ypGv{max-width:1180px}
+.ypKi{transition:transform .15s}
+.ypKart:hover .ypKi{transform:scale(1.06)}
+.ypC_musteriler{background:#E0EBFF;color:#2457D6}
+.ypC_yeni,.ypC_satis{background:#FFE3E0;color:#D6342A}
+.ypC_basvurular{background:#DDF5E6;color:#1F8A5B}
+.ypC_fiyatlar{background:#FFEBD3;color:#D9730D}
+.ypC_yukle,.ypC_gonder{background:#EBE1FF;color:#7B42D6}
+.ypC_sablon,.ypC_kutuphane{background:#D9F3F1;color:#0E8A82}
+.ypC_talepler{background:#FFF3C9;color:#B98200}
+.ypC_sohbet{background:#DAF0FB;color:#1B84B5}
+.ypC_ayarlar,.ypC_ayar{background:#E8EBF2;color:#4A5778}
