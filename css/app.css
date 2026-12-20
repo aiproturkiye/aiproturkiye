@@ -2109,3 +2109,14 @@ body.tamAdm .btn.sm.dark,body.tamAdm .btn.dark{background:#1A2D63;color:#fff;bor
 .pgSV .pgC2 p{font-size:16px;line-height:1.5}
 .pgSV .pgBt{font-size:17px;padding:16px 28px;min-height:56px;border-radius:12px}
 @media(min-width:900px){.pgSV .pgS2{gap:18px}.pgSV .pgC2{padding:30px 28px}}
+
+/* V158: AI Pro yönetici ekranı turuncu-kırmızı, müşteri ekranı mavi; karışmasın */
+body.tamAdm #tamBar{border-top:6px solid #E8472B}
+body.tamAdm #tamBar .tamRz{background:linear-gradient(135deg,#FF7A59,#E8472B);color:#fff;letter-spacing:.06em}
+body.tamAdm #tamBar .tamG button[aria-current]{background:#E8472B;color:#fff}
+body.tamAdm #tamBar .tamS button[aria-current]{background:#FFE9E3;border-color:#E8472B;color:#A3261C}
+body.tamAdm .btn.pri{background:linear-gradient(135deg,#FF7A59,#E8472B);border-color:transparent;color:#fff}
+.gRz{display:inline-block;background:#E4ECFF;color:#1A2D63;font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:99px;padding:5px 12px;margin-bottom:10px}
+body.tamAdm #tamBar .tamRz{white-space:nowrap}
+@media(max-width:640px){body.tamAdm #tamBar .tamRz{font-size:10px;padding:4px 8px}}
+.msg.warn{background:#FFF3D6;color:#8A5A00}
