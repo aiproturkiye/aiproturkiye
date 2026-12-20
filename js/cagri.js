@@ -56,20 +56,21 @@ const SEKS={gelinlik:['👰','#E0457B'],dugun:['🎉','#8B5CF6'],kuafor:['💇',
         await yukle(); sekme='bilgi'; ana(); toast('Çağrı merkezin hazır. Şimdi bilgilerini doldur.'); };
     };
 
-    const bekleyen=()=>T.filter(t=>t.durum==='yeni'&&gerek(t));
-    const gecikmis=()=>bekleyen().filter(t=>Date.now()-new Date(t.olusturma).getTime()>HATIRLAT_DK*60000);
+    const bekleyen=()=>T.filter(t=>t.durum==='yeni'&&gerek(t)&&t.tur!=='randevu');
+    const rbek=()=>T.filter(t=>t.tur==='randevu'&&!t.yanit);
+    const gecikmis=()=>bekleyen().concat(rbek()).filter(t=>Date.now()-new Date(t.olusturma).getTime()>HATIRLAT_DK*60000);
     function ana(){
-      const bk=bekleyen().length, link=linkAl(I.slug);
-      K.innerHTML='<div class="card rvLk"><div><b>Müşteri bağlantın</b><span class="muted small">Instagram biyografine, kartvizitine ve vitrinine koy.</span></div><input readonly id="cmLink" value="'+esc(link)+'" aria-label="Çağrı merkezi bağlantısı"><div class="rvBt"><button type="button" class="btn pri" id="cmKop">Kopyala</button><a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener">Önizle</a></div></div>'
-        +'<div class="rvTab" role="tablist">'+[['talep','Talepler'+(bk?' <i>'+bk+'</i>':'')],['rapor','Rapor'],['bilgi','Bilgiler']].map(x=>'<button type="button" data-t="'+x[0]+'" class="'+(sekme===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div><div id="cmGv"></div>';
+      const bk=bekleyen().length, rb=rbek().length, link=linkAl(I.slug);
+      K.innerHTML='<div class="card rvLk"><div><b>Müşteri bağlantın</b><span class="muted small">Instagram biyografine, kartvizitine ve vitrinine koy.</span></div><input readonly id="cmLink" value="'+esc(link)+'" aria-label="Çağrı merkezi bağlantısı"><div class="rvBt"><button type="button" class="btn pri" id="cmKop">Kopyala</button><a class="btn" href="'+esc(link)+'">Önizle</a></div></div>'
+        +'<div class="rvTab" role="tablist">'+[['talep','Talepler'+(bk?' <i>'+bk+'</i>':'')],['rtalep','Randevu talepleri'+(rb?' <i>'+rb+'</i>':'')],['rapor','Rapor'],['bilgi','Bilgiler']].map(x=>'<button type="button" data-t="'+x[0]+'" class="'+(sekme===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div><div id="cmGv"></div>';
       K.querySelector('#cmKop').onclick=async()=>{ const i=K.querySelector('#cmLink'); try{ await navigator.clipboard.writeText(i.value); toast('Bağlantı kopyalandı'); }catch(_){ i.select(); toast('Bağlantıyı seçtim, kopyala'); } };
       K.querySelector('.rvTab').onclick=e=>{ const b=e.target.closest('[data-t]'); if(b){ sekme=b.dataset.t; ana(); } };
-      K.onclick=null; ({talep:talepler,rapor:rapor,bilgi:bilgi})[sekme]();
+      K.onclick=null; ({talep:talepler,rtalep:rtalepler,rapor:rapor,bilgi:bilgi})[sekme]();
     }
 
     function talepler(){
       const G=K.querySelector('#cmGv'), gc=gecikmis();
-      const Fl={yeni:t=>t.durum==='yeni'&&t.tur!=='cevapsiz'&&t.tur!=='yorum',cev:t=>t.durum==='cevaplandi'&&t.tur!=='cevapsiz'&&t.tur!=='yorum',yorum:t=>t.tur==='yorum',soru:t=>t.tur==='cevapsiz'};
+      const Fl={yeni:t=>t.durum==='yeni'&&t.tur!=='cevapsiz'&&t.tur!=='yorum'&&t.tur!=='randevu',cev:t=>t.durum==='cevaplandi'&&t.tur!=='cevapsiz'&&t.tur!=='yorum'&&t.tur!=='randevu',yorum:t=>t.tur==='yorum',soru:t=>t.tur==='cevapsiz'};
       const L=T.filter(Fl[filtre]);
       let h='';
       if(gc.length) h+='<div class="cmHt"><b>'+gc.length+' talebi '+HATIRLAT_DK+' dakikadır cevaplamadın.</b><span>Cevapladıysan "Cevapladım" düğmesine bas, listeden kalksın.</span></div>';
@@ -82,6 +83,30 @@ const SEKS={gelinlik:['👰','#E0457B'],dugun:['🎉','#8B5CF6'],kuafor:['💇',
         if(b.dataset.a==='sil'){ const r=await sb.from('cm_talep').delete().eq('id',id); if(r.error){ toast('Silinemedi'); b.disabled=false; return; } T=T.filter(x=>x.id!==id); ana(); return; }
         if(b.dataset.a==='sssye'){ sekme='bilgi'; ana(); const q=K.querySelector('#cmSs'); if(q){ q.insertAdjacentHTML('beforeend',satir({soru:String(t.mesaj||'').slice(0,160)})); q.lastElementChild.querySelector('.cmA').focus(); } return; }
         const durum=b.dataset.a==='ok'?'cevaplandi':'yeni'; const r=await sb.from('cm_talep').update({durum:durum,cevap_zaman:durum==='cevaplandi'?new Date().toISOString():null}).eq('id',id); if(r.error){ toast('Kaydedilemedi'); b.disabled=false; return; } t.durum=durum; ana(); };
+    }
+
+    const rTar=d=>{ const p=String(d||'').split('-'); return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:'—'; };
+    const RYN={onay:'Onaylandı',baska:'Başka saat önerildi',red:'Uygun değil'};
+    function rtalepler(){
+      const G=K.querySelector('#cmGv'), gc=gecikmis().filter(t=>t.tur==='randevu');
+      const L=T.filter(t=>t.tur==='randevu').sort((a,b)=>{ const x=a.yanit?1:0, y=b.yanit?1:0; return x!==y?x-y:String(a.randevu_tarih||'').localeCompare(String(b.randevu_tarih||'')); });
+      let h='';
+      if(gc.length) h+='<div class="cmHt"><b>'+gc.length+' randevu talebine '+HATIRLAT_DK+' dakikadır dönmedin.</b><span>Onayla, başka saat öner ya da "Uygun değil" de.</span></div>';
+      if(!L.length) h+='<div class="card"><b>Henüz randevu talebi yok</b><p class="muted">Müşterin çağrı merkezi bağlantısında "Randevu talep et" düğmesine basınca talep burada görünür.</p></div>';
+      else h+=L.slice(0,80).map(t=>{ const wa=waNo(t.telefon), geç=!t.yanit&&Date.now()-new Date(t.olusturma).getTime()>HATIRLAT_DK*60000, saat=String(t.randevu_saat||'').slice(0,5);
+        const mt=t.yanit==='onay'?'Randevunuz onaylandı: '+rTar(t.randevu_tarih)+' saat '+saat+'.':t.yanit==='baska'?'Randevu talebiniz için başka bir saat öneriyoruz. '+(t.yanit_not||''):t.yanit==='red'?'Maalesef '+rTar(t.randevu_tarih)+' saat '+saat+' için uygun değiliz. '+(t.yanit_not||''):'';
+        return '<div class="card cmT'+(geç?' gec':'')+'" data-id="'+t.id+'"><div class="cmTu"><span class="cmCh">'+(t.yanit?esc(RYN[t.yanit]):'Yeni talep')+'</span><span class="muted small">'+gecen(t.olusturma)+'</span></div><b>'+esc(t.ad||'İsimsiz')+'</b><p><b>'+esc(rTar(t.randevu_tarih))+' · '+esc(saat)+'</b></p>'+(t.mesaj?'<p>'+esc(t.mesaj)+'</p>':'')+(t.yanit_not?'<p class="muted small">Müşteriye yazılan: '+esc(t.yanit_not)+'</p>':'')+(t.telefon?'<span class="rvTl"><a href="tel:'+esc(t.telefon)+'">'+esc(t.telefon)+'</a>'+(wa?' · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</span>':'')+(geç?'<span class="cmSor">Bu talebe dönmedin.</span>':'')
+          +'<div class="rvA">'+(!t.yanit?'<button class="btn sm pri" data-a="onay">Onayla</button><button class="btn sm" data-a="baska">Başka saat öner</button><button class="btn sm" data-a="red">Uygun değil</button>':(wa?'<a class="btn sm pri" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent((I.ad?I.ad+': ':'')+mt)+'">Müşteriye WhatsApp\'tan bildir</a>':'')+'<button class="btn sm" data-a="geri">Geri al</button>')+'<button class="btn sm" data-a="sil">Sil</button></div><div class="cmBf"></div></div>'; }).join('');
+      G.innerHTML=h;
+      const yaz=async(t,veri,btn)=>{ if(btn) btn.disabled=true; const r=await sb.from('cm_talep').update(veri).eq('id',t.id); if(r.error){ toast('Kaydedilemedi'); if(btn) btn.disabled=false; return; } Object.assign(t,veri); ana(); };
+      G.onclick=async e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const k=b.closest('[data-id]'), t=T.find(x=>x.id===k.dataset.id), a=b.dataset.a;
+        if(a==='sil'){ b.disabled=true; const r=await sb.from('cm_talep').delete().eq('id',t.id); if(r.error){ toast('Silinemedi'); b.disabled=false; return; } T=T.filter(x=>x.id!==t.id); ana(); return; }
+        if(a==='geri'){ yaz(t,{yanit:null,yanit_not:null,yanit_zaman:null,durum:'yeni',cevap_zaman:null},b); return; }
+        const simdi=new Date().toISOString();
+        if(a==='onay'){ yaz(t,{yanit:'onay',yanit_not:null,yanit_zaman:simdi,durum:'cevaplandi',cevap_zaman:simdi},b); return; }
+        if(a==='red'){ yaz(t,{yanit:'red',yanit_not:null,yanit_zaman:simdi,durum:'cevaplandi',cevap_zaman:simdi},b); return; }
+        if(a==='baska'){ const bf=k.querySelector('.cmBf'); bf.innerHTML='<form class="rvF"><label>Önerdiğin gün<input type="date" id="bG" required value="'+esc(t.randevu_tarih||'')+'"></label><label>Önerdiğin saat<input type="time" id="bS" required></label><label>Müşteriye not (isteğe bağlı)<input id="bN" maxlength="200"></label><div class="rvBt"><button class="btn pri" type="submit">Öneriyi kaydet</button></div></form>'; bf.querySelector('#bG').focus();
+          bf.querySelector('form').onsubmit=ev=>{ ev.preventDefault(); const g=bf.querySelector('#bG').value, sa=bf.querySelector('#bS').value, nt=bf.querySelector('#bN').value.trim(); if(!g||!sa) return; yaz(t,{yanit:'baska',yanit_not:('Önerilen: '+rTar(g)+' saat '+sa+'.'+(nt?' '+nt:'')).slice(0,300),yanit_zaman:simdi,durum:'cevaplandi',cevap_zaman:simdi},bf.querySelector('.pri')); }; } };
     }
 
     function rapor(){
@@ -106,7 +131,7 @@ const SEKS={gelinlik:['👰','#E0457B'],dugun:['🎉','#8B5CF6'],kuafor:['💇',
         +'<div class="card"><h2>İletişim ve konum</h2><label>Telefon<input id="bTl" type="tel" maxlength="20" value="'+esc(I.telefon||'')+'"></label><label>Adres<input id="bAdr" maxlength="200" value="'+esc(I.adres||'')+'"></label><label>Harita bağlantısı <span class="muted small">(boşsa adresten bulunur)</span><input id="bHr" type="text" inputmode="url" maxlength="300" value="'+esc(I.harita||'')+'" placeholder="https://maps.google.com/…"></label><label>Çalışma saatleri<input id="bSa" maxlength="200" value="'+esc(I.saatler||'')+'" placeholder="Hafta içi 09:00-18:00, Cumartesi 10:00-17:00"></label><label>Video bağlantısı <span class="muted small">(YouTube ya da Instagram)</span><input id="bVd" type="text" inputmode="url" maxlength="300" value="'+esc(I.video_link||'')+'" placeholder="https://…"></label></div>'
         +'<div class="card"><h2>Logo ve fotoğraflar</h2><div class="rvLg"><div id="bLg"></div><label class="btn sm rvFi">Logo seç<input type="file" id="bLgF" accept="image/*" hidden></label></div><h3 class="rvGn">Galeri <span class="muted small" id="bGs"></span></h3><div class="rvGl" id="bGl"></div><label class="btn sm rvFi" id="bGb">+ Fotoğraf ekle<input type="file" id="bGf" accept="image/*" multiple hidden></label><div id="bGh"></div></div>'
         +'<div class="card"><h2>Sık sorulan sorular</h2><p class="muted small">Asistan yalnızca burada yazdığın cevapları söyler. Cevabı boş bıraktığın soru kullanılmaz.</p><div id="cmSs">'+SS.map(satir).join('')+'</div><button type="button" class="btn sm" id="cmSe">+ Soru ekle</button></div>'
-        +'<div class="card"><h2>Randevu bağlantısı</h2><p class="muted">'+(RV&&RV.aktif?'Randevu Sistemi\'ndeki sayfan çağrı merkezine bağlı. Müşteri "Randevu al" düğmesiyle oraya geçer.':'Randevu Sistemi\'nde sayfa kurarsan çağrı merkezinde otomatik "Randevu al" düğmesi çıkar.')+'</p></div>'
+        +'<div class="card"><h2>Randevu talepleri</h2><p class="muted">Müşteri çağrı merkezinde "Randevu talep et" düğmesiyle gün ve saat yazar. Talep "Randevu talepleri" sekmesine düşer; onaylarsın ya da başka saat önerirsin, müşteri durumu kendi ekranından görür.</p></div>'
         +'<div id="bHt"></div><button class="btn pri" type="submit">Bilgileri kaydet</button></form>';
       const gal=()=>{ G.querySelector('#bGl').innerHTML=GAL.map((d,i)=>gorsel(d,i)).join(''); G.querySelector('#bGs').textContent='('+GAL.length+'/6)'; G.querySelector('#bGb').style.display=GAL.length>=6?'none':''; G.querySelector('#bLg').innerHTML=LOGO?gorsel(LOGO,'logo'):'<span class="rvIb">Logo yok</span>'; }; gal();
       const yuk=async(f,on)=>{ try{ const bl=await kucult(f,on==='logo'?500:1200), yol=(c.P&&c.P.id||'x')+'/cm-'+on+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,6)+'.jpg', r=await sb.storage.from('randevu-gorsel').upload(yol,bl,{contentType:'image/jpeg'}); if(r.error) throw r.error; return sb.storage.from('randevu-gorsel').getPublicUrl(yol).data.publicUrl; }catch(_){ G.querySelector('#bGh').innerHTML='<div class="msg err">Fotoğraf yüklenemedi. Resim dosyası mı, birazdan tekrar dene.</div>'; return null; } };
@@ -125,7 +150,7 @@ const SEKS={gelinlik:['👰','#E0457B'],dugun:['🎉','#8B5CF6'],kuafor:['💇',
         await yukle(); if(hata){ btn.disabled=false; ht.innerHTML='<div class="msg err">Bir kısmı kaydedilemedi. Sayfayı yenileyip kontrol et.</div>'; return; } toast('Kaydedildi'); ana(); };
     }
 
-    const tazele=async()=>{ clearTimeout(zm); if(!document.getElementById('cmK')) return; if(!document.hidden&&I&&sekme==='talep'&&!document.activeElement.closest('#cmGv form')){ const onceki=T.length+':'+bekleyen().length; await yukle(); if(document.getElementById('cmGv')&&T.length+':'+bekleyen().length!==onceki) ana(); } zm=setTimeout(tazele,20000); };
+    const tazele=async()=>{ clearTimeout(zm); if(!document.getElementById('cmK')) return; if(!document.hidden&&I&&(sekme==='talep'||sekme==='rtalep')&&!document.activeElement.closest('#cmGv form')){ const onceki=T.length+':'+bekleyen().length+':'+rbek().length; await yukle(); if(document.getElementById('cmGv')&&T.length+':'+bekleyen().length+':'+rbek().length!==onceki) ana(); } zm=setTimeout(tazele,20000); };
     if(!I) ilk(); else { ana(); zm=setTimeout(tazele,20000); }
   }
   window.Cagri={render:render,SB:SB};

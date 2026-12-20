@@ -60,12 +60,13 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
   function secenekler(){
     var ch=document.createElement('div'); ch.className='ch', L=[];
     L.push(['Bilgi al','bilgi']); L.push(['Fiyat teklifi iste','teklif']);
-    if(F.randevu_slug) L.push(['Randevu al','randevu']);
+    L.push(['Randevu talep et','rtalep']);
     if(F.adres) L.push(['Adres ve konum','adres']); if(F.saatler) L.push(['Çalışma saatleri','saat']);
     if((F.galeri||[]).filter(httpMi).length) L.push(['Fotoğraflar','foto']); if(httpMi(F.video_link)) L.push(['Videomuz','video']);
     L.push(['Beni arayın','ara']); L.push(['Yorum bırak','yorum']);
     if(F.telefon) L.push(['Bizi arayın','tel']);
-    L.forEach(function(x){ var b; if(x[1]==='randevu'){ b=document.createElement('a'); b.href='randevu.html?f='+encodeURIComponent(F.randevu_slug); b.addEventListener('click',function(){ olay('tik:randevu'); }); } else if(x[1]==='tel'){ b=document.createElement('a'); b.href='tel:'+String(F.telefon).replace(/[^0-9+]/g,''); b.addEventListener('click',function(){ olay('tik:tel'); }); } else { b=document.createElement('button'); b.type='button'; b.addEventListener('click',function(){ sec(x[1],x[0]); }); } b.textContent=x[0]; ch.appendChild(b); });
+    L.push(['Talebimi sorgula','sorgu']);
+    L.forEach(function(x){ var b; if(x[1]==='tel'){ b=document.createElement('a'); b.href='tel:'+String(F.telefon).replace(/[^0-9+]/g,''); b.addEventListener('click',function(){ olay('tik:tel'); }); } else { b=document.createElement('button'); b.type='button'; b.addEventListener('click',function(){ sec(x[1],x[0]); }); } b.textContent=x[0]; ch.appendChild(b); });
     A.appendChild(ch); kaydir();
   }
   function sec(k,etiket){ olay('tik:'+k); bal('k',etiket);
@@ -76,6 +77,8 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
     else if(k==='video'){ balHtml('b',function(d){ link(d,'Videoyu izle',F.video_link,true); }); }
     else if(k==='teklif'){ bal('b','Ne istediğinizi kısaca yazın, ekibimiz size fiyat teklifiyle dönsün.'); form('teklif',{mesaj:'Talebiniz',mesajZorunlu:true}); return; }
     else if(k==='ara'){ bal('b','Telefon numaranızı bırakın, sizi arayalım.'); form('geri_arama',{mesaj:'Uygun olduğunuz saat (isteğe bağlı)'}); return; }
+    else if(k==='rtalep'){ bal('b','Gelmek istediğiniz günü ve saati yazın. Talebiniz firmaya iletilir, firma size dönüş yapar.'); rForm(); return; }
+    else if(k==='sorgu'){ bal('b','Telefon numaranızı yazın, randevu talebinizin durumunu göstereyim.'); sorguForm(); return; }
     else if(k==='yorum'){ bal('b','Görüşünüz bizim için değerli. Puanınızı ve yorumunuzu yazın.'); yorumForm(); return; }
     setTimeout(secenekler,250);
   }
@@ -87,6 +90,23 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
     f.addEventListener('submit',function(ev){ ev.preventDefault(); var say=tel.value.replace(/\D/g,''); e.hidden=true; if(say.length<10){ e.textContent='Telefon numaranızı 11 haneli yazın.'; e.hidden=false; return; } if(o.mesajZorunlu&&!ms.value.trim()){ e.textContent='Talebinizi yazın.'; e.hidden=false; return; } g.disabled=true;
       sb.rpc('cm_talep_yaz',{p_slug:slug,p_tur:tur,p_ad:ad.value.trim()||null,p_tel:tel.value.trim(),p_eposta:null,p_mesaj:ms.value.trim()||null}).then(function(r){ if(r.error){ g.disabled=false; e.textContent=/cok_fazla/.test(r.error.message)?'Çok fazla deneme yaptınız. Biraz sonra tekrar deneyin.':'Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } f.remove(); bal('b','Teşekkürler, talebiniz bize ulaştı. Ekibimiz en kısa sürede size dönecek.'); setTimeout(secenekler,300); }); });
     A.appendChild(f); kaydir(); ad.focus(); }
+  function bugunStr(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  function trTar(s){ var p=String(s||'').split('-'); return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:''; }
+  function rForm(){ var f=mk('form',{'class':'fm',novalidate:''}), gun=mk('input',{type:'date',min:bugunStr()}), saat=mk('input',{type:'time'}), ad=mk('input',{maxlength:80,autocomplete:'name'}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'}), ms=mk('textarea',{maxlength:300,rows:2});
+    f.appendChild(lab('Hangi gün?',gun)); f.appendChild(lab('Hangi saat?',saat)); f.appendChild(lab('Adınız',ad)); f.appendChild(lab('Telefon',tel)); f.appendChild(lab('Eklemek istediğiniz not (isteğe bağlı)',ms)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Randevu talep et'); f.appendChild(e); f.appendChild(g);
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); e.hidden=true; var say=tel.value.replace(/\D/g,'');
+      if(!gun.value||gun.value<bugunStr()){ e.textContent='Bugün ya da sonraki bir günü seçin.'; e.hidden=false; return; } if(!saat.value){ e.textContent='Saati seçin.'; e.hidden=false; return; } if(ad.value.trim().length<2){ e.textContent='Adınızı yazın.'; e.hidden=false; return; } if(say.length<10){ e.textContent='Telefon numaranızı 11 haneli yazın.'; e.hidden=false; return; }
+      g.disabled=true; olay('tik:rtalep');
+      sb.rpc('cm_randevu_talep',{p_slug:slug,p_ad:ad.value.trim(),p_tel:tel.value.trim(),p_tarih:gun.value,p_saat:saat.value,p_not:ms.value.trim()||null}).then(function(r){ if(r.error){ g.disabled=false; e.textContent=/cok_fazla/.test(r.error.message)?'Çok fazla deneme yaptınız. Biraz sonra tekrar deneyin.':'Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } f.remove(); bal('b','Talebiniz gönderildi, firma size dönecek. Cevabı görmek için aşağıdan "Talebimi sorgula" seçeneğini kullanabilirsiniz.'); setTimeout(secenekler,300); }); });
+    A.appendChild(f); kaydir(); gun.focus(); }
+  var YANIT={onay:'Randevunuz onaylandı.',baska:'Firma başka bir saat önerdi.',red:'Bu gün ve saat için uygun değiliz.'};
+  function sorguForm(){ var f=mk('form',{'class':'fm',novalidate:''}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'});
+    f.appendChild(lab('Telefon',tel)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Durumu göster'); f.appendChild(e); f.appendChild(g);
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); e.hidden=true; if(tel.value.replace(/\D/g,'').length<10){ e.textContent='Telefon numaranızı 11 haneli yazın.'; e.hidden=false; return; } g.disabled=true;
+      sb.rpc('cm_talep_durum',{p_slug:slug,p_tel:tel.value.trim()}).then(function(r){ g.disabled=false; if(r.error){ e.textContent='Şu an sorgulanamadı. Birazdan tekrar deneyin.'; e.hidden=false; return; } f.remove(); var L=r.data||[];
+        if(!L.length){ bal('b','Bu numarayla bir randevu talebi bulamadım.'); } else L.forEach(function(t){ var m=trTar(t.tarih)+' saat '+String(t.saat||'').slice(0,5)+' için talebiniz: '; if(t.yanit&&YANIT[t.yanit]) m+=YANIT[t.yanit]; else m+='firma henüz dönmedi.'; if(t.yanit_not) m+='\n'+t.yanit_not; bal('b',m); });
+        setTimeout(secenekler,300); }); });
+    A.appendChild(f); kaydir(); tel.focus(); }
   function yorumForm(){ var f=mk('form',{'class':'fm',novalidate:''}), puan=0, yl=mk('div',{'class':'yl',role:'group','aria-label':'Puan'}), ad=mk('input',{maxlength:80}), ms=mk('textarea',{maxlength:1000}); var bt=[];
     for(var i=1;i<=5;i++){ (function(n){ var b=mk('button',{type:'button','aria-label':n+' yıldız'},'★'); b.addEventListener('click',function(){ puan=n; bt.forEach(function(x,j){ x.className=j<n?'on':''; }); }); bt.push(b); yl.appendChild(b); })(i); }
     f.appendChild(lab('Puanınız',yl)); f.appendChild(lab('Adınız (isteğe bağlı)',ad)); f.appendChild(lab('Yorumunuz',ms)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Gönder'); f.appendChild(e); f.appendChild(g);
@@ -99,7 +119,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
     if(best&&bs>=1) return {tur:'sss',metin:best.cevap};
     var h=function(w){ return q.indexOf(w)>=0; };
     if(F.adres&&(h(' adres')||h(' nerede')||h(' konum'))) return {tur:'adres'}; if(F.saatler&&(h(' saat')||h(' acik')||h(' kacta')||h(' calisma'))) return {tur:'saat'}; if(F.telefon&&(h(' telefon')||h(' numara'))) return {tur:'tel'};
-    if(F.randevu_slug&&(h(' randevu')||h(' rezervasyon'))) return {tur:'randevu'}; if(h(' fiyat')||h(' ucret')||h(' ne kadar')||h(' kac para')) return {tur:'teklif'};
+    if(h(' randevu')||h(' rezervasyon')) return {tur:'randevu'}; if(h(' fiyat')||h(' ucret')||h(' ne kadar')||h(' kac para')) return {tur:'teklif'};
     return null; }
   document.getElementById('y').addEventListener('submit',function(e){ e.preventDefault(); var qi=document.getElementById('q'), t=qi.value.trim(); if(!t||!F) return; qi.value=''; bal('k',t); olay('soru'); var c=cevapla(t);
     setTimeout(function(){
@@ -107,7 +127,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
       else if(c&&c.tur==='adres'){ adresGoster(); setTimeout(secenekler,250); }
       else if(c&&c.tur==='saat'){ bal('b',F.saatler); setTimeout(secenekler,250); }
       else if(c&&c.tur==='tel'){ balHtml('b',function(d){ d.appendChild(document.createTextNode('Bizi şu numaradan arayabilirsiniz: ')); link(d,F.telefon,'tel:'+String(F.telefon).replace(/[^0-9+]/g,'')); }); setTimeout(secenekler,250); }
-      else if(c&&c.tur==='randevu'){ balHtml('b',function(d){ d.appendChild(document.createTextNode('Randevu için ')); link(d,'buraya tıklayın','randevu.html?f='+encodeURIComponent(F.randevu_slug)); d.appendChild(document.createTextNode('.')); }); setTimeout(secenekler,250); }
+      else if(c&&c.tur==='randevu'){ bal('b','Randevu talebinizi buradan iletebilirsiniz. Gün ve saati yazın, firma size dönsün.'); rForm(); }
       else if(c&&c.tur==='teklif'){ bal('b','Fiyat bilgisi isteğe göre değişiyor. Talebinizi yazarsanız ekibimiz size teklifle dönsün.'); form('teklif',{mesaj:'Talebiniz',mesajZorunlu:true,deger:t}); }
       else { try{ sb.rpc('cm_talep_yaz',{p_slug:slug,p_tur:'cevapsiz',p_ad:null,p_tel:'',p_eposta:null,p_mesaj:t}).then(function(){},function(){}); }catch(x){} bal('b','Bu konuda net bir bilgim yok. Ekibimize ilettim. Telefonunuzu bırakırsanız size dönüş yapsınlar.'); form('geri_arama',{mesaj:'Sorunuz',deger:t}); }
     },350); });

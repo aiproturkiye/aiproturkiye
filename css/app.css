@@ -2098,3 +2098,14 @@ body.tamAdm .btn.sm.dark,body.tamAdm .btn.dark{background:#1A2D63;color:#fff;bor
 .tkOf{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .tkK .btn{justify-self:start}
 @media(min-width:700px){.tkK{grid-template-columns:1.2fr 1.4fr auto;align-items:center}.tkK .btn{justify-self:end}.tkO{grid-template-columns:110px 1fr auto auto}.tkO span:nth-child(2),.tkO span:first-child,.tkO b,.tkO .btn{grid-column:auto;grid-row:auto}}
+
+/* V157: Tasarım Yap kategori satırı telefonda sarılsın; Ses ve Video Üret büyütüldü */
+@media(max-width:640px){
+ .tpCh{flex-wrap:wrap;overflow:visible;gap:8px}
+ .tpChB{flex:0 0 auto}
+}
+.pgSV .pgC2{padding:26px 22px}
+.pgSV .pgC2 h2{font-size:24px}
+.pgSV .pgC2 p{font-size:16px;line-height:1.5}
+.pgSV .pgBt{font-size:17px;padding:16px 28px;min-height:56px;border-radius:12px}
+@media(min-width:900px){.pgSV .pgS2{gap:18px}.pgSV .pgC2{padding:30px 28px}}
