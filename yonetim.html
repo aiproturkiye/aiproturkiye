@@ -1,13 +1,8 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#E8472B"><link rel="icon" href="img/icon-192.png"><title>AI Pro Yönetici Paneli</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="css/app.css?v=180"><link rel="stylesheet" href="css/yp.css?v=2"></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="css/app.css?v=180"><link rel="stylesheet" href="css/yp.css?v=6"></head>
 <body class="tamAdm yp">
 <header class="ypH">
- <div class="ypW ypHi">
-  <a class="ypBr" href="#ana" aria-label="Ana menü"><img src="img/icon-192.png" alt=""><span><b>AI Pro Yönetici Paneli</b><small>Sadece AI Pro yönetimi içindir</small></span></a>
-  <span class="ypRz">AI PRO YÖNETİCİ</span><span class="ypSp"></span>
-  <button type="button" class="btn sm" id="ypSif">Şifre</button><button type="button" class="btn sm" id="ypCik">Çıkış</button>
- </div>
- <nav class="ypN" id="ypN" aria-label="Yönetim menüsü" hidden><div class="ypW ypNi" id="ypNi"></div></nav>
+ <nav class="ypN" id="ypN" aria-label="Yönetim menüsü" hidden><div class="ypW ypNi"><div class="ypNl" id="ypNi"></div><span class="ypSp"></span><button type="button" class="ypNx" id="ypSif">Şifre</button><button type="button" class="ypNx" id="ypCik">Çıkış</button></div></nav>
 </header>
 <div class="ypW ypGv">
  <div class="ypBack" id="ypGeri" hidden><button type="button" class="btn sm" id="ypGeriB">‹ Menüye dön</button></div>
@@ -35,7 +30,7 @@
  const git=k=>{ if(location.hash.slice(1)===k) route(k); else location.hash='#'+k; };
  nav.onclick=e=>{ const b=e.target.closest('[data-r]'); if(b) git(b.dataset.r); };
  document.getElementById('ypGeriB').onclick=()=>git('ana');
- document.querySelector('.ypBr').onclick=e=>{ e.preventDefault(); git('ana'); };
+ 
  async function badges(){ try{ const {data}=await sb.rpc('yonetim_ozet'); const o=data||{}; const set=(k,n)=>{ const el=document.querySelector('[data-nb="'+k+'"]'); if(!el) return; el.hidden=!(n>0); el.textContent=n>0?n:''; }; set('basvurular',o.bekleyen_basvuru); set('talepler',o.acik_talep); }catch(_){} }
  async function route(k){
   if(!R) return; if(!ROT.some(r=>r[0]===k)) k='ana'; const my=++tok;

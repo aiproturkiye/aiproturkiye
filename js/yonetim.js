@@ -44,10 +44,47 @@ R.gonder=async()=>{
   +'<div class="card" style="margin-bottom:16px"><label for="gU">1. Hangi müşteriye gönderiyorsun?</label><select id="gU"><option value="">Müşteri seç...</option></select></div><div id="gB"></div>';
   const {data:uy}=await sb.from('profiles').select('*').eq('rol','uye').order('firma_adi'); const U=uy||[];
   $('#gU').innerHTML='<option value="">Müşteri seç...</option>'+U.map(u=>'<option value="'+esc(u.id)+'">'+esc(u.firma_adi||u.eposta)+'</option>').join('');
+  const KAT={
+    gorsel:{ad:'Görsel',ic:'Fotoğraf, afiş, logo, tasarım',acc:'.jpg,.jpeg,.png,.webp,.gif,.pdf,image/*,application/pdf',fm:['JPEG','PNG','WEBP','PDF'],tur:'tasarim',mb:50,ad2:'Görsel yükle'},
+    video:{ad:'Video',ic:'Reklam filmi, tanıtım, kısa video',acc:'.mp4,.mov,.m4v,.webm,video/*',fm:['MP4','MOV','WEBM'],tur:'tasarim',mb:50,ad2:'Video yükle',link:true},
+    ses:{ad:'Ses',ic:'Seslendirme, spot, anons, ses efekti',acc:'.mp3,.wav,.m4a,.aac,.ogg,audio/*',fm:['MP3','WAV','M4A'],tur:'diger',mb:50,ad2:'Ses yükle'},
+    jingle:{ad:'Jingle',ic:'Firmaya özel jingle ve müzik',acc:'.mp3,.wav,.m4a,.aac,audio/*',fm:['MP3','WAV','M4A'],tur:'diger',mb:50,ad2:'Jingle yükle'},
+    produksiyon:{ad:'Prodüksiyon',ic:'Hazır prodüksiyon paketi (karışık dosyalar)',acc:'.mp4,.mov,.mp3,.wav,.m4a,.pdf,.zip,.jpg,.jpeg,.png,video/*,audio/*,image/*,application/pdf,application/zip',fm:['MP4','MOV','MP3','WAV','PDF','ZIP','JPEG','PNG'],tur:'diger',mb:50,ad2:'Prodüksiyon yükle'}
+  };
+  const kayitKat=r=>{ if(r.kategori&&KAT[r.kategori]) return r.kategori; const y=(r.dosya_yolu||'').toLowerCase(); if(/\.(mp4|mov|m4v|webm)$/.test(y)) return 'video'; if(/\.(mp3|wav|m4a|aac|ogg)$/.test(y)) return 'ses'; if(/\.(jpe?g|png|webp|gif|pdf)$/.test(y)) return 'gorsel'; return 'produksiyon'; };
   $('#gU').onchange=async e=>{ const u=U.find(x=>x.id===e.target.value); const b=$('#gB'); clearInterval(window.__tp); if(!u){ b.innerHTML=''; return; }
-    b.innerHTML='<div class="card"><div class="row between" style="margin-bottom:12px"><h2>'+esc(u.firma_adi||u.eposta)+'</h2><span class="muted small">'+esc(pkAd(u.paket_id))+'</span></div><div class="row" style="margin-bottom:14px"><button class="btn sm dark" data-gt="icerik">2. Dosya yükle (tasarım, video, fotoğraf)</button><button class="btn sm" data-gt="talep">Yazışma ve talepler</button><button class="btn sm" data-gt="akis">Zaman akışı</button></div><div id="gF"></div></div>';
-    const ac=async k=>{ $$('[data-gt]',b).forEach(x=>x.classList.toggle('dark',x.dataset.gt===k)); await F[k](u,$('#gF')); };
-    b.onclick=ev=>{ const t=ev.target.closest('[data-gt]'); if(t) ac(t.dataset.gt); }; ac('icerik'); }; };
+    b.innerHTML='<div class="ypGh"><h2>'+esc(u.firma_adi||u.eposta)+'</h2><span class="muted small">2. Ne yüklüyorsun? Birini seç.</span></div><div class="ypKat" id="gK">'+Object.keys(KAT).map(k=>'<button type="button" class="ypKt2" data-k="'+k+'"><b>'+KAT[k].ad+'</b><small>'+KAT[k].ic+'</small></button>').join('')+'</div><div id="gF"></div>';
+    const ac=async k=>{ $$('[data-k]',b).forEach(x=>x.classList.toggle('on',x.dataset.k===k)); await yukPanel(u,k,$('#gF')); $('#gF').scrollIntoView({behavior:'smooth',block:'nearest'}); };
+    b.onclick=ev=>{ const t=ev.target.closest('[data-k]'); if(t) ac(t.dataset.k); }; };
+  const yukPanel=async(u,k,ft)=>{ const C=KAT[k];
+    ft.innerHTML='<div class="card ypYk"><h2>'+C.ad2+'</h2><p class="muted ypSd">Yüklediğin dosya sadece <b>'+esc(u.firma_adi||u.eposta)+'</b> firmasının panelinde "AI Pro\'dan gelenler" bölümünde görünür.</p>'
+     +'<form id="yf" novalidate><div class="grid g2"><div><label for="y1">Başlık</label><input id="y1" maxlength="140" placeholder="Örn. Ocak ayı '+C.ad.toLowerCase()+'"><small class="muted">Birden fazla dosyada sıra numarası eklenir.</small></div><div><label for="y2">Paylaşım günü (isteğe bağlı)</label><input id="y2" type="date"></div></div>'
+     +'<label for="y4" class="ypDz" id="yd"><b>Dosyaları buraya sürükle ya da tıkla</b><span class="ypFm">'+C.fm.map(x=>'<i>'+x+'</i>').join('')+'</span><span class="muted small">Dosya başına en fazla '+C.mb+' MB. Birden fazla dosya seçebilirsin.</span><em id="yn"></em></label><input id="y4" type="file" multiple accept="'+C.acc+'" hidden>'
+     +'<label for="y5">Not'+(C.link?' ya da video linki':'')+' (isteğe bağlı)</label><textarea id="y5" maxlength="4000" rows="3" placeholder="'+(C.link?''+C.mb+' MB\'dan büyük video için buraya link yapıştır.':'Müşteriye kısa bir not yazabilirsin.')+'"></textarea>'
+     +'<div id="ym" class="msg" hidden></div><div class="ypNav"><button class="btn pri" type="submit" id="yb">'+C.ad2+'</button></div></form></div>'
+     +'<h3 class="ypH3" style="margin-top:26px">Bu firmaya yüklenen '+C.ad.toLowerCase()+' dosyaları</h3><div id="yl"></div>';
+    const ms=(t,k2)=>{ const m=$('#ym'); m.hidden=!t; m.className='msg'+(k2?' '+k2:''); m.textContent=t||''; };
+    const inp=$('#y4'), dz=$('#yd'); inp.onchange=()=>{ $('#yn').textContent=inp.files.length?inp.files.length+' dosya seçildi: '+[...inp.files].map(f=>f.name).slice(0,3).join(', ')+(inp.files.length>3?'...':''):''; };
+    ['dragenter','dragover'].forEach(n=>dz.addEventListener(n,ev=>{ ev.preventDefault(); dz.classList.add('ov'); })); ['dragleave','drop'].forEach(n=>dz.addEventListener(n,ev=>{ ev.preventDefault(); dz.classList.remove('ov'); }));
+    dz.addEventListener('drop',ev=>{ if(ev.dataTransfer&&ev.dataTransfer.files.length){ inp.files=ev.dataTransfer.files; inp.onchange(); } });
+    const lc=async()=>{ const {data:c}=await sb.from('icerikler').select('*').eq('user_id',u.id).order('olusturma',{ascending:false}); const L=(c||[]).filter(r=>kayitKat(r)===k);
+      $('#yl').innerHTML=L.length?'<div class="card"><div class="list">'+L.map(r=>'<div><span><b>'+esc(r.baslik)+'</b><br><span class="muted small">Yüklendi: '+fmtDT(r.olusturma)+(r.tarih?' · Paylaşım günü: '+fmtDate(r.tarih):'')+'</span><br>'+(r.dosya_yolu?(r.indirildi_at?'<span class="pill good">İndirdi: '+fmtDT(r.indirildi_at)+'</span>':'<span class="pill warn">Henüz indirmedi</span>'):'')+'</span><button type="button" class="btn sm bad" data-ci="'+r.id+'" data-cp="'+esc(r.dosya_yolu||'')+'">Sil</button></div>').join('')+'</div></div>':'<div class="card"><p class="muted">Bu firmaya henüz '+C.ad.toLowerCase()+' yüklenmedi.</p></div>'; };
+    lc();
+    $('#yl').onclick=async ev=>{ const d=ev.target.closest('[data-ci]'); if(!d||!confirm('Silinsin mi?')) return; if(d.dataset.cp) await sb.storage.from('icerikler').remove([d.dataset.cp]); const {error}=await sb.from('icerikler').delete().eq('id',d.dataset.ci); if(error) return toast(hata(error)); lc(); };
+    $('#yf').onsubmit=async ev=>{ ev.preventDefault(); const fl=[...inp.files], bs=$('#y1').value.trim(), nt=$('#y5').value.trim();
+      if(!bs) return ms('Başlık yaz.','err'); if(!fl.length&&!nt) return ms('Dosya seç'+(C.link?' ya da link yaz':'')+'.','err'); ms('');
+      const btn=$('#yb'); btn.disabled=true; let ok=0, atla=0, kolonYok=false;
+      const ekle=async o=>{ let r=await sb.from('icerikler').insert(Object.assign({kategori:k},o)); if(r.error&&/kategori/i.test(r.error.message||'')){ kolonYok=true; r=await sb.from('icerikler').insert(o); } return r.error; };
+      if(!fl.length){ const er=await ekle({user_id:u.id,baslik:bs,tarih:$('#y2').value||null,tur:C.tur,dosya_yolu:null,metin:nt}); btn.disabled=false; if(er) return ms(hata(er),'err'); ms('Gönderildi.','ok'); $('#yf').reset(); lc(); return; }
+      for(let i=0;i<fl.length;i++){ const f=fl[i]; btn.textContent='Yükleniyor '+(i+1)+'/'+fl.length;
+        if(f.size>C.mb*1024*1024){ atla++; continue; }
+        const yol=u.id+'/'+Date.now()+'-'+i+'-'+ftSil(f.name); const {error:e1}=await sb.storage.from('icerikler').upload(yol,f,{contentType:f.type||'application/octet-stream'}); if(e1){ ms(hata(e1),'err'); continue; }
+        const er=await ekle({user_id:u.id,baslik:fl.length>1?bs+' '+(i+1):bs,tarih:$('#y2').value||null,tur:C.tur,dosya_yolu:yol,metin:i===0?(nt||null):null}); if(er){ ms(hata(er),'err'); continue; } ok++; }
+      btn.disabled=false; btn.textContent=C.ad2;
+      if(ok){ ms(ok+' dosya müşterinin paneline gönderildi.'+(atla?' '+atla+' dosya '+C.mb+' MB üstünde olduğu için atlandı.':'')+(kolonYok?' (Not: tür bilgisi için SQL V159 çalıştırılmalı; şimdilik dosya adından ayırt edilir.)':''),'ok'); $('#yf').reset(); $('#yn').textContent=''; }
+      else if(atla) ms('Dosya '+C.mb+' MB üstünde. Küçült ya da link olarak not kısmına yapıştır.','err');
+      lc(); }; };
+};
 
 R.basvuru=async()=>{
   main.innerHTML=head('Başvurular','Havale/EFT ödemesini kontrol et, sonra onayla. Onayda üyenin hesabı açılır ve süre başlar.')+'<div class="card"><div class="list" id="bl"><p class="muted">Yükleniyor...</p></div></div>';
@@ -134,7 +171,7 @@ async function firmaDosya(u,sek){ sek=sek||'akis'; clearInterval(window.__tp); c
 R.talepler=async()=>{
   main.innerHTML=head('Talepler ve yazışma','Öncelik ver, sırala, yanıtla, sil. Firma yeni yazınca "Cevap bekliyor" çıkar.')
   +'<div class="card" style="margin-bottom:16px"><div class="row"><select id="f1" style="width:auto"><option value="">Hepsi</option><option value="acik">Açık olanlar</option><option value="teslim">Teslim edilenler</option><option value="iptal">İptal edilenler</option></select><select id="f2" style="width:auto"><option value="onc">Sırala: Önce acil</option><option value="yeni">Sırala: Yeniden eskiye</option><option value="eski">Sırala: Eskiden yeniye</option><option value="firma">Sırala: Firmaya göre</option></select><input id="f3" placeholder="Ara: firma ya da başlık" style="width:220px"><label style="margin:0;font-weight:500"><input type="checkbox" id="fa" style="width:auto"> Hepsini seç</label><button class="btn sm bad" id="fs" disabled>Seçilenleri sil</button></div></div>'
-  +'<div class="grid g2"><div class="card"><div class="list" id="tl"><p class="muted">Yükleniyor...</p></div></div><div class="card" id="th"><p class="muted">Bir talep seç.</p></div></div>';
+  +'<div class="ypTal"><div class="card"><div class="list" id="tl"><p class="muted">Yükleniyor...</p></div></div><div class="card ypTh" id="th"><p class="ypBo">Soldan bir talep seç.<br><small>Yazışma ve cevap kutusu burada açılır.</small></p></div></div>';
   const {data:t0}=await sb.from('talepler').select('*'); const T=t0||[];
   const {data:u}=await sb.from('profiles').select('id,firma_adi,eposta'); const um={}; (u||[]).forEach(x=>um[x.id]=x);
   const {data:ms}=await sb.from('talep_mesajlari').select('talep_id,rol,olusturma').order('olusturma',{ascending:false}).limit(3000); const son={}; (ms||[]).forEach(m=>{ if(!son[m.talep_id]) son[m.talep_id]=m.rol; });
@@ -148,7 +185,7 @@ R.talepler=async()=>{
     $('#fs').disabled=!sec.size; $('#fs').textContent=sec.size?'Seçilenleri sil ('+sec.size+')':'Seçilenleri sil'; };
   const sil=async ids=>{ if(!ids.length||!confirm(ids.length+' talep ve yazışmaları kalıcı olarak silinsin mi?')) return;
     for(const id of ids){ const {error}=await sb.rpc('talep_sil',{p_id:String(id)}); if(error) return toast(hata(error)); const i=T.findIndex(x=>String(x.id)===String(id)); if(i>=0) T.splice(i,1); sec.delete(String(id)); }
-    if(acik&&!T.find(x=>x.id===acik.id)){ acik=null; clearInterval(window.__tp); $('#th').innerHTML='<p class="muted">Bir talep seç.</p>'; } toast('Silindi'); draw(); sayac(); };
+    if(acik&&!T.find(x=>x.id===acik.id)){ acik=null; clearInterval(window.__tp); $('#th').innerHTML='<p class="ypBo">Soldan bir talep seç.<br><small>Yazışma ve cevap kutusu burada açılır.</small></p>'; } toast('Silindi'); draw(); sayac(); };
   ['f1','f2'].forEach(i=>$('#'+i).onchange=draw); $('#f3').oninput=draw;
   $('#fa').onchange=e=>{ sec.clear(); if(e.target.checked) $$('[data-s]',main).forEach(c=>sec.add(c.dataset.s)); draw(); };
   $('#fs').onclick=()=>sil([...sec]);
