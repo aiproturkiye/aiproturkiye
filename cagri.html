@@ -4,145 +4,267 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F1F4A">
-<title>Bize yazın</title>
+<title>Müşteri hizmetleri</title>
 <style>
-:root{--bg:#F1F3F9;--ink:#0F1F4A;--mut:#5E6785;--ln:#E1E6F0;--navy:#0F1F4A;--y:#FAE81C;--bad:#B83227;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+:root{--navy:#0F1F4A;--navy2:#16295F;--y:#FAE81C;--ink:#0F1F4A;--mut:#5E6785;--ln:#E1E6F0;--bg:#F1F3F9;--bad:#B83227;--ok:#1E8E5A;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%;display:flex;flex-direction:column}
-header{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex:0 0 auto}
-header .lg{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--y);flex:0 0 auto}
-header .av{width:46px;height:46px;border-radius:50%;background:var(--y);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:20px;flex:0 0 auto}
-header b{display:block;font-size:17px;line-height:1.2}header small{color:#C9D2EE;font-size:13px}
-#a{flex:1 1 auto;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-width:640px;width:100%;margin:0 auto}
-.m{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.b{align-self:flex-start;background:#fff;border:1px solid var(--ln);border-bottom-left-radius:4px}
-.m.yz{letter-spacing:3px;color:var(--mut);animation:yz 1s ease-in-out infinite}@keyframes yz{50%{opacity:.35}}
-.m.k{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
-.m a{color:inherit;font-weight:700}
-.ch{align-self:flex-start;display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
-.ch button,.ch a{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--navy);border-radius:99px;padding:9px 15px;min-height:42px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.ch button:hover,.ch a:hover{background:var(--navy);color:#fff}
-.fm{align-self:flex-start;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px;width:min(100%,380px);display:flex;flex-direction:column;gap:10px}
+html,body{margin:0;min-height:100%}
+body{background:var(--navy);color:#fff;font:16px/1.5 var(--font);-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 28px}
+header{display:flex;align-items:center;gap:12px;padding:16px 0 10px}
+header .lg{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--y);flex:0 0 auto}
+header .av{width:48px;height:48px;border-radius:50%;background:var(--y);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:21px;flex:0 0 auto}
+header b{display:block;font-size:18px;line-height:1.2}
+header small{color:#C9D2EE;font-size:13px}
+/* açılış */
+#giris{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 0 10px}
+#giris h1{font-size:22px;line-height:1.3;margin:26px 0 6px}
+#giris p{color:#C9D2EE;margin:0 0 22px;font-size:15px}
+.ara{position:relative;width:132px;height:132px;border-radius:50%;border:0;background:var(--y);color:var(--navy);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.ara:before,.ara:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--y);opacity:0;animation:hl 2.4s ease-out infinite}
+.ara:after{animation-delay:1.2s}
+@keyframes hl{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.sessiz{margin-top:18px;background:none;border:0;color:#C9D2EE;font:inherit;font-size:14.5px;text-decoration:underline;cursor:pointer;padding:10px}
+/* arama ekranı */
+#cagri{display:none}
+.ekran{background:var(--navy2);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px;margin:6px 0 14px}
+.ekran .ust{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:#C9D2EE}
+.ekran .ust .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#43D18A;margin-right:7px}
+.eq{display:flex;align-items:flex-end;gap:3px;height:22px}
+.eq i{width:4px;background:var(--y);border-radius:2px;height:5px}
+.eq.on i{animation:eq .9s ease-in-out infinite}
+.eq.on i:nth-child(2){animation-delay:.15s}.eq.on i:nth-child(3){animation-delay:.3s}.eq.on i:nth-child(4){animation-delay:.45s}.eq.on i:nth-child(5){animation-delay:.6s}
+@keyframes eq{0%,100%{height:5px}50%{height:21px}}
+#alt{margin:10px 0 0;font-size:16px;line-height:1.45;min-height:46px;color:#fff}
+.tus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tus button{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:16px;min-height:84px;padding:10px 12px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tus button:active,.kuc button:active{transform:translateY(1px)}
+.tus .n{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--y);display:grid;place-items:center;font-weight:800;font-size:21px}
+.tus .t{font-weight:700;font-size:15px;line-height:1.25}
+.tus button.on{outline:3px solid var(--y)}
+.kuc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:359px){.kuc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kuc button{font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;min-height:62px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;line-height:1.2;text-align:center}
+.kuc button b{font-size:18px;color:var(--y)}
+.kuc button.on{outline:3px solid var(--y)}
+.kapat{margin-top:12px;width:100%;font:inherit;font-weight:800;color:#fff;background:#C23B2E;border:0;border-radius:14px;min-height:50px;cursor:pointer}
+/* içerik paneli */
+#p{margin-top:14px}
+.kart{background:#fff;color:var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.kart h2{margin:0;font-size:18px;display:flex;align-items:center;gap:10px}
+.kart h2 .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--y);display:grid;place-items:center;font-size:16px;font-weight:800;flex:0 0 auto}
+.kart p{margin:0;color:var(--mut);font-size:14.5px}
+.bk{border:1px solid var(--ln);border-radius:12px;padding:11px 13px;background:#F7F9FD}
+.bk b{display:block;font-size:15px;margin-bottom:2px}
+.bk span{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;color:#27315A}
+.fm{display:flex;flex-direction:column;gap:10px}
 .fm label{font-weight:700;font-size:13px;display:block}
-.fm input,.fm textarea,.fm select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--ln);border-radius:10px;padding:10px 12px;min-height:44px}
+.fm input,.fm textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--ln);border-radius:10px;padding:10px 12px;min-height:44px}
 .fm textarea{min-height:70px;resize:vertical}
-.fm button.g{font:inherit;font-weight:800;border:0;border-radius:12px;background:var(--y);color:var(--ink);padding:13px;cursor:pointer;min-height:46px}
+.fm button.g,.btn{font:inherit;font-weight:800;border:0;border-radius:12px;background:var(--y);color:var(--ink);padding:13px;cursor:pointer;min-height:48px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
 .fm button:disabled{opacity:.5}
 .fm .e{color:var(--bad);font-weight:600;font-size:14px;margin:0}
-.gl{align-self:flex-start;display:flex;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:4px}
-.gl img{height:140px;width:auto;border-radius:12px;flex:0 0 auto;max-width:80vw;object-fit:cover;background:#E7EAF2}
-.yl{display:flex;gap:6px}.yl button{font-size:26px;line-height:1;background:none;border:0;cursor:pointer;color:#C9CFDF;padding:2px}.yl button.on{color:#F5B301}
-form#y{flex:0 0 auto;background:#fff;border-top:1px solid var(--ln);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
-form#y div{max-width:640px;margin:0 auto;display:flex;gap:8px}
-form#y input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--ln);border-radius:12px;padding:11px 13px;min-height:46px;background:#fff}
-form#y button{flex:0 0 auto;width:48px;height:46px;border:0;border-radius:12px;background:var(--y);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.yl{display:flex;gap:6px}.yl button{font-size:28px;line-height:1;background:none;border:0;cursor:pointer;color:#C9CFDF;padding:2px}.yl button.on{color:#F5B301}
+.th{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto}
+.m{max-width:90%;padding:9px 13px;border-radius:14px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.b{align-self:flex-start;background:#EEF1F9;border-bottom-left-radius:4px}
+.m.k{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.m a{color:inherit;font-weight:700}
+.sor{display:flex;gap:8px}
+.sor input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--ln);border-radius:12px;padding:11px 13px;min-height:48px;background:#fff}
+.sor button{flex:0 0 auto;width:48px;height:48px;border:0;border-radius:12px;background:var(--y);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.sor button.mic.on{background:#C23B2E;color:#fff}
+.ok{color:var(--ok);font-weight:700}
 input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #8FA8E8;outline-offset:1px}
-.ft{font-size:11.5px;color:var(--mut);text-align:center;padding:0 0 4px}
 </style>
 </head>
 <body>
-<header><div class="av" id="av">?</div><img class="lg" id="lg" alt="" hidden><div><b id="fa">Bize yazın</b><small id="fs">Dijital resepsiyon</small></div></header>
-<div id="a" aria-live="polite"></div>
-<form id="y" autocomplete="off"><div><input id="q" maxlength="200" placeholder="Sorunuzu yazın…" aria-label="Sorunuz"><button type="submit" aria-label="Gönder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button></div><div class="ft" style="margin-top:6px">AI Pro Türkiye ile hazırlandı</div></form>
+<div class="wrap">
+<header><div class="av" id="av">?</div><img class="lg" id="lg" alt="" hidden><div><b id="fa">Müşteri hizmetleri</b><small>Müşteri hizmetleri</small></div></header>
+
+<section id="giris">
+  <button class="ara" id="ara" type="button" aria-label="Santrali ara">
+    <svg width="58" height="58" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>
+  </button>
+  <h1>Santrali ara</h1>
+  <p>Sesli santrala bağlanmak için dokunun.</p>
+  <button class="sessiz" id="sessiz" type="button">Sessiz devam et</button>
+</section>
+
+<section id="cagri">
+  <div class="ekran">
+    <div class="ust"><span><i class="dot"></i>Bağlandı <span id="sure">00:00</span></span><span class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <p id="alt"></p>
+  </div>
+  <div class="tus" id="tus">
+    <button type="button" data-k="1"><span class="n">1</span><span class="t">Fiyat ve paketler</span></button>
+    <button type="button" data-k="2"><span class="n">2</span><span class="t">Randevu talebi</span></button>
+    <button type="button" data-k="3"><span class="n">3</span><span class="t">Görüntülü görüşme</span></button>
+    <button type="button" data-k="4"><span class="n">4</span><span class="t">Müşteri temsilcisi</span></button>
+  </div>
+  <div class="kuc" id="kuc">
+    <button type="button" data-k="*"><b>*</b>Ana menü</button>
+    <button type="button" data-k="0"><b>0</b>Tekrar dinle</button>
+    <button type="button" data-k="s">Talebimi sorgula</button>
+    <button type="button" data-k="y">Yorum bırak</button>
+  </div>
+  <div id="p"></div>
+  <button class="kapat" id="kapat" type="button">Aramayı bitir</button>
+</section>
+</div>
+<audio id="au" preload="auto"></audio>
 <script src="js/supabase.js"></script><script src="config.js"></script>
 <script>
 (function(){
-  var A=document.getElementById('a'), slug=(new URLSearchParams(location.search).get('f')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
+  var slug=(new URLSearchParams(location.search).get('f')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
   var sb=null; try{ sb=supabase.createClient(window.AIPRO.SUPABASE_URL,window.AIPRO.SUPABASE_KEY); }catch(e){}
-  var F=null, asistan='Asistan';
+  var F=null, au=document.getElementById('au'), P=document.getElementById('p'), ALT=document.getElementById('alt'), EQ=document.getElementById('eq');
+  /* Ses setleri: sektör -> dosyalar ve altyazı metinleri. Yeni sektör = yeni set. */
+  var SETLER={
+    aipro:{dir:'ses/aipro/',
+      d:{k:'aipro-01.mp3',m:'aipro-02.mp3',t1:'aipro-03.mp3',t2:'aipro-04.mp3',rok:'aipro-05.mp3',t3:'aipro-06.mp3',gok:'aipro-07.mp3',t4:'aipro-08.mp3',yok:'aipro-09.mp3',mok:'aipro-10.mp3',gec:'aipro-11.mp3',kap:'aipro-12.mp3',tan:'aipro-19.mp3'},
+      s:{k:'Merhaba, AI Pro Türkiye müşteri hizmetlerine hoş geldiniz.',
+         m:'Fiyat ve paket bilgisi için bire, randevu talebi için ikiye, görüntülü görüşme talebi için üçe, müşteri temsilcisi için dörde basın. Menüyü tekrar dinlemek için sıfıra basın.',
+         t1:'Programlar ve paketler aşağıda gösterilmektedir. Programları yedi gün ücretsiz deneyebilirsiniz, kart bilgisi istenmez. Ana menüye dönmek için yıldıza basın.',
+         t2:'Randevu talebi için lütfen aşağıdaki forma adınızı, telefon numaranızı ve size uygun gün ve saati yazın. Ana menüye dönmek için yıldıza basın.',
+         rok:'Randevu talebiniz alındı. Ekibimiz uygun saati onaylayacak ya da size başka bir saat önerecek. Teşekkür ederiz.',
+         t3:'Görüntülü görüşme talebi için lütfen WhatsApp numaranızı yazın. Ekibimiz sizi WhatsApp’tan görüntülü arayacak. Ana menüye dönmek için yıldıza basın.',
+         gok:'Talebiniz iletildi. Ekibimiz sizi WhatsApp üzerinden görüntülü arayacak. Teşekkür ederiz.',
+         t4:'Müşteri temsilcimize hoş geldiniz. Sorunuzu yazabilir ya da mikrofon düğmesine basıp söyleyebilirsiniz. Ana menüye dönmek için yıldıza basın.',
+         yok:'Bu konuda net bir bilgim yok. Sorunuzu ekibimize ilettim. Telefon numaranızı bırakırsanız sizi arayalım.',
+         mok:'Mesajınız ekibimize ulaştı. En kısa sürede sizinle iletişime geçeceğiz. Teşekkür ederiz.',
+         gec:'Geçersiz tuşlama. Lütfen menüdeki numaralardan birine basın.',
+         kap:'AI Pro Türkiye’yi tercih ettiğiniz için teşekkür ederiz. İyi günler dileriz.',
+         tan:'AI Pro Türkiye tanıtımı'}}
+  };
+  var SET={d:{},s:{}}, SESLI=false, sessiz=false, bagli=false, t0=0, tmr=null, bekle=null, aktifTus=null;
+  var ESLE={'aipro':'aipro','aiproturkiye':'aipro'};
+  var YEDEK={k:'Merhaba, hoş geldiniz.',m:'Fiyat için 1, randevu için 2, görüntülü görüşme için 3, müşteri temsilcisi için 4 tuşuna basın.',t1:'Programlar ve paketler aşağıda.',t2:'Randevu talebinizi aşağıdaki forma yazın.',rok:'Randevu talebiniz alındı. Teşekkür ederiz.',t3:'Görüntülü görüşme için WhatsApp numaranızı yazın.',gok:'Talebiniz iletildi. Teşekkür ederiz.',t4:'Sorunuzu yazın ya da söyleyin.',yok:'Bu konuda net bir bilgim yok. Ekibimize ilettim.',mok:'Mesajınız ekibimize ulaştı. Teşekkür ederiz.',gec:'Geçersiz tuşlama.',kap:'Aradığınız için teşekkür ederiz.',tan:''};
   function httpMi(u){ return /^https?:\/\//i.test(String(u||'')); }
-  function kaydir(){ A.scrollTop=A.scrollHeight; }
-  function bal(kim,metin){ var d=document.createElement('div'); d.className='m '+kim; d.textContent=metin; A.appendChild(d); kaydir(); return d; }
-  function balHtml(kim,fn){ var d=document.createElement('div'); d.className='m '+kim; fn(d); A.appendChild(d); kaydir(); return d; }
   function olay(t){ if(sb) try{ sb.rpc('cm_olay_yaz',{p_slug:slug,p_tur:t}).then(function(){},function(){}); }catch(e){} }
   function fold(s){ return String(s||'').toLocaleLowerCase('tr').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
-  function link(d,txt,href,ext){ var a=document.createElement('a'); a.textContent=txt; a.href=href; if(ext){ a.target='_blank'; a.rel='noopener'; } d.appendChild(a); }
-  var BANKA=['Menüler','Fiyat listesi','Paketler','Ek hizmetler'];
-  function banka(){ return (F.sss||[]).filter(function(x){ return BANKA.indexOf(x.soru)>=0&&x.cevap; }); }
-  function secenekler(){
-    var ch=document.createElement('div'); ch.className='ch', L=[];
-    L.push(['Bilgi al','bilgi']); L.push(['Fiyat teklifi iste','teklif']);
-    if(banka().length) L.push(['Menü ve fiyatlar','banka']);
-    L.push(['Randevu talep et','rtalep']);
-    if(F.adres) L.push(['Adres ve konum','adres']); if(F.saatler) L.push(['Çalışma saatleri','saat']);
-    if((F.galeri||[]).filter(httpMi).length) L.push(['Fotoğraflar','foto']); if(httpMi(F.video_link)) L.push(['Videomuz','video']);
-    L.push(['Beni arayın','ara']); L.push(['Yorum bırak','yorum']);
-    if(F.telefon) L.push(['Bizi arayın','tel']);
-    L.push(['Talebimi sorgula','sorgu']);
-    L.forEach(function(x){ var b; if(x[1]==='tel'){ b=document.createElement('a'); b.href='tel:'+String(F.telefon).replace(/[^0-9+]/g,''); b.addEventListener('click',function(){ olay('tik:tel'); }); } else { b=document.createElement('button'); b.type='button'; b.addEventListener('click',function(){ sec(x[1],x[0]); }); } b.textContent=x[0]; ch.appendChild(b); });
-    A.appendChild(ch); kaydir();
-  }
-  function sec(k,etiket){ olay('tik:'+k); bal('k',etiket);
-    if(k==='bilgi'){ bal('b',F.hakkinda||(F.ad+' hakkında bilgi için sorularınızı yazabilir ya da ekibimizden geri arama isteyebilirsiniz.')); }
-    else if(k==='adres'){ adresGoster(); }
-    else if(k==='saat'){ bal('b',F.saatler); }
-    else if(k==='foto'){ var g=document.createElement('div'); g.className='gl'; (F.galeri||[]).filter(httpMi).forEach(function(u){ var i=document.createElement('img'); i.src=u; i.alt=''; i.loading='lazy'; g.appendChild(i); }); A.appendChild(g); kaydir(); }
-    else if(k==='video'){ balHtml('b',function(d){ link(d,'Videoyu izle',F.video_link,true); }); }
-    else if(k==='teklif'){ bal('b','Ne istediğinizi kısaca yazın, ekibimiz size fiyat teklifiyle dönsün.'); form('teklif',{mesaj:'Talebiniz',mesajZorunlu:true}); return; }
-    else if(k==='ara'){ bal('b','Telefon numaranızı bırakın, sizi arayalım.'); form('geri_arama',{mesaj:'Uygun olduğunuz saat (isteğe bağlı)'}); return; }
-    else if(k==='banka'){ banka().forEach(function(x){ bal('b',x.soru+'\n'+x.cevap); }); }
-    else if(k==='rtalep'){ bal('b','Gelmek istediğiniz günü ve saati yazın. Talebiniz firmaya iletilir, firma size dönüş yapar.'); rForm(); return; }
-    else if(k==='sorgu'){ bal('b','Telefon numaranızı yazın, randevu talebinizin durumunu göstereyim.'); sorguForm(); return; }
-    else if(k==='yorum'){ bal('b','Görüşünüz bizim için değerli. Puanınızı ve yorumunuzu yazın.'); yorumForm(); return; }
-    setTimeout(secenekler,250);
-  }
-  function adresGoster(){ balHtml('b',function(d){ d.appendChild(document.createTextNode(F.adres+'\n')); link(d,'Haritada aç',httpMi(F.harita)?F.harita:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(F.adres+' '+F.ad),true); }); }
   function mk(tag,attrs,txt){ var e=document.createElement(tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(txt) e.textContent=txt; return e; }
   function lab(txt,inp){ var l=mk('label',{},txt); l.appendChild(inp); return l; }
-  function form(tur,o){ var f=mk('form',{'class':'fm',novalidate:''}), ad=mk('input',{maxlength:80,autocomplete:'name'}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'}), ms=mk('textarea',{maxlength:1000}); if(o.deger) ms.value=o.deger;
-    f.appendChild(lab('Adınız',ad)); f.appendChild(lab('Telefon',tel)); f.appendChild(lab(o.mesaj,ms)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Gönder'); f.appendChild(e); f.appendChild(g);
-    f.addEventListener('submit',function(ev){ ev.preventDefault(); var say=tel.value.replace(/\D/g,''); e.hidden=true; if(say.length<10){ e.textContent='Telefon numaranızı 11 haneli yazın.'; e.hidden=false; return; } if(o.mesajZorunlu&&!ms.value.trim()){ e.textContent='Talebinizi yazın.'; e.hidden=false; return; } g.disabled=true;
-      sb.rpc('cm_talep_yaz',{p_slug:slug,p_tur:tur,p_ad:ad.value.trim()||null,p_tel:tel.value.trim(),p_eposta:null,p_mesaj:ms.value.trim()||null}).then(function(r){ if(r.error){ g.disabled=false; e.textContent=/cok_fazla/.test(r.error.message)?'Çok fazla deneme yaptınız. Biraz sonra tekrar deneyin.':'Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } f.remove(); bal('b','Teşekkürler, talebiniz bize ulaştı. Ekibimiz en kısa sürede size dönecek.'); setTimeout(secenekler,300); }); });
-    A.appendChild(f); kaydir(); ad.focus(); }
+  /* tuş sesi */
+  var ac=null;
+  function tick(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); var o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.value=880; g.gain.value=.06; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+.05); }catch(e){} }
+  /* ses çalma */
+  function durdur(){ if(bekle){ clearTimeout(bekle); bekle=null; } try{ au.pause(); }catch(e){} EQ.classList.remove('on'); au.onended=null; au.onerror=null; }
+  function cal(key,sonra){
+    durdur();
+    var txt=(SET.s[key]||YEDEK[key]||''); ALT.textContent=txt;
+    var bitir=function(){ EQ.classList.remove('on'); if(sonra) sonra(); };
+    if(sessiz||!SET.d[key]){ EQ.classList.add('on'); bekle=setTimeout(function(){ bekle=null; bitir(); },Math.min(5000,900+txt.length*38)); return; }
+    au.src=SET.dir+SET.d[key]; au.onended=bitir; au.onerror=function(){ EQ.classList.add('on'); bekle=setTimeout(function(){ bekle=null; bitir(); },Math.min(5000,900+txt.length*38)); };
+    EQ.classList.add('on'); var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){ au.onerror&&au.onerror(); });
+  }
+  function bitirAra(){ durdur(); bagli=false; clearInterval(tmr); document.getElementById('cagri').style.display='none'; document.getElementById('giris').style.display='flex'; P.innerHTML=''; aktifTus=null; }
+  function baslat(sess){
+    sessiz=!!sess; bagli=true; t0=Date.now(); olay('tik:santral');
+    document.getElementById('giris').style.display='none'; document.getElementById('cagri').style.display='block';
+    clearInterval(tmr); tmr=setInterval(function(){ var s=Math.floor((Date.now()-t0)/1000); document.getElementById('sure').textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2); },1000);
+    cal('k',function(){ if(SET.d.tan) cal('tan',function(){ cal('m'); }); else cal('m'); });
+  }
+  /* tuşlar */
+  function isaret(k){ [].forEach.call(document.querySelectorAll('#tus button,#kuc button'),function(b){ b.classList.toggle('on',b.getAttribute('data-k')===k); }); aktifTus=k; }
+  function tus(k){
+    if(!bagli) return; tick();
+    if(k==='*'){ isaret(null); aktifTus=null; P.innerHTML=''; cal('m'); return; }
+    if(k==='0'){ cal('m'); return; }
+    if(k==='1'){ isaret('1'); panel1(); }
+    else if(k==='2'){ isaret('2'); panel2(); }
+    else if(k==='3'){ isaret('3'); panel3(); }
+    else if(k==='4'){ isaret('4'); panel4(); }
+    else if(k==='s'){ isaret('s'); durdur(); ALT.textContent='Randevu talebinizin durumunu öğrenmek için telefon numaranızı yazın.'; panelSorgu(); }
+    else if(k==='y'){ isaret('y'); durdur(); ALT.textContent='Görüşünüz bizim için değerli. Puanınızı ve yorumunuzu yazın.'; panelYorum(); }
+    else { cal('gec'); }
+  }
+  function kart(no,baslik){ P.innerHTML=''; var c=mk('div',{'class':'kart'}), h=mk('h2',{}); if(no){ h.appendChild(mk('span',{'class':'n'},no)); } h.appendChild(document.createTextNode(baslik)); c.appendChild(h); P.appendChild(c); olay('tik:'+(no||baslik)); return c; }
+  function onay(c,mesaj,key){ c.innerHTML=''; var h=mk('h2',{}); h.appendChild(mk('span',{'class':'ok'},'✓ ')); h.appendChild(document.createTextNode('Talebiniz alındı')); c.appendChild(h); c.appendChild(mk('p',{},mesaj)); cal(key,function(){ cal('kap'); }); }
+  var BANKA=['Menüler','Fiyat listesi','Paketler','Ek hizmetler'];
+  function banka(){ return (F.sss||[]).filter(function(x){ return BANKA.indexOf(x.soru)>=0&&x.cevap; }); }
+  function panel1(){ cal('t1'); var c=kart('1','Fiyat ve paketler'), L=banka();
+    if(L.length){ L.forEach(function(x){ var b=mk('div',{'class':'bk'}); b.appendChild(mk('b',{},x.soru)); b.appendChild(mk('span',{},x.cevap)); c.appendChild(b); }); }
+    else { c.appendChild(mk('p',{},F.hakkinda||'Fiyat bilgisi isteğe göre değişir. Aşağıdan teklif isteyebilirsiniz.')); }
+    var b=mk('button',{type:'button','class':'btn'},'Fiyat teklifi iste'); b.addEventListener('click',function(){ tick(); var f=formTalep('teklif','Talebiniz',true,'',function(){ onay(c,'Ekibimiz size fiyat teklifiyle dönecek.','mok'); }); b.replaceWith(f); }); c.appendChild(b); }
+  function formTalep(tur,mesajEtiket,zorunlu,onek,ok,gizliAd){
+    var f=mk('form',{'class':'fm',novalidate:''}), ad=mk('input',{maxlength:80,autocomplete:'name'}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'}), ms=mk('textarea',{maxlength:1000});
+    f.appendChild(lab('Adınız',ad)); f.appendChild(lab('Telefon',tel)); if(mesajEtiket) f.appendChild(lab(mesajEtiket,ms)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Gönder'); f.appendChild(e); f.appendChild(g);
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); e.hidden=true; if(tel.value.replace(/\D/g,'').length<10){ e.textContent='Telefon numaranızı 11 haneli yazın.'; e.hidden=false; return; } if(zorunlu&&!ms.value.trim()){ e.textContent='Talebinizi yazın.'; e.hidden=false; return; } g.disabled=true;
+      sb.rpc('cm_talep_yaz',{p_slug:slug,p_tur:tur,p_ad:ad.value.trim()||null,p_tel:tel.value.trim(),p_eposta:null,p_mesaj:((onek||'')+(ms.value.trim()||'')).trim()||null}).then(function(r){ if(r.error){ g.disabled=false; e.textContent=/cok_fazla/.test(r.error.message)?'Çok fazla deneme yaptınız. Biraz sonra tekrar deneyin.':'Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } ok(); }); });
+    return f; }
   function bugunStr(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
-  function trTar(s){ var p=String(s||'').split('-'); return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:''; }
-  function rForm(){ var f=mk('form',{'class':'fm',novalidate:''}), gun=mk('input',{type:'date',min:bugunStr()}), saat=mk('input',{type:'time'}), ad=mk('input',{maxlength:80,autocomplete:'name'}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'}), ms=mk('textarea',{maxlength:300,rows:2});
+  function panel2(){ cal('t2'); var c=kart('2','Randevu talebi');
+    var f=mk('form',{'class':'fm',novalidate:''}), gun=mk('input',{type:'date',min:bugunStr()}), saat=mk('input',{type:'time'}), ad=mk('input',{maxlength:80,autocomplete:'name'}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'}), ms=mk('textarea',{maxlength:300,rows:2});
     f.appendChild(lab('Hangi gün?',gun)); f.appendChild(lab('Hangi saat?',saat)); f.appendChild(lab('Adınız',ad)); f.appendChild(lab('Telefon',tel)); f.appendChild(lab('Eklemek istediğiniz not (isteğe bağlı)',ms)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Randevu talep et'); f.appendChild(e); f.appendChild(g);
     f.addEventListener('submit',function(ev){ ev.preventDefault(); e.hidden=true; var say=tel.value.replace(/\D/g,'');
       if(!gun.value||gun.value<bugunStr()){ e.textContent='Bugün ya da sonraki bir günü seçin.'; e.hidden=false; return; } if(!saat.value){ e.textContent='Saati seçin.'; e.hidden=false; return; } if(ad.value.trim().length<2){ e.textContent='Adınızı yazın.'; e.hidden=false; return; } if(say.length<10){ e.textContent='Telefon numaranızı 11 haneli yazın.'; e.hidden=false; return; }
       g.disabled=true; olay('tik:rtalep');
-      sb.rpc('cm_randevu_talep',{p_slug:slug,p_ad:ad.value.trim(),p_tel:tel.value.trim(),p_tarih:gun.value,p_saat:saat.value,p_not:ms.value.trim()||null}).then(function(r){ if(r.error){ g.disabled=false; e.textContent=/cok_fazla/.test(r.error.message)?'Çok fazla deneme yaptınız. Biraz sonra tekrar deneyin.':'Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } f.remove(); bal('b','Talebiniz gönderildi, firma size dönecek. Cevabı görmek için aşağıdan "Talebimi sorgula" seçeneğini kullanabilirsiniz.'); setTimeout(secenekler,300); }); });
-    A.appendChild(f); kaydir(); gun.focus(); }
-  var YANIT={onay:'Randevunuz onaylandı.',baska:'Firma başka bir saat önerdi.',red:'Bu gün ve saat için uygun değiliz.'};
-  function sorguForm(){ var f=mk('form',{'class':'fm',novalidate:''}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'});
-    f.appendChild(lab('Telefon',tel)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Durumu göster'); f.appendChild(e); f.appendChild(g);
-    f.addEventListener('submit',function(ev){ ev.preventDefault(); e.hidden=true; if(tel.value.replace(/\D/g,'').length<10){ e.textContent='Telefon numaranızı 11 haneli yazın.'; e.hidden=false; return; } g.disabled=true;
-      sb.rpc('cm_talep_durum',{p_slug:slug,p_tel:tel.value.trim()}).then(function(r){ g.disabled=false; if(r.error){ e.textContent='Şu an sorgulanamadı. Birazdan tekrar deneyin.'; e.hidden=false; return; } f.remove(); var L=r.data||[];
-        if(!L.length){ bal('b','Bu numarayla bir randevu talebi bulamadım.'); } else L.forEach(function(t){ var m=trTar(t.tarih)+' saat '+String(t.saat||'').slice(0,5)+' için talebiniz: '; if(t.yanit&&YANIT[t.yanit]) m+=YANIT[t.yanit]; else m+='firma henüz dönmedi.'; if(t.yanit_not) m+='\n'+t.yanit_not; bal('b',m); });
-        setTimeout(secenekler,300); }); });
-    A.appendChild(f); kaydir(); tel.focus(); }
-  function yorumForm(){ var f=mk('form',{'class':'fm',novalidate:''}), puan=0, yl=mk('div',{'class':'yl',role:'group','aria-label':'Puan'}), ad=mk('input',{maxlength:80}), ms=mk('textarea',{maxlength:1000}); var bt=[];
-    for(var i=1;i<=5;i++){ (function(n){ var b=mk('button',{type:'button','aria-label':n+' yıldız'},'★'); b.addEventListener('click',function(){ puan=n; bt.forEach(function(x,j){ x.className=j<n?'on':''; }); }); bt.push(b); yl.appendChild(b); })(i); }
-    f.appendChild(lab('Puanınız',yl)); f.appendChild(lab('Adınız (isteğe bağlı)',ad)); f.appendChild(lab('Yorumunuz',ms)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Gönder'); f.appendChild(e); f.appendChild(g);
-    f.addEventListener('submit',function(ev){ ev.preventDefault(); if(!puan){ e.textContent='Puan verin.'; e.hidden=false; return; } g.disabled=true;
-      sb.rpc('cm_talep_yaz',{p_slug:slug,p_tur:'yorum',p_ad:ad.value.trim()||null,p_tel:'',p_eposta:null,p_mesaj:ms.value.trim()||null,p_puan:puan}).then(function(r){ if(r.error){ g.disabled=false; e.textContent='Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } f.remove(); bal('b','Teşekkür ederiz, yorumunuz için sağ olun.'); setTimeout(secenekler,300); }); });
-    A.appendChild(f); kaydir(); }
-  var TEMEL=[['adres','nerede konum yer yol'],['saat','saat acik kapali kacta calisma'],['tel','telefon numara arayin']];
+      sb.rpc('cm_randevu_talep',{p_slug:slug,p_ad:ad.value.trim(),p_tel:tel.value.trim(),p_tarih:gun.value,p_saat:saat.value,p_not:ms.value.trim()||null}).then(function(r){ if(r.error){ g.disabled=false; e.textContent=/cok_fazla/.test(r.error.message)?'Çok fazla deneme yaptınız. Biraz sonra tekrar deneyin.':'Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } onay(c,'Firma size dönüş yapacak. Durumu “Talebimi sorgula” ile görebilirsiniz.','rok'); }); });
+    c.appendChild(f); }
+  function panel3(){ cal('t3'); var c=kart('3','Görüntülü görüşme');
+    c.appendChild(mk('p',{},'WhatsApp numaranızı yazın. Firma sizi WhatsApp’tan görüntülü arayacak.'));
+    var f=mk('form',{'class':'fm',novalidate:''}), ad=mk('input',{maxlength:80,autocomplete:'name'}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'});
+    f.appendChild(lab('Adınız',ad)); f.appendChild(lab('WhatsApp numaranız',tel)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Görüşme iste'); f.appendChild(e); f.appendChild(g);
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); e.hidden=true; if(tel.value.replace(/\D/g,'').length<10){ e.textContent='Numaranızı 11 haneli yazın.'; e.hidden=false; return; } g.disabled=true;
+      sb.rpc('cm_talep_yaz',{p_slug:slug,p_tur:'geri_arama',p_ad:ad.value.trim()||null,p_tel:tel.value.trim(),p_eposta:null,p_mesaj:'GÖRÜNTÜLÜ GÖRÜŞME TALEBİ – WhatsApp’tan aranmak istiyor.'}).then(function(r){ if(r.error){ g.disabled=false; e.textContent='Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } onay(c,'Firma sizi WhatsApp’tan görüntülü arayacak.','gok'); }); });
+    c.appendChild(f); }
+  /* tuş 4: müşteri temsilcisi */
   function cevapla(soru){ var q=' '+fold(soru)+' ', best=null, bs=0;
-    (F.sss||[]).forEach(function(s){ var ks=fold((s.anahtar||'')+' '+s.soru).split(' ').filter(function(w){ return w.length>=4; }), sk=0, seen={}; ks.forEach(function(w){ if(!seen[w]&&q.indexOf(w.slice(0,Math.max(4,w.length-2)))>=0){ seen[w]=1; sk++; } }); if(sk>bs){ bs=sk; best=s; } });
+    (F.sss||[]).forEach(function(s){ if(BANKA.indexOf(s.soru)>=0) return; var ks=fold((s.anahtar||'')+' '+s.soru).split(' ').filter(function(w){ return w.length>=4; }), sk=0, seen={}; ks.forEach(function(w){ if(!seen[w]&&q.indexOf(w.slice(0,Math.max(4,w.length-2)))>=0){ seen[w]=1; sk++; } }); if(sk>bs){ bs=sk; best=s; } });
     if(best&&bs>=1) return {tur:'sss',metin:best.cevap};
     var h=function(w){ return q.indexOf(w)>=0; };
     if(F.adres&&(h(' adres')||h(' nerede')||h(' konum'))) return {tur:'adres'}; if(F.saatler&&(h(' saat')||h(' acik')||h(' kacta')||h(' calisma'))) return {tur:'saat'}; if(F.telefon&&(h(' telefon')||h(' numara'))) return {tur:'tel'};
-    if(h(' randevu')||h(' rezervasyon')) return {tur:'randevu'}; if(h(' fiyat')||h(' ucret')||h(' ne kadar')||h(' kac para')) return {tur:'teklif'};
+    if(h(' randevu')||h(' rezervasyon')) return {tur:'randevu'}; if(h(' fiyat')||h(' ucret')||h(' ne kadar')||h(' kac para')) return {tur:'fiyat'};
     return null; }
-  document.getElementById('y').addEventListener('submit',function(e){ e.preventDefault(); var qi=document.getElementById('q'), t=qi.value.trim(); if(!t||!F) return; qi.value=''; bal('k',t); olay('soru'); var c=cevapla(t); var yz=bal('b','• • •'); yz.className='m b yz';
-    setTimeout(function(){ yz.remove();
-      if(c&&c.tur==='sss'){ bal('b',c.metin); setTimeout(secenekler,250); }
-      else if(c&&c.tur==='adres'){ adresGoster(); setTimeout(secenekler,250); }
-      else if(c&&c.tur==='saat'){ bal('b',F.saatler); setTimeout(secenekler,250); }
-      else if(c&&c.tur==='tel'){ balHtml('b',function(d){ d.appendChild(document.createTextNode('Bizi şu numaradan arayabilirsiniz: ')); link(d,F.telefon,'tel:'+String(F.telefon).replace(/[^0-9+]/g,'')); }); setTimeout(secenekler,250); }
-      else if(c&&c.tur==='randevu'){ bal('b','Randevu talebinizi buradan iletebilirsiniz. Gün ve saati yazın, firma size dönsün.'); rForm(); }
-      else if(c&&c.tur==='teklif'){ bal('b','Fiyat bilgisi isteğe göre değişiyor. Talebinizi yazarsanız ekibimiz size teklifle dönsün.'); form('teklif',{mesaj:'Talebiniz',mesajZorunlu:true,deger:t}); }
-      else { try{ sb.rpc('cm_talep_yaz',{p_slug:slug,p_tur:'cevapsiz',p_ad:null,p_tel:'',p_eposta:null,p_mesaj:t}).then(function(){},function(){}); }catch(x){} bal('b','Bu konuda net bir bilgim yok. Ekibimize ilettim. Telefonunuzu bırakırsanız size dönüş yapsınlar.'); form('geri_arama',{mesaj:'Sorunuz',deger:t}); }
-    },850); });
-  function yok(m){ A.innerHTML=''; bal('b',m); document.getElementById('y').hidden=true; }
-  if(!slug||!sb){ yok('Bu bağlantı eksik görünüyor. İşletmeden bağlantıyı yeniden isteyin.'); return; }
+  function panel4(){ cal('t4'); var c=kart('4','Müşteri temsilcisi'), th=mk('div',{'class':'th'}); c.appendChild(th);
+    function bal(kim,m){ var d=mk('div',{'class':'m '+kim},m); th.appendChild(d); th.scrollTop=th.scrollHeight; return d; }
+    var s=mk('form',{'class':'sor',autocomplete:'off'}), q=mk('input',{maxlength:200,placeholder:'Sorunuzu yazın…','aria-label':'Sorunuz'}), go=mk('button',{type:'submit','aria-label':'Gönder'}); go.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>';
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition, mic=null; s.appendChild(q);
+    if(SR){ mic=mk('button',{type:'button','class':'mic','aria-label':'Konuşarak sor'}); mic.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11z"/></svg>'; s.appendChild(mic);
+      mic.addEventListener('click',function(){ durdur(); try{ var r=new SR(); r.lang='tr-TR'; r.interimResults=false; r.onstart=function(){ mic.classList.add('on'); }; r.onend=function(){ mic.classList.remove('on'); }; r.onresult=function(ev){ q.value=ev.results[0][0].transcript; s.requestSubmit?s.requestSubmit():s.dispatchEvent(new Event('submit',{cancelable:true})); }; r.start(); }catch(x){} }); }
+    s.appendChild(go); c.appendChild(s);
+    s.addEventListener('submit',function(ev){ ev.preventDefault(); var t=q.value.trim(); if(!t) return; q.value=''; olay('soru'); bal('k',t); var r=cevapla(t);
+      if(r&&r.tur==='sss'){ bal('b',r.metin); }
+      else if(r&&r.tur==='adres'){ var d=bal('b',F.adres+'\n'); var a=mk('a',{href:httpMi(F.harita)?F.harita:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(F.adres+' '+F.ad),target:'_blank',rel:'noopener'},'Haritada aç'); d.appendChild(a); }
+      else if(r&&r.tur==='saat'){ bal('b',F.saatler); }
+      else if(r&&r.tur==='tel'){ var d2=bal('b','Bizi şu numaradan arayabilirsiniz: '); d2.appendChild(mk('a',{href:'tel:'+String(F.telefon).replace(/[^0-9+]/g,'')},F.telefon)); }
+      else if(r&&r.tur==='randevu'){ bal('b','Randevu talebinizi 2 tuşundan iletebilirsiniz.'); }
+      else if(r&&r.tur==='fiyat'){ bal('b','Fiyat bilgisi için 1 tuşuna basabilir ya da teklif isteyebilirsiniz.'); }
+      else { try{ sb.rpc('cm_talep_yaz',{p_slug:slug,p_tur:'cevapsiz',p_ad:null,p_tel:'',p_eposta:null,p_mesaj:t}).then(function(){},function(){}); }catch(x){}
+        bal('b','Bu konuda net bir bilgim yok. Ekibimize ilettim. Telefon numaranızı bırakırsanız sizi arayalım.'); cal('yok');
+        var f=formTalep('geri_arama','Sorunuz',false,'Sorusu: '+t+' ',function(){ onay(c,'Ekibimiz sizinle iletişime geçecek.','mok'); }); c.appendChild(f); } }); }
+  /* talep sorgula ve yorum */
+  function trTar(s){ var p=String(s||'').split('-'); return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:''; }
+  var YANIT={onay:'Randevunuz onaylandı.',baska:'Firma başka bir saat önerdi.',red:'Bu gün ve saat için uygun değiliz.'};
+  function panelSorgu(){ var c=kart('','Talebimi sorgula'), f=mk('form',{'class':'fm',novalidate:''}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'}), sonuc=mk('div',{'class':'th'});
+    f.appendChild(lab('Telefon',tel)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Durumu göster'); f.appendChild(e); f.appendChild(g); c.appendChild(f); c.appendChild(sonuc);
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); e.hidden=true; if(tel.value.replace(/\D/g,'').length<10){ e.textContent='Telefon numaranızı 11 haneli yazın.'; e.hidden=false; return; } g.disabled=true;
+      sb.rpc('cm_talep_durum',{p_slug:slug,p_tel:tel.value.trim()}).then(function(r){ g.disabled=false; if(r.error){ e.textContent='Şu an sorgulanamadı. Birazdan tekrar deneyin.'; e.hidden=false; return; } sonuc.innerHTML=''; var L=r.data||[];
+        if(!L.length){ sonuc.appendChild(mk('div',{'class':'m b'},'Bu numarayla bir randevu talebi bulamadım.')); } else L.forEach(function(t){ var m=trTar(t.tarih)+' saat '+String(t.saat||'').slice(0,5)+' için talebiniz: '; if(t.yanit&&YANIT[t.yanit]) m+=YANIT[t.yanit]; else m+='firma henüz dönmedi.'; if(t.yanit_not) m+='\n'+t.yanit_not; sonuc.appendChild(mk('div',{'class':'m b'},m)); }); }); }); }
+  function panelYorum(){ var c=kart('','Yorum bırak'), f=mk('form',{'class':'fm',novalidate:''}), puan=0, yl=mk('div',{'class':'yl',role:'group','aria-label':'Puan'}), ad=mk('input',{maxlength:80}), ms=mk('textarea',{maxlength:1000}), bt=[];
+    for(var i=1;i<=5;i++){ (function(n){ var b=mk('button',{type:'button','aria-label':n+' yıldız'},'★'); b.addEventListener('click',function(){ puan=n; bt.forEach(function(x,j){ x.className=j<n?'on':''; }); }); bt.push(b); yl.appendChild(b); })(i); }
+    f.appendChild(lab('Puanınız',yl)); f.appendChild(lab('Adınız (isteğe bağlı)',ad)); f.appendChild(lab('Yorumunuz',ms)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Gönder'); f.appendChild(e); f.appendChild(g); c.appendChild(f);
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); if(!puan){ e.textContent='Puan verin.'; e.hidden=false; return; } g.disabled=true;
+      sb.rpc('cm_talep_yaz',{p_slug:slug,p_tur:'yorum',p_ad:ad.value.trim()||null,p_tel:'',p_eposta:null,p_mesaj:ms.value.trim()||null,p_puan:puan}).then(function(r){ if(r.error){ g.disabled=false; e.textContent='Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } c.innerHTML=''; c.appendChild(mk('h2',{},'Teşekkür ederiz')); c.appendChild(mk('p',{},'Yorumunuz için sağ olun.')); }); }); }
+  /* olaylar */
+  document.getElementById('ara').addEventListener('click',function(){ if(F) baslat(!SESLI); });
+  document.getElementById('sessiz').addEventListener('click',function(){ if(F) baslat(true); });
+  document.getElementById('kapat').addEventListener('click',bitirAra);
+  document.getElementById('tus').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) tus(b.getAttribute('data-k')); });
+  document.getElementById('kuc').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) tus(b.getAttribute('data-k')); });
+  document.addEventListener('keydown',function(e){ if(!bagli) return; var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return; if(/^[0-9*]$/.test(e.key)) tus(e.key); });
+  function yok(m){ document.getElementById('giris').innerHTML='<h1>'+m+'</h1>'; }
+  if(!slug||!sb){ yok('Bu bağlantı eksik görünüyor.'); return; }
   sb.rpc('cm_firma_oku',{p_slug:slug}).then(function(r){
     if(r.error||!r.data){ yok('Bu sayfa bulunamadı ya da şu an kapalı.'); return; }
-    F=r.data; asistan=F.asistan_adi||(F.ad+' Asistan'); document.title=F.ad+' · Bize yazın'; document.getElementById('fa').textContent=F.ad; document.getElementById('fs').textContent=asistan; var av=document.getElementById('av'); av.textContent=(F.ad||'?').trim().charAt(0).toLocaleUpperCase('tr');
+    F=r.data; document.title=F.ad+' · Müşteri hizmetleri'; document.getElementById('fa').textContent=F.ad;
+    var sk=ESLE[slug]||(new URLSearchParams(location.search).get('ses')||''); if(SETLER[sk]){ SET=SETLER[sk]; SESLI=true; }
+    YEDEK.k=F.karsilama||('Merhaba, '+F.ad+' müşteri hizmetlerine hoş geldiniz.');
+    if(!SESLI){ document.getElementById('sessiz').style.display='none'; document.querySelector('#giris p').textContent='Santrale bağlanmak için dokunun.'; }
+    var av=document.getElementById('av'); av.textContent=(F.ad||'?').trim().charAt(0).toLocaleUpperCase('tr');
     if(httpMi(F.logo_url)){ var lg=document.getElementById('lg'); lg.src=F.logo_url; lg.hidden=false; av.hidden=true; }
-    olay('ziyaret'); bal('b',F.karsilama||('Merhaba, '+F.ad+' dijital resepsiyonuna hoş geldiniz. Ben '+asistan+', size nasıl yardımcı olabilirim?')); setTimeout(secenekler,300);
+    olay('ziyaret');
   },function(){ yok('Bağlantı kurulamadı. İnternetinizi kontrol edip yeniden deneyin.'); });
 })();
 </script>
