@@ -417,6 +417,25 @@ function ypModal(baslik,html,kaydet){
   ov.querySelector('[data-s]').onclick=async e=>{ const b=e.currentTarget; b.disabled=true; let ok=false; try{ ok=await kaydet(ov); }catch(x){ toast('Hata: '+(x&&x.message||x)); } if(ok) kapat(); else b.disabled=false; };
   return ov; }
 
+/* ---------- Sohbet ---------- */
+R.sohbet=async()=>{
+  main.innerHTML=head('Sohbet','Sitedeki "7/24 bize yazın" kutusundan gelen mesajlar burada görünür. İstersen sen de bir müşteriye mesaj başlatabilirsin.')
+   +'<div class="row" style="margin:0 0 18px"><button class="btn pri" id="mgB" type="button">Müşteriye mesaj gönder</button></div><div id="shb"></div>';
+  yLbl(main);
+  $('#mgB').onclick=async()=>{
+    const {data}=await sb.from('profiles').select('id,firma_adi,eposta,rol').order('firma_adi'); const L=(data||[]).filter(x=>x.rol!=='admin');
+    if(!L.length) return toast('Henüz müşteri yok');
+    const ov=ypModal('Müşteriye mesaj gönder','<div class="ypF"><label for="mg1">Kime</label><select id="mg1">'+L.map(x=>'<option value="'+x.id+'">'+esc(x.firma_adi||x.eposta||'-')+'</option>').join('')+'</select><label for="mg2">Mesajın</label><textarea id="mg2" maxlength="4000" style="min-height:130px" placeholder="Örn. Merhaba, logonuzu yüklediniz mi?"></textarea><p class="muted small">Mesaj müşterinin panelinde "Taleplerim" bölümüne düşer. Cevap yazınca "Talepler" ekranında görürsün.</p></div>',async o=>{
+      const kim=$('#mg1',o).value, m=$('#mg2',o).value.trim(); if(!m){ toast('Mesajı yaz'); return false; }
+      const t=await sb.from('talepler').insert({user_id:kim,baslik:'AI Pro\'dan mesaj: '+m.slice(0,50)+(m.length>50?'…':''),aciklama:null,plan:'Tek sefer'}).select().single();
+      if(t.error){ toast(hata(t.error)+' (SQL V167 çalıştırılmamış olabilir)'); return false; }
+      const e2=await sb.from('talep_mesajlari').insert({talep_id:t.data.id,rol:'admin',mesaj:m});
+      if(e2.error){ toast(hata(e2.error)); return false; }
+      toast('Mesaj gönderildi'); return true; });
+    ov.querySelector('[data-s]').textContent='Gönder'; };
+  await Sohbet.admin($('#shb'),{sb,toast});
+};
+
 /* ---------- Ana menü ---------- */
 R.ana=async()=>{
   const IC={
@@ -489,26 +508,21 @@ R.basvurular=async()=>{
 
 /* ---------- Programlar ve fiyatlar ---------- */
 R.fiyatlar=async()=>{
-  main.innerHTML=head('Programlar ve fiyatlar','Programların ve paketlerin fiyatını buradan değiştirirsin. Değişiklik müşterilerin ekranında hemen görünür.')+'<h2 class="yH">Programlar</h2><div class="card"><div class="tw"><table><thead><tr><th>Program</th><th>Aylık fiyat</th><th>Yıllık fiyat</th><th>Deneme</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="fp"><tr><td colspan="6" class="muted">Yükleniyor...</td></tr></tbody></table></div></div><h2 class="yH">Paketler</h2><div class="card"><div class="tw"><table><thead><tr><th>Paket</th><th>Fiyat</th><th>Süre</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="fk"><tr><td colspan="5" class="muted">Yükleniyor...</td></tr></tbody></table></div></div>';
+  main.innerHTML=head('Programlar ve fiyatlar','Programların fiyatını buradan değiştirirsin. Değişiklik müşterilerin ekranında hemen görünür.')+'<h2 class="yH">Programlar</h2><div class="card"><div class="tw"><table><thead><tr><th>Program</th><th>Aylık fiyat</th><th>Yıllık fiyat</th><th>Deneme</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="fp"><tr><td colspan="6" class="muted">Yükleniyor...</td></tr></tbody></table></div></div>';
   await loadPK();
   const {data:pa,error:pe}=await sb.from('program_ayar').select('*').order('siralama'); const A=pa||[];
   const tl=n=>n==null?'<span class="muted">Teklifle</span>':fmtTL(n);
   $('#fp').innerHTML=pe?'<tr><td colspan="6"><div class="msg err">Program tablosu açılamadı.</div></td></tr>':A.map(x=>'<tr><td><b>'+esc(x.ad)+'</b></td><td>'+tl(x.fiyat_ay)+'</td><td>'+tl(x.fiyat_yil)+'</td><td>'+(x.deneme_gun||0)+' gün</td><td><span class="pill '+(x.acik?'good':'bad')+'">'+(x.acik?'Açık':'Kapalı')+'</span></td><td><button class="btn sm dark" data-pe="'+x.program+'">Düzenle</button></td></tr>').join('');
-  $('#fk').innerHTML=PK.length?PK.map(p=>'<tr><td><b>'+esc(p.ad)+'</b>'+(p.etiket?'<br><span class="muted small">'+esc(p.etiket)+'</span>':'')+'</td><td>'+esc(p.fiyat_metin||'-')+'</td><td>'+(p.sure_ay||'-')+' ay</td><td><span class="pill '+(p.aktif?'good':'bad')+'">'+(p.aktif?'Yayında':'Gizli')+'</span></td><td><button class="btn sm dark" data-ke="'+p.id+'">Düzenle</button></td></tr>').join(''):'<tr><td colspan="5"><div class="empty">Paket yok.</div></td></tr>';
   yLbl(main);
   const say=n=>{ const v=String(n||'').trim().replace(/\./g,'').replace(',','.'); if(!v) return null; const x=Number(v); return isFinite(x)&&x>=0?x:NaN; };
-  main.onclick=e=>{ const pe2=e.target.closest('[data-pe]'), ke=e.target.closest('[data-ke]');
+  main.onclick=e=>{ const pe2=e.target.closest('[data-pe]');
     if(pe2){ const x=A.find(y=>y.program===pe2.dataset.pe); if(!x) return;
       ypModal(esc(x.ad),'<div class="ypF"><label for="fa1">Aylık fiyat (₺)</label><input id="fa1" inputmode="decimal" value="'+(x.fiyat_ay==null?'':esc(x.fiyat_ay))+'" placeholder="Boş bırakırsan: Teklifle"><label for="fa2">Yıllık fiyat (₺)</label><input id="fa2" inputmode="decimal" value="'+(x.fiyat_yil==null?'':esc(x.fiyat_yil))+'"><label for="fa3">Ücretsiz deneme süresi (gün)</label><input id="fa3" type="number" min="0" max="90" value="'+(x.deneme_gun||0)+'"><label for="fa4">Kısa açıklama</label><input id="fa4" maxlength="200" value="'+esc(x.aciklama||'')+'"><label class="ypCk"><input id="fa5" type="checkbox"'+(x.acik?' checked':'')+'><span>Müşteriler bu programı görebilsin ve isteyebilsin</span></label></div>',async ov=>{
         const ay=say($('#fa1',ov).value), yil=say($('#fa2',ov).value), gun=parseInt($('#fa3',ov).value,10);
         if(isNaN(ay)||isNaN(yil)||!(gun>=0&&gun<=90)){ toast('Sayıları kontrol et'); return false; }
         const {error}=await sb.from('program_ayar').update({acik:$('#fa5',ov).checked,fiyat_ay:ay,fiyat_yil:yil,deneme_gun:gun,aciklama:$('#fa4',ov).value.trim()||null}).eq('program',x.program);
         if(error){ toast(hata(error)); return false; } toast('Kaydedildi'); setTimeout(()=>R.fiyatlar(),50); return true; }); return; }
-    if(ke){ const p=PK.find(y=>String(y.id)===ke.dataset.ke); if(!p) return;
-      ypModal(esc(p.ad),'<div class="ypF"><label for="kp1">Paket adı</label><input id="kp1" maxlength="80" value="'+esc(p.ad)+'"><label for="kp2">Fiyat (yazı olarak, örn. 7.500 ₺)</label><input id="kp2" maxlength="40" value="'+esc(p.fiyat_metin||'')+'"><label for="kp3">Eski fiyat (üstü çizili görünür, isteğe bağlı)</label><input id="kp3" maxlength="40" value="'+esc(p.eski_fiyat_metin||'')+'"><label for="kp4">Fiyatın altındaki yazı (örn. aylık)</label><input id="kp4" maxlength="120" value="'+esc(p.alt_metin||'')+'"><label for="kp5">Etiket (örn. 2 ay hediye)</label><input id="kp5" maxlength="60" value="'+esc(p.etiket||'')+'"><label for="kp6">Süre (ay)</label><input id="kp6" type="number" min="1" max="36" value="'+(p.sure_ay||1)+'"><label for="kp7">Paketin içindekiler (her satıra bir tane)</label><textarea id="kp7" style="min-height:130px">'+esc((p.ozellikler||[]).join('\n'))+'</textarea><label class="ypCk"><input id="kp8" type="checkbox"'+(p.vurgulu?' checked':'')+'><span>Öne çıkar (vitrinde vurgulu görünür)</span></label><label class="ypCk"><input id="kp9" type="checkbox"'+(p.aktif?' checked':'')+'><span>Yayında (müşteriler görebilsin)</span></label></div>',async ov=>{
-        const upd={ad:$('#kp1',ov).value.trim(),fiyat_metin:$('#kp2',ov).value.trim(),eski_fiyat_metin:$('#kp3',ov).value.trim()||null,alt_metin:$('#kp4',ov).value.trim(),etiket:$('#kp5',ov).value.trim()||null,sure_ay:+$('#kp6',ov).value,ozellikler:$('#kp7',ov).value.split('\n').map(s=>s.trim()).filter(Boolean),vurgulu:$('#kp8',ov).checked,aktif:$('#kp9',ov).checked};
-        if(!upd.ad||!(upd.sure_ay>0)){ toast('Ad ve süreyi kontrol et'); return false; }
-        const {error}=await sb.from('paketler').update(upd).eq('id',p.id); if(error){ toast(hata(error)); return false; } toast('Kaydedildi'); setTimeout(()=>R.fiyatlar(),50); return true; }); } };
+  };
 };
 
 
@@ -549,7 +563,6 @@ R.satis=async()=>{
    <div id="sPr" class="ypPr">${PROGS.map(x=>'<label class="ypCk"><input type="checkbox" data-sp="'+x.program+'"><span><b>'+esc(x.ad)+'</b>'+(x.fiyat_ay!=null?'<small>Aylık '+tl(x.fiyat_ay)+(x.fiyat_yil!=null?' · Yıllık '+tl(x.fiyat_yil):'')+'</small>':'<small>Fiyat teklifle belirlenir</small>')+'</span></label>').join('')}</div>
    <div class="grid g2" style="margin-top:16px">
     <div><label for="sPl">Süre</label><select id="sPl"><option value="30">Aylık (30 gün)</option><option value="365">Yıllık (365 gün)</option></select></div>
-    <div><label for="sPk">Paket (varsa)</label><select id="sPk"><option value="">Paket yok</option>${PK.map(p=>'<option value="'+p.id+'">'+esc(p.ad)+'</option>').join('')}</select></div>
     <div><label for="sOd">Ödeme şekli</label><select id="sOd"><option>Havale / EFT</option><option>Nakit</option><option>Kredi kartı</option><option>Sonra ödeyecek</option></select></div>
     <div><label for="sTu">Tutar (isteğe bağlı)</label><input id="sTu" maxlength="60" placeholder="Örn. 800 ₺"></div>
    </div></section>
@@ -626,7 +639,7 @@ R.satis=async()=>{
     const fa=T(v('sF')), ye=T(v('sY')), te=T(v('sT')), ep=T(v('sE')).toLowerCase(), vn=v('sVn').replace(/\D/g,''), pw=v('sPw'), s=sec();
     const sek=SEK[v('sS')]||SEK.genel, gun=+q('sPl').value;
     const body={firma_adi:fa,yetkili:ye,telefon:te,sektor:sek.ad,adres:T(v('sA')),vergi_dairesi:T(v('sVd')),vergi_no:vn,
-      programlar:s.map(p=>({program:p,gun:gun})),paket_ad:q('sPk').value?q('sPk').selectedOptions[0].textContent:'',odeme_sekli:v('sOd'),tutar_metin:T(v('sTu')),
+      programlar:s.map(p=>({program:p,gun:gun})),paket_ad:'',odeme_sekli:v('sOd'),tutar_metin:T(v('sTu')),
       sozlesme_surum:'mesafeli-satis-'+new Date().toISOString().slice(0,10),onay_yontemi:'yonetici_ekrani',ek_bilgi:{not:T(v('sNt'))}};
     if(s.includes('randevu')){ const hz=satir(v('rHz')).map(l=>{ const a=l.split('|').map(x=>x.trim()); return {ad:a[0],sure:parseInt(a[1],10)||30,fiyat:a[2]||''}; }).filter(x=>x.ad);
       const gn=$$('[data-g]',q('rGn')).filter(c=>c.checked).map(c=>+c.dataset.g);
@@ -649,7 +662,6 @@ R.satis=async()=>{
       body.uye_id=made.id;
       const r=await sb.rpc('y_satis_kaydet',{p:body});
       if(r.error){ bitir(); return ms('Hesap açıldı ama bilgiler kaydedilemedi: '+hata(r.error)+' Aynı bilgilerle tekrar "Satışı tamamla" düğmesine basabilirsin. SQL V158\'i çalıştırdığından emin ol.'); }
-      const pk=q('sPk').value; if(pk){ const u=await sb.rpc('uye_guncelle',{p_id:made.id,p_durum:'aktif',p_paket_id:pk,p_bitis:gunEkle(gun)}); if(u.error) toast('Paket atanamadı: '+hata(u.error)); }
       const giris=location.origin+location.pathname.replace(/[^/]*$/,'')+'giris.html';
       q('sf').hidden=true; q('sSt').hidden=true; ms('');
       q('sOk').innerHTML='<div class="card"><h2>Satış tamamlandı: '+esc(fa)+'</h2><p class="muted" style="margin:6px 0 14px">Hesap açıldı. Seçilen programlar '+(gun===365?'1 yıl':'30 gün')+' süreyle aktif.</p><div class="list"><div><span>Giriş adresi</span><b>'+esc(giris)+'</b></div><div><span>E-posta</span><b>'+esc(ep)+'</b></div><div><span>Geçici şifre</span><b>'+esc(pw)+'</b></div></div><div class="msg '+(made.oturum?'ok':'warn')+'" style="margin:14px 0">'+(made.oturum?'E-posta doğrulaması gerekmiyor, müşteri hemen girebilir.':'Müşterinin e-postasına doğrulama bağlantısı gitti. Bağlantıya tıkladıktan sonra giriş yapabilir.')+'</div><div class="ypEy"><button class="btn pri" id="sKp">Giriş bilgilerini kopyala</button><button class="btn" id="sDs">Firma dosyasını aç</button><button class="btn" id="sYn">Yeni müşteri ekle</button></div></div>';

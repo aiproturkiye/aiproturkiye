@@ -203,3 +203,7 @@ body.yp #ypM .head p{margin:0}
 .ypC_talepler{background:#FFF3C9;color:#B98200}
 .ypC_sohbet{background:#DAF0FB;color:#1B84B5}
 .ypC_ayarlar,.ypC_ayar{background:#E8EBF2;color:#4A5778}
+
+/* V167: Sohbet — kendi başlığımız var, içteki ikinci başlık gizli */
+#shb>.head{display:none}
+#shb .csA{margin-top:0}
