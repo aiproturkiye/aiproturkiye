@@ -2169,3 +2169,9 @@ body.tamAdm #tamBar .tamRz{white-space:nowrap}
 .cpB .btn.pri{background:#FF5A36;color:#fff;border-color:#FF5A36}
 .pgUye.pgTam .pgCk span{display:inline!important}
 @media(max-width:860px){.pgUye.pgTam .pgCk{padding:7px 14px;font-size:13.5px;font-weight:700}.pgUye.pgTam .pgTg{border-radius:99px}}
+
+/* V168: müşteri panelinde "Menüye dön" düğmesi görünsün */
+.pgUye .pgGr{display:inline-block!important}
+@media(max-width:640px){.pgUye .pgGr{display:inline-block!important;padding:6px 12px;font-size:13px}.pgUye .pgFa{display:none}}
+.pgUye .pgGr{white-space:nowrap}
+@media(max-width:640px){.pgUye .pgMk b{display:none}.pgUye .pgGr{padding:6px 10px;font-size:12.5px}.pgUye .pgU{gap:8px}}
