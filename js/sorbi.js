@@ -783,7 +783,7 @@
       var o = r.data; sonOzet = o; rozetYaz(o);
       var gorunum = document.querySelector('.sbW'), yeni = Number(o.talep_yeni || 0);
       if (yeni > 0 && !gorunum && !sessionStorage.getItem('aipro_sorbi_t' + yeni)) { try { sessionStorage.setItem('aipro_sorbi_t' + yeni, '1'); } catch (e) {} if (ctx.toast) ctx.toast('Asistan Sorbi\'ye ' + yeni + ' yeni talep geldi.'); }
-      if (ozetYuzde(o) < HAZIR_ESIK && !gorunum && Date.now() > hatBekle()) hatirlatKart(ctx, o);
+      /* sol alttaki hatırlatma kutusu kapatıldı: Sorbi yalnızca sağ alttaki sohbet kutusu */
     } catch (e) {}
   }
   function baslat(ctx) {
