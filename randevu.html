@@ -45,6 +45,7 @@ textarea{min-height:76px;resize:vertical}
 .ok dt{color:var(--mut)}.ok dd{margin:0;font-weight:700}
 footer{text-align:center;color:var(--mut);font-size:12.5px;padding:0 16px 28px}
 [hidden]{display:none!important}
+.em header,.em footer{display:none}.em body{background:transparent}.em main{padding:6px 0 10px}.em .w{max-width:none}
 </style>
 </head>
 <body>
@@ -55,6 +56,9 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:0 16px 28px}
 <script>
 (function(){
   var ic=document.getElementById('ic');
+  var EM=/[?&]embed=1(&|$)/.test(location.search); if(EM) document.documentElement.className='em';
+  function boy(){ if(!EM) return; try{ parent.postMessage({rvH:Math.ceil(document.body.getBoundingClientRect().height)},'*'); }catch(e){} }
+  if(EM&&window.ResizeObserver){ try{ new ResizeObserver(boy).observe(document.body); }catch(e){} }
   var slug=(new URLSearchParams(location.search).get('f')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
   var sb=null; try{ sb=supabase.createClient(window.AIPRO.SUPABASE_URL,window.AIPRO.SUPABASE_KEY); }catch(e){}
   var F=null, S={h:null,k:null,g:null,s:null,dolu:[]};
@@ -87,8 +91,9 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:0 16px 28px}
       if(F.ek_etiket) h+='<label>'+esc(F.ek_etiket)+(F.ek_secenek&&F.ek_secenek.length?'<select id="fk"><option value="">Seçin</option>'+F.ek_secenek.map(function(x){return '<option>'+esc(x)+'</option>';}).join('')+'</select>':'<input id="fk" maxlength="120">')+'</label>';
       h+='<label>Not <small style="font-weight:500;color:var(--mut)">(isteğe bağlı)</small><textarea id="fn" maxlength="300"></textarea></label><button class="git" type="submit">Randevuyu oluştur</button><p class="k">Bilgileriniz yalnızca randevunuz için '+esc(F.ad)+' ile paylaşılır.</p></form>'; }
     ic.innerHTML=h;
-    var son=ic.lastElementChild; if(son&&(S.s||S.g)&&son.scrollIntoView&&!ciz.ilk){ try{ son.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }
+    var son=ic.lastElementChild; if(!EM&&son&&(S.s||S.g)&&son.scrollIntoView&&!ciz.ilk){ try{ son.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }
     ciz.ilk=false;
+    boy();
   }
   ic.addEventListener('click',function(e){
     var b=e.target.closest('button[data-h],button[data-k],button[data-g],button[data-s]'); if(!b||b.disabled) return;
@@ -109,7 +114,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:0 16px 28px}
       if(r.error){ var m=String(r.error.message||''), key=Object.keys(HATA).filter(function(k){return m.indexOf(k)>=0;})[0]; fe.innerHTML='<div class="e">'+(HATA[key]||'Randevu şu an oluşturulamadı. Birazdan tekrar deneyin.')+'</div>'; btn.disabled=false; btn.textContent='Randevuyu oluştur'; if(key==='dolu'||key==='gecmis') yukleDolu().then(function(){ S.s=null; ciz(); }); return; }
       var d=r.data||{}, g=S.g.split('-'), dd=new Date(+g[0],+g[1]-1,+g[2]);
       ic.innerHTML='<div class="c ok"><div class="t"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h2>Randevu talebiniz alındı</h2><p class="bos">'+esc(F.ad)+' en kısa sürede sizi arayıp teyit edebilir.</p><dl><dt>Hizmet</dt><dd>'+esc(d.hizmet||S.h.ad)+'</dd><dt>Gün</dt><dd>'+dd.getDate()+' '+AY[dd.getMonth()]+' '+dd.getFullYear()+', '+GN[dd.getDay()]+'</dd><dt>Saat</dt><dd>'+esc(S.s)+'</dd>'+(F.kaynaklar.length>1&&d.kaynak?'<dt>'+esc(F.kaynak_etiket)+'</dt><dd>'+esc(d.kaynak)+'</dd>':'')+'<dt>Ad</dt><dd>'+esc(ad)+'</dd></dl>'+(F.telefon?'<p class="k">Değişiklik için: <b>'+esc(F.telefon)+'</b></p>':'')+'</div>';
-      window.scrollTo(0,0);
+      if(EM){ boy(); try{ parent.postMessage({rvTop:1,rvOk:1},'*'); }catch(e){} } else window.scrollTo(0,0);
     });
   });
   function yukleDolu(){ if(!S.g){ S.dolu=[]; return Promise.resolve(); } return sb.rpc('rv_dolu',{p_slug:slug,p_tarih:S.g}).then(function(r){ S.dolu=r.data||[]; }); }

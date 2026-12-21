@@ -2,8 +2,9 @@
 (function(){
   const SB={
     gelinlik:{ad:'Gelinlik / Gelin mağazası',ac:'Prova ve ölçü randevusu',kaynak:'Prova odası',kaynaklar:['Prova odası 1','Prova odası 2'],hizmetler:[['Gelinlik prova',60],['Ölçü alma',45],['Son prova ve teslim',30]],gunler:[1,2,3,4,5,6],bas:'10:00',bit:'19:00',slot:60,ek:{e:'Düğün tarihi',s:null}},
-    dugun:{ad:'Düğün salonu / Mekân',ac:'Mekân gezisi ve sözleşme görüşmesi',kaynak:'Salon',kaynaklar:['Salon 1'],hizmetler:[['Mekân gezisi',30],['Sözleşme görüşmesi',45],['Menü tadımı',60]],gunler:[1,2,3,4,5,6,7],bas:'10:00',bit:'18:00',slot:30,ek:{e:'Düğün tarihi',s:null}},
-    kuafor:{ad:'Kuaför / Güzellik salonu',ac:'Personel seçerek randevu',kaynak:'Personel',kaynaklar:['Personel 1','Personel 2'],hizmetler:[['Saç kesimi',45],['Fön',30],['Saç boyama',120],['Bakım',60]],gunler:[1,2,3,4,5,6],bas:'09:30',bit:'19:00',slot:30,ek:null},
+    dugun:{ad:'Düğün salonu / Mekân',ac:'Mekân gezisi ve sözleşme görüşmesi',kaynak:'Salon',kaynaklar:['Salon 1'],hizmetler:[['Mekân gezisi',30],['Menü ve fiyat görüşmesi',45],['Sözleşme görüşmesi',45],['Menü tadımı',60]],gunler:[1,2,3,4,5,6,7],bas:'10:00',bit:'18:00',slot:30,ek:{e:'Düğün tarihi',s:null}},
+    guzellik:{ad:'Güzellik merkezi',ac:'Cilt bakımı, lazer ve makyaj randevusu',kaynak:'Uzman',kaynaklar:['Uzman 1','Uzman 2'],hizmetler:[['Cilt bakımı',60],['Lazer epilasyon',45],['Manikür ve pedikür',60],['Gelin makyajı',90],['Danışma görüşmesi',20]],gunler:[1,2,3,4,5,6],bas:'10:00',bit:'19:00',slot:30,ek:null},
+    kuafor:{ad:'Kuaför',ac:'Personel seçerek randevu',kaynak:'Personel',kaynaklar:['Personel 1','Personel 2'],hizmetler:[['Saç kesimi',45],['Fön',30],['Saç boyama',120],['Bakım',60]],gunler:[1,2,3,4,5,6],bas:'09:30',bit:'19:00',slot:30,ek:null},
     surucu:{ad:'Sürücü kursu',ac:'Direksiyon dersi ve kayıt görüşmesi',kaynak:'Eğitmen',kaynaklar:['Eğitmen 1','Eğitmen 2'],hizmetler:[['Direksiyon dersi',50],['Sınav öncesi ders',50],['Kayıt görüşmesi',30]],gunler:[1,2,3,4,5,6],bas:'08:00',bit:'18:00',slot:50,ek:{e:'Ehliyet sınıfı',s:['B','A2','A','C','D']}},
     klinik:{ad:'Klinik / Muayenehane',ac:'Doktor seçerek muayene randevusu',kaynak:'Doktor',kaynaklar:['Doktor 1'],hizmetler:[['Muayene',20],['Kontrol',15]],gunler:[1,2,3,4,5],bas:'09:00',bit:'17:00',slot:15,ek:null}
   };
