@@ -67,7 +67,8 @@
     const bit=adim.filter(x=>x[0]).length;
     h+='<h2 class="isH">İlk kurulum <span class="isP">'+bit+'/'+adim.length+'</span></h2><div class="isC"><ul class="isCk">'+adim.map(x=>'<li class="'+(x[0]?'ok':'')+'"><button type="button" data-go="'+x[2]+'"><i>'+(x[0]?'✓':'')+'</i>'+esc(x[1])+'</button></li>').join('')+'</ul></div>';
     const bag=(slug,sayfa,ad)=>slug?'<div class="isBg"><div><b>'+esc(ad)+'</b><code>'+esc(location.origin+location.pathname.replace(/[^/]*$/,'')+sayfa+'?f='+slug)+'</code></div><div class="isBt"><button type="button" class="btn sm" data-kop="'+esc(sayfa+'?f='+slug)+'">Kopyala</button><a class="btn sm" target="_blank" rel="noopener" href="'+esc(sayfa+'?f='+slug)+'">Aç</a></div></div>':'';
-    const b1=bag(I&&I.slug,'randevu.html','Randevu sayfan'), b2=bag(F&&F.slug,'cagri.html','Çağrı Merkezi sayfan');
+    const bagC=(slug,ad)=>{ if(!slug) return ''; const u='https://'+slug+'-cagrimerkezi.aiproturkiye.com'; return '<div class="isBg"><div><b>'+esc(ad)+'</b><code>'+esc(u)+'</code></div><div class="isBt"><button type="button" class="btn sm" data-kop="'+esc(u)+'">Kopyala</button><a class="btn sm" target="_blank" rel="noopener" href="'+esc(u)+'">Aç</a></div></div>'; };
+    const b1=bag(I&&I.slug,'randevu.html','Randevu sayfan'), b2=bagC(F&&F.slug,'Çağrı Merkezi sayfan');
     h+='<h2 class="isH">Müşterilerine vereceğin bağlantılar</h2><div class="isC">'+(b1||b2?b1+b2+'<p class="isN">Bu bağlantıyı Instagram biyografine, WhatsApp\'a veya kartvizitine koyabilirsin.</p>':'<p class="isN">Önce işletme bilgilerini kaydet. Bağlantıların burada görünür.</p>')+'</div>';
     return h;
   }

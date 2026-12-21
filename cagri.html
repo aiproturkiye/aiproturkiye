@@ -116,7 +116,8 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <script src="js/supabase.js"></script><script src="config.js"></script>
 <script>
 (function(){
-  var slug=(new URLSearchParams(location.search).get('f')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
+  var hm=location.hostname.toLowerCase().match(/^([a-z0-9-]+)-cagrimerkezi\./);
+  var slug=(hm?hm[1]:(new URLSearchParams(location.search).get('f')||'')).toLowerCase().replace(/[^a-z0-9-]/g,'');
   var sb=null; try{ sb=supabase.createClient(window.AIPRO.SUPABASE_URL,window.AIPRO.SUPABASE_KEY); }catch(e){}
   var F=null, au=document.getElementById('au'), P=document.getElementById('p'), ALT=document.getElementById('alt'), EQ=document.getElementById('eq');
   /* Ses setleri: sektör -> dosyalar ve altyazı metinleri. Yeni sektör = yeni set. */

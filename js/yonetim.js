@@ -542,6 +542,7 @@ R.satis=async()=>{
   const GN=[[1,'Pzt'],[2,'Sal'],[3,'Çar'],[4,'Per'],[5,'Cum'],[6,'Cmt'],[7,'Paz']];
   const ADIM=[['Firma bilgileri','Müşterinin firma ve fatura bilgileri'],['Programlar ve ödeme','Ne satıyorsun, ne kadar, nasıl ödeyecek'],['Programa özel bilgiler','Randevu ve Çağrı Merkezi için gerekenler'],['Sözleşme ve onay','Müşteri okusun, onaylasın, hesap açılsın']];
   const slugla=s=>String(s||'').toLowerCase().replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,32);
+  const slugC=t=>slugla(t).replace(/-/g,'');
   const sifreUret=()=>{ const A='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from(crypto.getRandomValues(new Uint8Array(10))).map(x=>A[x%A.length]).join(''); };
   const {data:pa}=await sb.from('program_ayar').select('*').order('siralama'); const PA=pa||[];
   const PROGS=PA.length?PA:PROG.map(x=>({program:x[0],ad:x[1],fiyat_ay:null,fiyat_yil:null}));
@@ -587,7 +588,7 @@ R.satis=async()=>{
    <div id="bCm" hidden><h3 class="ypH3">Çağrı Merkezi</h3><p class="muted ypSd">Yapay zekâ asistan bu bilgilerle müşteriyi karşılar. Boş bıraktığın yeri firma sonra doldurur.</p>
     <div class="grid g2">
      <div><label for="cAd">İşletme adı</label><input id="cAd" maxlength="80"></div>
-     <div><label for="cSl">Bağlantı adı</label><input id="cSl" maxlength="40"><small class="muted">…/cagri.html?f=<b id="cSg">firma</b></small></div>
+     <div><label for="cSl">Bağlantı adı</label><input id="cSl" maxlength="40"><small class="muted"><b id="cSg">firma</b>-cagrimerkezi.aiproturkiye.com</small></div>
      <div><label for="cAs">Asistanın adı</label><input id="cAs" maxlength="40" placeholder="Örn. Elif"></div>
      <div><label for="cSes">Ses tercihi</label><select id="cSes"><option>Kadın sesi</option><option>Erkek sesi</option></select></div>
      <div><label for="cTl">Firma telefonu</label><input id="cTl" type="tel" maxlength="20"></div>
@@ -616,10 +617,10 @@ R.satis=async()=>{
   const rvDef=()=>{ const t=SEK[v('sS')]||SEK.genel; q('rKyl').textContent=t.k; q('rHz').value=t.hz.map(x=>x[0]+' | '+x[1]).join('\n'); q('rKy').value=t.kay.join('\n'); q('rSa').value=t.sl; q('rBs').value=t.bas; q('rBt').value=t.bit; $$('[data-g]',q('rGn')).forEach(c=>{ c.checked=t.gn.includes(+c.dataset.g); }); };
   rvDef(); q('sS').onchange=rvDef;
   let rEl=false,cEl=false;
-  const firmaDeg=()=>{ const f=v('sF'); if(!q('rAd').dataset.d) q('rAd').value=f; if(!q('cAd').dataset.d) q('cAd').value=f; if(!rEl){ q('rSl').value=slugla(f); q('rSg').textContent=q('rSl').value||'firma'; } if(!cEl){ q('cSl').value=slugla(f); q('cSg').textContent=q('cSl').value||'firma'; } };
+  const firmaDeg=()=>{ const f=v('sF'); if(!q('rAd').dataset.d) q('rAd').value=f; if(!q('cAd').dataset.d) q('cAd').value=f; if(!rEl){ q('rSl').value=slugla(f); q('rSg').textContent=q('rSl').value||'firma'; } if(!cEl){ q('cSl').value=slugC(f); q('cSg').textContent=q('cSl').value||'firma'; } };
   q('sF').oninput=firmaDeg; q('rAd').oninput=()=>{ q('rAd').dataset.d=1; }; q('cAd').oninput=()=>{ q('cAd').dataset.d=1; };
   q('rSl').oninput=()=>{ rEl=true; q('rSl').value=slugla(q('rSl').value); q('rSg').textContent=q('rSl').value||'firma'; };
-  q('cSl').oninput=()=>{ cEl=true; q('cSl').value=slugla(q('cSl').value); q('cSg').textContent=q('cSl').value||'firma'; };
+  q('cSl').oninput=()=>{ cEl=true; q('cSl').value=slugC(q('cSl').value); q('cSg').textContent=q('cSl').value||'firma'; };
   const sec=()=>$$('[data-sp]',q('sPr')).filter(c=>c.checked).map(c=>c.dataset.sp);
   const fiyatHesap=()=>{ const s=sec(); const ay=q('sPl').value==='365'; const top=PROGS.filter(x=>s.includes(x.program)).reduce((a,x)=>a+Number((ay?x.fiyat_yil:x.fiyat_ay)||0),0); if(!q('sTu').dataset.d&&top) q('sTu').value=top.toLocaleString('tr-TR')+' ₺'; else if(!q('sTu').dataset.d) q('sTu').value=''; };
   q('sPr').onchange=fiyatHesap; q('sPl').onchange=fiyatHesap; q('sTu').oninput=()=>{ q('sTu').dataset.d=1; };
@@ -627,7 +628,7 @@ R.satis=async()=>{
   const dogrula=n=>{ const s=sec();
     if(n===1){ if(!T(v('sF'))||!T(v('sY'))||!T(v('sT'))) return 'Firma adı, yetkili adı ve telefon boş olamaz.'; if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(T(v('sE')))) return 'E-posta adresi hatalı görünüyor.'; const vn=v('sVn').replace(/\D/g,''); if(!(vn.length===10||vn.length===11)) return 'Vergi no 10 haneli, TC kimlik no 11 haneli olmalı.'; }
     if(n===2){ if(!s.length) return 'En az bir program işaretle.'; if(s.includes('randevu')&&v('sS')==='genel') return 'Randevu Sistemi için sektörü gelinlik, düğün, kuaför, sürücü kursu ya da klinik olarak seç. (1. adıma dönüp değiştirebilirsin.)'; }
-    if(n===3){ if(s.includes('randevu')){ if(!satir(v('rHz')).length) return 'Randevu için en az bir hizmet yaz.'; if(!$$('[data-g]',q('rGn')).some(c=>c.checked)) return 'Randevu için en az bir çalışma günü seç.'; if(slugla(v('rSl')||v('sF')).length<3) return 'Randevu bağlantı adı en az 3 harf olmalı.'; } if(s.includes('cagri')&&slugla(v('cSl')||v('sF')).length<3) return 'Çağrı merkezi bağlantı adı en az 3 harf olmalı.'; }
+    if(n===3){ if(s.includes('randevu')){ if(!satir(v('rHz')).length) return 'Randevu için en az bir hizmet yaz.'; if(!$$('[data-g]',q('rGn')).some(c=>c.checked)) return 'Randevu için en az bir çalışma günü seç.'; if(slugla(v('rSl')||v('sF')).length<3) return 'Randevu bağlantı adı en az 3 harf olmalı.'; } if(s.includes('cagri')&&slugC(v('cSl')||v('sF')).length<3) return 'Çağrı merkezi bağlantı adı en az 3 harf olmalı.'; }
     if(n===4){ if(v('sPw').length<8) return 'Şifre en az 8 karakter olmalı.'; if(!q('sOn').checked) return 'Müşterinin sözleşmeyi onayladığını işaretle.'; }
     return ''; };
   const goster=n=>{ adim=n; const s=sec(); $$('[data-st]',main).forEach(x=>{ x.hidden=+x.dataset.st!==n; }); $$('#sSt li').forEach(li=>{ const i=+li.dataset.i; li.className=i===n?'on':(i<n?'ok':''); });
@@ -650,7 +651,7 @@ R.satis=async()=>{
       body.ek_bilgi.randevu_not=T(v('rNo')); }
     if(s.includes('cagri')){ const sss=satir(v('cSs')).map(l=>{ const a=l.split('|').map(x=>x.trim()); return {soru:a[0],cevap:a.slice(1).join(' | ')}; }).filter(x=>x.soru&&x.cevap);
       if(T(v('cMn'))) sss.unshift({soru:'Menü ve fiyatlar nedir?',anahtar:'menü, fiyat, ücret, ne kadar',cevap:T(v('cMn'))});
-      body.cagri={ad:T(v('cAd'))||fa,slug:slugla(v('cSl')||fa),sektor:v('sS'),asistan_adi:T(v('cAs')),karsilama:T(v('cKr')),hakkinda:T(v('cHk')),telefon:T(v('cTl'))||te,eposta:T(v('cEp'))||ep,adres:T(v('cAdr'))||T(v('sA')),saatler:T(v('cSa')),sss:sss};
+      body.cagri={ad:T(v('cAd'))||fa,slug:slugC(v('cSl')||fa),sektor:v('sS'),asistan_adi:T(v('cAs')),karsilama:T(v('cKr')),hakkinda:T(v('cHk')),telefon:T(v('cTl'))||te,eposta:T(v('cEp'))||ep,adres:T(v('cAdr'))||T(v('sA')),saatler:T(v('cSa')),sss:sss};
       body.ek_bilgi.cagri={aktarilacak:T(v('cAk')),ses:v('cSes'),konusmasin:T(v('cYb'))}; }
     const bt=q('sIl'); bt.disabled=true; bt.textContent='Kaydediliyor...';
     const bitir=()=>{ bt.disabled=false; bt.textContent='Satışı tamamla ve üye yap'; };

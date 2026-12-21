@@ -11,8 +11,8 @@
   const TUR={teklif:'Fiyat teklifi',geri_arama:'Geri arama',mesaj:'Mesaj',yorum:'Yorum',cevapsiz:'Cevapsız soru',randevu:'Randevu'};
   const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
   const pad=n=>String(n).padStart(2,'0');
-  const slugla=s=>String(s||'').toLowerCase().replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,32);
-  const linkAl=slug=>{ const u=new URL('cagri.html',location.href); u.search='?f='+slug; return u.href; };
+  const slugla=s=>String(s||'').toLowerCase().replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'').slice(0,32);
+  const linkAl=slug=>'https://'+slug+'-cagrimerkezi.aiproturkiye.com';
   const waNo=t=>{ let n=String(t||'').replace(/\D/g,''); if(n.length===11&&n[0]==='0') n='9'+n; else if(n.length===10) n='90'+n; return n; };
   const httpMi=s=>/^https?:\/\//i.test(String(s||'').trim());
   const gecen=z=>{ const dk=Math.max(0,Math.round((Date.now()-new Date(z).getTime())/60000)); if(dk<1) return 'az önce'; if(dk<60) return dk+' dk önce'; if(dk<1440) return Math.floor(dk/60)+' saat önce'; return Math.floor(dk/1440)+' gün önce'; };
@@ -47,7 +47,7 @@ const SEKS={gelinlik:['👰','#E0457B'],dugun:['🎉','#8B5CF6'],kuafor:['💇',
 
     const ilk=()=>{ K.innerHTML=sec(); K.onclick=e=>{ const b=e.target.closest('[data-sb]'); if(b) form(b.dataset.sb); }; };
     const form=k=>{
-      K.innerHTML='<div class="card"><h2>'+esc(SB[k].ad)+'</h2><p class="muted">İki bilgi yeter. Gerisini Bilgiler sayfasında doldurursun.</p><form id="cmIlk" class="rvF"><label>İşletme adı<input id="cmAd" maxlength="80" required placeholder="Örn. Botanik Gelinlik"></label><label>Bağlantı adı<input id="cmSl" maxlength="40" required placeholder="botanik-gelinlik"><small class="muted">Bağlantın: …/cagri.html?f=<b id="cmSlG">botanik-gelinlik</b></small></label><div id="cmHt"></div><div class="rvBt"><button type="button" class="btn" id="cmGeri">Geri</button><button class="btn pri" type="submit">Çağrı merkezimi oluştur</button></div></form></div>';
+      K.innerHTML='<div class="card"><h2>'+esc(SB[k].ad)+'</h2><p class="muted">İki bilgi yeter. Gerisini Bilgiler sayfasında doldurursun.</p><form id="cmIlk" class="rvF"><label>İşletme adı<input id="cmAd" maxlength="80" required placeholder="Örn. Botanik Gelinlik"></label><label>Bağlantı adı<input id="cmSl" maxlength="40" required placeholder="botanikgelinlik"><small class="muted">Bağlantın: <b id="cmSlG">botanikgelinlik</b>-cagrimerkezi.aiproturkiye.com</small></label><div id="cmHt"></div><div class="rvBt"><button type="button" class="btn" id="cmGeri">Geri</button><button class="btn pri" type="submit">Çağrı merkezimi oluştur</button></div></form></div>';
       const ad=K.querySelector('#cmAd'), sl=K.querySelector('#cmSl'), g=K.querySelector('#cmSlG'); let el=false;
       ad.oninput=()=>{ if(!el){ sl.value=slugla(ad.value); g.textContent=sl.value||'…'; } }; sl.oninput=()=>{ el=true; sl.value=slugla(sl.value); g.textContent=sl.value||'…'; };
       K.querySelector('#cmGeri').onclick=ilk;
