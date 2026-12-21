@@ -76,6 +76,42 @@ header small{color:#C9D2EE;font-size:13px}
 .sor button.mic.on{background:#C23B2E;color:#fff}
 .ok{color:var(--ok);font-weight:700}
 input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #8FA8E8;outline-offset:1px}
+
+/* AI Pro 12 tuşlu santral */
+#yeni{display:none}
+.klav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.klav button{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:14px;min-height:64px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.18);text-align:center;line-height:1.15}
+.klav button b{font-size:22px;line-height:1;color:var(--navy)}
+.klav button b:empty{display:none}
+.klav button span{font-size:12px;font-weight:700;color:#2A3566;overflow-wrap:anywhere}
+.klav button.bos{opacity:.35}
+.klav button.on{outline:3px solid var(--y)}
+.klav button:active,.kut button:active{transform:translateY(1px)}
+.kut{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.kut button{grid-column:span 2;font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;min-height:56px;padding:6px 4px;cursor:pointer;line-height:1.2;text-align:center}
+.kut button:nth-child(n+4){grid-column:span 3}
+.kut button.on{outline:3px solid var(--y)}
+.sec{display:flex;flex-direction:column;gap:8px}
+.sec button{font:inherit;font-weight:700;color:var(--ink);background:#F7F9FD;border:1px solid var(--ln);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;min-height:46px}
+.sec button b{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--y);display:grid;place-items:center;font-size:16px}
+.kart h3{margin:4px 0 0;font-size:16px}
+.alt{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--ln);padding-top:12px}
+.ol{margin:0;padding-left:20px;color:#27315A;font-size:14.5px;display:flex;flex-direction:column;gap:5px}
+.sema{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.sema li{display:flex;gap:12px;align-items:flex-start;position:relative;padding-bottom:16px}
+.sema li:not(:last-child):before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--ln)}
+.sema .no{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--y);display:grid;place-items:center;font-weight:800}
+.sema b{display:block;font-size:15px}.sema small{color:var(--mut);font-size:13.5px}
+.fyt{display:flex;flex-direction:column;gap:8px}
+.fr{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:12px;padding:12px 14px;background:#F7F9FD}
+.fr b{display:block}.fr small{color:var(--mut)}.fr strong{font-size:17px;white-space:nowrap}
+.kap{width:100%;border-radius:12px;display:block}
+.vd{display:flex;flex-direction:column;gap:6px}.vd video{width:100%;border-radius:12px;background:#000;aspect-ratio:16/9}
+.sos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sos a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;border-radius:14px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800}
+.sos a svg{color:var(--y)}
+.mikb{background:#EEF1F9;color:var(--ink);margin-top:2px}.mikb.on{background:#C23B2E;color:#fff}
+@media (min-width:700px){.klav button{min-height:72px}.klav button span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -96,6 +132,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
     <div class="ust"><span><i class="dot"></i>Bağlandı <span id="sure">00:00</span></span><span class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></span></div>
     <p id="alt"></p>
   </div>
+  <div id="eski">
   <div class="tus" id="tus">
     <button type="button" data-k="1"><span class="n">1</span><span class="t">Fiyat ve paketler</span></button>
     <button type="button" data-k="2"><span class="n">2</span><span class="t">Randevu talebi</span></button>
@@ -108,6 +145,30 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
     <button type="button" data-k="s">Talebimi sorgula</button>
     <button type="button" data-k="y">Yorum bırak</button>
   </div>
+  </div>
+  <div id="yeni">
+    <div class="klav" id="klav">
+      <button type="button" data-k="1"><b>1</b><span></span></button>
+      <button type="button" data-k="2"><b>2</b><span></span></button>
+      <button type="button" data-k="3"><b>3</b><span></span></button>
+      <button type="button" data-k="4"><b>4</b><span></span></button>
+      <button type="button" data-k="5"><b>5</b><span></span></button>
+      <button type="button" data-k="6"><b>6</b><span></span></button>
+      <button type="button" data-k="7"><b>7</b><span></span></button>
+      <button type="button" data-k="8"><b>8</b><span></span></button>
+      <button type="button" data-k="9"><b>9</b><span></span></button>
+      <button type="button" data-k="*"><b>*</b><span></span></button>
+      <button type="button" data-k="0"><b>0</b><span></span></button>
+      <button type="button" data-k="#"><b></b><span></span></button>
+    </div>
+    <div class="kut" id="kut">
+      <button type="button" data-b="mesaj">Mesaj bırak</button>
+      <button type="button" data-b="sorgu">Talebimi sorgula</button>
+      <button type="button" data-b="bilgi">AI Pro bilgi</button>
+      <button type="button" data-b="kilavuz">Kılavuz videoları</button>
+      <button type="button" data-b="sosyal">Sosyal medyamız</button>
+    </div>
+  </div>
   <div id="p"></div>
   <button class="kapat" id="kapat" type="button">Aramayı bitir</button>
 </section>
@@ -117,13 +178,14 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <script>
 (function(){
   var hm=location.hostname.toLowerCase().match(/^([a-z0-9-]+)-cagrimerkezi\./);
-  var slug=(hm?hm[1]:(new URLSearchParams(location.search).get('f')||'')).toLowerCase().replace(/[^a-z0-9-]/g,'');
+  var pm=/\/cagri-merkezi\/?$/.test(location.pathname);
+  var slug=(hm?hm[1]:(new URLSearchParams(location.search).get('f')||(pm?'aiproturkiye':''))).toLowerCase().replace(/[^a-z0-9-]/g,'');
   var sb=null; try{ sb=supabase.createClient(window.AIPRO.SUPABASE_URL,window.AIPRO.SUPABASE_KEY); }catch(e){}
   var F=null, au=document.getElementById('au'), P=document.getElementById('p'), ALT=document.getElementById('alt'), EQ=document.getElementById('eq');
   /* Ses setleri: sektör -> dosyalar ve altyazı metinleri. Yeni sektör = yeni set. */
   var SETLER={
     aipro:{dir:'ses/aipro/',
-      d:{k:'aipro-01.mp3',m:'aipro-02.mp3',t1:'aipro-03.mp3',t2:'aipro-04.mp3',rok:'aipro-05.mp3',t3:'aipro-06.mp3',gok:'aipro-07.mp3',t4:'aipro-08.mp3',yok:'aipro-09.mp3',mok:'aipro-10.mp3',gec:'aipro-11.mp3',kap:'aipro-12.mp3',tan:'aipro-19.mp3'},
+      d:{k:'aipro-01.mp3',m:'aipro-02.mp3',t1:'aipro-03.mp3',t2:'aipro-04.mp3',rok:'aipro-05.mp3',t3:'aipro-06.mp3',gok:'aipro-07.mp3',t4:'aipro-08.mp3',yok:'aipro-09.mp3',mok:'aipro-10.mp3',gec:'aipro-11.mp3',kap:'aipro-12.mp3',tan:'aipro-19.mp3',a01:'ap-01.mp3',a02:'ap-02.mp3',a03:'ap-03.mp3',a04:'ap-04.mp3',a05:'ap-05.mp3',a06:'ap-06.mp3',a07:'ap-07.mp3',a08:'ap-08.mp3',a09:'ap-09.mp3',a10:'ap-10.mp3',a11:'ap-11.mp3',a12:'ap-12.mp3',a13:'ap-13.mp3',a14:'ap-14.mp3',a15:'ap-15.mp3',a16:'ap-16.mp3',a17:'ap-17.mp3',a18:'ap-18.mp3',a19:'ap-19.mp3',a20:'ap-20.mp3',a21:'ap-21.mp3',a22:'ap-22.mp3',a23:'ap-23.mp3',a24:'ap-24.mp3',a25:'ap-25.mp3',a26:'ap-26.mp3',a27:'ap-27.mp3',a28:'ap-28.mp3',a29:'ap-29.mp3',a30:'ap-30.mp3',a31:'ap-31.mp3',a32:'ap-32.mp3',a33:'ap-33.mp3',a34:'ap-34.mp3',a35:'ap-35.mp3',a36:'ap-36.mp3',a37:'ap-37.mp3'},
       s:{k:'Merhaba, AI Pro Türkiye müşteri hizmetlerine hoş geldiniz.',
          m:'Fiyat ve paket bilgisi için bire, randevu talebi için ikiye, görüntülü görüşme talebi için üçe, müşteri temsilcisi için dörde basın. Menüyü tekrar dinlemek için sıfıra basın.',
          t1:'Programlar ve paketler aşağıda gösterilmektedir. Programları yedi gün ücretsiz deneyebilirsiniz, kart bilgisi istenmez. Ana menüye dönmek için yıldıza basın.',
@@ -136,7 +198,45 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
          mok:'Mesajınız ekibimize ulaştı. En kısa sürede sizinle iletişime geçeceğiz. Teşekkür ederiz.',
          gec:'Geçersiz tuşlama. Lütfen menüdeki numaralardan birine basın.',
          kap:'AI Pro Türkiye’yi tercih ettiğiniz için teşekkür ederiz. İyi günler dileriz.',
-         tan:'AI Pro Türkiye tanıtımı'}}
+         tan:'AI Pro Türkiye tanıtımı',
+         a01:"Grafik tasarım için bire, web tasarım için ikiye, cari gelir gider ve stok için üçe, ses ve video için dörde, randevu için beşe, çağrı merkezi için altıya, nasıl üye olunacağını öğrenmek için yediye, fiyatlar için sekize basın. Ana menüyü baştan dinlemek için dokuza, görüntülü görüşme için yıldıza, müşteri hizmetleri için sıfıra, teklif istemek ya da talep girmek için kare tuşuna basın.",
+         a02:"Bir önceki menü için yıldıza, ana menü için dokuza basın.",
+         a03:"Ana menü için dokuza basın.",
+         a04:"AI Pro Türkiye müşteri hizmetlerine hoş geldiniz. Şu anda sizi sesli asistanımız karşılıyor. Taleplerinizi ya da teklif isteğinizi ekranın altındaki formlara yazabilirsiniz. Ekibimiz en kısa sürede size dönüş yapacak.",
+         a05:"Teklif istemek ya da talebinizi iletmek için lütfen ekrandaki formları doldurun. Adınızı, telefon numaranızı ve mesajınızı yazmanız yeterli.",
+         a06:"Görüntülü görüşme talebi için lütfen WhatsApp numaranızı ekrana yazın. Ekibimiz sizi WhatsApp üzerinden görüntülü arayacak.",
+         a07:"AI Pro Türkiye ekibiyle görüşmek için randevu talebi oluşturabilirsiniz. Lütfen ekrandaki forma adınızı, telefon numaranızı ve size uygun gün ile saati yazın. Talebinizi onaylayıp size dönüş yapacağız.",
+         a08:"Çağrı Merkezi, işletmeniz için hazırladığımız sesli karşılama sistemidir. Müşteriniz bağlantınıza girer, sesli menüyü dinler, tuşlara basarak bilgi, fiyat ve fotoğraflara ulaşır. Randevu sistemi de bu paketin içindedir. Müşteri randevu talebini buradan iletir, siz panelinizden onaylarsınız. Gelen teklif, talep ve mesajlar tek panelde toplanır.",
+         a09:"AI Pro Türkiye’ye üye olmak çok kolay. Birinci adım: aiproturkiye nokta com adresine girin ve ücretsiz üye olun. İkinci adım: Programlar ekranından ihtiyacınız olan programı seçin. Üçüncü adım: yedi gün ücretsiz deneyin, deneme için kart bilgisi istenmez. Dördüncü adım: beğenirseniz aylık ya da yıllık paketle devam edin. Bu adımları ekrandaki şemada da görebilirsiniz.",
+         a10:"Programlarımızın aylık ücreti dört yüz liradır. Yıllık pakette ücret dört bin liradır, yani iki ay hediye. Ücretsiz deneme süresi yedi gündür. Çağrı merkezi için teklif almak üzere kare tuşuna basabilirsiniz. Fiyat tablosunu ekranda da görebilirsiniz.",
+         a11:"Mesajınızı ekrandaki kutuya yazabilir ya da mikrofon düğmesine basıp sesli bırakabilirsiniz. Mesajınız doğrudan ekibimize ulaşır.",
+         a12:"Telefon numaranızı yazın. Size gönderdiğimiz bir mesaj varsa burada görünür. Mesaj yoksa bunu belirtiriz.",
+         a13:"AI Pro Türkiye, işletmelerin tasarım, ses, video, web sitesi, randevu ve çağrı merkezi işlerini tek yerden yönetmesini sağlayan bir platformdur. Ekranda çalışmalarımızı, fotoğraf ve tasarımlarımızı inceleyebilirsiniz.",
+         a14:"Kılavuz videolarında programların nasıl kullanıldığını adım adım izleyebilirsiniz. İzlemek istediğiniz videoya dokunun.",
+         a15:"Çalışmalarımızı görmek için bizi Instagram ve YouTube’dan takip edebilirsiniz. İstediğiniz simgeye dokunun.",
+         a16:"Grafik tasarım menüsündesiniz. Sosyal medya tasarımları için bire, broşür ve el ilanı için ikiye, afiş ve poster için üçe, kartvizit için dörde, davetiye için beşe, logo ve diğer tasarımlar için altıya basın.",
+         a17:"Sosyal medya tasarımlarında Instagram gönderi ve hikâye ölçülerinde hazır şablonlar bulunur. Sektörünüze uygun şablonu seçer, logonuzu ve yazılarınızı eklersiniz. Örnekleri ekranda görebilirsiniz.",
+         a18:"Broşür ve el ilanı şablonlarıyla kampanyalarınızı, fiyat listelerinizi ve duyurularınızı hazırlarsınız. Örnekleri ekranda görebilirsiniz.",
+         a19:"Afiş ve poster şablonlarıyla etkinlik, kampanya ve tanıtımlarınız için büyük boy tasarımlar hazırlarsınız.",
+         a20:"Kartvizit şablonlarıyla işletmenizin adını, unvanınızı ve iletişim bilgilerinizi içeren kartvizitinizi hazırlarsınız.",
+         a21:"Davetiye şablonlarıyla düğün, nişan, açılış ve doğum günü gibi davetleriniz için tasarımlar hazırlarsınız.",
+         a22:"Logo, ürün etiketi, menü, sertifika ve antetli kâğıt gibi diğer tasarımlar için de şablonlarımız bulunur.",
+         a23:"Web tasarım menüsündesiniz. Tanıtım web sitesi için bire, web otomasyon için ikiye, randevu sitesi için üçe, ürün vitrini ve sipariş sitesi için dörde basın.",
+         a24:"Tanıtım web sitesi, işletmenizin hizmetlerini, fotoğraflarını, adresini ve iletişim bilgilerini telefonda ve bilgisayarda düzgün gösteren sitedir.",
+         a25:"Web otomasyon, sitenizin arkasında çalışan bir yönetim paneli demektir. Gelen talepleri, müşterileri ve içerikleri panelden yönetirsiniz.",
+         a26:"Randevu sitesinde müşterileriniz bağlantıdan hizmet, gün ve saat seçerek randevu alır. Siz panelinizden onaylarsınız.",
+         a27:"Ürün vitrini sitesinde ürünlerinizi fotoğraf ve fiyatlarıyla sergilersiniz. Müşterileriniz siparişini WhatsApp üzerinden size iletir.",
+         a28:"Cari gelir gider ve stok menüsündesiniz. Cari gelir gider için bire, stok için ikiye basın.",
+         a29:"Cari gelir gider programıyla müşterilerinizin alacak ve borçlarını, gelirlerinizi ve giderlerinizi takip edersiniz. Her şey tek ekranda, sade bir tabloda görünür.",
+         a30:"Stok programıyla ürünlerinizi, giriş ve çıkış hareketlerini ve kalan miktarları takip edersiniz.",
+         a31:"Ses ve video menüsündesiniz. Ses işleri için bire, video işleri için ikiye basın.",
+         a32:"Ses menüsündesiniz. Otomatik prodüksiyon için bire, manuel stüdyo için ikiye basın.",
+         a33:"Otomatik prodüksiyonda metninizi yazarsınız. Program onu müzik ve ses efektleriyle birleştirerek spotunuzu hazırlar.",
+         a34:"Manuel stüdyoda ses kayıtlarınızı, müzikleri ve efektleri kendiniz istediğiniz gibi birleştirip düzenlersiniz.",
+         a35:"Video menüsündesiniz. Video kurgu için bire, otomatik kurgu için ikiye basın.",
+         a36:"Video kurguda kendi görüntülerinizi, yazılarınızı ve müziklerinizi birleştirerek videonuzu hazırlarsınız.",
+         a37:"Otomatik kurguda görüntülerinizi yüklersiniz, program sizin için hazır bir akışla videonuzu oluşturur."},
+      agac:true}
   };
   var SET={d:{},s:{}}, SESLI=false, sessiz=false, bagli=false, t0=0, tmr=null, bekle=null, aktifTus=null;
   var ESLE={'aipro':'aipro','aiproturkiye':'aipro'};
@@ -159,17 +259,19 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
     au.src=SET.dir+SET.d[key]; au.onended=bitir; au.onerror=function(){ EQ.classList.add('on'); bekle=setTimeout(function(){ bekle=null; bitir(); },Math.min(5000,900+txt.length*38)); };
     EQ.classList.add('on'); var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){ au.onerror&&au.onerror(); });
   }
-  function bitirAra(){ durdur(); bagli=false; clearInterval(tmr); document.getElementById('cagri').style.display='none'; document.getElementById('giris').style.display='flex'; P.innerHTML=''; aktifTus=null; }
+  function bitirAra(){ durdur(); bagli=false; clearInterval(tmr); document.getElementById('cagri').style.display='none'; document.getElementById('giris').style.display='flex'; P.innerHTML=''; aktifTus=null; cur='root'; sonTus=null; }
   function baslat(sess){
     sessiz=!!sess; bagli=true; t0=Date.now(); olay('tik:santral');
     document.getElementById('giris').style.display='none'; document.getElementById('cagri').style.display='block';
     clearInterval(tmr); tmr=setInterval(function(){ var s=Math.floor((Date.now()-t0)/1000); document.getElementById('sure').textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2); },1000);
+    if(YENI){ document.getElementById('eski').style.display='none'; document.getElementById('yeni').style.display='block'; cur='root'; sonTus=null; etiketle(); P.innerHTML=''; cal('k',function(){ if(SET.d.tan) cal('tan',function(){ cal('a01'); }); else cal('a01'); }); return; }
+    document.getElementById('eski').style.display='block'; document.getElementById('yeni').style.display='none';
     cal('k',function(){ if(SET.d.tan) cal('tan',function(){ cal('m'); }); else cal('m'); });
   }
   /* tuşlar */
   function isaret(k){ [].forEach.call(document.querySelectorAll('#tus button,#kuc button'),function(b){ b.classList.toggle('on',b.getAttribute('data-k')===k); }); aktifTus=k; }
   function tus(k){
-    if(!bagli) return; tick();
+    if(!bagli) return; if(YENI){ yeniTus(k); return; } tick();
     if(k==='*'){ isaret(null); aktifTus=null; P.innerHTML=''; cal('m'); return; }
     if(k==='0'){ cal('m'); return; }
     if(k==='1'){ isaret('1'); panel1(); }
@@ -248,22 +350,127 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
     f.appendChild(lab('Puanınız',yl)); f.appendChild(lab('Adınız (isteğe bağlı)',ad)); f.appendChild(lab('Yorumunuz',ms)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Gönder'); f.appendChild(e); f.appendChild(g); c.appendChild(f);
     f.addEventListener('submit',function(ev){ ev.preventDefault(); if(!puan){ e.textContent='Puan verin.'; e.hidden=false; return; } g.disabled=true;
       sb.rpc('cm_talep_yaz',{p_slug:slug,p_tur:'yorum',p_ad:ad.value.trim()||null,p_tel:'',p_eposta:null,p_mesaj:ms.value.trim()||null,p_puan:puan}).then(function(r){ if(r.error){ g.disabled=false; e.textContent='Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } c.innerHTML=''; c.appendChild(mk('h2',{},'Teşekkür ederiz')); c.appendChild(mk('p',{},'Yorumunuz için sağ olun.')); }); }); }
+  /* ===== AI Pro: 12 tuşlu santral, alt menüler ve kutular ===== */
+  var YENI=false, cur='root', sonTus=null;
+  var AGAC={
+    root:{t:'Ana menü',a:'a01',ch:{1:'g',2:'w',3:'c',4:'sv',5:'rand',6:'cm',7:'uye',8:'fiy'}},
+    g:{t:'Grafik tasarım',a:'a16',p:'root',ch:{1:'g1',2:'g2',3:'g3',4:'g4',5:'g5',6:'g6'}},
+    g1:{t:'Sosyal medya',a:'a17',p:'g'}, g2:{t:'Broşür ve el ilanı',a:'a18',p:'g'}, g3:{t:'Afiş ve poster',a:'a19',p:'g'}, g4:{t:'Kartvizit',a:'a20',p:'g'}, g5:{t:'Davetiye',a:'a21',p:'g'}, g6:{t:'Logo ve diğer',a:'a22',p:'g'},
+    w:{t:'Web tasarım',a:'a23',p:'root',ch:{1:'w1',2:'w2',3:'w3',4:'w4'}},
+    w1:{t:'Tanıtım web sitesi',a:'a24',p:'w'}, w2:{t:'Web otomasyon',a:'a25',p:'w'}, w3:{t:'Randevu sitesi',a:'a26',p:'w'}, w4:{t:'Ürün vitrini ve sipariş',a:'a27',p:'w'},
+    c:{t:'Cari gelir gider / stok',a:'a28',p:'root',ch:{1:'c1',2:'c2'}}, c1:{t:'Cari gelir gider',a:'a29',p:'c'}, c2:{t:'Stok',a:'a30',p:'c'},
+    sv:{t:'Ses ve video',a:'a31',p:'root',ch:{1:'ses',2:'vid'}},
+    ses:{t:'Ses',a:'a32',p:'sv',ch:{1:'s1',2:'s2'}}, s1:{t:'Otomatik prodüksiyon',a:'a33',p:'ses'}, s2:{t:'Manuel stüdyo',a:'a34',p:'ses'},
+    vid:{t:'Video',a:'a35',p:'sv',ch:{1:'v1',2:'v2'}}, v1:{t:'Video kurgu',a:'a36',p:'vid'}, v2:{t:'Otomatik kurgu',a:'a37',p:'vid'},
+    rand:{t:'Randevu',a:'a07',p:'root',f:'rand'}, cm:{t:'Çağrı merkezi',a:'a08',p:'root',f:'cm'}, uye:{t:'Nasıl üye olurum',a:'a09',p:'root',f:'uye'}, fiy:{t:'Fiyatlar',a:'a10',p:'root',f:'fiy'},
+    gor:{t:'Görüntülü görüşme',a:'a06',p:'root',f:'gor'}, mh:{t:'Müşteri hizmetleri',a:'a04',p:'root',f:'mh'}, tek:{t:'Teklif iste / Talep gir',a:'a05',p:'root',f:'tek'}
+  };
+  var IG='https://www.instagram.com/aiproturkiye/', YT='https://www.youtube.com/@AIPROT%C3%9CRK%C4%B0YE';
+  var KLV=[['1'],['2'],['3'],['4'],['5'],['6'],['7'],['8'],['*'],['0'],['#'],['9']];
+  function ctxOf(id){ var n=AGAC[id]; if(n.ch) return id; return n.p==='root'?'root':n.p; }
+  function etiketle(){ var cx=ctxOf(cur), ch=AGAC[cx].ch||{};
+    [].forEach.call(document.querySelectorAll('#klav button'),function(b){ var k=b.getAttribute('data-k'), s=b.querySelector('span'), lbl='', bos=false;
+      if(/^[1-8]$/.test(k)){ lbl=ch[k]?AGAC[ch[k]].t:''; bos=!ch[k]; }
+      else if(k==='9') lbl='Ana menü'; else if(k==='*') lbl=cx==='root'?'Görüntülü görüşme':'Bir üst menü'; else if(k==='0') lbl='Müşteri hizmetleri'; else if(k==='#') lbl='Teklif iste / Talep gir';
+      s.textContent=lbl; b.classList.toggle('bos',bos); b.classList.toggle('on',k===sonTus); }); }
+  function kaydir(){ if(window.innerWidth<700) setTimeout(function(){ try{ P.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} },60); }
+  function git(id,tusk){ var n=AGAC[id]; cur=id; sonTus=tusk||null; durdurMedya(); etiketle(); sayfa(id);
+    if(id==='root'){ cal('a01'); return; }
+    var nav=n.f?'a03':'a02'; cal(n.a,function(){ cal(nav); }); kaydir(); }
+  function yeniTus(k){ tick(); sonTus=k; var cx=ctxOf(cur);
+    if(k==='9'){ git('root','9'); return; }
+    if(k==='0'){ git('mh','0'); return; }
+    if(k==='#'){ git('tek','#'); return; }
+    if(k==='*'){ if(cx==='root') git('gor','*'); else if(!AGAC[cur].ch) git(cx,'*'); else git(AGAC[cur].p,'*'); return; }
+    var ch=(AGAC[cx].ch||{})[k]; if(ch) git(ch,k); else { etiketle(); cal('gec'); } }
+  function durdurMedya(){ [].forEach.call(P.querySelectorAll('video'),function(v){ try{ v.pause(); }catch(e){} }); }
+  function k2(id){ P.innerHTML=''; var n=AGAC[id], c=mk('div',{'class':'kart'}), h=mk('h2',{},n.t); c.appendChild(h); P.appendChild(c); olay('tik:'+id); return c; }
+  function paragraf(c,txt){ if(txt) c.appendChild(mk('p',{},txt)); }
+  function secenekler(c,id){ var ch=AGAC[id].ch, l=mk('div',{'class':'sec'}); Object.keys(ch).forEach(function(k){ var b=mk('button',{type:'button','data-g':ch[k]}); b.appendChild(mk('b',{},k)); b.appendChild(document.createTextNode(AGAC[ch[k]].t)); l.appendChild(b); }); l.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b){ tick(); var k=b.querySelector('b').textContent; git(b.getAttribute('data-g'),k); } }); c.appendChild(l); }
+  function teklifDugme(c){ var b=mk('button',{type:'button','class':'btn'},'Teklif iste'); b.addEventListener('click',function(){ tick(); git('tek','#'); }); c.appendChild(b); }
+  function sayfa(id){ var n=AGAC[id];
+    if(id==='root'){ P.innerHTML=''; return; }
+    var c=k2(id), cap=SET.s[n.a]||'';
+    if(n.f==='rand'){ paragraf(c,'Gün ve saat seçin, AI Pro Türkiye ekibi randevunuzu onaylasın ya da başka bir saat önersin.'); randevuFormu(c); return; }
+    if(n.f==='gor'){ paragraf(c,'WhatsApp numaranızı yazın. Ekibimiz sizi WhatsApp’tan görüntülü arayacak.'); gorFormu(c); return; }
+    if(n.f==='mh'||n.f==='tek'){ paragraf(c,n.f==='mh'?'Teklifinizi ya da talebinizi aşağıdaki formlara yazabilirsiniz. Ekibimiz size dönüş yapacak.':'Teklif ya da talep için formları doldurun.'); ikiForm(c); return; }
+    if(n.f==='uye'){ uyeSema(c); return; }
+    if(n.f==='fiy'){ fiyatTablo(c); return; }
+    if(n.f==='cm'){ paragraf(c,cap); var u=mk('ul',{'class':'ol'}); ['Sesli karşılama ve tuşlu menü','Randevu talebi ve onayı (pakete dahil)','Teklif, talep ve mesaj formları','Hepsi tek panelde toplanır'].forEach(function(x){ u.appendChild(mk('li',{},x)); }); c.appendChild(u); teklifDugme(c); return; }
+    paragraf(c,cap); if(n.ch) secenekler(c,id); else teklifDugme(c); }
+  function onayK(c,mesaj,key){ c.innerHTML=''; var h=mk('h2',{}); h.appendChild(mk('span',{'class':'ok'},'✓ ')); h.appendChild(document.createTextNode('Talebiniz alındı')); c.appendChild(h); c.appendChild(mk('p',{},mesaj)); cal(key,function(){ cal('a03'); }); }
+  function ikiForm(c){ var a=mk('div',{'class':'alt'}), b=mk('div',{'class':'alt'});
+    a.appendChild(mk('h3',{},'Teklif formu')); b.appendChild(mk('h3',{},'Talep formu'));
+    a.appendChild(formTalep('teklif','Teklif isteğiniz',true,'',function(){ onayK(a,'Ekibimiz size teklifle dönecek.','mok'); }));
+    b.appendChild(formTalep('mesaj','Talebiniz',true,'TALEP: ',function(){ onayK(b,'Talebiniz ekibimize ulaştı.','mok'); }));
+    c.appendChild(a); c.appendChild(b); }
+  function randevuFormu(c){
+    var f=mk('form',{'class':'fm',novalidate:''}), gun=mk('input',{type:'date',min:bugunStr()}), saat=mk('input',{type:'time'}), ad=mk('input',{maxlength:80,autocomplete:'name'}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'}), ms=mk('textarea',{maxlength:300,rows:2});
+    f.appendChild(lab('Hangi gün?',gun)); f.appendChild(lab('Hangi saat?',saat)); f.appendChild(lab('Adınız',ad)); f.appendChild(lab('Telefon',tel)); f.appendChild(lab('Eklemek istediğiniz not (isteğe bağlı)',ms)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Randevu talep et'); f.appendChild(e); f.appendChild(g);
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); e.hidden=true; var say=tel.value.replace(/\D/g,'');
+      if(!gun.value||gun.value<bugunStr()){ e.textContent='Bugün ya da sonraki bir günü seçin.'; e.hidden=false; return; } if(!saat.value){ e.textContent='Saati seçin.'; e.hidden=false; return; } if(ad.value.trim().length<2){ e.textContent='Adınızı yazın.'; e.hidden=false; return; } if(say.length<10){ e.textContent='Telefon numaranızı 11 haneli yazın.'; e.hidden=false; return; }
+      g.disabled=true; olay('tik:rtalep');
+      sb.rpc('cm_randevu_talep',{p_slug:slug,p_ad:ad.value.trim(),p_tel:tel.value.trim(),p_tarih:gun.value,p_saat:saat.value,p_not:ms.value.trim()||null}).then(function(r){ if(r.error){ g.disabled=false; e.textContent=/cok_fazla/.test(r.error.message)?'Çok fazla deneme yaptınız. Biraz sonra tekrar deneyin.':'Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } onayK(c,'Randevu talebiniz alındı. Durumu “Talebimi sorgula” kutusundan görebilirsiniz.','rok'); }); });
+    c.appendChild(f); }
+  function gorFormu(c){
+    var f=mk('form',{'class':'fm',novalidate:''}), ad=mk('input',{maxlength:80,autocomplete:'name'}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'});
+    f.appendChild(lab('Adınız',ad)); f.appendChild(lab('WhatsApp numaranız',tel)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Görüşme iste'); f.appendChild(e); f.appendChild(g);
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); e.hidden=true; if(tel.value.replace(/\D/g,'').length<10){ e.textContent='Numaranızı 11 haneli yazın.'; e.hidden=false; return; } g.disabled=true;
+      sb.rpc('cm_talep_yaz',{p_slug:slug,p_tur:'geri_arama',p_ad:ad.value.trim()||null,p_tel:tel.value.trim(),p_eposta:null,p_mesaj:'GÖRÜNTÜLÜ GÖRÜŞME TALEBİ – WhatsApp’tan aranmak istiyor.'}).then(function(r){ if(r.error){ g.disabled=false; e.textContent='Gönderilemedi. Birazdan tekrar deneyin.'; e.hidden=false; return; } onayK(c,'Ekibimiz sizi WhatsApp’tan görüntülü arayacak.','gok'); }); });
+    c.appendChild(f); }
+  function uyeSema(c){ paragraf(c,'Dört adımda üye olursunuz:'); var l=mk('ol',{'class':'sema'});
+    [['aiproturkiye.com adresine girin','Ücretsiz üye olun.'],['Programı seçin','Programlar ekranından ihtiyacınız olanı açın.'],['7 gün ücretsiz deneyin','Deneme için kart bilgisi istenmez.'],['Beğenirseniz devam edin','Aylık ya da yıllık paketi seçin.']].forEach(function(x,i){ var li=mk('li',{}); li.appendChild(mk('span',{'class':'no'},String(i+1))); var d=mk('div',{}); d.appendChild(mk('b',{},x[0])); d.appendChild(mk('small',{},x[1])); li.appendChild(d); l.appendChild(li); }); c.appendChild(l); teklifDugme(c); }
+  function fiyatTablo(c){ var t=mk('div',{'class':'fyt'});
+    [['Aylık paket','400 TL / ay'],['Yıllık paket','4.000 TL / yıl','2 ay hediye'],['Deneme','7 gün ücretsiz','Kart bilgisi istenmez']].forEach(function(x){ var r=mk('div',{'class':'fr'}); var a=mk('div',{}); a.appendChild(mk('b',{},x[0])); if(x[2]) a.appendChild(mk('small',{},x[2])); r.appendChild(a); r.appendChild(mk('strong',{},x[1])); t.appendChild(r); });
+    c.appendChild(t); paragraf(c,'Çağrı merkezi için teklif almak üzere aşağıdaki düğmeye basın.'); teklifDugme(c); }
+  /* alttaki kutular */
+  var KUTU={mesaj:'a11',sorgu:'a12',bilgi:'a13',kilavuz:'a14',sosyal:'a15'}, KBASLIK={mesaj:'Mesaj bırak',sorgu:'Talebimi sorgula',bilgi:'AI Pro bilgi',kilavuz:'Kılavuz videoları',sosyal:'Sosyal medyamız'};
+  function kutu(k){ tick(); cur='root'; sonTus=null; durdurMedya(); etiketle();
+    [].forEach.call(document.querySelectorAll('#kut button'),function(b){ b.classList.toggle('on',b.getAttribute('data-b')===k); });
+    P.innerHTML=''; var c=mk('div',{'class':'kart'}); c.appendChild(mk('h2',{},KBASLIK[k])); P.appendChild(c); olay('tik:'+k);
+    if(k==='mesaj') panelMesaj2(c); else if(k==='sorgu') panelSorgu2(c); else if(k==='bilgi') panelBilgi(c); else if(k==='kilavuz') panelKilavuz(c); else panelSosyal(c);
+    cal(KUTU[k],function(){ if(k!=='kilavuz') cal('a03'); }); kaydir(); }
+  function panelMesaj2(c){ paragraf(c,'Mesajınızı yazın ya da “Sesle yaz” düğmesine basıp söyleyin.');
+    var f=formTalep('mesaj','Mesajınız',true,'MESAJ: ',function(){ onayK(c,'Mesajınız ekibimize ulaştı.','mok'); }), ta=f.querySelector('textarea'), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(SR&&ta){ var mic=mk('button',{type:'button','class':'btn mikb'},'Sesle yaz'); mic.addEventListener('click',function(){ durdur(); try{ var r=new SR(); r.lang='tr-TR'; r.interimResults=false; r.onstart=function(){ mic.classList.add('on'); mic.textContent='Dinliyorum…'; }; r.onend=function(){ mic.classList.remove('on'); mic.textContent='Sesle yaz'; }; r.onresult=function(ev){ ta.value=(ta.value?ta.value+' ':'')+ev.results[0][0].transcript; }; r.start(); }catch(x){} }); var lb=ta.parentNode; lb.parentNode.insertBefore(mic,lb.nextSibling); }
+    c.appendChild(f); }
+  function panelSorgu2(c){ paragraf(c,'Telefon numaranızı yazın. Ekibimizin size yazdığı bir cevap varsa burada görünür.');
+    var f=mk('form',{'class':'fm',novalidate:''}), tel=mk('input',{type:'tel',inputmode:'tel',maxlength:20,autocomplete:'tel',placeholder:'05xx xxx xx xx'}), sonuc=mk('div',{'class':'th'});
+    f.appendChild(lab('Telefon',tel)); var e=mk('p',{'class':'e',hidden:''}), g=mk('button',{type:'submit','class':'g'},'Sorgula'); f.appendChild(e); f.appendChild(g); c.appendChild(f); c.appendChild(sonuc);
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); e.hidden=true; if(tel.value.replace(/\D/g,'').length<10){ e.textContent='Telefon numaranızı 11 haneli yazın.'; e.hidden=false; return; } g.disabled=true;
+      Promise.all([sb.rpc('cm_talep_durum',{p_slug:slug,p_tel:tel.value.trim()}),sb.rpc('cm_cevap_oku',{p_slug:slug,p_tel:tel.value.trim()})]).then(function(a){ g.disabled=false; var r1=a[0], r2=a[1];
+        if(r1.error&&r2.error){ e.textContent='Şu an sorgulanamadı. Birazdan tekrar deneyin.'; e.hidden=false; return; }
+        sonuc.innerHTML=''; var n=0;
+        (r1.data||[]).forEach(function(t){ if(t.yanit&&YANIT[t.yanit]){ n++; var m=trTar(t.tarih)+' saat '+String(t.saat||'').slice(0,5)+' randevunuz: '+YANIT[t.yanit]; if(t.yanit_not) m+='\n'+t.yanit_not; sonuc.appendChild(mk('div',{'class':'m b'},m)); } });
+        (r2.data||[]).forEach(function(t){ if(t.cevap){ n++; sonuc.appendChild(mk('div',{'class':'m b'},'Talebinize cevap:\n'+t.cevap)); } });
+        if(!n) sonuc.appendChild(mk('div',{'class':'m b'},'Şu an cevaplanmış bir talebiniz yok.')); }); }); }
+  function panelBilgi(c){ var im=mk('img',{src:'video/tasarim-studyosu.jpg',alt:'AI Pro Türkiye',loading:'lazy','class':'kap'}); c.appendChild(im);
+    paragraf(c,'AI Pro Türkiye, işletmelerin tasarım, ses, video, web sitesi, randevu ve çağrı merkezi işlerini tek yerden yönetmesini sağlayan bir platformdur.');
+    c.appendChild(mk('h3',{},'Neler sunuyoruz?')); var u=mk('ul',{'class':'ol'}); ['Grafik tasarım: sosyal medya, broşür, afiş, kartvizit, davetiye, logo','Web tasarım: tanıtım sitesi, panelli site, randevu sitesi, ürün vitrini','Cari gelir gider ve stok takibi','Ses ve video prodüksiyonu','Randevu sistemi ve çağrı merkezi'].forEach(function(x){ u.appendChild(mk('li',{},x)); }); c.appendChild(u);
+    c.appendChild(mk('h3',{},'Nasıl çalışır?')); paragraf(c,'Ücretsiz üye olursunuz, programı 7 gün deneyin. Beğenirseniz aylık ya da yıllık pakete geçersiniz.'); teklifDugme(c); }
+  var VID=[['Çağrı Merkezi','kilavuz-Cagri-Merkezi'],['Cari Gelir Gider Stok','kilavuz-Cari-Gelir-Gider-Stok'],['Randevu Sistemi','kilavuz-Randevu-Sistemi'],['Ses ve Video Üret','kilavuz-Ses-ve-Video-Uret'],['Tasarım Yap','kilavuz-Tasarim-Yap']];
+  function panelKilavuz(c){ paragraf(c,'İzlemek istediğiniz videoya dokunun.');
+    VID.forEach(function(x){ var d=mk('div',{'class':'vd'}); d.appendChild(mk('b',{},x[0])); var v=mk('video',{controls:'',playsinline:'',preload:'none',poster:'video/'+x[1]+'.jpg'}); v.appendChild(mk('source',{src:'video/'+x[1]+'-yatay.mp4',type:'video/mp4'})); v.addEventListener('play',function(){ durdur(); [].forEach.call(P.querySelectorAll('video'),function(o){ if(o!==v) o.pause(); }); olay('tik:video'); }); d.appendChild(v); c.appendChild(d); }); }
+  function panelSosyal(c){ paragraf(c,'Çalışmalarımızı görmek için bizi takip edin.'); var l=mk('div',{'class':'sos'});
+    l.innerHTML='<a href="'+IG+'" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram</span></a><a href="'+YT+'" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg><span>YouTube</span></a>'; c.appendChild(l); }
   /* olaylar */
   document.getElementById('ara').addEventListener('click',function(){ if(F) baslat(!SESLI); });
   document.getElementById('sessiz').addEventListener('click',function(){ if(F) baslat(true); });
   document.getElementById('kapat').addEventListener('click',bitirAra);
   document.getElementById('tus').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) tus(b.getAttribute('data-k')); });
   document.getElementById('kuc').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) tus(b.getAttribute('data-k')); });
-  document.addEventListener('keydown',function(e){ if(!bagli) return; var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return; if(/^[0-9*]$/.test(e.key)) tus(e.key); });
+  document.getElementById('klav').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) tus(b.getAttribute('data-k')); });
+  document.getElementById('kut').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b&&bagli) kutu(b.getAttribute('data-b')); });
+  document.addEventListener('keydown',function(e){ if(!bagli) return; var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return; if(/^[0-9*#]$/.test(e.key)) tus(e.key); });
   function yok(m){ document.getElementById('giris').innerHTML='<h1>'+m+'</h1>'; }
   if(!slug||!sb){ yok('Bu bağlantı eksik görünüyor.'); return; }
   sb.rpc('cm_firma_oku',{p_slug:slug}).then(function(r){
     if(r.error||!r.data){ yok('Bu sayfa bulunamadı ya da şu an kapalı.'); return; }
     F=r.data; document.title=F.ad+' · Müşteri hizmetleri'; document.getElementById('fa').textContent=F.ad;
-    var sk=ESLE[slug]||(new URLSearchParams(location.search).get('ses')||''); if(SETLER[sk]){ SET=SETLER[sk]; SESLI=true; }
+    var sk=ESLE[slug]||(new URLSearchParams(location.search).get('ses')||''); if(SETLER[sk]){ SET=SETLER[sk]; SESLI=true; YENI=!!SET.agac; }
     YEDEK.k=F.karsilama||('Merhaba, '+F.ad+' müşteri hizmetlerine hoş geldiniz.');
     if(!SESLI){ document.getElementById('sessiz').style.display='none'; document.querySelector('#giris p').textContent='Santrale bağlanmak için dokunun.'; }
-    var av=document.getElementById('av'); av.textContent=(F.ad||'?').trim().charAt(0).toLocaleUpperCase('tr');
+    var av=document.getElementById('av'); av.textContent=YENI?'AI':(F.ad||'?').trim().charAt(0).toLocaleUpperCase('tr'); if(YENI) av.style.fontSize='19px';
     if(httpMi(F.logo_url)){ var lg=document.getElementById('lg'); lg.src=F.logo_url; lg.hidden=false; av.hidden=true; }
     olay('ziyaret');
   },function(){ yok('Bağlantı kurulamadı. İnternetinizi kontrol edip yeniden deneyin.'); });
