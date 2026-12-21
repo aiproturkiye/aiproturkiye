@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#E8472B"><link rel="icon" href="img/icon-192.png"><title>AI Pro Yönetici Paneli</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="css/app.css?v=196"><link rel="stylesheet" href="css/yp.css?v=10"></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="css/app.css?v=197"><link rel="stylesheet" href="css/yp.css?v=10"></head>
 <body class="tamAdm yp">
 <header class="ypH">
  <div class="ypW ypHi">
@@ -50,7 +50,7 @@
   if(my===tok) badges(); }
  window.addEventListener('hashchange',()=>{ if(!/type=recovery/.test(location.hash)) route(location.hash.slice(1)||'ana'); });
  try{
-  await new Promise((ok,no)=>{ const sc=document.createElement('script'); sc.src='js/yonetim.js?v=15'; sc.onload=ok; sc.onerror=no; document.head.appendChild(sc); });
+  await new Promise((ok,no)=>{ const sc=document.createElement('script'); sc.src='js/yonetim.js?v=16'; sc.onload=ok; sc.onerror=no; document.head.appendChild(sc); });
   R=await window.YONETIM({P:P,main:main,go:v=>{ const k=v.startsWith('yp_')?v.slice(3):(ESKI[v]||'ana'); git(k); }});
  }catch(e){ main.innerHTML='<div class="msg err">Yönetim paneli yüklenemedi. Sayfayı yenile. ('+esc(e&&e.message||e)+')</div>'; return; }
  route(location.hash.slice(1)||'ana');

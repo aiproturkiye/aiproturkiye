@@ -2227,3 +2227,15 @@ body.tamSf:not(.tamAdm) #mainW>.pgFt{margin-top:40px;flex:none}
 .pgUye .pfS b{font-size:15px;color:#1A2D63;font-weight:700;overflow-wrap:anywhere}
 .pgUye .pfN{color:#6B7595;margin:0 0 12px}
 @media(max-width:640px){.pgUye .pfG{grid-template-columns:1fr}}
+/* V172: Profilim formu, AI Pro'ya gönder */
+.pgUye .pfS label{font-size:13px;color:#6B7595}
+.pgUye .pfI,.pgUye .pfS input[type=file]{width:100%;font:inherit;font-size:15px;font-weight:600;color:#1A2D63;background:#fff;border:1.5px solid #D5DBE9;border-radius:12px;padding:10px 12px;min-width:0}
+.pgUye .pfI:focus{outline:none;border-color:#2F5BD3;box-shadow:0 0 0 3px rgba(47,91,211,.14)}
+.pgUye textarea.pfI{resize:vertical;font-weight:500}
+.pgUye .pfB{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.pgUye .pfM{font-size:14px;color:#4A5778}
+.pgUye .pfLs{display:flex;flex-direction:column;gap:10px}
+.pgUye .pfR{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #E3E7F2;border-radius:12px;padding:12px 14px}
+.pgUye .pfR span{display:flex;flex-direction:column;min-width:0;gap:2px}
+.pgUye .pfR b{overflow-wrap:anywhere;color:#1A2D63}
+.pgUye .pfR small{color:#6B7595;font-size:13px}
